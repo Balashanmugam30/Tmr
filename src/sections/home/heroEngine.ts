@@ -568,6 +568,8 @@ export function selectRequestsToCancel(params: {
   displayed: number;
   direction: 1 | -1;
   velocityFramesPerSec: number;
+  ewmaLoadMs?: number;
+  isSettled?: boolean;
   hasUrgentQueued: boolean;
   profile: HeroTierProfile;
   now: number;
@@ -580,17 +582,28 @@ export function selectRequestsToCancel(params: {
     displayed,
     direction,
     velocityFramesPerSec,
+    ewmaLoadMs = 250,
+    isSettled = false,
     hasUrgentQueued,
     profile,
     now,
-    minProtectMs = 175,
+    minProtectMs,
     maxToCancel = 2,
   } = params;
 
   if (!hasUrgentQueued) return [];
 
-  const behindHorizon = Math.max(24, profile.reverseWindow * 3);
-  const aheadHorizon = Math.max(48, Math.round(profile.forwardWindow * 2 + velocityFramesPerSec * 0.55));
+  const effectiveProtectMs =
+    minProtectMs ?? (isSettled ? 380 : Math.max(600, Math.round(clamp(ewmaLoadMs, 150, 1200) * 0.95)));
+  const ewmaSec = clamp(ewmaLoadMs / 1000, 0.1, 1.0);
+  const behindHorizon = Math.max(
+    48,
+    profile.reverseWindow * 3 + Math.round(velocityFramesPerSec * ewmaSec * 1.15)
+  );
+  const aheadHorizon = Math.max(
+    64,
+    Math.round(profile.forwardWindow * 2 + velocityFramesPerSec * Math.max(0.55, ewmaSec))
+  );
   const candidates: Array<{ index: number; obsolescenceScore: number }> = [];
 
   for (const req of inFlight) {
@@ -601,8 +614,8 @@ export function selectRequestsToCancel(params: {
     if (req.index === target || req.index === displayed || Math.abs(req.index - target) <= 3) continue;
     if (req.index === 0 && displayed < 0) continue;
 
-    // Avoid sub-200ms abort thrashing
-    if (now - req.startedAt < minProtectMs) continue;
+    // Protect healthy in-flight requests until realistic network RTT has elapsed
+    if (now - req.startedAt < effectiveProtectMs) continue;
 
     const signedDiff = (req.index - target) * direction;
     const dist = Math.abs(req.index - target);

@@ -142,6 +142,7 @@ export const ScrollyHero: React.FC = () => {
   const velocityPxPerSecRef = useRef(0);
   const adaptiveStrideRef = useRef<1 | 2 | 4 | 8>(1);
   const lastVelocitySampleRef = useRef({ at: 0, scrollY: 0, target: 0 });
+  const lastObsoleteCancelAtRef = useRef(0);
   const ewmaLoadMsRef = useRef(profileRef.current.isSlowNetwork ? 650 : profileRef.current.useMobileFrames ? 280 : 140);
 
   // Cached geometry measured only in ResizeObserver (zero scroll-time layout reads)
@@ -539,7 +540,7 @@ export const ScrollyHero: React.FC = () => {
     // Dynamically adapt concurrency on genuinely constrained pipes/CPUs so active frames land faster
     const ewma = ewmaLoadMsRef.current;
     const maxConcurrency = profile.useMobileFrames
-      ? ewma > 450
+      ? ewma > 650
         ? Math.min(profile.concurrency, 3)
         : profile.concurrency
       : ewma > 950
@@ -555,7 +556,8 @@ export const ScrollyHero: React.FC = () => {
     const targetAlreadyReadyOrLoading =
       cacheRef.current.has(target) || inFlight.has(target) || queueMap.get(target)?.priority === JobPriority.TARGET;
 
-    // Velocity-aware smart cancellation ONLY when all slots are occupied AND urgent work needs a slot
+    // Velocity- and latency-aware cancellation ONLY when all slots are occupied AND urgent work needs a slot,
+    // rate-limited during active motion to avoid HTTP/2 RST_STREAM congestion against edge servers.
     if (inFlight.size >= maxConcurrency) {
       const targetWaiting =
         !cacheRef.current.has(target) && !inFlight.has(target) && queueMap.has(target);
@@ -569,21 +571,31 @@ export const ScrollyHero: React.FC = () => {
         }
       }
 
-      if (targetWaiting || urgentRunwayWaiting) {
+      const cancelNow = performance.now();
+      const canCancelObsoleteNow =
+        isSettledRef.current || cancelNow - lastObsoleteCancelAtRef.current >= 240;
+
+      if ((targetWaiting || urgentRunwayWaiting) && canCancelObsoleteNow) {
         const toCancel = selectRequestsToCancel({
           inFlight: inFlight.values(),
           target,
           displayed: displayedFrameRef.current,
           direction: scrollDirectionRef.current,
           velocityFramesPerSec: velocityFramesPerSecRef.current,
+          ewmaLoadMs: ewma,
+          isSettled: isSettledRef.current,
           hasUrgentQueued: true,
           profile,
-          now: performance.now(),
+          now: cancelNow,
+          maxToCancel: isSettledRef.current ? 2 : 1,
         });
-        for (const cancelIdx of toCancel) {
-          const rec = inFlight.get(cancelIdx);
-          if (rec) {
-            cancelRequestRecord(rec, 'obsolete');
+        if (toCancel.length > 0) {
+          lastObsoleteCancelAtRef.current = cancelNow;
+          for (const cancelIdx of toCancel) {
+            const rec = inFlight.get(cancelIdx);
+            if (rec) {
+              cancelRequestRecord(rec, 'obsolete');
+            }
           }
         }
       }
