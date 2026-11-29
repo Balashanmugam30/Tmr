@@ -30,11 +30,6 @@ export const CarWashPage: React.FC = () => {
     }
 
     window.scrollTo(0, 0);
-
-    return () => {
-      const can = document.querySelector('link[rel="canonical"][href="https://tmraicarcare.com/services/car-wash-cleaning"]');
-      if (can) can.remove();
-    };
   }, []);
 
   const faqs = [
@@ -166,7 +161,7 @@ export const CarWashPage: React.FC = () => {
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
           <div className="col-span-1 md:col-span-12">
             <h1 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-3xl sm:text-5xl lg:text-[76px] text-[#0A0A0A] uppercase tracking-tight leading-[0.96] mb-6">
-              PROFESSIONAL CAR WASH &amp; CLEANING<br />
+              PROFESSIONAL CAR WASH &amp; CLEANING{' '}<br />
               <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-4 inline-block transform -rotate-1">
                 in tiruppur.
               </span>

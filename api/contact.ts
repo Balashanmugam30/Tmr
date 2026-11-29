@@ -15,8 +15,28 @@ const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 5;
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  // Prune expired entries when map grows to bound memory on long-lived warm lambdas.
+  if (rateLimitMap.size > 500) {
+    for (const [key, entry] of rateLimitMap.entries()) {
+      if (now > entry.resetAt) rateLimitMap.delete(key);
+    }
+  }
+
   const record = rateLimitMap.get(ip);
 
   if (!record || now > record.resetAt) {
@@ -92,7 +112,7 @@ export default async function handler(req: any, res: any) {
       'Car Accessories',
     ];
 
-    if (!trimmedService || (!allowedServices.includes(trimmedService) && trimmedService.length > 100)) {
+    if (!trimmedService || !allowedServices.includes(trimmedService)) {
       return res.status(400).json({ error: 'Please select a valid service interest.' });
     }
 
@@ -139,6 +159,13 @@ ${timestamp}
 Source:
 https://tmraicarcare.com`;
 
+    const safeNameHtml = escapeHtml(trimmedName);
+    const safePhoneHtml = escapeHtml(trimmedPhone);
+    const safeTelHref = encodeURIComponent(trimmedPhone.replace(/[^\d+\-()\s]/g, ''));
+    const safeVehicleHtml = escapeHtml(trimmedVehicle);
+    const safeServiceHtml = escapeHtml(trimmedService);
+    const safeMessageHtml = trimmedMessage ? escapeHtml(trimmedMessage) : '<em>None provided</em>';
+
     const htmlContent = `<!DOCTYPE html>
 <html>
 <head>
@@ -155,29 +182,29 @@ https://tmraicarcare.com`;
     <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; width: 160px; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em;">Customer Name:</td>
-        <td style="padding: 10px 0; color: #ffffff; font-weight: 800; font-size: 16px;">${trimmedName}</td>
+        <td style="padding: 10px 0; color: #ffffff; font-weight: 800; font-size: 16px;">${safeNameHtml}</td>
       </tr>
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em;">Phone / WhatsApp:</td>
         <td style="padding: 10px 0; color: #FF4B00; font-weight: 800; font-size: 16px;">
-          <a href="tel:${trimmedPhone}" style="color: #FF4B00; text-decoration: none;">${trimmedPhone}</a>
+          <a href="tel:${safeTelHref}" style="color: #FF4B00; text-decoration: none;">${safePhoneHtml}</a>
         </td>
       </tr>
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em;">Vehicle:</td>
-        <td style="padding: 10px 0; color: #ffffff; font-weight: 700;">${trimmedVehicle}</td>
+        <td style="padding: 10px 0; color: #ffffff; font-weight: 700;">${safeVehicleHtml}</td>
       </tr>
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em;">Service Interest:</td>
-        <td style="padding: 10px 0; color: #ffffff; font-weight: 700;">${trimmedService}</td>
+        <td style="padding: 10px 0; color: #ffffff; font-weight: 700;">${safeServiceHtml}</td>
       </tr>
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em; vertical-align: top;">Message:</td>
-        <td style="padding: 10px 0; color: #e5e5e5; line-height: 1.5; white-space: pre-wrap;">${trimmedMessage || '<em>None provided</em>'}</td>
+        <td style="padding: 10px 0; color: #e5e5e5; line-height: 1.5; white-space: pre-wrap;">${safeMessageHtml}</td>
       </tr>
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em;">Submitted:</td>
-        <td style="padding: 10px 0; color: #a0a09c; font-size: 13px;">${timestamp}</td>
+        <td style="padding: 10px 0; color: #a0a09c; font-size: 13px;">${escapeHtml(timestamp)}</td>
       </tr>
       <tr>
         <td style="padding: 10px 0; color: #888885; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 0.05em;">Source:</td>
@@ -209,7 +236,7 @@ https://tmraicarcare.com`;
       body: JSON.stringify({
         from: fromSender,
         to: ['3m.chandramohankandhavelu@gmail.com'],
-        subject: `New TMR AI Car Care Enquiry — ${trimmedName}`,
+        subject: `New TMR AI Car Care Enquiry — ${sanitizeHeaderValue(trimmedName)}`,
         text: textContent,
         html: htmlContent,
       }),
@@ -218,8 +245,8 @@ https://tmraicarcare.com`;
     if (!resendResponse.ok) {
       const errorData = await resendResponse.json().catch(() => ({}));
       console.error('[TMR Contact API] Resend dispatch failed:', resendResponse.status, errorData?.message || 'Unknown error');
-      return res.status(500).json({
-        error: errorData?.message || 'Failed to deliver enquiry notification. Please try submitting via WhatsApp directly.'
+      return res.status(502).json({
+        error: 'Failed to deliver enquiry notification right now. Please try contacting us via WhatsApp directly.'
       });
     }
 

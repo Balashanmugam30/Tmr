@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
 import { SubmissionSuccessState } from '@/components/SubmissionSuccessState';
 import { SubmissionErrorState } from '@/components/SubmissionErrorState';
@@ -89,18 +90,18 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           We specialize in comprehensive automotive care including{' '}
-          <a href="/services/detailing-paint-care" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/detailing-paint-care" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             detailing &amp; paint care
-          </a>,{' '}
-          <a href="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          </Link>,{' '}
+          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
-          </a>,{' '}
-          <a href="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          </Link>,{' '}
+          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             paint protection film (PPF)
-          </a>,{' '}
-          <a href="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          </Link>,{' '}
+          <Link to="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             car wash &amp; cleaning
-          </a>, sun-control films, and premium car accessories.
+          </Link>, sun-control films, and premium car accessories.
         </>
       ),
       plainAnswer: "We specialize in comprehensive automotive care including detailing & paint care, ceramic coating, paint protection film (PPF), car wash & cleaning, sun-control films, and premium car accessories.",
@@ -111,9 +112,9 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Our paint correction process uses multi-stage machine polishing to eliminate swirl marks, light scratches, oxidation, and water spots, restoring deep clarity and reflection before applying protective ceramic or PPF coatings.{' '}
-          <a href="/services/detailing-paint-care" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/detailing-paint-care" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Learn more about detailing &amp; paint care →
-          </a>
+          </Link>
         </>
       ),
       plainAnswer: "Our paint correction process uses multi-stage machine polishing to eliminate swirl marks, light scratches, oxidation, and water spots, restoring deep clarity and reflection before applying protective ceramic or PPF coatings.",
@@ -124,9 +125,9 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Ceramic coating forms a durable hydrophobic nanostructure barrier over your car's clear coat. It shields against UV rays, chemical stains, bird droppings, and road grime while delivering intense depth and hydrophobic water beading.{' '}
-          <a href="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Explore ceramic coating →
-          </a>
+          </Link>
         </>
       ),
       plainAnswer: "Ceramic coating forms a durable hydrophobic nanostructure barrier over your car's clear coat. It shields against UV rays, chemical stains, bird droppings, and road grime while delivering intense depth and hydrophobic water beading.",
@@ -137,9 +138,9 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Ceramic coating is a liquid polymer surface guard that enhances gloss and chemical stain resistance. Paint Protection Film (PPF) is an ultra-durable clear TPU film designed to physically absorb heavy impacts from stone chips, gravel, and scratches.{' '}
-          <a href="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Compare PPF &amp; Ceramic Coating →
-          </a>
+          </Link>
         </>
       ),
       plainAnswer: "Ceramic coating is a liquid polymer surface guard that enhances gloss and chemical stain resistance. Paint Protection Film (PPF) is an ultra-durable clear TPU film designed to physically absorb heavy impacts from stone chips, gravel, and scratches.",
@@ -150,9 +151,9 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Yes, we provide computer-cut TPU Paint Protection Film (PPF) installation for full-body coverage or high-impact areas like bonnets, bumpers, side mirrors, and door edges at our Tiruppur studio.{' '}
-          <a href="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             View PPF services →
-          </a>
+          </Link>
         </>
       ),
       plainAnswer: "Yes, we provide computer-cut TPU Paint Protection Film (PPF) installation for full-body coverage or high-impact areas like bonnets, bumpers, side mirrors, and door edges at our Tiruppur studio.",
@@ -461,11 +462,14 @@ export const ContactPage: React.FC = () => {
                   <form onSubmit={handleFormSubmit} className="space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
+                        <label htmlFor="contact-name" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
                           YOUR NAME
                         </label>
                         <input
+                          id="contact-name"
+                          name="name"
                           type="text"
+                          autoComplete="name"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -475,11 +479,14 @@ export const ContactPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
+                        <label htmlFor="contact-phone" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
                           PHONE / WHATSAPP NUMBER
                         </label>
                         <input
+                          id="contact-phone"
+                          name="phone"
                           type="tel"
+                          autoComplete="tel"
                           required
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -491,10 +498,12 @@ export const ContactPage: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
+                        <label htmlFor="contact-vehicle" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
                           VEHICLE MAKE &amp; MODEL
                         </label>
                         <input
+                          id="contact-vehicle"
+                          name="vehicle"
                           type="text"
                           required
                           value={formData.vehicle}
@@ -505,10 +514,12 @@ export const ContactPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
+                        <label htmlFor="contact-service" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
                           SERVICE INTEREST
                         </label>
                         <select
+                          id="contact-service"
+                          name="service"
                           value={formData.service}
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                           className="w-full bg-[#181818] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:outline-none transition-all duration-300 cursor-pointer"
@@ -524,10 +535,12 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
+                      <label htmlFor="contact-message" className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF4B00] mb-2">
                         MESSAGE / SPECIFIC REQUIREMENTS
                       </label>
                       <textarea
+                        id="contact-message"
+                        name="message"
                         rows={3}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}

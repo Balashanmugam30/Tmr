@@ -209,6 +209,18 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     image.src = imageSrc;
     let imageLoaded = false;
 
+    let animationFrameId = 0;
+    let hoverValue = 0;
+    let isVisible = false;
+    let isRunning = false;
+
+    const wakeLoop = () => {
+      if (isVisible && !isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+
     image.onload = () => {
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -218,19 +230,14 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       imageLoaded = true;
+      wakeLoop();
     };
-
-    let animationFrameId: number;
-    let hoverValue = 0;
-    let isVisible = false;
-    let isRunning = false;
 
     const render = (time: number) => {
       if (!isVisible) {
         isRunning = false;
         return;
       }
-      isRunning = true;
 
       if (canvas.parentElement) {
         const width = canvas.parentElement.clientWidth;
@@ -277,15 +284,35 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
+      const settled =
+        imageLoaded &&
+        !isHoveredRef.current &&
+        hoverValue < 0.003 &&
+        velocityRef.current < 0.003 &&
+        Math.abs(targetMouseRef.current.x - mouseRef.current.x) < 0.002 &&
+        Math.abs(targetMouseRef.current.y - mouseRef.current.y) < 0.002;
+
+      if (settled) {
+        isRunning = false;
+        return;
+      }
+
+      isRunning = true;
       animationFrameId = requestAnimationFrame(render);
     };
+
+    const parentEl = canvas.parentElement;
+    if (parentEl) {
+      parentEl.addEventListener('pointermove', wakeLoop, { passive: true });
+      parentEl.addEventListener('pointerenter', wakeLoop, { passive: true });
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !isRunning) {
-            animationFrameId = requestAnimationFrame(render);
+          if (isVisible) {
+            wakeLoop();
           }
         });
       },
@@ -297,6 +324,16 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     return () => {
       cancelAnimationFrame(animationFrameId);
       observer.disconnect();
+      if (parentEl) {
+        parentEl.removeEventListener('pointermove', wakeLoop);
+        parentEl.removeEventListener('pointerenter', wakeLoop);
+      }
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(positionBuffer);
+      gl.deleteBuffer(texCoordBuffer);
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      gl.deleteProgram(program);
     };
   }, [imageSrc]);
 
@@ -310,9 +347,19 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
   }
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0"
-    />
+    <>
+      <img
+        src={imageSrc}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-85"
+      />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0"
+      />
+    </>
   );
 };

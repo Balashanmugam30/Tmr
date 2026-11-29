@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export type NavbarTheme = 'dark' | 'light';
@@ -17,65 +17,59 @@ export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [theme, setTheme] = useState<NavbarTheme>('dark');
   const location = useLocation();
 
+  const updateThemeSafe = useCallback((nextTheme: NavbarTheme) => {
+    setTheme((prev) => (prev === nextTheme ? prev : nextTheme));
+  }, []);
+
   useEffect(() => {
-    // Determine section under navbar on scroll or DOM mutation
-    const updateThemeFromScroll = () => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-navbar-theme]'));
+    if (sections.length === 0) {
+      updateThemeSafe('dark');
+      return;
+    }
+
+    // One-time route-mount measurement via rAF (never on per-pixel scroll).
+    const initRaf = window.requestAnimationFrame(() => {
       const navbarTop = 0;
       const navbarBottom = 120;
-      const sections = document.querySelectorAll<HTMLElement>('[data-navbar-theme]');
-      
-      let currentTheme: NavbarTheme = 'dark'; // Safe fallback default
-
-      sections.forEach((section) => {
+      let initialTheme: NavbarTheme = 'dark';
+      for (const section of sections) {
         const rect = section.getBoundingClientRect();
-        // Section overlaps top navbar region
         if (rect.top <= navbarBottom && rect.bottom >= navbarTop) {
           const attrTheme = section.getAttribute('data-navbar-theme');
           if (attrTheme === 'light' || attrTheme === 'dark') {
-            currentTheme = attrTheme;
+            initialTheme = attrTheme;
           }
         }
-      });
+      }
+      updateThemeSafe(initialTheme);
+    });
 
-      setTheme(currentTheme);
-    };
-
-    // Initial check
-    updateThemeFromScroll();
-
-    // Attach IntersectionObserver for precise performance
-    const sections = document.querySelectorAll<HTMLElement>('[data-navbar-theme]');
+    // IntersectionObserver monitors only top viewport strip without scroll layout reflows.
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
             const attrTheme = entry.target.getAttribute('data-navbar-theme');
             if (attrTheme === 'light' || attrTheme === 'dark') {
-              const rect = entry.target.getBoundingClientRect();
-              if (rect.top <= 140 && rect.bottom >= 0) {
-                setTheme(attrTheme);
-              }
+              updateThemeSafe(attrTheme);
             }
           }
-        });
+        }
       },
       {
-        rootMargin: '-20px 0px -80% 0px',
-        threshold: [0, 0.05],
+        rootMargin: '-20px 0px -85% 0px',
+        threshold: [0, 0.01],
       }
     );
 
     sections.forEach((section) => observer.observe(section));
 
-    window.addEventListener('scroll', updateThemeFromScroll, { passive: true });
-    window.addEventListener('resize', updateThemeFromScroll);
-
     return () => {
+      window.cancelAnimationFrame(initRaf);
       observer.disconnect();
-      window.removeEventListener('scroll', updateThemeFromScroll);
-      window.removeEventListener('resize', updateThemeFromScroll);
     };
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, updateThemeSafe]);
 
   return (
     <NavbarThemeContext.Provider value={{ theme, setTheme }}>

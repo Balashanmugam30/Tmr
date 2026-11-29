@@ -4,18 +4,23 @@ import { ExternalLink } from 'lucide-react';
 import { companyData } from '@/data/company';
 import { productsData, Product } from '@/data/products';
 import { EXTERNAL_STORE_URL } from '@/sections/products/ExternalProductSalesSection';
+import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  // Find target product from data store or default to first record
-  const product: Product = productsData.find((p) => p.slug === slug) || productsData[0];
+  const product: Product | undefined = productsData.find((p) => p.slug === slug);
 
-  const titleText = product.seoTitle || `${product.name} (${product.sku}) | TMR AI Car Care Tiruppur`;
-  const descText = product.seoDescription || `${product.name} (${product.sku}) at TMR AI Car Care Tiruppur. ${product.shortDescription}`;
+  const titleText = product
+    ? product.seoTitle || `${product.name} (${product.sku}) | TMR AI Car Care Tiruppur`
+    : 'Product Not Found | TMR AI Car Care';
+  const descText = product
+    ? product.seoDescription || `${product.name} (${product.sku}) at TMR AI Car Care Tiruppur. ${product.shortDescription}`
+    : '';
 
   useEffect(() => {
+    if (!product) return;
     // Page Title Target
     document.title = titleText;
 
@@ -112,7 +117,11 @@ export const ProductDetailPage: React.FC = () => {
     breadcrumbSchema.textContent = JSON.stringify(breadcrumbLd);
 
     window.scrollTo(0, 0);
-  }, [slug, product.slug, product.id, titleText, descText]);
+  }, [slug, product, titleText, descText]);
+
+  if (!product) {
+    return <NotFoundPage />;
+  }
 
   // Product-specific FAQs from productsData or fallback
   const faqs = product.faqs || [

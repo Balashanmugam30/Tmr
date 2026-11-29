@@ -23,6 +23,9 @@ export const ServiceIndexStage: React.FC = () => {
   const animFrameRef = useRef<number | null>(null);
   const directionRef = useRef<number>(1.0); // +1.0 for forward (down), -1.0 for backward (up)
   const isTransitioningRef = useRef<boolean>(false);
+  const activeIndexRef = useRef<number>(0);
+  const prevIndexRef = useRef<number>(0);
+  const [loadedIndices, setLoadedIndices] = useState<Set<number>>(() => new Set([0]));
 
   const servicesList: ServiceVideoItem[] = [
     {
@@ -80,6 +83,14 @@ export const ServiceIndexStage: React.FC = () => {
     if (index === activeIndex) return;
 
     directionRef.current = index > activeIndex ? 1.0 : -1.0;
+    prevIndexRef.current = activeIndex;
+    activeIndexRef.current = index;
+    setLoadedIndices((prev) => {
+      if (prev.has(index)) return prev;
+      const next = new Set(prev);
+      next.add(index);
+      return next;
+    });
     setPrevIndex(activeIndex);
     setActiveIndex(index);
     progressRef.current = 0.0;
@@ -88,6 +99,8 @@ export const ServiceIndexStage: React.FC = () => {
 
   // Play active video & pause all inactive videos whenever activeIndex changes
   useEffect(() => {
+    activeIndexRef.current = activeIndex;
+    prevIndexRef.current = prevIndex;
     videoRefs.current.forEach((video, idx) => {
       if (!video) return;
 
@@ -104,7 +117,7 @@ export const ServiceIndexStage: React.FC = () => {
     });
   }, [activeIndex, prevIndex]);
 
-  // WebGL Directional Liquid Displacement Shader Engine
+  // WebGL Directional Liquid Displacement Shader Engine (single initialization + clean disposal)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -307,8 +320,8 @@ export const ServiceIndexStage: React.FC = () => {
         const containerAspect = width / (height || 1);
         
         // Active video dimensions & dynamic aspect ratio calculation
-        const currVid = videoRefs.current[activeIndex];
-        const prevVid = videoRefs.current[prevIndex];
+        const currVid = videoRefs.current[activeIndexRef.current];
+        const prevVid = videoRefs.current[prevIndexRef.current];
         const videoAspect = (currVid && currVid.videoWidth && currVid.videoHeight)
           ? currVid.videoWidth / currVid.videoHeight
           : (16.0 / 9.0);
@@ -378,8 +391,15 @@ export const ServiceIndexStage: React.FC = () => {
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
       observer.disconnect();
+      gl.deleteTexture(texPrev);
+      gl.deleteTexture(texCurr);
+      gl.deleteBuffer(positionBuffer);
+      gl.deleteBuffer(texCoordBuffer);
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      gl.deleteProgram(program);
     };
-  }, [activeIndex, prevIndex]);
+  }, []);
 
   return (
     <section
@@ -493,7 +513,8 @@ export const ServiceIndexStage: React.FC = () => {
                   <video
                     key={item.id}
                     ref={(el) => (videoRefs.current[idx] = el)}
-                    src={item.videoSrc}
+                    src={loadedIndices.has(idx) ? item.videoSrc : undefined}
+                    preload={idx === 0 || loadedIndices.has(idx) ? 'metadata' : 'none'}
                     muted
                     loop
                     playsInline

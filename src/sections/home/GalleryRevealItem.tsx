@@ -117,6 +117,10 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
           ref={imgRef}
           src={image}
           alt={`${title} - ${service} by TMR AI Car Care`}
+          loading="lazy"
+          decoding="async"
+          width={800}
+          height={600}
           className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
             isHovered ? 'scale-[1.025] -translate-y-0.5' : ''
           }`}

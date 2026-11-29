@@ -85,8 +85,8 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
             
             {/* LEFT / EDITORIAL STAGE RAIL NAVIGATION (COLUMNS 1–5) */}
             <div className="lg:col-span-5 relative z-10 space-y-4 sm:space-y-6">
-              {/* ACTIVE STAGE SUBTITLE / EYEBROW */}
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4B00] block">
+              {/* ACTIVE STAGE SUBTITLE / EYEBROW (High contrast against pastel surface) */}
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block">
                 {currentStage.subtitle}
               </span>
 
@@ -100,19 +100,21 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (
-                    <div
+                    <button
                       key={stage.id}
+                      type="button"
                       onClick={() => setActiveStageIndex(idx)}
-                      className={`flex items-center justify-between cursor-pointer transition-all duration-300 font-intertight uppercase tracking-wider py-1.5 ${
+                      aria-current={isActive ? 'step' : undefined}
+                      className={`w-full text-left flex items-center justify-between cursor-pointer transition-all duration-300 font-intertight uppercase tracking-wider py-1.5 ${
                         isActive
                           ? 'text-[#111111] font-black text-xl sm:text-2xl md:text-3xl translate-x-2'
-                          : 'text-black/35 font-medium hover:text-black/75 text-sm sm:text-base'
+                          : 'text-black/70 font-medium hover:text-black text-sm sm:text-base'
                       }`}
                     >
                       <div className="flex items-center gap-3 sm:gap-4">
                         <span
                           className={`font-mono transition-colors ${
-                            isActive ? 'text-[#FF4B00] font-bold text-lg sm:text-xl md:text-2xl' : 'text-black/30 text-xs sm:text-sm'
+                            isActive ? 'text-[#B83200] font-bold text-lg sm:text-xl md:text-2xl' : 'text-black/65 text-xs sm:text-sm'
                           }`}
                         >
                           {stage.number}
@@ -122,9 +124,9 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                         </span>
                       </div>
                       {isActive && (
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF4B00] animate-pulse shrink-0 ml-2" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#B83200] motion-safe:animate-pulse shrink-0 ml-2" />
                       )}
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -141,10 +143,10 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                       className={`min-h-[44px] px-3 py-1.5 rounded-full font-mono text-xs font-bold transition-all duration-300 flex items-center gap-1.5 shrink-0 ${
                         isActive
                           ? 'bg-[#111111] text-white shadow-md'
-                          : 'bg-black/10 text-black/60 hover:bg-black/15'
+                          : 'bg-black/10 text-black/80 hover:bg-black/15'
                       }`}
                     >
-                      <span className={isActive ? 'text-[#FF4B00]' : 'text-black/40'}>{stage.number}</span>
+                      <span className={isActive ? 'text-[#FF4B00]' : 'text-black/65'}>{stage.number}</span>
                       <span>{stage.title}</span>
                     </button>
                   );
@@ -157,12 +159,12 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
               
               {/* RESPONSIVE CLAMPED DISPLAY TITLE */}
               <h2 className="font-intertight font-extrabold text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-[110px] uppercase text-[#111111] leading-[0.85] tracking-[-0.05em] mb-2 sm:mb-3 text-left lg:text-right w-full shrink-0">
-                <span className="text-[#FF4B00]">0{activeStageIndex + 1}</span>{' '}
+                <span className="text-[#B83200]">0{activeStageIndex + 1}</span>{' '}
                 <span className="text-[#111111]">{currentStage.title}</span>
               </h2>
 
               {/* VIEWPORT-HEIGHT CONSTRAINED STAGE IMAGE FRAME */}
-              <div className="w-full aspect-[16/10] max-h-[25vh] sm:max-h-[32vh] lg:max-h-[42vh] max-h-[420px] relative overflow-hidden rounded-2xl border border-black/15 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-black shrink-0">
+              <div className="w-full aspect-[16/10] max-h-[25vh] sm:max-h-[32vh] lg:max-h-[42vh] relative overflow-hidden rounded-2xl border border-black/15 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-black shrink-0">
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (
@@ -177,6 +179,8 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                       <img
                         src={stage.image}
                         alt={stage.alt}
+                        width={1200}
+                        height={750}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover"

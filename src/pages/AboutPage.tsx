@@ -148,8 +148,8 @@ export const AboutPage: React.FC = () => {
             
             {/* Display Headline */}
             <h1 className="font-['Syncopate'] font-bold text-3xl sm:text-5xl md:text-[68px] lg:text-[76px] text-white uppercase tracking-[0.14em] leading-[1.05] select-none max-w-xl">
-              <span className="block font-medium tracking-[0.16em] text-white">BUILT</span>
-              <span className="block font-bold tracking-[0.12em] text-white">AROUND</span>
+              <span className="block font-medium tracking-[0.16em] text-white">BUILT{' '}</span>
+              <span className="block font-bold tracking-[0.12em] text-white">AROUND{' '}</span>
               <span className="block font-['Bricolage_Grotesque'] font-extrabold italic text-[#FF4B00] lowercase pr-4 tracking-normal transform -rotate-1 hover:rotate-0 transition-transform duration-300">
                 THE craft.
               </span>

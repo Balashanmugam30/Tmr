@@ -43,10 +43,14 @@ export const StudioProcessTimeline: React.FC = () => {
     },
   ];
 
-  // Synchronize active stage with scroll progress through the section
+  // Synchronize active stage cleanly when section is near viewport (rAF-throttled)
   useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
+    let rafId: number | null = null;
+    let isInView = false;
+
+    const measure = () => {
+      rafId = null;
+      if (!sectionRef.current || !isInView) return;
 
       const rect = sectionRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
@@ -57,19 +61,32 @@ export const StudioProcessTimeline: React.FC = () => {
       const rawProgress = -rect.top / totalScrollable;
       const clampedProgress = Math.max(0, Math.min(1, rawProgress));
 
-      if (clampedProgress < 0.25) {
-        setActiveStage(0);
-      } else if (clampedProgress < 0.50) {
-        setActiveStage(1);
-      } else if (clampedProgress < 0.75) {
-        setActiveStage(2);
-      } else {
-        setActiveStage(3);
+      const next =
+        clampedProgress < 0.25 ? 0 : clampedProgress < 0.5 ? 1 : clampedProgress < 0.75 ? 2 : 3;
+      setActiveStage((prev) => (prev === next ? prev : next));
+    };
+
+    const handleScroll = () => {
+      if (isInView && rafId === null) {
+        rafId = window.requestAnimationFrame(measure);
       }
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInView = entries.some((e) => e.isIntersecting);
+        if (isInView) measure();
+      },
+      { rootMargin: '100px 0px' }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
@@ -183,6 +200,10 @@ export const StudioProcessTimeline: React.FC = () => {
                     <img
                       src={stage.image}
                       alt={stage.altText}
+                      loading="lazy"
+                      decoding="async"
+                      width={960}
+                      height={540}
                       className="w-full h-full object-cover block"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

@@ -70,15 +70,15 @@ export const CeramicCoatingPage: React.FC = () => {
       a: (
         <>
           Wash using pH-neutral snow foams, soft microfiber wash mitts, and the two-bucket method. Avoid harsh abrasive cleaners or automatic brush car washes. Learn more about safe cleaning on our{' '}
-          <a href="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             car wash &amp; cleaning page
-          </a>.
+          </Link>.
         </>
       ),
       plainAnswer: "Wash using pH-neutral snow foams, soft microfiber wash mitts, and the two-bucket method. Avoid harsh abrasive cleaners or automatic brush car washes.",
     },
     {
-      id: "faq-[#duration]",
+      id: "faq-duration",
       q: "How long does the ceramic coating process take?",
       a: "A thorough ceramic coating service—including paint inspection, surface decontamination, machine polishing, coating application, and initial curing—typically takes 2 to 3 days at our Tiruppur studio.",
       plainAnswer: "A thorough ceramic coating service—including paint inspection, surface decontamination, machine polishing, coating application, and initial curing—typically takes 2 to 3 days at our Tiruppur studio.",
@@ -360,13 +360,13 @@ export const CeramicCoatingPage: React.FC = () => {
 
         {/* Text-Based Editorial Link — NO Image Card, NO Box */}
         <div className="pt-4 border-t border-[#D8D8D5]">
-          <a
-            href="/services/detailing-paint-care"
+          <Link
+            to="/services/detailing-paint-care"
             className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer"
           >
             <span>PAINT CORRECTION &amp; DETAILING</span>
             <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-          </a>
+          </Link>
         </div>
       </section>
 

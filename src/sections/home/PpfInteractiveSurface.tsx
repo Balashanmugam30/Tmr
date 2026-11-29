@@ -179,21 +179,23 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     image.src = imageSrc;
     let imageLoaded = false;
 
-    image.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      imageLoaded = true;
-    };
-
     // Direct pointer event listeners on the container to prevent React rerenders
     let lastTime = 0;
     let lastPos = { x: 0.5, y: 0.5 };
     const container = canvas.parentElement;
+
+    let animationFrameId = 0;
+    let hoverValue = 0;
+    let currentMouse = { x: 0.5, y: 0.5 };
+    let isVisible = false;
+    let isRunning = false;
+
+    const wakeLoop = () => {
+      if (isVisible && !isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!container) return;
@@ -210,10 +212,12 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       velocityRef.current = Math.min(1.0, velocityRef.current * 0.9 + (dist / dt) * 10.0);
       lastPos = { x, y };
       lastTime = now;
+      wakeLoop();
     };
 
     const handlePointerEnter = () => {
       isHoveredRef.current = true;
+      wakeLoop();
     };
 
     const handlePointerLeave = () => {
@@ -226,18 +230,11 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       container.addEventListener('pointerleave', handlePointerLeave);
     }
 
-    let animationFrameId: number;
-    let hoverValue = 0;
-    let currentMouse = { x: 0.5, y: 0.5 };
-    let isVisible = false;
-    let isRunning = false;
-
     const render = (time: number) => {
       if (!isVisible) {
         isRunning = false;
         return;
       }
-      isRunning = true;
 
       if (canvas.parentElement) {
         const width = canvas.parentElement.clientWidth;
@@ -251,6 +248,7 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
 
       currentMouse.x += (mouseRef.current.x - currentMouse.x) * 0.08;
       currentMouse.y += (mouseRef.current.y - currentMouse.y) * 0.08;
+      velocityRef.current *= 0.92;
 
       const targetHover = isHoveredRef.current ? 1.0 : 0.0;
       hoverValue += (targetHover - hoverValue) * 0.05;
@@ -275,7 +273,33 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
+      const settled =
+        imageLoaded &&
+        !isHoveredRef.current &&
+        hoverValue < 0.003 &&
+        velocityRef.current < 0.003 &&
+        Math.abs(mouseRef.current.x - currentMouse.x) < 0.002 &&
+        Math.abs(mouseRef.current.y - currentMouse.y) < 0.002;
+
+      if (settled) {
+        isRunning = false;
+        return;
+      }
+
+      isRunning = true;
       animationFrameId = requestAnimationFrame(render);
+    };
+
+    image.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      imageLoaded = true;
+      wakeLoop();
     };
 
     // IntersectionObserver to pause rendering when offscreen
@@ -283,8 +307,8 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       (entries) => {
         entries.forEach((entry) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !isRunning) {
-            animationFrameId = requestAnimationFrame(render);
+          if (isVisible) {
+            wakeLoop();
           }
         });
       },
@@ -301,6 +325,12 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
         container.removeEventListener('pointerenter', handlePointerEnter);
         container.removeEventListener('pointerleave', handlePointerLeave);
       }
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(positionBuffer);
+      gl.deleteBuffer(texCoordBuffer);
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      gl.deleteProgram(program);
     };
   }, [imageSrc]);
 
@@ -313,5 +343,17 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     );
   }
 
-  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0" />;
+  return (
+    <>
+      <img
+        src={imageSrc}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"
+      />
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0" />
+    </>
+  );
 };

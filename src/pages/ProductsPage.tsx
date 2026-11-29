@@ -28,28 +28,7 @@ export const ProductsPage: React.FC = () => {
   const startScrollLeftRef = useRef<number>(0);
   const isInitializingRef = useRef<boolean>(false);
 
-  useEffect(() => {
-    document.title = "3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      "Explore 3M, Meguiar's, and professional automotive detailing products used by TMR AI Car Care in Tiruppur, including compounds and polishes."
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/products');
-  }, []);
+  const isTrainVisibleRef = useRef<boolean>(false);
 
   // Sync category filter from URL query parameter ?category=
   useEffect(() => {
@@ -82,12 +61,22 @@ export const ProductsPage: React.FC = () => {
     }
   }, [location.search, searchParams]);
 
-  // Continuous linear auto-drift animation loop
+  // Continuous linear auto-drift loop (only active when marquee is onscreen & motion allowed)
   useEffect(() => {
-    let animationFrameId: number;
+    const el = runwayScrollRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let animationFrameId = 0;
     let lastTime = performance.now();
 
     const animateTrain = (currentTime: number) => {
+      if (!isTrainVisibleRef.current) {
+        animationFrameId = 0;
+        return;
+      }
+
       const deltaTime = (currentTime - lastTime) / 1000;
       lastTime = currentTime;
 
@@ -97,21 +86,36 @@ export const ProductsPage: React.FC = () => {
         !isMouseDownRef.current &&
         !isInitializingRef.current
       ) {
-        const el = runwayScrollRef.current;
-        const speed = 25; // 25 px per second continuous linear drift
-        el.scrollLeft += speed * deltaTime;
+        const node = runwayScrollRef.current;
+        const speed = 25;
+        node.scrollLeft += speed * deltaTime;
 
-        const singleSetWidth = el.scrollWidth / 3;
-        if (singleSetWidth > 0 && el.scrollLeft >= singleSetWidth * 2) {
-          el.scrollLeft -= singleSetWidth;
+        const singleSetWidth = node.scrollWidth / 3;
+        if (singleSetWidth > 0 && node.scrollLeft >= singleSetWidth * 2) {
+          node.scrollLeft -= singleSetWidth;
         }
       }
 
       animationFrameId = requestAnimationFrame(animateTrain);
     };
 
-    animationFrameId = requestAnimationFrame(animateTrain);
-    return () => cancelAnimationFrame(animationFrameId);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        isTrainVisibleRef.current = visible;
+        if (visible && animationFrameId === 0) {
+          lastTime = performance.now();
+          animationFrameId = requestAnimationFrame(animateTrain);
+        }
+      },
+      { threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
+    };
   }, []);
 
   // Infinite reset boundary handler
@@ -462,7 +466,7 @@ export const ProductsPage: React.FC = () => {
           {/* Main Headline Stack (SEO H1 Target) */}
           <h1 className="flex flex-col items-center leading-[0.95] tracking-tighter mb-5">
             <span className="font-editorial italic font-normal text-white text-2xl sm:text-4xl md:text-6xl lg:text-[68px] mb-2">
-              3M Car Care &amp; Professional Detailing
+              3M Car Care &amp; Professional Detailing{' '}
             </span>
             <span className="font-manrope font-extrabold text-2xl sm:text-4xl md:text-6xl lg:text-[72px] uppercase text-[#F5F4EF]">
               Products in Tiruppur
@@ -505,9 +509,9 @@ export const ProductsPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x divide-white/10 pt-6 border-t border-white/10">
             {/* Container 1 */}
             <div className="flex flex-col items-center text-center px-4">
-              <h3 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
+              <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Paint Correction &amp; Polishing
-              </h3>
+              </h2>
               <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
                 Remove P1200+ sand scratches, micro-marring, and swirl marks with 3M &amp; Meguiar's compounds.
               </p>
@@ -515,9 +519,9 @@ export const ProductsPage: React.FC = () => {
 
             {/* Container 2 */}
             <div className="flex flex-col items-center text-center px-4">
-              <h3 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
+              <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Surface Protection &amp; Ceramic
-              </h3>
+              </h2>
               <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
                 Long-lasting hydrophobic barriers, quartz coatings, and self-healing TPU protection films.
               </p>
@@ -525,9 +529,9 @@ export const ProductsPage: React.FC = () => {
 
             {/* Container 3 */}
             <div className="flex flex-col items-center text-center px-4">
-              <h3 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
+              <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Maintenance &amp; Wash Solutions
-              </h3>
+              </h2>
               <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
                 pH-neutral snow foams, quick waxes, and microfiber maintenance tools for lasting studio shine.
               </p>
@@ -888,6 +892,10 @@ export const ProductsPage: React.FC = () => {
                     <img
                       src={product.image}
                       alt={`${product.name} ${product.sku}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={360}
+                      height={270}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold text-white/70 uppercase tracking-widest border border-white/10 font-mono">

@@ -91,9 +91,9 @@ export const SunControlFilmsPage: React.FC = () => {
       a: (
         <>
           Sun-control film is an optical barrier applied specifically to vehicle glass for solar heat, glare, and UV reduction. In contrast,{' '}
-          <a href="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
-          </a>{' '}
+          </Link>{' '}
           is a liquid surface treatment applied to exterior painted bodywork for gloss and hydrophobic paint protection.
         </>
       ),

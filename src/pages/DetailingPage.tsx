@@ -37,9 +37,9 @@ export const DetailingPage: React.FC = () => {
       a: (
         <>
           A full detail includes safe multi-stage exterior washing, paint decontamination, multi-stage machine polishing, interior vacuuming and conditioning, glass clarification, and trim restoration. Explore our{' '}
-          <a href="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             car wash &amp; cleaning services
-          </a>{' '}
+          </Link>{' '}
           for maintenance care.
         </>
       ),
@@ -64,18 +64,18 @@ export const DetailingPage: React.FC = () => {
       plainAnswer: "We inspect your vehicle's paint hardness, clear-coat thickness, and defect severity at our Tiruppur studio before selecting the pad and compound combination, ensuring optimal defect removal while preserving clear-coat integrity.",
     },
     {
-      id: "faq-[#ceramic]",
+      id: "faq-ceramic",
       q: "Is ceramic coating necessary after paint correction?",
       a: (
         <>
           While not mandatory, applying a protective layer after correction locks in the glossy finish. Paint correction perfects the surface, while{' '}
-          <a href="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
-          </a>{' '}
+          </Link>{' '}
           or{' '}
-          <a href="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             PPF
-          </a>{' '}
+          </Link>{' '}
           protects it against environmental contamination and UV degradation.
         </>
       ),
@@ -381,21 +381,21 @@ export const DetailingPage: React.FC = () => {
 
         {/* Text-Based Editorial Links — NO Image Cards, NO Boxes */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8 pt-4 border-t border-[#D8D8D5]">
-          <a
-            href="/services/ceramic-coating"
+          <Link
+            to="/services/ceramic-coating"
             className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer"
           >
             <span>CERAMIC COATING</span>
             <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-          </a>
+          </Link>
 
-          <a
-            href="/services/ppf-paint-protection"
+          <Link
+            to="/services/ppf-paint-protection"
             className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer"
           >
             <span>PPF &amp; PAINT PROTECTION</span>
             <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-          </a>
+          </Link>
         </div>
       </section>
 

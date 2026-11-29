@@ -32,5 +32,6 @@ scratch/
 tmp/
 temp/
 
-# Coverage
+# Coverage & Vercel local link
 coverage/
+.vercel/

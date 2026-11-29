@@ -73,9 +73,9 @@ export const PpfPage: React.FC = () => {
       a: (
         <>
           They serve different primary purposes. PPF provides a physical film barrier against stone chips and road debris impact, whereas{' '}
-          <a href="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
-          </a>{' '}
+          </Link>{' '}
           delivers hydrophobic water-beading and high gloss. Many owners combine both for total protection.
         </>
       ),
@@ -472,9 +472,9 @@ export const PpfPage: React.FC = () => {
             </h3>
             <p className="font-manrope text-sm text-[#5F5E5E] leading-relaxed">
               A liquid coating that bonds with paint to enhance gloss, provide hydrophobic water-beading, and simplify routine maintenance. Explore our{' '}
-              <a href="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+              <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
                 ceramic coating services
-              </a>.
+              </Link>.
             </p>
           </div>
         </div>

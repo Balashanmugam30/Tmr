@@ -1,863 +1,804 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from '@/layouts/RootLayout';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const TOTAL_FRAMES = 960;
-const MAX_CONCURRENT_FETCHES = 4; // Strictly bounded HTTP concurrency
-const RUNWAY_FORWARD = 16; // Directional contiguous runway ahead of displayedFrame
-const RUNWAY_BACKWARD = 16; // Symmetrical directional runway behind displayedFrame
-const SEQUENCE_END = 0.833333; // 500vh out of 600vh total height
+const LAST_FRAME_INDEX = TOTAL_FRAMES - 1;
+/**
+ * Hero container is 600vh tall and ManifestoSection overlaps with -mt-[100vh].
+ * ManifestoSection therefore enters the viewport bottom at scrollY = 400vh,
+ * which equals 400vh / 500vh = 0.80 of the total sticky travel distance.
+ */
+const SEQUENCE_END = 0.80;
+const ABORT_JUMP_THRESHOLD = 24;
+const FAILED_RETRY_COOLDOWN_MS = 4000;
 
-type CachedFrame = ImageBitmap | HTMLImageElement;
+type DecodedFrameMedia = ImageBitmap | HTMLImageElement;
 
-const getAdaptiveCacheLimit = (): number => {
-  if (typeof window === 'undefined') return 36;
-  return window.innerWidth < 768 ? 32 : 48; // Bounded rolling decoded window
-};
+interface CachedFrameEntry {
+  media: DecodedFrameMedia;
+  lastUsed: number;
+}
 
-const getFramePath = (index: number) => {
-  const paddedIndex = String(index + 1).padStart(4, '0');
-  return `/hero-sequence/frame-${paddedIndex}.webp`;
-};
+interface HeroTierProfile {
+  useMobileFrames: boolean;
+  maxCacheSize: number;
+  maxDpr: number;
+  concurrency: number;
+  forwardWindow: number;
+  reverseWindow: number;
+  keyframeStride: number;
+  allowBackgroundWarmup: boolean;
+}
+
+interface QueuedFrameJob {
+  index: number;
+  priority: number;
+  distance: number;
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+function getFrameUrl(frameIndex: number, useMobileFrames: boolean): string {
+  const frameNumber = String(clamp(frameIndex, 0, LAST_FRAME_INDEX) + 1).padStart(4, '0');
+  const dir = useMobileFrames ? 'hero-sequence-mobile' : 'hero-sequence';
+  return `/${dir}/frame-${frameNumber}.webp`;
+}
+
+function detectHeroProfile(): HeroTierProfile {
+  if (typeof window === 'undefined') {
+    return {
+      useMobileFrames: false,
+      maxCacheSize: 72,
+      maxDpr: 1.5,
+      concurrency: 4,
+      forwardWindow: 12,
+      reverseWindow: 6,
+      keyframeStride: 24,
+      allowBackgroundWarmup: false,
+    };
+  }
+
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { effectiveType?: string; saveData?: boolean };
+  };
+
+  const memoryGb = typeof nav.deviceMemory === 'number' ? nav.deviceMemory : 4;
+  const cores = typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : 4;
+  const effectiveType = nav.connection?.effectiveType ?? '4g';
+  const saveData = Boolean(nav.connection?.saveData);
+  const isMobileViewport = window.innerWidth < 768;
+  const isSlowNetwork = saveData || effectiveType === 'slow-2g' || effectiveType === '2g' || effectiveType === '3g';
+  const useMobileFrames = isMobileViewport || saveData;
+
+  if (isSlowNetwork) {
+    return {
+      useMobileFrames,
+      maxCacheSize: 36,
+      maxDpr: isMobileViewport ? 1.2 : 1.35,
+      concurrency: 2,
+      forwardWindow: 6,
+      reverseWindow: 3,
+      keyframeStride: 48,
+      allowBackgroundWarmup: false,
+    };
+  }
+
+  if (isMobileViewport || memoryGb <= 3 || cores <= 4) {
+    return {
+      useMobileFrames,
+      maxCacheSize: 44,
+      maxDpr: 1.25,
+      concurrency: 3,
+      forwardWindow: 8,
+      reverseWindow: 4,
+      keyframeStride: 32,
+      allowBackgroundWarmup: true,
+    };
+  }
+
+  if (memoryGb >= 8 && cores >= 8 && window.innerWidth >= 1024) {
+    return {
+      useMobileFrames: false,
+      maxCacheSize: 112,
+      maxDpr: 1.75,
+      concurrency: 6,
+      forwardWindow: 18,
+      reverseWindow: 8,
+      keyframeStride: 24,
+      allowBackgroundWarmup: true,
+    };
+  }
+
+  return {
+    useMobileFrames,
+    maxCacheSize: 72,
+    maxDpr: 1.5,
+    concurrency: 4,
+    forwardWindow: 12,
+    reverseWindow: 6,
+    keyframeStride: 24,
+    allowBackgroundWarmup: true,
+  };
+}
+
+function getMediaDimensions(media: DecodedFrameMedia): { width: number; height: number } {
+  if ('naturalWidth' in media) {
+    return { width: media.naturalWidth, height: media.naturalHeight };
+  }
+  return { width: media.width, height: media.height };
+}
+
+function disposeMedia(media: DecodedFrameMedia): void {
+  if ('close' in media && typeof media.close === 'function') {
+    try {
+      media.close();
+    } catch {
+      // Ignore already-closed bitmaps during unmount or rapid scrub eviction.
+    }
+  }
+}
 
 export const ScrollyHero: React.FC = () => {
-  const { lenis, setHeroGateActive, setHeroReverseGateActive, setHeroBackpressure } = useLenis();
-  const setHeroGateActiveRef = useRef(setHeroGateActive);
-  setHeroGateActiveRef.current = setHeroGateActive;
-  const setHeroReverseGateActiveRef = useRef(setHeroReverseGateActive);
-  setHeroReverseGateActiveRef.current = setHeroReverseGateActive;
-  const setHeroBackpressureRef = useRef(setHeroBackpressure);
-  setHeroBackpressureRef.current = setHeroBackpressure;
-  const lenisRef = useRef(lenis);
-  useEffect(() => {
-    lenisRef.current = lenis;
-  }, [lenis]);
-
-  const containerRef = useRef<HTMLDivElement>(null);
+  const { lenis } = useLenis();
+  const containerRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
 
-  // Strict State Separation: destinationFrame vs authoritative displayedFrame
-  const destinationFrameRef = useRef<number>(0); // Target destination requested by scroll [0..959]
-  const displayedFrameRef = useRef<number>(-1); // Authoritative frame currently visible on Canvas
-  const scrollDirectionRef = useRef<number>(1); // Active playback direction (+1 forward, -1 backward)
-  const previousDisplayedRef = useRef<number>(-1); // For development adjacency assertion
-  const rawProgressRef = useRef<number>(0); // Raw ScrollTrigger progress [0.0 -> 1.0]
-  const stateIndexRef = useRef<number>(0);
-  const isVisibleRef = useRef<boolean>(true);
-  const hasScrolledRef = useRef<boolean>(false);
-  const dimensionsRef = useRef<{ width: number; height: number; dpr: number }>({ width: 0, height: 0, dpr: 1 });
-  const rafIdRef = useRef<number | null>(null);
-  const heroCompletionGateRef = useRef<boolean>(false); // Active when scroll reaches sequence end before displayedFrame reaches 959
-  const heroReverseGateRef = useRef<boolean>(false); // Active when scroll reaches top before displayedFrame reaches 0
-  const gateScrollYRef = useRef<number>(0); // Scroll position in px corresponding to SEQUENCE_END
-  const touchStartYRef = useRef<number>(0);
+  const [hasDrawnCanvasFrame, setHasDrawnCanvasFrame] = useState(false);
+  const [activeStateIndex, setActiveStateIndex] = useState(0);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
 
-  // In-flight network tracking (deduplicated by frame index, NO scroll-abort churn)
-  const inFlightRef = useRef<Set<number>>(new Set());
-  // Bounded decoded frame cache (Map<frameIndex, CachedFrame>)
-  const decodedFrameCacheRef = useRef<Map<number, CachedFrame>>(new Map());
-  // Component lifecycle unmount abort controller (ONLY aborted on unmount/cleanup)
-  const unmountControllerRef = useRef<AbortController>(new AbortController());
+  // Engine runtime state (all refs keep scroll handling zero-allocation and synchronous)
+  const profileRef = useRef<HeroTierProfile>(detectHeroProfile());
+  const cacheRef = useRef<Map<number, CachedFrameEntry>>(new Map());
+  const inFlightRef = useRef<Map<number, AbortController>>(new Map());
+  const failedAtRef = useRef<Map<number, number>>(new Map());
+  const queuedSetRef = useRef<Set<number>>(new Set());
+  const queueRef = useRef<QueuedFrameJob[]>([]);
+  const lruClockRef = useRef(0);
 
-  // Low-frequency UI state only
-  const [activeStateIndex, setActiveStateIndex] = useState<number>(0);
-  const [hasScrolled, setHasScrolled] = useState<boolean>(false);
-  const [isFirstFrameLoaded, setIsFirstFrameLoaded] = useState<boolean>(false);
+  const targetFrameRef = useRef(0);
+  const displayedFrameRef = useRef(-1);
+  const scrollDirectionRef = useRef<1 | -1>(1);
+  const lastRawProgressRef = useRef(0);
+  const lastHeroProgressRef = useRef(0);
+  const activeStateRef = useRef(0);
+  const hasScrolledRef = useRef(false);
+  const hasDrawnRef = useRef(false);
+  const drawRafIdRef = useRef<number | null>(null);
+  const isMountedRef = useRef(true);
 
-  // Non-blocking, off-thread frame fetch and decode using ImageBitmap
-  const fetchAndDecodeFrame = useCallback(async (index: number, signal?: AbortSignal): Promise<CachedFrame> => {
-    const url = getFramePath(index);
-    const res = await fetch(url, { signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const blob = await res.blob();
-    if (typeof createImageBitmap === 'function') {
-      return await createImageBitmap(blob);
-    }
-    return new Promise<HTMLImageElement>((resolve, reject) => {
-      const img = new Image();
-      const objectUrl = URL.createObjectURL(blob);
-      img.onload = () => {
-        URL.revokeObjectURL(objectUrl);
-        resolve(img);
-      };
-      img.onerror = (err) => {
-        URL.revokeObjectURL(objectUrl);
-        reject(err);
-      };
-      img.src = objectUrl;
-    });
-  }, []);
+  // Cached geometry measured only on mount / ResizeObserver so scroll stays reflow-free
+  const geometryRef = useRef({
+    containerTop: 0,
+    totalScrollSpan: 1,
+    heroTravelPx: 1,
+    canvasCssWidth: 0,
+    canvasCssHeight: 0,
+    dpr: 1,
+  });
 
-  // Distance-based LRU memory eviction: strictly protects active runway and adjacent frames
-  const purgeDistantFrames = useCallback((centerIndex: number, maxCache: number) => {
-    if (decodedFrameCacheRef.current.size <= maxCache) return;
+  // Telemetry counters for automated verification
+  const statsRef = useRef({
+    fetchCount: 0,
+    decodeCount: 0,
+    abortedCount: 0,
+    totalDecodeMs: 0,
+    cacheHitCount: 0,
+    fallbackDrawCount: 0,
+    exactDrawCount: 0,
+  });
 
-    const entries = Array.from(decodedFrameCacheRef.current.keys()).sort(
-      (a, b) => Math.abs(b - centerIndex) - Math.abs(a - centerIndex)
-    );
-
-    while (decodedFrameCacheRef.current.size > maxCache && entries.length > 0) {
-      const furthestKey = entries.shift()!;
-      // Never evict frame 0 (poster), frame 959 (exit poster), adjacent frames, or frames within active runway
-      if (
-        furthestKey === 0 ||
-        furthestKey === TOTAL_FRAMES - 1 ||
-        furthestKey === centerIndex + 1 ||
-        furthestKey === centerIndex - 1 ||
-        Math.abs(furthestKey - centerIndex) <= RUNWAY_FORWARD + 2
-      ) {
-        continue;
-      }
-      const item = decodedFrameCacheRef.current.get(furthestKey);
-      if (item && 'close' in item && typeof item.close === 'function') {
-        item.close();
-      }
-      decodedFrameCacheRef.current.delete(furthestKey);
-    }
-  }, []);
-
-  // Resource-Aware Scroll Backpressure: Constrains Lenis scroll progression to decoded frame readiness
-  const updateScrollBackpressure = useCallback((currentDisplayed: number) => {
-    if (currentDisplayed < 0) return;
-    const gateScrollY = gateScrollYRef.current;
-    if (gateScrollY <= 0) return;
-
-    const cache = decodedFrameCacheRef.current;
-    const nextForward = currentDisplayed + 1;
-    const nextReverse = currentDisplayed - 1;
-    const isNextForwardReady = nextForward < TOTAL_FRAMES ? cache.has(nextForward) : true;
-    const isNextReverseReady = nextReverse >= 0 ? cache.has(nextReverse) : true;
-
-    let readyForward = 0;
-    while (currentDisplayed + 1 + readyForward < TOTAL_FRAMES && cache.has(currentDisplayed + 1 + readyForward)) {
-      readyForward++;
-    }
-
-    let readyReverse = 0;
-    while (currentDisplayed - 1 - readyReverse >= 0 && cache.has(currentDisplayed - 1 - readyReverse)) {
-      readyReverse++;
-    }
-
-    const MAX_LEAD = 12;
-
-    // Calculate forward ceiling
-    const forwardLead = isNextForwardReady ? Math.max(MAX_LEAD, readyForward + 4) : Math.max(1, readyForward);
-    const maxAllowedForwardFrame = Math.min(TOTAL_FRAMES - 1, currentDisplayed + forwardLead);
-
-    // Calculate reverse floor
-    const reverseLead = isNextReverseReady ? Math.max(MAX_LEAD, readyReverse + 4) : Math.max(1, readyReverse);
-    const minAllowedReverseFrame = Math.max(0, currentDisplayed - reverseLead);
-
-    const maxScrollY = currentDisplayed >= TOTAL_FRAMES - 1
-      ? Infinity
-      : (maxAllowedForwardFrame / (TOTAL_FRAMES - 1)) * gateScrollY;
-
-    const minScrollY = currentDisplayed <= 0
-      ? 0
-      : (minAllowedReverseFrame / (TOTAL_FRAMES - 1)) * gateScrollY;
-
-    // Backpressure is active while inside the hero sequence
-    const isInsideHero = window.scrollY <= gateScrollY + 50;
-    setHeroBackpressureRef.current({
-      active: isInsideHero && (currentDisplayed < TOTAL_FRAMES - 1 || window.scrollY < gateScrollY),
-      maxScrollY,
-      minScrollY,
-    });
-  }, []);
-
-  // Authoritative Canvas Drawing: ENFORCES STRICT ADJACENT-FRAME INVARIANT
-  // Only draws frameIdx if it is exactly adjacent to currently displayed frame (or initial frame 0)
-  const drawExactFrame = useCallback((frameIdx: number): boolean => {
+  const drawMediaToCanvas = useCallback((frameIndex: number, isExactMatch: boolean): boolean => {
     const canvas = canvasRef.current;
-    if (!canvas) return false;
+    const entry = cacheRef.current.get(frameIndex);
+    if (!canvas || !entry) return false;
 
-    if (!ctxRef.current) {
-      ctxRef.current = canvas.getContext('2d', { alpha: false });
-    }
-    const ctx = ctxRef.current;
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return false;
 
-    const img = decodedFrameCacheRef.current.get(frameIdx);
-    if (!img) return false;
+    const { width: mediaW, height: mediaH } = getMediaDimensions(entry.media);
+    if (mediaW <= 0 || mediaH <= 0) return false;
 
-    // Strict Adjacency Assertion (Section 24)
-    const prev = previousDisplayedRef.current;
-    if (prev >= 0) {
-      const delta = frameIdx - prev;
-      if (delta !== 1 && delta !== -1 && delta !== 0) {
-        const errorMsg = `TMR HERO FRAME VIOLATION: previous=${prev} current=${frameIdx} delta=${delta}`;
-        console.error(errorMsg);
-        return false;
-      }
+    const cw = canvas.width;
+    const ch = canvas.height;
+    if (cw <= 0 || ch <= 0) return false;
+
+    const canvasRatio = cw / ch;
+    const imgRatio = mediaW / mediaH;
+    let drawWidth: number;
+    let drawHeight: number;
+    let offsetX: number;
+    let offsetY: number;
+
+    if (canvasRatio > imgRatio) {
+      drawWidth = cw;
+      drawHeight = cw / imgRatio;
+      offsetX = 0;
+      offsetY = (ch - drawHeight) * 0.5;
+    } else {
+      drawHeight = ch;
+      drawWidth = ch * imgRatio;
+      offsetX = (cw - drawWidth) * 0.5;
+      offsetY = 0;
     }
 
-    // Dimensions and DPR (capped at 1.25 on mobile to protect fill-rate)
-    let { width, height, dpr } = dimensionsRef.current;
-    if (width === 0 || height === 0) {
-      const isMobile = window.innerWidth < 768;
-      const maxDpr = isMobile ? 1.25 : 2;
-      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dimensionsRef.current = { width, height, dpr };
+    ctx.drawImage(entry.media, offsetX, offsetY, drawWidth, drawHeight);
+    entry.lastUsed = ++lruClockRef.current;
+    displayedFrameRef.current = frameIndex;
+
+    if (isExactMatch) {
+      statsRef.current.exactDrawCount += 1;
+    } else {
+      statsRef.current.fallbackDrawCount += 1;
     }
 
-    const targetWidth = Math.round(width * dpr);
-    const targetHeight = Math.round(height * dpr);
-    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
-      canvas.width = targetWidth;
-      canvas.height = targetHeight;
+    if (!hasDrawnRef.current) {
+      hasDrawnRef.current = true;
+      setHasDrawnCanvasFrame(true);
     }
 
-    ctx.save();
-    ctx.scale(dpr, dpr);
-
-    const imgWidth = 'naturalWidth' in img ? img.naturalWidth : (img as ImageBitmap).width || 1920;
-    const imgHeight = 'naturalHeight' in img ? img.naturalHeight : (img as ImageBitmap).height || 1080;
-    const scale = Math.max(width / imgWidth, height / imgHeight);
-
-    const drawWidth = imgWidth * scale;
-    const drawHeight = imgHeight * scale;
-    const offsetX = (width - drawWidth) / 2;
-    const offsetY = (height - drawHeight) / 2;
-
-    ctx.drawImage(img as CanvasImageSource, offsetX, offsetY, drawWidth, drawHeight);
-    ctx.restore();
-
-    displayedFrameRef.current = frameIdx;
-    previousDisplayedRef.current = frameIdx;
     return true;
   }, []);
 
-  // Synchronize Text Overlay, Phase Indicator, and Exit Animation to the ACTUAL DISPLAYED FRAME
-  const updateVisualState = useCallback((drawnFrameIdx: number) => {
-    if (drawnFrameIdx < 0) return;
+  const findNearestReadyFrame = useCallback((target: number): number | null => {
+    if (cacheRef.current.has(target)) return target;
 
-    // Calculate visual progress strictly from the authoritative displayed frame
-    const visualCameraProgress = drawnFrameIdx / (TOTAL_FRAMES - 1);
-    const visualScrollProgress = visualCameraProgress * SEQUENCE_END;
+    let bestFrame: number | null = null;
+    let bestDistance = Infinity;
+    const dir = scrollDirectionRef.current;
 
-    let newState = 0;
-    if (visualScrollProgress < 0.166) newState = 0;
-    else if (visualScrollProgress < 0.333) newState = 1;
-    else if (visualScrollProgress < 0.50) newState = 2;
-    else if (visualScrollProgress < 0.666) newState = 3;
-    else if (visualScrollProgress < 0.833) newState = 4;
-    else newState = 5;
-
-    if (newState !== stateIndexRef.current) {
-      stateIndexRef.current = newState;
-      setActiveStateIndex(newState);
+    for (const key of cacheRef.current.keys()) {
+      const diff = key - target;
+      const dist = Math.abs(diff);
+      // Slight directional bias breaks equidistant ties toward scroll travel direction.
+      const weightedDist = (diff * dir < 0 ? dist + 0.25 : dist);
+      if (weightedDist < bestDistance) {
+        bestDistance = weightedDist;
+        bestFrame = key;
+      }
     }
 
-    // Smooth sticky exit transition when physical scroll exceeds SEQUENCE_END
-    // Strictly gated on displayed frame reaching sequence completion (TOTAL_FRAMES - 1 = 959)
-    if (stickyRef.current) {
-      const rawProgress = rawProgressRef.current;
-      if (drawnFrameIdx >= TOTAL_FRAMES - 1 && rawProgress > SEQUENCE_END) {
-        const exitProgress = (rawProgress - SEQUENCE_END) / (1 - SEQUENCE_END);
-        const scale = 1 - exitProgress * 0.04;
-        const opacity = 1 - exitProgress * 0.35;
-        stickyRef.current.style.transform = `scale(${scale})`;
-        stickyRef.current.style.opacity = `${opacity}`;
-      } else {
-        stickyRef.current.style.transform = 'scale(1)';
-        stickyRef.current.style.opacity = '1';
+    return bestFrame;
+  }, []);
+
+  const scheduleDraw = useCallback(() => {
+    if (!isMountedRef.current || drawRafIdRef.current !== null) return;
+
+    drawRafIdRef.current = window.requestAnimationFrame(() => {
+      drawRafIdRef.current = null;
+      if (!isMountedRef.current) return;
+
+      const target = targetFrameRef.current;
+      if (cacheRef.current.has(target)) {
+        statsRef.current.cacheHitCount += 1;
+        if (displayedFrameRef.current !== target) {
+          drawMediaToCanvas(target, true);
+        }
+        return;
+      }
+
+      // Draw closest cached frame immediately while exact target frame decodes asynchronously.
+      const nearest = findNearestReadyFrame(target);
+      if (nearest !== null && nearest !== displayedFrameRef.current) {
+        const currentDist =
+          displayedFrameRef.current >= 0 ? Math.abs(displayedFrameRef.current - target) : Infinity;
+        const candidateDist = Math.abs(nearest - target);
+        if (candidateDist < currentDist) {
+          drawMediaToCanvas(nearest, false);
+        }
+      }
+    });
+  }, [drawMediaToCanvas, findNearestReadyFrame]);
+
+  const evictCacheIfNeeded = useCallback(() => {
+    const cache = cacheRef.current;
+    const limit = profileRef.current.maxCacheSize;
+    if (cache.size < limit) return;
+
+    const target = targetFrameRef.current;
+    const displayed = displayedFrameRef.current;
+
+    while (cache.size >= limit) {
+      let evictKey: number | null = null;
+      let highestScore = -Infinity;
+
+      for (const [key, entry] of cache.entries()) {
+        // Protect currently visible frame, target frame, first/last frames, and active target neighborhood.
+        if (
+          key === displayed ||
+          key === target ||
+          key === 0 ||
+          key === LAST_FRAME_INDEX ||
+          Math.abs(key - target) <= 2
+        ) {
+          continue;
+        }
+
+        const distanceScore = Math.abs(key - target);
+        const ageScore = (lruClockRef.current - entry.lastUsed) * 0.05;
+        const score = distanceScore + ageScore;
+        if (score > highestScore) {
+          highestScore = score;
+          evictKey = key;
+        }
+      }
+
+      if (evictKey === null) break;
+
+      const doomed = cache.get(evictKey);
+      cache.delete(evictKey);
+      if (doomed && evictKey !== displayedFrameRef.current) {
+        queueMicrotask(() => disposeMedia(doomed.media));
       }
     }
   }, []);
 
-  // Forward declaration ref for playhead tick cycle
-  const requestPlayheadTickRef = useRef<() => void>(() => {});
+  const loadSingleFrame = useCallback(async (frameIndex: number, signal: AbortSignal): Promise<DecodedFrameMedia> => {
+    const url = getFrameUrl(frameIndex, profileRef.current.useMobileFrames);
 
-  // Contiguous Runway Preloader: Prioritizes immediate adjacent frames around displayedFrame
-  // Zero Abort Churn: In-flight requests are allowed to finish naturally during scrolling
-  const pumpContiguousQueue = useCallback(() => {
-    if (!isVisibleRef.current || unmountControllerRef.current.signal.aborted) return;
-
-    const current = displayedFrameRef.current >= 0 ? displayedFrameRef.current : 0;
-    const destination = destinationFrameRef.current;
-    const maxCache = getAdaptiveCacheLimit();
-
-    // 1. Build contiguous directional priority runway starting strictly from current displayed frame
-    const priorityList: number[] = [];
-
-    if (destination > current) {
-      // Moving forward: Priority 0 is immediate next frame (current + 1)
-      const forwardLimit = Math.min(TOTAL_FRAMES - 1, Math.min(destination, current + RUNWAY_FORWARD));
-      for (let i = current + 1; i <= forwardLimit; i++) {
-        priorityList.push(i);
-      }
-      // Tight backward safety buffer
-      const backwardLimit = Math.max(0, current - 4);
-      for (let i = current - 1; i >= backwardLimit; i--) {
-        priorityList.push(i);
-      }
-    } else if (destination < current) {
-      // Moving backward: Priority 0 is immediate next frame (current - 1)
-      const backwardLimit = Math.max(0, Math.max(destination, current - RUNWAY_BACKWARD));
-      for (let i = current - 1; i >= backwardLimit; i--) {
-        priorityList.push(i);
-      }
-      // Tight forward safety buffer
-      const forwardLimit = Math.min(TOTAL_FRAMES - 1, current + 4);
-      for (let i = current + 1; i <= forwardLimit; i++) {
-        priorityList.push(i);
-      }
-    } else {
-      // Idle at destination: keep immediate surrounding buffer warm
-      for (let i = 1; i <= 4; i++) {
-        if (current + i < TOTAL_FRAMES) priorityList.push(current + i);
-        if (current - i >= 0) priorityList.push(current - i);
-      }
-    }
-
-    // 2. Dispatch fetches strictly in priority order up to MAX_CONCURRENT_FETCHES
-    // Deduplication: Never re-fetch frames already decoded or in-flight
-    for (const frameIdx of priorityList) {
-      if (inFlightRef.current.size >= MAX_CONCURRENT_FETCHES) break;
-      if (inFlightRef.current.has(frameIdx) || decodedFrameCacheRef.current.has(frameIdx)) continue;
-
-      inFlightRef.current.add(frameIdx);
-
-      fetchAndDecodeFrame(frameIdx, unmountControllerRef.current.signal)
-        .then((bitmap) => {
-          inFlightRef.current.delete(frameIdx);
-
-          // If component unmounted while fetch was in flight, immediately release bitmap to avoid memory leak
-          if (unmountControllerRef.current.signal.aborted) {
-            if (bitmap && 'close' in bitmap && typeof bitmap.close === 'function') {
-              bitmap.close();
-            }
-            return;
-          }
-
-          decodedFrameCacheRef.current.set(frameIdx, bitmap);
-          updateScrollBackpressure(displayedFrameRef.current);
-
-          // If the arrived frame is the immediate next frame the playhead needs, advance playhead!
-          const cur = displayedFrameRef.current;
-          const dest = destinationFrameRef.current;
-          const dir = scrollDirectionRef.current;
-          if (
-            (dest > cur && frameIdx === cur + 1) ||
-            (dest < cur && frameIdx === cur - 1) ||
-            (frameIdx === cur + dir)
-          ) {
-            requestPlayheadTickRef.current();
-          }
-
-          if (decodedFrameCacheRef.current.size > maxCache) {
-            purgeDistantFrames(cur >= 0 ? cur : 0, maxCache);
-          }
-
-          pumpContiguousQueue();
-        })
-        .catch((err) => {
-          inFlightRef.current.delete(frameIdx);
-          if (err.name !== 'AbortError' && !unmountControllerRef.current.signal.aborted) {
-            pumpContiguousQueue();
-          }
-        });
-    }
-  }, [fetchAndDecodeFrame, purgeDistantFrames, updateScrollBackpressure]);
-
-  // Sequential Playhead Engine (Section 8)
-  // Advances strictly ONE adjacent frame per visual tick. Holds if next frame is not ready.
-  const advanceOneFrameIfPossible = useCallback(() => {
-    rafIdRef.current = null;
-    if (!isVisibleRef.current) return;
-
-    const current = displayedFrameRef.current;
-    const destination = destinationFrameRef.current;
-
-    // Already at destination or initial frame not loaded yet
-    if (current === destination || current < 0) {
-      return;
-    }
-
-    // Determine immediate next adjacent frame
-    const direction = destination > current ? 1 : -1;
-    scrollDirectionRef.current = direction;
-
-    const next = current + direction;
-
-    // Hard boundary safety [0..TOTAL_FRAMES - 1]
-    if (next < 0 || next >= TOTAL_FRAMES) {
-      return;
-    }
-
-    // If next is not decoded and ready: HOLD current frame!
-    if (!decodedFrameCacheRef.current.has(next)) {
-      // Ensure next is being loaded by preloader
-      pumpContiguousQueue();
-      return;
-    }
-
-    // Next is ready: draw EXACTLY next
-    const drawn = drawExactFrame(next);
-    if (drawn) {
-      // Release forward completion gate when final frame is drawn
-      if (next === TOTAL_FRAMES - 1) {
-        heroCompletionGateRef.current = false;
-        setHeroGateActiveRef.current(false);
-        setHeroBackpressureRef.current({
-          active: false,
-          maxScrollY: Infinity,
-          minScrollY: 0,
-        });
-        if (containerRef.current) {
-          containerRef.current.style.zIndex = '10';
-        }
-        const activeLenis = lenisRef.current || (typeof window !== 'undefined' ? (window as any).__TMR_LENIS__ : null);
-        if (activeLenis && gateScrollYRef.current > 0) {
-          activeLenis.scrollTo(gateScrollYRef.current, { immediate: true });
-        }
-      } else if (heroCompletionGateRef.current) {
-        // While forward gate is active, smoothly step destination frame ahead
-        destinationFrameRef.current = Math.min(next + 12, TOTAL_FRAMES - 1);
-      }
-
-      // Release reverse completion gate when initial frame 0 is drawn
-      if (next === 0) {
-        heroReverseGateRef.current = false;
-        setHeroReverseGateActiveRef.current(false);
-        setHeroBackpressureRef.current({
-          active: false,
-          maxScrollY: Infinity,
-          minScrollY: 0,
-        });
-      } else if (heroReverseGateRef.current) {
-        // While reverse gate is active, smoothly step destination frame backward
-        destinationFrameRef.current = Math.max(next - 12, 0);
-      }
-
-      // Update resource-aware backpressure with the new authoritative displayed frame
-      updateScrollBackpressure(next);
-
-      // Synchronize visual editorial text and phase indicator
-      updateVisualState(next);
-
-      // Manage cache bounds
-      const maxCache = getAdaptiveCacheLimit();
-      if (decodedFrameCacheRef.current.size > maxCache) {
-        purgeDistantFrames(next, maxCache);
-      }
-
-      // Replenish preloader runway
-      pumpContiguousQueue();
-
-      // If not yet at destination, schedule another advancement tick
-      if (displayedFrameRef.current !== destinationFrameRef.current) {
-        requestPlayheadTickRef.current();
-      }
-    }
-  }, [drawExactFrame, updateVisualState, purgeDistantFrames, pumpContiguousQueue, updateScrollBackpressure]);
-
-  // Request Playhead Tick Scheduler
-  const requestPlayheadTick = useCallback(() => {
-    if (rafIdRef.current !== null || !isVisibleRef.current) return;
-    rafIdRef.current = requestAnimationFrame(advanceOneFrameIfPossible);
-  }, [advanceOneFrameIfPossible]);
-
-  // Master Component Lifecycle: Fresh AbortController per mount cycle (React.StrictMode safe)
-  useEffect(() => {
-    const controller = new AbortController();
-    unmountControllerRef.current = controller;
-
-    return () => {
-      controller.abort();
-      inFlightRef.current.clear();
-      for (const item of decodedFrameCacheRef.current.values()) {
-        if (item && 'close' in item && typeof item.close === 'function') {
-          item.close();
-        }
-      }
-      decodedFrameCacheRef.current.clear();
-    };
-  }, []);
-
-  // Keep ref up-to-date for async fetch callbacks
-  useEffect(() => {
-    requestPlayheadTickRef.current = requestPlayheadTick;
-  }, [requestPlayheadTick]);
-
-  // Viewport IntersectionObserver Setup (Halts work when offscreen)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisibleRef.current = entry.isIntersecting;
-          if (entry.isIntersecting) {
-            requestPlayheadTick();
-            pumpContiguousQueue();
-          } else {
-            if (rafIdRef.current !== null) {
-              cancelAnimationFrame(rafIdRef.current);
-              rafIdRef.current = null;
-            }
-          }
-        });
-      },
-      { threshold: 0.01 }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
-    return () => {
-      if (rafIdRef.current !== null) {
-        cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-      observer.disconnect();
-    };
-  }, [requestPlayheadTick, pumpContiguousQueue]);
-
-  // Initial Load Strategy: Prioritize Frame 0 immediately
-  useEffect(() => {
-    let isMounted = true;
-
-    if (decodedFrameCacheRef.current.has(0) || inFlightRef.current.has(0)) {
-      if (decodedFrameCacheRef.current.has(0) && displayedFrameRef.current < 0) {
-        drawExactFrame(0);
-        updateVisualState(0);
-      }
-      return;
-    }
-
-    inFlightRef.current.add(0);
-
-    fetchAndDecodeFrame(0, unmountControllerRef.current.signal)
-      .then((bitmap) => {
-        inFlightRef.current.delete(0);
-        if (!isMounted || unmountControllerRef.current.signal.aborted) {
-          if (bitmap && 'close' in bitmap && typeof bitmap.close === 'function') {
-            bitmap.close();
-          }
-          return;
-        }
-        decodedFrameCacheRef.current.set(0, bitmap);
-        setIsFirstFrameLoaded(true);
-        previousDisplayedRef.current = -1; // Reset assertion baseline for initial frame
-        const drawn = drawExactFrame(0);
-        if (drawn) {
-          updateVisualState(0);
-        }
-        pumpContiguousQueue();
-      })
-      .catch((err) => {
-        inFlightRef.current.delete(0);
-        if (err.name !== 'AbortError') {
-          console.error('Failed to load initial frame 0:', err);
-        }
+    if (typeof createImageBitmap === 'function') {
+      const response = await fetch(url, {
+        signal,
+        credentials: 'same-origin',
       });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [fetchAndDecodeFrame, drawExactFrame, updateVisualState, pumpContiguousQueue]);
-
-  // Resize Handler: Updates cached dimensions and triggers redraw via RAF
-  useEffect(() => {
-    let resizeRafId: number | null = null;
-    const handleResize = () => {
-      if (resizeRafId !== null) return;
-      resizeRafId = requestAnimationFrame(() => {
-        resizeRafId = null;
-        const isMobile = window.innerWidth < 768;
-        const maxDpr = isMobile ? 1.25 : 2;
-        const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-        dimensionsRef.current = {
-          width: window.innerWidth,
-          height: window.innerHeight,
-          dpr,
-        };
-        if (displayedFrameRef.current >= 0) {
-          // Redraw current displayed frame with updated dimensions
-          const img = decodedFrameCacheRef.current.get(displayedFrameRef.current);
-          const canvas = canvasRef.current;
-          const ctx = ctxRef.current;
-          if (img && canvas && ctx) {
-            const targetWidth = Math.round(window.innerWidth * dpr);
-            const targetHeight = Math.round(window.innerHeight * dpr);
-            canvas.width = targetWidth;
-            canvas.height = targetHeight;
-            ctx.save();
-            ctx.scale(dpr, dpr);
-            const imgWidth = 'naturalWidth' in img ? img.naturalWidth : (img as ImageBitmap).width || 1920;
-            const imgHeight = 'naturalHeight' in img ? img.naturalHeight : (img as ImageBitmap).height || 1080;
-            const scale = Math.max(window.innerWidth / imgWidth, window.innerHeight / imgHeight);
-            const drawWidth = imgWidth * scale;
-            const drawHeight = imgHeight * scale;
-            const offsetX = (window.innerWidth - drawWidth) / 2;
-            const offsetY = (window.innerHeight - drawHeight) / 2;
-            ctx.drawImage(img as CanvasImageSource, offsetX, offsetY, drawWidth, drawHeight);
-            ctx.restore();
-          }
-        }
-      });
-    };
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      if (resizeRafId !== null) {
-        cancelAnimationFrame(resizeRafId);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} loading frame ${frameIndex}`);
       }
-    };
-  }, []);
-
-  // Non-invasive Scroll Gate: Coordinates with Lenis while hero gates are active
-  useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
-      // Forward gate: prevent downward wheel when gate is active
-      if (displayedFrameRef.current < TOTAL_FRAMES - 1 && gateScrollYRef.current > 0) {
-        if (window.scrollY >= gateScrollYRef.current && e.deltaY > 0) {
-          e.preventDefault();
-          return;
-        }
-        if (window.scrollY + e.deltaY >= gateScrollYRef.current && e.deltaY > 0) {
-          e.preventDefault();
-          heroCompletionGateRef.current = true;
-          if (containerRef.current) containerRef.current.style.zIndex = '30';
-          setHeroGateActiveRef.current(true, gateScrollYRef.current);
-          return;
-        }
+      const blob = await response.blob();
+      if (signal.aborted) {
+        throw new DOMException('Aborted before decode', 'AbortError');
       }
+      return await createImageBitmap(blob);
+    }
 
-      // Reverse gate: prevent upward wheel when at top and displayedFrame > 0
-      if (displayedFrameRef.current > 0) {
-        if (window.scrollY <= 1 && e.deltaY < 0) {
-          e.preventDefault();
-          return;
-        }
-        if (window.scrollY + e.deltaY <= 0 && e.deltaY < 0) {
-          e.preventDefault();
-          heroReverseGateRef.current = true;
-          setHeroReverseGateActiveRef.current(true);
-          return;
-        }
-      }
-    };
+    return await new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
 
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        touchStartYRef.current = e.touches[0].clientY;
-      }
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        const touchCurrentY = e.touches[0].clientY;
-        const deltaY = touchStartYRef.current - touchCurrentY;
-
-        // Forward gate touch prevention
-        if (displayedFrameRef.current < TOTAL_FRAMES - 1 && gateScrollYRef.current > 0) {
-          if (window.scrollY >= gateScrollYRef.current && deltaY > 0) {
-            e.preventDefault();
-            return;
-          }
-          if (window.scrollY + deltaY >= gateScrollYRef.current && deltaY > 0) {
-            e.preventDefault();
-            heroCompletionGateRef.current = true;
-            if (containerRef.current) containerRef.current.style.zIndex = '30';
-            setHeroGateActiveRef.current(true, gateScrollYRef.current);
-            return;
-          }
-        }
-
-        // Reverse gate touch prevention
-        if (displayedFrameRef.current > 0) {
-          if (window.scrollY <= 1 && deltaY < 0) {
-            e.preventDefault();
-            return;
-          }
-          if (window.scrollY + deltaY <= 0 && deltaY < 0) {
-            e.preventDefault();
-            heroReverseGateRef.current = true;
-            setHeroReverseGateActiveRef.current(true);
-            return;
-          }
-        }
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Forward gate key prevention
-      if (displayedFrameRef.current < TOTAL_FRAMES - 1 && gateScrollYRef.current > 0) {
-        if (window.scrollY >= gateScrollYRef.current - 5) {
-          if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Spacebar') {
-            e.preventDefault();
-            heroCompletionGateRef.current = true;
-            if (containerRef.current) containerRef.current.style.zIndex = '30';
-            setHeroGateActiveRef.current(true, gateScrollYRef.current);
-          }
-        }
-      }
-
-      // Reverse gate key prevention
-      if (displayedFrameRef.current > 0) {
-        if (window.scrollY <= 5) {
-          if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-            e.preventDefault();
-            heroReverseGateRef.current = true;
-            setHeroReverseGateActiveRef.current(true);
-          }
-        }
-      }
-    };
-
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: false });
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
-
-  // Section 20 & 11 Master Telemetry Hook for Automated Verification
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      (window as any).__TMR_HERO_TELEMETRY__ = () => {
-        const activeLenis = lenisRef.current || (window as any).__TMR_LENIS__ || null;
-        const current = displayedFrameRef.current;
-        const dir = scrollDirectionRef.current;
-        const nextAdjacent = current + dir;
-        const adjacentReady =
-          nextAdjacent >= 0 && nextAdjacent < TOTAL_FRAMES
-            ? decodedFrameCacheRef.current.has(nextAdjacent)
-            : false;
-
-        return {
-          rawProgress: rawProgressRef.current,
-          destinationFrame: destinationFrameRef.current,
-          displayedFrame: current,
-          playheadGap: Math.abs(destinationFrameRef.current - current),
-          scrollDirection: dir,
-          heroCompletionGate: heroCompletionGateRef.current,
-          reverseCompletionGate: heroReverseGateRef.current,
-          adjacentFrameReady: adjacentReady,
-          inFlightRequestCount: inFlightRef.current.size,
-          decodedCacheSize: decodedFrameCacheRef.current.size,
-          gateScrollY: gateScrollYRef.current,
-          scrollY: typeof window !== 'undefined' ? window.scrollY : 0,
-          lenisCurrent: activeLenis ? activeLenis.animatedScroll : null,
-          lenisTarget: activeLenis ? activeLenis.targetScroll : null,
-          lenisStopped: activeLenis ? activeLenis.isStopped : null,
-          nextSectionTop: document.querySelector('section:nth-of-type(2)')?.getBoundingClientRect().top ?? null,
-          stickyOpacity: stickyRef.current ? window.getComputedStyle(stickyRef.current).opacity : null,
-          stickyTransform: stickyRef.current ? window.getComputedStyle(stickyRef.current).transform : null,
-        };
+      const onAbort = () => {
+        img.src = '';
+        reject(new DOMException('Aborted image decode', 'AbortError'));
       };
-    }
-    return () => {
-      if (typeof window !== 'undefined') {
-        delete (window as any).__TMR_HERO_TELEMETRY__;
+
+      if (signal.aborted) {
+        onAbort();
+        return;
       }
-    };
+
+      signal.addEventListener('abort', onAbort, { once: true });
+      img.onload = async () => {
+        try {
+          if (typeof img.decode === 'function') {
+            await img.decode();
+          }
+          signal.removeEventListener('abort', onAbort);
+          resolve(img);
+        } catch (err) {
+          signal.removeEventListener('abort', onAbort);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        signal.removeEventListener('abort', onAbort);
+        reject(new Error(`Image load error for frame ${frameIndex}`));
+      };
+      img.src = url;
+    });
   }, []);
 
-  // GSAP ScrollTrigger Setup (Section 16: ScrollTrigger controls destination, not direct rendering)
+  const pumpQueue = useCallback(() => {
+    if (!isMountedRef.current) return;
+
+    const maxConcurrency = profileRef.current.concurrency;
+    const inFlight = inFlightRef.current;
+
+    while (inFlight.size < maxConcurrency && queueRef.current.length > 0) {
+      queueRef.current.sort((a, b) => a.priority - b.priority || a.distance - b.distance);
+      const nextJob = queueRef.current.shift();
+      if (!nextJob) break;
+
+      const idx = nextJob.index;
+      queuedSetRef.current.delete(idx);
+
+      if (cacheRef.current.has(idx) || inFlight.has(idx)) {
+        continue;
+      }
+
+      const lastFailedAt = failedAtRef.current.get(idx);
+      if (lastFailedAt !== undefined && performance.now() - lastFailedAt < FAILED_RETRY_COOLDOWN_MS) {
+        continue;
+      }
+
+      const controller = new AbortController();
+      inFlight.set(idx, controller);
+      statsRef.current.fetchCount += 1;
+
+      const decodeStart = performance.now();
+      loadSingleFrame(idx, controller.signal)
+        .then((media) => {
+          if (!isMountedRef.current || controller.signal.aborted) {
+            disposeMedia(media);
+            return;
+          }
+
+          statsRef.current.decodeCount += 1;
+          statsRef.current.totalDecodeMs += performance.now() - decodeStart;
+          failedAtRef.current.delete(idx);
+
+          evictCacheIfNeeded();
+          cacheRef.current.set(idx, {
+            media,
+            lastUsed: ++lruClockRef.current,
+          });
+
+          const currentTarget = targetFrameRef.current;
+          const displayed = displayedFrameRef.current;
+          const isTarget = idx === currentTarget;
+          const isCloserFallback =
+            displayed < 0 ||
+            Math.abs(idx - currentTarget) < Math.abs(displayed - currentTarget);
+
+          if (isTarget || isCloserFallback) {
+            scheduleDraw();
+          }
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+          failedAtRef.current.set(idx, performance.now());
+        })
+        .finally(() => {
+          if (inFlightRef.current.get(idx) === controller) {
+            inFlightRef.current.delete(idx);
+          }
+          if (isMountedRef.current) {
+            pumpQueue();
+          }
+        });
+    }
+  }, [evictCacheIfNeeded, loadSingleFrame, scheduleDraw]);
+
+  const abortStaleFetches = useCallback((newTarget: number) => {
+    for (const [idx, controller] of inFlightRef.current.entries()) {
+      // Protect frame 0 only while canvas has not drawn its first frame yet.
+      if (idx === 0 && displayedFrameRef.current < 0) continue;
+      if (Math.abs(idx - newTarget) > ABORT_JUMP_THRESHOLD) {
+        controller.abort();
+        inFlightRef.current.delete(idx);
+        statsRef.current.abortedCount += 1;
+      }
+    }
+  }, []);
+
+  const scheduleAroundTarget = useCallback(
+    (target: number, includeKeyframes: boolean) => {
+      const profile = profileRef.current;
+      const dir = scrollDirectionRef.current;
+      const aheadCount = dir >= 0 ? profile.forwardWindow : profile.reverseWindow;
+      const behindCount = dir >= 0 ? profile.reverseWindow : profile.forwardWindow;
+
+      const jobs: QueuedFrameJob[] = [];
+      const seen = new Set<number>();
+
+      const pushJob = (index: number, priority: number) => {
+        if (
+          index < 0 ||
+          index > LAST_FRAME_INDEX ||
+          seen.has(index) ||
+          cacheRef.current.has(index) ||
+          inFlightRef.current.has(index)
+        ) {
+          return;
+        }
+        seen.add(index);
+        jobs.push({
+          index,
+          priority,
+          distance: Math.abs(index - target),
+        });
+      };
+
+      // P0: Exact target frame (highest priority)
+      pushJob(target, 0);
+
+      // P1: Immediate travel-direction runway (1..4 frames ahead)
+      for (let step = 1; step <= Math.min(4, aheadCount); step++) {
+        pushJob(target + dir * step, 1);
+      }
+
+      // P2: Immediate reverse buffer (1..4 frames behind)
+      for (let step = 1; step <= Math.min(4, behindCount); step++) {
+        pushJob(target - dir * step, 2);
+      }
+
+      // P3: Extended directional window
+      for (let step = 5; step <= aheadCount; step++) {
+        pushJob(target + dir * step, 3);
+      }
+      for (let step = 5; step <= behindCount; step++) {
+        pushJob(target - dir * step, 4);
+      }
+
+      // P5: Sparse structural keyframes for instant scrollbar-jump preview fallback
+      if (includeKeyframes && profile.allowBackgroundWarmup) {
+        const stride = profile.keyframeStride;
+        for (let k = 0; k <= LAST_FRAME_INDEX; k += stride) {
+          pushJob(k, 5);
+        }
+        pushJob(LAST_FRAME_INDEX, 5);
+      }
+
+      // Replace pending queue with fresh target-centered jobs so old queue entries don't starve new target
+      queueRef.current = jobs;
+      queuedSetRef.current = seen;
+      pumpQueue();
+    },
+    [pumpQueue]
+  );
+
+  const syncScrollPosition = useCallback(
+    (scrollYInput?: number) => {
+      if (isReducedMotion) return;
+
+      const geo = geometryRef.current;
+      const scrollY = typeof scrollYInput === 'number' ? scrollYInput : window.scrollY;
+      const offsetY = scrollY - geo.containerTop;
+
+      const rawProgress = clamp(offsetY / geo.totalScrollSpan, 0, 1);
+      const heroProgress = clamp(offsetY / geo.heroTravelPx, 0, 1);
+
+      lastRawProgressRef.current = rawProgress;
+      lastHeroProgressRef.current = heroProgress;
+
+      if (!hasScrolledRef.current && scrollY > 40) {
+        hasScrolledRef.current = true;
+        setHasScrolled(true);
+      }
+
+      const nextTarget = clamp(Math.round(heroProgress * LAST_FRAME_INDEX), 0, LAST_FRAME_INDEX);
+      const prevTarget = targetFrameRef.current;
+
+      if (nextTarget !== prevTarget) {
+        scrollDirectionRef.current = nextTarget >= prevTarget ? 1 : -1;
+        targetFrameRef.current = nextTarget;
+
+        // Abort any in-flight request left >24 frames behind current target, even on smooth touch swipes.
+        if (inFlightRef.current.size > 0) {
+          abortStaleFetches(nextTarget);
+        }
+
+        if (cacheRef.current.has(nextTarget)) {
+          statsRef.current.cacheHitCount += 1;
+        }
+        scheduleDraw();
+        scheduleAroundTarget(nextTarget, false);
+      } else if (displayedFrameRef.current !== nextTarget && cacheRef.current.has(nextTarget)) {
+        scheduleDraw();
+      }
+
+      // Update active editorial overlay state (01..05) across 0..1 of heroProgress
+      let nextState = 0;
+      if (heroProgress >= 0.80) nextState = 4;
+      else if (heroProgress >= 0.60) nextState = 3;
+      else if (heroProgress >= 0.40) nextState = 2;
+      else if (heroProgress >= 0.20) nextState = 1;
+
+      if (nextState !== activeStateRef.current) {
+        activeStateRef.current = nextState;
+        setActiveStateIndex(nextState);
+      }
+
+      // Direct GPU compositor exit blend once ManifestoSection begins entering viewport (>80% of 500vh runway)
+      if (stickyRef.current) {
+        if (rawProgress <= SEQUENCE_END) {
+          if (stickyRef.current.style.opacity !== '') stickyRef.current.style.opacity = '';
+          if (stickyRef.current.style.transform !== '') stickyRef.current.style.transform = '';
+        } else {
+          const exitProgress = clamp((rawProgress - SEQUENCE_END) / (1 - SEQUENCE_END), 0, 1);
+          const opacity = 1 - exitProgress * 0.72;
+          const scale = 1 - exitProgress * 0.045;
+          stickyRef.current.style.opacity = opacity.toFixed(3);
+          stickyRef.current.style.transform = `scale(${scale.toFixed(4)})`;
+        }
+      }
+    },
+    [abortStaleFetches, isReducedMotion, scheduleAroundTarget, scheduleDraw]
+  );
+
+  // Track reduced-motion changes cleanly
   useEffect(() => {
-    if (!containerRef.current) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setIsReducedMotion(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) return;
+  // Measure container & resize canvas strictly inside ResizeObserver (zero scroll-time layout thrash)
+  useEffect(() => {
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    if (!container || !canvas) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.1,
-        onRefresh: (self) => {
-          gateScrollYRef.current = self.start + SEQUENCE_END * (self.end - self.start);
-        },
-        onUpdate: (self) => {
-          const progress = self.progress;
-          rawProgressRef.current = progress;
+    const measureAndSizeCanvas = () => {
+      profileRef.current = detectHeroProfile();
+      const rect = container.getBoundingClientRect();
+      const containerTop = rect.top + window.scrollY;
+      const viewportHeight = Math.max(1, window.innerHeight);
+      const totalScrollSpan = Math.max(1, container.offsetHeight - viewportHeight);
+      const heroTravelPx = Math.max(1, totalScrollSpan * SEQUENCE_END);
 
-          const gateScrollY = self.start + SEQUENCE_END * (self.end - self.start);
-          gateScrollYRef.current = gateScrollY;
+      const cssW = Math.max(1, Math.round(canvas.clientWidth || window.innerWidth));
+      const cssH = Math.max(1, Math.round(canvas.clientHeight || viewportHeight));
+      const dpr = Math.min(window.devicePixelRatio || 1, profileRef.current.maxDpr);
 
-          // Hero Completion Gate: active if physical scroll reaches SEQUENCE_END while displayedFrame < 959
-          const isGateActive =
-            (progress >= SEQUENCE_END || self.scroll() >= gateScrollY) &&
-            displayedFrameRef.current < TOTAL_FRAMES - 1;
+      geometryRef.current = {
+        containerTop,
+        totalScrollSpan,
+        heroTravelPx,
+        canvasCssWidth: cssW,
+        canvasCssHeight: cssH,
+        dpr,
+      };
 
-          if (isGateActive !== heroCompletionGateRef.current) {
-            heroCompletionGateRef.current = isGateActive;
-            setHeroGateActiveRef.current(isGateActive, gateScrollY);
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+        // Re-blit currently visible or nearest cached frame immediately after canvas backing resize
+        const currentTarget = targetFrameRef.current;
+        if (cacheRef.current.has(currentTarget)) {
+          drawMediaToCanvas(currentTarget, true);
+        } else {
+          const nearest = findNearestReadyFrame(currentTarget);
+          if (nearest !== null) {
+            drawMediaToCanvas(nearest, false);
           }
+        }
+      }
+    };
 
-          // Gated stacking context: Cover next section completely during forward gate
-          if (containerRef.current) {
-            containerRef.current.style.zIndex = isGateActive ? '30' : '10';
-          }
+    measureAndSizeCanvas();
 
-          // Reverse Completion Gate: active if physical scroll reaches top while displayedFrame > 0
-          const isReverseGateActive =
-            (progress <= 0.0005 || self.scroll() <= 1) &&
-            displayedFrameRef.current > 0;
+    const observer = new ResizeObserver(() => {
+      measureAndSizeCanvas();
+      syncScrollPosition();
+    });
+    observer.observe(container);
+    observer.observe(canvas);
+    window.addEventListener('resize', measureAndSizeCanvas, { passive: true });
+    window.addEventListener('orientationchange', measureAndSizeCanvas, { passive: true });
 
-          if (isReverseGateActive !== heroReverseGateRef.current) {
-            heroReverseGateRef.current = isReverseGateActive;
-            setHeroReverseGateActiveRef.current(isReverseGateActive);
-          }
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measureAndSizeCanvas);
+      window.removeEventListener('orientationchange', measureAndSizeCanvas);
+    };
+  }, [drawMediaToCanvas, findNearestReadyFrame, syncScrollPosition]);
 
-          const cur = displayedFrameRef.current >= 0 ? displayedFrameRef.current : 0;
-          const MAX_LEAD = 12;
+  // Main mount: initial frame bootstrap + non-blocking scroll listeners + telemetry
+  useEffect(() => {
+    isMountedRef.current = true;
+    const cache = cacheRef.current;
+    const inFlight = inFlightRef.current;
 
-          if (isGateActive) {
-            // Pin destination to step towards final frame bounded by MAX_LEAD
-            destinationFrameRef.current = Math.min(cur + MAX_LEAD, TOTAL_FRAMES - 1);
-          } else if (isReverseGateActive) {
-            destinationFrameRef.current = Math.max(cur - MAX_LEAD, 0);
-          } else {
-            const cameraProgress = Math.min(1, progress / SEQUENCE_END);
-            const dest = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(cameraProgress * (TOTAL_FRAMES - 1))));
-            const boundedDest = Math.min(cur + MAX_LEAD, Math.max(cur - MAX_LEAD, dest));
-            destinationFrameRef.current = boundedDest;
-          }
+    if (isReducedMotion) {
+      // Static accessible experience: clear sticky blend overrides and draw frame 0 once if cached
+      if (stickyRef.current) {
+        stickyRef.current.style.opacity = '';
+        stickyRef.current.style.transform = '';
+      }
+      targetFrameRef.current = 0;
+      activeStateRef.current = 0;
+      setActiveStateIndex(0);
+      return;
+    }
 
-          // Update resource-aware backpressure with current displayed frame
-          updateScrollBackpressure(displayedFrameRef.current);
+    // Immediate frame-0 bootstrap first, then staggered background keyframe warmup after boot settles.
+    scheduleAroundTarget(0, false);
 
-          // Notify sequential playhead and preloader that destination has updated
-          requestPlayheadTick();
-          pumpContiguousQueue();
+    let warmupTimer: number | null = window.setTimeout(() => {
+      warmupTimer = null;
+      if (isMountedRef.current && profileRef.current.allowBackgroundWarmup) {
+        scheduleAroundTarget(targetFrameRef.current, true);
+      }
+    }, 1600);
 
-          // Single boolean state update for scroll cue
-          if (!hasScrolledRef.current && (progress > 0.02 || displayedFrameRef.current > 10)) {
-            hasScrolledRef.current = true;
-            setHasScrolled(true);
-          } else if (hasScrolledRef.current && progress <= 0.01 && displayedFrameRef.current <= 5) {
-            hasScrolledRef.current = false;
-            setHasScrolled(false);
-          }
+    const onLenisScroll = ({ scroll }: { scroll: number }) => {
+      syncScrollPosition(scroll);
+    };
+    const onNativeScroll = () => {
+      syncScrollPosition(window.scrollY);
+    };
 
-          // Update sticky exit in sync with physical scroll progress
-          if (displayedFrameRef.current >= 0) {
-            updateVisualState(displayedFrameRef.current);
-          }
-        },
-      });
-    }, containerRef);
+    if (lenis) {
+      lenis.on('scroll', onLenisScroll);
+    }
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
 
-    return () => ctx.revert();
-  }, [requestPlayheadTick, pumpContiguousQueue, updateVisualState]);
+    // Initial sync if loading mid-page (e.g., hash link or scroll restoration)
+    syncScrollPosition(lenis ? lenis.scroll : window.scrollY);
+
+    const win = window as unknown as Record<string, unknown>;
+    win.__TMR_HERO_TELEMETRY__ = () => ({
+      totalFrames: TOTAL_FRAMES,
+      sequenceEnd: SEQUENCE_END,
+      rawProgress: Number(lastRawProgressRef.current.toFixed(4)),
+      heroProgress: Number(lastHeroProgressRef.current.toFixed(4)),
+      targetFrame: targetFrameRef.current,
+      destinationFrame: targetFrameRef.current,
+      displayedFrame: displayedFrameRef.current,
+      frameLag: Math.abs(targetFrameRef.current - displayedFrameRef.current),
+      activeStateIndex: activeStateRef.current,
+      decodedCacheSize: cacheRef.current.size,
+      cacheCapacity: profileRef.current.maxCacheSize,
+      inFlightRequestCount: inFlightRef.current.size,
+      queuedCount: queueRef.current.length,
+      fetchCount: statsRef.current.fetchCount,
+      decodeCount: statsRef.current.decodeCount,
+      abortedCount: statsRef.current.abortedCount,
+      avgDecodeMs:
+        statsRef.current.decodeCount > 0
+          ? Number((statsRef.current.totalDecodeMs / statsRef.current.decodeCount).toFixed(2))
+          : 0,
+      totalDecodeMs: Number(statsRef.current.totalDecodeMs.toFixed(2)),
+      cacheHitCount: statsRef.current.cacheHitCount,
+      exactDrawCount: statsRef.current.exactDrawCount,
+      fallbackDrawCount: statsRef.current.fallbackDrawCount,
+      scrollY: Math.round(window.scrollY),
+      lenisCurrent: lenis ? Math.round(lenis.scroll) : Math.round(window.scrollY),
+      lenisTarget: lenis ? Math.round(lenis.targetScroll) : Math.round(window.scrollY),
+      heroTravelPx: Math.round(geometryRef.current.heroTravelPx),
+      totalScrollSpanPx: Math.round(geometryRef.current.totalScrollSpan),
+      nextSectionTop: Math.round(
+        containerRef.current?.nextElementSibling?.getBoundingClientRect().top ?? 0
+      ),
+      stickyOpacity: stickyRef.current?.style.opacity || '1',
+      stickyTransform: stickyRef.current?.style.transform || 'none',
+      usingMobileFrames: profileRef.current.useMobileFrames,
+      reducedMotion: isReducedMotion,
+    });
+
+    return () => {
+      isMountedRef.current = false;
+      if (warmupTimer !== null) {
+        window.clearTimeout(warmupTimer);
+      }
+      if (drawRafIdRef.current !== null) {
+        window.cancelAnimationFrame(drawRafIdRef.current);
+        drawRafIdRef.current = null;
+      }
+      if (lenis) {
+        lenis.off('scroll', onLenisScroll);
+      }
+      window.removeEventListener('scroll', onNativeScroll);
+      delete win.__TMR_HERO_TELEMETRY__;
+
+      for (const controller of inFlight.values()) {
+        controller.abort();
+      }
+      inFlight.clear();
+      queueRef.current = [];
+      queuedSetRef.current.clear();
+
+      for (const entry of cache.values()) {
+        disposeMedia(entry.media);
+      }
+      cache.clear();
+    };
+  }, [isReducedMotion, lenis, scheduleAroundTarget, syncScrollPosition]);
 
   return (
     <section
@@ -867,30 +808,37 @@ export const ScrollyHero: React.FC = () => {
       {/* FULL-VIEWPORT STICKY CONTAINER */}
       <div
         ref={stickyRef}
-        className="sticky top-0 left-0 w-full h-screen min-h-screen overflow-hidden flex flex-col justify-between transition-transform duration-100 ease-out origin-center"
+        className="sticky top-0 left-0 w-full h-screen min-h-screen overflow-hidden flex flex-col justify-between origin-center"
       >
-        {/* FULL-VIEWPORT CANVAS LAYER */}
+        {/* IMMEDIATE LCP BACKDROP (Non-blocking responsive first frame, visible immediately under canvas) */}
+        <picture className="contents pointer-events-none">
+          <source media="(max-width: 767px)" srcSet="/hero-sequence-mobile/frame-0001.webp" />
+          <img
+            src="/hero-sequence/frame-0001.webp"
+            alt="Luxury automotive detailing inside the TMR AI Car Care studio"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            decoding="sync"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+          />
+        </picture>
+
+        {/* FULL-VIEWPORT SCRUBBING CANVAS LAYER */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+          aria-hidden="true"
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none z-0 ${
+            hasDrawnCanvasFrame && !isReducedMotion ? 'opacity-100' : 'opacity-0'
+          }`}
         />
 
-        {/* CONTROLLABLE ATMOSPHERIC GRADIENT (Preserves vehicle paint reflections) */}
+        {/* CONTROLLABLE ATMOSPHERIC GRADIENT (Preserves vehicle paint reflections & text contrast) */}
         <div className="absolute inset-0 bg-gradient-to-t from-tmr-black/70 via-tmr-black/20 to-transparent pointer-events-none z-[1]" />
-
-        {/* MINIMAL INITIAL LOAD PLACEHOLDER */}
-        {!isFirstFrameLoaded && (
-          <div className="absolute inset-0 z-50 bg-tmr-black flex items-center justify-center font-intertight">
-            <div className="flex items-center gap-2 font-bold text-white tracking-widest text-xs uppercase">
-              <span>TMR AI CAR CARE</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-tmr-orange animate-ping" />
-            </div>
-          </div>
-        )}
 
         {/* CINEMATIC SPATIAL EDITORIAL OVERLAY (FRAME-AWARE POSITIONS) */}
         <div className="relative z-10 w-full h-full pointer-events-none">
-          
+
           {/* STATE 01 — SURFACE (BOTTOM-LEFT / LOWER-LEFT ANCHOR: left 8vw, top 44vh) */}
           <div
             className={`absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl transition-all duration-500 ease-out ${
@@ -908,7 +856,7 @@ export const ScrollyHero: React.FC = () => {
             <div>
               <Link
                 to="/services"
-                aria-label="Explore TMR AI Car Care detailing services in Tiruppur"
+                aria-label="EXPLORE SERVICES — TMR AI Car Care detailing services in Tiruppur"
                 className="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -985,7 +933,7 @@ export const ScrollyHero: React.FC = () => {
             <div>
               <Link
                 to="/services"
-                aria-label="Book a car detailing consultation at TMR Tiruppur"
+                aria-label="BOOK YOUR DETAIL — schedule car detailing at TMR Tiruppur"
                 className="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -1004,11 +952,11 @@ export const ScrollyHero: React.FC = () => {
           {/* Scroll Cue (Fades out when scrolling begins) */}
           <div
             className={`flex items-center gap-2.5 transition-opacity duration-500 ${
-              hasScrolled ? 'opacity-0' : 'opacity-100'
+              hasScrolled || isReducedMotion ? 'opacity-0' : 'opacity-100'
             }`}
           >
             <span className="text-[11px] font-bold uppercase tracking-widest text-white/70">SCROLL</span>
-            <span className="text-[#FF4B00] text-xs font-bold animate-bounce">↓</span>
+            <span className="text-[#FF4B00] text-xs font-bold motion-safe:animate-bounce">↓</span>
           </div>
 
           {/* Minimal Phase Indicator */}

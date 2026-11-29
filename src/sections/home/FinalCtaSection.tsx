@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
@@ -10,17 +10,37 @@ export const FinalCtaSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   const whatsappUrl = `https://wa.me/${companyData.contact.whatsapp}?text=${encodeURIComponent(
     'Hello TMR AI Car Care! I would like to book a consultation or request a detailing quote.'
   )}`;
 
+  // Defer 19 MB CTA video download completely until section nears viewport.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || shouldLoadVideo) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadVideo]);
+
+  useEffect(() => {
+    if (!shouldLoadVideo || !videoRef.current) return;
+    videoRef.current.play().catch(() => {});
+  }, [shouldLoadVideo]);
+
   useEffect(() => {
     if (!sectionRef.current) return;
-
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
 
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (isReducedMotion) return;
@@ -77,7 +97,9 @@ export const FinalCtaSection: React.FC = () => {
       <div className="absolute inset-0 z-0 overflow-hidden w-full h-full pointer-events-none">
         <video
           ref={videoRef}
-          src="/videos/cta/cta-cinematic.mp4"
+          src={shouldLoadVideo ? '/videos/cta/cta-cinematic.mp4' : undefined}
+          width={1920}
+          height={1080}
           muted
           loop
           playsInline

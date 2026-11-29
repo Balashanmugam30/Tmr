@@ -14,42 +14,78 @@ export const Navbar: React.FC = () => {
   const [dockRect, setDockRect] = useState<DOMRect | null>(null);
 
   const lastScrollY = useRef(0);
+  const activeTabRef = useRef<string | null>(null);
+  const isVisibleRef = useRef(true);
   const location = useLocation();
   const navTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const centerDockRef = useRef<HTMLDivElement>(null);
 
-  // Measure dock bounding box
+  useEffect(() => {
+    activeTabRef.current = activeTab;
+  }, [activeTab]);
+
+  // Measure dock bounding box cleanly only when MegaMenu opens or viewport resizes
   const updateDockRect = () => {
     if (centerDockRef.current) {
       setDockRect(centerDockRef.current.getBoundingClientRect());
     }
   };
 
-  // Scroll direction observer
+  // Scroll direction observer (rAF-throttled, zero scroll-time layout reads)
   useEffect(() => {
-    const handleScroll = () => {
+    let scrollRafId: number | null = null;
+    let resizeRafId: number | null = null;
+
+    const processScroll = () => {
+      scrollRafId = null;
       const currentScrollY = window.scrollY;
       const diff = currentScrollY - lastScrollY.current;
 
       if (currentScrollY <= 40) {
-        setIsVisible(true);
-      } else {
-        if (diff > 10) {
+        if (!isVisibleRef.current) {
+          isVisibleRef.current = true;
+          setIsVisible(true);
+        }
+      } else if (diff > 10) {
+        if (isVisibleRef.current) {
+          isVisibleRef.current = false;
           setIsVisible(false);
+        }
+        if (activeTabRef.current !== null) {
+          activeTabRef.current = null;
           setActiveTab(null);
-        } else if (diff < -10) {
+        }
+      } else if (diff < -10) {
+        if (!isVisibleRef.current) {
+          isVisibleRef.current = true;
           setIsVisible(true);
         }
       }
       lastScrollY.current = currentScrollY;
-      updateDockRect();
+    };
+
+    const handleScroll = () => {
+      if (scrollRafId === null) {
+        scrollRafId = window.requestAnimationFrame(processScroll);
+      }
+    };
+
+    const handleResize = () => {
+      if (resizeRafId === null) {
+        resizeRafId = window.requestAnimationFrame(() => {
+          resizeRafId = null;
+          updateDockRect();
+        });
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', updateDockRect);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
+      if (scrollRafId !== null) window.cancelAnimationFrame(scrollRafId);
+      if (resizeRafId !== null) window.cancelAnimationFrame(resizeRafId);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateDockRect);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
@@ -103,43 +139,6 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      {/* HIDDEN SVG FILTER PRIMITIVE FOR LIQUID GLASS REFRACTION ENGINE */}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width={0}
-        height={0}
-        style={{ position: 'absolute', overflow: 'hidden' }}
-        aria-hidden="true"
-      >
-        <defs>
-          <filter
-            id="lg-nav-filter"
-            colorInterpolationFilters="sRGB"
-            x="0%"
-            y="0%"
-            width="100%"
-            height="100%"
-          >
-            <feImage
-              result="dispMap"
-              x={0}
-              y={0}
-              width={600}
-              height={60}
-              preserveAspectRatio="none"
-              href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'60'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'gx'%20x1%3D'0%25'%20y1%3D'0%25'%20x2%3D'100%25'%20y2%3D'0%25'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23000'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%23f00'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D'gy'%20x1%3D'0%25'%20y1%3D'0%25'%20x2%3D'0%25'%20y2%3D'100%25'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23000'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%230f0'%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D'b'%3E%3CfeGaussianBlur%20stdDeviation%3D'8'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D'600'%20height%3D'60'%20rx%3D'30'%20fill%3D'url(%23gx)'%20style%3D'mix-blend-mode%3Ascreen'%2F%3E%3Crect%20width%3D'600'%20height%3D'60'%20rx%3D'30'%20fill%3D'url(%23gy)'%20style%3D'mix-blend-mode%3Ascreen'%2F%3E%3Crect%20width%3D'600'%20height%3D'60'%20rx%3D'30'%20fill%3D'url(%23808080)'%20filter%3D'url(%23b)'%2F%3E%3C%2Fsvg%3E"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="dispMap"
-              scale={-35}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
       {/* GLOBAL NAVBAR CONTAINER LAYER */}
       <header
         className={`fixed top-4 md:top-6 left-0 right-0 z-[1000] px-3 sm:px-4 md:px-8 pointer-events-none transition-all duration-300 ${
@@ -193,7 +192,7 @@ export const Navbar: React.FC = () => {
                       >
                         {/* NESTED ACTIVE INNER OPTICAL HIGHLIGHT */}
                         {isActive && (
-                          <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0 bg-white/15 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]" />
+                          <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]" />
                         )}
 
                         <span className="relative z-10">{item.label}</span>
@@ -244,6 +243,7 @@ export const Navbar: React.FC = () => {
           onClick={() => setIsMobileOpen(!isMobileOpen)}
           className="p-3 bg-[#050505]/75 backdrop-blur-xl border border-white/20 rounded-2xl text-white hover:text-[#FF4B00] transition-colors shadow-[0_8px_30px_rgba(0,0,0,0.25)] min-h-[48px] min-w-[48px] flex items-center justify-center"
           aria-label="Toggle Navigation Menu"
+          aria-expanded={isMobileOpen}
         >
           {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>

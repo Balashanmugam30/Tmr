@@ -16,6 +16,9 @@ export const NotFoundPage: React.FC = () => {
     }
     robotsMeta.setAttribute('content', 'noindex, follow');
 
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.remove();
+
     // Reduced motion check
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;

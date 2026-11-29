@@ -27,6 +27,8 @@ export const Logo: React.FC<LogoProps> = ({
       <img
         src={LOGO_LIGHT_TRANSPARENT_SRC}
         alt="TMR AI Car Care"
+        width={144}
+        height={48}
         className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
           theme === 'dark' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
@@ -37,6 +39,8 @@ export const Logo: React.FC<LogoProps> = ({
         src={LOGO_DARK_TRANSPARENT_SRC}
         alt=""
         aria-hidden="true"
+        width={144}
+        height={48}
         className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
           theme === 'light' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
