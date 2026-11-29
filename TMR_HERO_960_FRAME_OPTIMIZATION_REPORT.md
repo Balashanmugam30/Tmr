@@ -82,6 +82,31 @@ The live homepage hero (`src/sections/home/ScrollyHero.tsx`) originally suffered
 
 ---
 
-## 6. Live Production Deployment & Post-Deploy Verification
+## 6. Live Production Deployment & Post-Deploy Verification (`https://tmraicarcare.com/`)
 
-*(To be updated immediately following GitHub push and Vercel production deployment verification.)*
+- **GitHub Commit Deployed:** `901a1e7` (`Balashanmugam30/Tmr`, branch `main`)
+- **Vercel Deployment ID:** `dpl_CYq8TEhnGxpGwzyfU1f3WVQMjh9Y` (`https://tmraicarcare-8j9rkkaxs-balashanmugam-ss-projects-171c4097.vercel.app`)
+- **Production Aliases:** `https://tmraicarcare.com`, `https://www.tmraicarcare.com`, `https://tmraicarcare.vercel.app`
+- **Live Bundle Verified:** `/assets/index-CEwHWQU7.js` (`200 OK`, `Cache-Control: public, max-age=31536000, immutable`)
+
+### Live Header & Endpoint Checks (`200 OK`)
+
+- `/`: `CSP`, `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+- `/hero-sequence/frame-0001.webp`: `200`, `public, max-age=31536000, immutable`
+- `/hero-sequence-mobile/frame-0001.webp`: `200`, `public, max-age=31536000, immutable`
+- `/images/protection/protection-hero.webp`: `200`, `public, max-age=86400, stale-while-revalidate=604800`
+- `/robots.txt` & `/sitemap.xml`: `200 OK`
+
+### Live Site Browser Benchmark (`https://tmraicarcare.com/`)
+
+- **Desktop (`1440x900`):**
+  - Cold Load LCP: **`2,000 ms`** (`CLS: 0.00195`, `videoReqsAtBoot: 0`)
+  - Slow Scroll (`40px` x 40): **`59.8 FPS`**, `0` stalls >50ms, `layoutMs: 1.17 ms`, `0` long tasks, `frameLag: 0`, `wheelPrevented: 0`
+  - Fast `10,000 px` Fling: **`54.9 FPS`**, reached **`scrollY: 10,000 px`**, **`displayedFrame: 959` (`lag: 0`)**, `abortedCount: 231`, `0` long tasks
+  - Keyboard `PageDown` x 2: **`scrollY: 1,574 px`**, **`displayedFrame: 419` (`lag: 0`)**
+  - Multi-Cycle Hero Scrub (x3): **`59.5 FPS`**, `0` long tasks, **`JSHeapUsedMB: 9.54 MB`**
+- **Mobile (`390x844`, `4x` CPU + Slow 4G `1.6 Mbps`):**
+  - Cold Load LCP: `10,212 ms` -> **`2,924 ms`** (`-71.4%`, `CLS: 0.00519`, `usingMobileFrames: true`)
+  - Touch Scroll (10 swipes): `7.5 FPS` (`194` long tasks, `2,770 ms` ForcedReflow) -> **`53.1 FPS`** (`+608%`), **`1` long task** (`105.4 ms`), **`layoutMs: 12.65 ms`** (`-99.5%`), **`decodeMs: 79.25 ms`**, `0` stalls >100ms, `JSHeapUsedMB: 9.54 MB`
+- **All 17 Live Routes Verified:** `0` console/CSP errors, `0` uncaught page errors, `0` HTTP `>=400` responses, `0` horizontal overflow (`1920x1080`, `1366x768`, `768x1024`, `390x844`), `404` & invalid product slugs render `NotFoundPage` with `noindex, follow` and no canonical link.
+
