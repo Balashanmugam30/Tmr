@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
@@ -11,14 +11,74 @@ export const ManifestoSection: React.FC = () => {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
+  const [shouldLoadVisual, setShouldLoadVisual] = useState(false);
+
+  // Defer 2MB offscreen editorial image slightly past hero initial boot so Slow 4G hero atlas loads uncontended
+  useEffect(() => {
+    const target = sectionRef.current;
+    if (!target || typeof window === 'undefined') {
+      setShouldLoadVisual(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setShouldLoadVisual(true), 4500);
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadVisual(true);
+      return () => window.clearTimeout(timer);
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          window.clearTimeout(timer);
+          setShouldLoadVisual(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '650px 0px', threshold: 0.01 }
+    );
+    obs.observe(target);
+    return () => {
+      window.clearTimeout(timer);
+      obs.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ctx: gsap.Context | null = null;
+    let cleanupHover: (() => void) | undefined;
 
-    const ctx = gsap.context(() => {
+    const handleMotionChange = () => {
+      if (mq.matches) {
+        cleanupHover?.();
+        cleanupHover = undefined;
+        ctx?.revert();
+        ctx = null;
+        if (headlineRef.current) {
+          gsap.set(headlineRef.current.querySelectorAll('.manifesto-line'), {
+            clearProps: 'all',
+            opacity: 1,
+            yPercent: 0,
+            y: 0,
+          });
+        }
+        if (imageRef.current) {
+          gsap.set(imageRef.current, { clearProps: 'all', opacity: 1, y: 0, scale: 1 });
+        }
+      } else {
+        ScrollTrigger.refresh();
+      }
+    };
+    mq.addEventListener('change', handleMotionChange);
+
+    if (mq.matches) {
+      return () => {
+        mq.removeEventListener('change', handleMotionChange);
+      };
+    }
+
+    ctx = gsap.context(() => {
       // 1. MASTER REVEAL TIMELINE (PAUSED INITIALLY, CONTROLLED BY VIEWPORT ENTRY)
       const tl = gsap.timeline({
         paused: true,
@@ -168,17 +228,26 @@ export const ManifestoSection: React.FC = () => {
 
           imgContainer.addEventListener('mouseenter', handleMouseEnter);
           imgContainer.addEventListener('mouseleave', handleMouseLeave);
+          cleanupHover = () => {
+            imgContainer.removeEventListener('mouseenter', handleMouseEnter);
+            imgContainer.removeEventListener('mouseleave', handleMouseLeave);
+          };
         }
       }
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      mq.removeEventListener('change', handleMotionChange);
+      cleanupHover?.();
+      ctx?.revert();
+    };
   }, []);
 
   return (
     <section
+      id="manifesto"
       ref={sectionRef}
-      className="w-full py-24 md:py-32 bg-[#F5F4EF] overflow-hidden relative z-20 -mt-[100vh] border-b border-black/10 shadow-[0_-25px_60px_rgba(0,0,0,0.7)] selection:bg-[#FF4B00] selection:text-white"
+      className="w-full py-20 sm:py-24 md:py-32 bg-[#F5F4EF] overflow-hidden relative z-20 motion-safe:-mt-[100svh] border-b border-black/10 shadow-[0_-25px_60px_rgba(0,0,0,0.7)] selection:bg-[#FF4B00] selection:text-white scroll-mt-16"
     >
       <Container>
         {/* TOP DIVIDER */}
@@ -226,11 +295,18 @@ export const ManifestoSection: React.FC = () => {
           <div className="lg:col-span-5 relative mt-8 lg:mt-0 z-0">
             <div
               ref={imageRef}
-              className="relative rounded-[16px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.14)] border border-black/10 aspect-[4/5] max-w-[460px] mx-auto lg:max-w-none group cursor-pointer"
+              className="relative rounded-[16px] overflow-hidden bg-[#ECEAE3] shadow-[0_25px_60px_rgba(0,0,0,0.14)] border border-black/10 aspect-[4/5] max-w-[460px] mx-auto lg:max-w-none group cursor-pointer"
             >
               <img
-                src="/images/manifesto/manifesto-editorial.webp"
+                src={
+                  shouldLoadVisual
+                    ? '/images/manifesto/manifesto-editorial.webp'
+                    : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+                }
                 alt="TMR AI Car Care studio detailing craftsmanship"
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
                 className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:brightness-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

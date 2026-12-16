@@ -35,46 +35,42 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
     const img = imgRef.current;
     if (!container || !card || !img) return;
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) {
-      card.style.clipPath = 'inset(0 0% 0 0)';
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) {
       card.style.opacity = '1';
+      card.style.transform = 'none';
+      img.style.transform = 'none';
       return;
     }
 
-    // INDIVIDUAL ITEM-LEVEL INTERSECTION OBSERVER WITH ENTER & LEAVE LIFECYCLE REPLAY
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // ITEM ENTERS VIEWPORT: REVEAL ANIMATION (NO IMAGE -> IMAGE ARRIVES -> SETTLES)
             gsap.to(card, {
-              clipPath: 'inset(0 0% 0 0)',
+              y: 0,
               opacity: 1,
-              duration: 0.95,
+              duration: 0.8,
               ease: 'power3.out',
               overwrite: 'auto',
             });
             gsap.to(img, {
-              x: 0,
               scale: 1.0,
-              duration: 0.95,
+              duration: 0.85,
               ease: 'power3.out',
               overwrite: 'auto',
             });
           } else {
-            // ITEM LEAVES VIEWPORT: RESET TO MASKED HIDDEN STATE FOR FUTURE RE-ENTRY REVEAL
             gsap.to(card, {
-              clipPath: 'inset(0 100% 0 0)',
+              y: 16,
               opacity: 0,
-              duration: 0.35,
+              duration: 0.3,
               ease: 'power2.in',
               overwrite: 'auto',
             });
             gsap.to(img, {
-              x: -24,
               scale: 1.025,
-              duration: 0.35,
+              duration: 0.3,
               ease: 'power2.in',
               overwrite: 'auto',
             });
@@ -82,8 +78,8 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
         });
       },
       {
-        threshold: 0.25,
-        rootMargin: '0px 0px -10% 0px',
+        threshold: 0.15,
+        rootMargin: '0px 0px -8% 0px',
       }
     );
 
@@ -100,15 +96,14 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
       data-gallery-image="true"
       className={`${gridSpan} ${overlapClass} relative w-full`}
     >
-      {/* STATIC LAYOUT CONTAINER (PREVENTS VERTICAL LAYOUT SHIFTS) */}
       <Link
         ref={cardRef}
         to={href}
         aria-label={`View ${title} - ${service} in TMR Gallery`}
         className={`w-full ${aspect} relative block overflow-hidden rounded-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-black cursor-pointer group`}
         style={{
-          clipPath: 'inset(0 100% 0 0)',
           opacity: 0,
+          transform: 'translateY(16px)',
         }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -125,7 +120,7 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
             isHovered ? 'scale-[1.025] -translate-y-0.5' : ''
           }`}
           style={{
-            transform: 'translateX(-24px) scale(1.025)',
+            transform: 'scale(1.025)',
             objectPosition: objectPosition || 'center',
           }}
         />

@@ -12,6 +12,7 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { NavbarThemeProvider } from '@/context/NavbarThemeContext';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export interface LenisContextType {
   lenis: Lenis | null;
@@ -29,33 +30,15 @@ export const RootLayout: React.FC = () => {
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarseTouchQuery = window.matchMedia('(pointer: coarse)');
     let lenis: Lenis | null = null;
     let updateLenis: ((time: number) => void) | null = null;
 
-    const mountLenis = () => {
-      if (reducedMotionQuery.matches || lenis) return;
-
-      lenis = new Lenis({
-        duration: 1.1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-        wheelMultiplier: 1,
-      });
-
-      lenisRef.current = lenis;
-      setLenisInstance(lenis);
-      (window as unknown as Record<string, unknown>).__TMR_LENIS__ = lenis;
-
-      // Sync Lenis scroll with GSAP ScrollTrigger without blocking native scroll input.
-      lenis.on('scroll', ScrollTrigger.update);
-
-      updateLenis = (time: number) => {
-        lenis?.raf(time * 1000);
-      };
-
-      gsap.ticker.add(updateLenis);
+    const shouldUseLenis = (): boolean => {
+      if (reducedMotionQuery.matches) return false;
+      // Preserve native mobile touch scrolling without continuous rAF ticker overhead
+      if (coarseTouchQuery.matches && window.innerWidth < 1024) return false;
+      return true;
     };
 
     const unmountLenis = () => {
@@ -71,19 +54,59 @@ export const RootLayout: React.FC = () => {
       setLenisInstance(null);
     };
 
-    const handleMotionPreferenceChange = () => {
-      if (reducedMotionQuery.matches) {
-        unmountLenis();
-      } else {
+    const mountLenis = () => {
+      if (!shouldUseLenis() || lenis) return;
+
+      lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+      });
+
+      lenisRef.current = lenis;
+      setLenisInstance(lenis);
+      (window as unknown as Record<string, unknown>).__TMR_LENIS__ = lenis;
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      updateLenis = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+
+      gsap.ticker.add(updateLenis);
+    };
+
+    const syncMode = () => {
+      if (shouldUseLenis()) {
         mountLenis();
+      } else {
+        unmountLenis();
       }
     };
 
-    mountLenis();
-    reducedMotionQuery.addEventListener('change', handleMotionPreferenceChange);
+    const handleVisibilityChange = () => {
+      if (!lenis) return;
+      if (document.hidden) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    syncMode();
+    reducedMotionQuery.addEventListener('change', syncMode);
+    coarseTouchQuery.addEventListener('change', syncMode);
+    window.addEventListener('resize', syncMode, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      reducedMotionQuery.removeEventListener('change', handleMotionPreferenceChange);
+      reducedMotionQuery.removeEventListener('change', syncMode);
+      coarseTouchQuery.removeEventListener('change', syncMode);
+      window.removeEventListener('resize', syncMode);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       unmountLenis();
     };
   }, []);
@@ -96,15 +119,15 @@ export const RootLayout: React.FC = () => {
     >
       <NavbarThemeProvider>
         <ScrollToHash />
-        <div className="min-h-screen flex flex-col bg-tmr-black text-tmr-softblack font-sans selection:bg-tmr-orange selection:text-white">
+        <div className="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans selection:bg-tmr-orange selection:text-white">
           <Navbar />
-          <main className="flex-grow w-full overflow-x-clip">
+          <OfflineState />
+          <main className="flex-grow">
             <PageTransition>
               <Outlet />
             </PageTransition>
           </main>
           <Footer />
-          <OfflineState />
           <FloatingWhatsApp />
         </div>
       </NavbarThemeProvider>

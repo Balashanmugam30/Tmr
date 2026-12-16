@@ -167,7 +167,7 @@ export const TermsPage: React.FC = () => {
           </aside>
 
           {/* DOCUMENT CONTENT (MAX WIDTH ~750PX READING COLUMN) */}
-          <main className="col-span-12 lg:col-span-8 max-w-[760px] space-y-16 text-sm sm:text-base text-[#D8D8D5]/90 leading-relaxed">
+          <main className="lg:col-span-8 w-full min-w-0 max-w-[760px] break-words space-y-16 text-sm sm:text-base text-[#D8D8D5]/90 leading-relaxed">
             
             {/* 01. WEBSITE USE & ACCESS */}
             <section id="website-use" className="scroll-mt-32 space-y-4">

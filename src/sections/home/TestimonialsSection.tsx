@@ -82,26 +82,58 @@ export const TestimonialsSection: React.FC = () => {
     animateContentSwitch(newIndex);
   }, [activeIndex, animateContentSwitch]);
 
-  // CONTINUOUS AUTOMATIC AUTOPLAY TIMER (5 SECONDS PER TESTIMONIAL, NO HOVER PAUSE)
+  // Viewport + visibility + reduced-motion gated autoplay lifecycle (5s per testimonial)
   useEffect(() => {
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) return;
+    const el = sectionRef.current;
+    if (!el) return;
 
-    const timer = setInterval(() => {
-      setActiveIndex((prevIndex) => {
-        const nextIndex = (prevIndex + 1) % testimonialsData.length;
-        if (quoteWrapperRef.current) {
-          gsap.fromTo(
-            quoteWrapperRef.current,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }
-          );
-        }
-        return nextIndex;
-      });
-    }, 5000);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: ReturnType<typeof setInterval> | null = null;
+    let isInView = false;
 
-    return () => clearInterval(timer);
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const syncTimer = () => {
+      stopTimer();
+      if (!isInView || document.hidden || mq.matches) return;
+      timer = setInterval(() => {
+        setActiveIndex((prevIndex) => {
+          const nextIndex = (prevIndex + 1) % testimonialsData.length;
+          if (quoteWrapperRef.current) {
+            gsap.fromTo(
+              quoteWrapperRef.current,
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }
+            );
+          }
+          return nextIndex;
+        });
+      }, 5000);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInView = entries.some((entry) => entry.isIntersecting);
+        syncTimer();
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(el);
+    document.addEventListener('visibilitychange', syncTimer);
+    mq.addEventListener('change', syncTimer);
+
+    return () => {
+      stopTimer();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', syncTimer);
+      mq.removeEventListener('change', syncTimer);
+    };
   }, []);
 
   // TOUCH SWIPE HANDLERS FOR MOBILE

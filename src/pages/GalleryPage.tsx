@@ -112,25 +112,18 @@ const AuthenticPhotoCard = React.memo<{
       ref={cardRef}
       className="break-inside-avoid mb-6 w-full"
     >
-      <div
+      <button
+        type="button"
         onClick={onClick}
-        tabIndex={0}
-        role="button"
         aria-label={`View full image: ${photo.title}`}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick();
-          }
-        }}
-        className="w-full relative block overflow-hidden rounded-xl border border-white/10 hover:border-[#FF4B00]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] bg-[#0d0d0d] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#FF4B00] transition-colors duration-300"
+        className="w-full relative block overflow-hidden rounded-xl border border-white/10 hover:border-[#FF4B00]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] bg-[#0d0d0d] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#FF4B00] transition-colors duration-300 text-left"
       >
         {/* Layout container reserving exact aspect ratio space to prevent CLS */}
         <div className={`w-full ${photo.aspectRatio} relative overflow-hidden bg-[#0d0d0d]`}>
           {/* Center-out curtain reveal container */}
           <div
             ref={revealRef}
-            className="w-full h-full relative overflow-hidden will-change-[clip-path,transform,opacity]"
+            className="w-full h-full relative overflow-hidden"
             style={{
               clipPath: 'inset(0 49.5% 0 49.5%)',
               opacity: 0.75,
@@ -159,12 +152,12 @@ const AuthenticPhotoCard = React.memo<{
             </div>
           </div>
           <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-            <h3 className="font-manrope font-extrabold text-xs sm:text-sm text-white tracking-tight drop-shadow-md">
+            <span className="block font-manrope font-extrabold text-xs sm:text-sm text-white tracking-tight drop-shadow-md">
               {photo.title}
-            </h3>
+            </span>
           </div>
         </div>
-      </div>
+      </button>
     </div>
   );
 });
@@ -218,26 +211,29 @@ export const GalleryPage: React.FC = () => {
   const [heroParallax, setHeroParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  // Lock body scroll when lightbox is open
+  // Track OS reduced-motion preference dynamically
+  const [isReducedMotion, setIsReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+  );
+
   useEffect(() => {
-    if (activeLightboxIndex !== null) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => {
+      setIsReducedMotion(mq.matches);
+      if (mq.matches) {
+        setHeroParallax({ x: 0, y: 0 });
+      }
     };
-  }, [activeLightboxIndex]);
+    syncMotion();
+    mq.addEventListener('change', syncMotion);
+    return () => mq.removeEventListener('change', syncMotion);
+  }, []);
 
   // DOM Refs
   const transSectionRef = useRef<HTMLElement>(null);
   const processSectionRef = useRef<HTMLElement>(null);
   const processLineRef = useRef<HTMLDivElement>(null);
-
-  const isReducedMotion = typeof window !== 'undefined'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false;
 
   // HERO DEDICATED AUTHENTIC VISUAL (1 unique establishing photograph)
   const heroVisual = {
@@ -588,9 +584,10 @@ export const GalleryPage: React.FC = () => {
     alt: 'TMR AI Car Care detailing studio facade and vehicle delivery bay in Tiruppur',
   };
 
-  // Hero Section Parallax MouseMove Handler (Restricted to max +/- 12px for subtleness)
+  // Hero Section Parallax MouseMove Handler (Restricted to max +/- 12px for fine pointers only)
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isReducedMotion) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 24;
@@ -736,6 +733,7 @@ export const GalleryPage: React.FC = () => {
           { threshold: 0.3 }
         );
         observer.observe(procSec);
+        return () => observer.disconnect();
       }
     }
   }, []);
@@ -762,14 +760,12 @@ export const GalleryPage: React.FC = () => {
     });
   };
 
-  // Keyboard accessibility and body scroll lock for Lightbox
+  // Keyboard accessibility and CSS class scroll lock for Lightbox
   useEffect(() => {
     if (activeLightboxIndex !== null) {
       document.body.classList.add('lightbox-open');
-      document.body.style.overflow = 'hidden';
     } else {
       document.body.classList.remove('lightbox-open');
-      document.body.style.overflow = '';
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -787,7 +783,6 @@ export const GalleryPage: React.FC = () => {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.classList.remove('lightbox-open');
-      document.body.style.overflow = '';
     };
   }, [activeLightboxIndex, filteredPhotos.length]);
 
@@ -1126,7 +1121,7 @@ export const GalleryPage: React.FC = () => {
           <div className="max-w-2xl space-y-6">
             {/* Small Premium Status Bubble */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white/90 uppercase shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-[#FF4B00] animate-pulse shadow-[0_0_8px_#FF4B00]" />
+              <span className="w-2 h-2 rounded-full bg-[#FF4B00] motion-safe:animate-pulse shadow-[0_0_8px_#FF4B00]" />
               <span>BOOK YOUR VEHICLE SERVICE</span>
             </div>
 
@@ -1185,6 +1180,7 @@ export const GalleryPage: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
+          data-lenis-prevent
           aria-label="Image viewer"
           onClick={() => setActiveLightboxIndex(null)}
           onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
@@ -1199,7 +1195,7 @@ export const GalleryPage: React.FC = () => {
               setTouchStartX(null);
             }
           }}
-          className="fixed inset-0 z-[99999] bg-[#070707] bg-[radial-gradient(ellipse_at_center,_rgba(25,25,25,0.7)_0%,_rgba(7,7,7,0.98)_100%)] flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
+          className="fixed inset-0 z-[99999] bg-[#070707] bg-[radial-gradient(ellipse_at_center,_rgba(25,25,25,0.7)_0%,_rgba(7,7,7,0.98)_100%)] overscroll-contain flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
         >
           {/* Top Bar: Counter on Left, Clean Title in Center, Close on Right */}
           <div
@@ -1216,9 +1212,10 @@ export const GalleryPage: React.FC = () => {
               </h3>
             </div>
             <button
+              type="button"
               onClick={() => setActiveLightboxIndex(null)}
               aria-label="Close fullscreen view"
-              className="p-2.5 rounded-full bg-white/10 hover:bg-[#FF4B00] text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF4B00]"
+              className="min-w-[44px] min-h-[44px] p-2.5 rounded-full bg-white/10 hover:bg-[#FF4B00] text-white inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF4B00]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1231,9 +1228,10 @@ export const GalleryPage: React.FC = () => {
           >
             {/* Previous Button */}
             <button
+              type="button"
               onClick={handlePrev}
               aria-label="Previous photograph"
-              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-all duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 mr-2 sm:mr-4"
+              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 mr-2 sm:mr-4"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -1250,9 +1248,10 @@ export const GalleryPage: React.FC = () => {
 
             {/* Next Button */}
             <button
+              type="button"
               onClick={handleNext}
               aria-label="Next photograph"
-              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-all duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 ml-2 sm:ml-4"
+              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 ml-2 sm:ml-4"
             >
               <ChevronRight className="w-6 h-6" />
             </button>

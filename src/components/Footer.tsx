@@ -211,7 +211,7 @@ export const Footer: React.FC = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group w-11 h-11 sm:w-10 sm:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F5F4EF]/80 hover:text-[#FF4B00] hover:bg-[#FF4B00]/10 hover:border-[#FF4B00]/40 transition-all duration-300"
+                      className="group w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F5F4EF]/80 hover:text-[#FF4B00] hover:bg-[#FF4B00]/10 hover:border-[#FF4B00]/40 transition-all duration-300"
                       aria-label={social.name}
                       title={social.name}
                     >
@@ -237,17 +237,17 @@ export const Footer: React.FC = () => {
           <p>© {new Date().getFullYear()} TMR AI CAR CARE. ALL RIGHTS RESERVED.</p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors py-1">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center">
               PRIVACY POLICY
             </Link>
-            <Link to="/terms" className="hover:text-white transition-colors py-1">
+            <Link to="/terms" className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center">
               TERMS & CONDITIONS
             </Link>
             <span className="hidden sm:inline-block">TIRUPPUR, TAMIL NADU</span>
             <button
               onClick={scrollToTop}
               type="button"
-              className="flex items-center gap-1.5 text-[#FF4B00] hover:text-white transition-colors uppercase font-extrabold py-1"
+              className="flex items-center gap-1.5 text-[#FF4B00] hover:text-white transition-colors uppercase font-extrabold py-2 min-h-[44px]"
               aria-label="Back to top"
             >
               <span>BACK TO TOP</span>

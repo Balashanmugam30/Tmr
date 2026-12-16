@@ -483,7 +483,7 @@ export const CarWashPage: React.FC = () => {
       {/* SECTION 07 — FAQ */}
       <section className="py-20 sm:py-28 px-6 md:px-16 max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div className="col-span-12 md:col-span-5">
+          <div className="md:col-span-5 min-w-0">
             <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
               CAR WASH &amp; CLEANING FAQ.
             </h2>
@@ -492,7 +492,7 @@ export const CarWashPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="col-span-12 md:col-span-7 flex flex-col divide-y divide-[#D8D8D5]">
+          <div className="md:col-span-7 min-w-0 flex flex-col divide-y divide-[#D8D8D5]">
             {faqs.map((faq, idx) => {
               const isOpen = pinnedFaqs.has(idx) || hoveredFaq === idx;
               return (

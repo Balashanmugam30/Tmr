@@ -20,20 +20,26 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
   onSelectProduct,
 }) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
-  
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
   const containerRef = useRef<HTMLDivElement>(null);
-  const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const itemsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const startXRef = useRef<number>(0);
   const isDraggingRef = useRef<boolean>(false);
+  const didDragRef = useRef<boolean>(false);
   const dragDistanceRef = useRef<number>(0);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const isInViewRef = useRef<boolean>(true);
+  const isHoveredRef = useRef<boolean>(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-    
-    const handleChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    const handleChange = () => setPrefersReducedMotion(mediaQuery.matches);
+    handleChange();
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
@@ -68,7 +74,6 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
         const absOffset = Math.abs(offset);
         const angle = offset * angleStep;
 
-        // 3D cylindrical perspective arc matching reference image
         const x = Math.sin(angle) * radius;
         const z = (Math.cos(angle) - 1) * (radius * 0.48);
         const rotateY = -angle * (180 / Math.PI) * 0.55;
@@ -100,7 +105,7 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
             opacity,
             zIndex,
             transformPerspective: 1200,
-            duration: 0.95,
+            duration: 0.85,
             ease: 'power2.out',
             overwrite: 'auto',
           });
@@ -115,18 +120,20 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
   }, [activeIndex, updateLayout]);
 
   useEffect(() => {
-    const handleResize = () => updateLayout(activeIndex, false);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    let rafId: number | null = null;
+    const handleResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateLayout(activeIndex, false);
+      });
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [activeIndex, updateLayout]);
-
-  // Automatic smooth advance loop (4.2 seconds interval)
-  const startAutoPlay = useCallback(() => {
-    if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
-    autoPlayTimerRef.current = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % total);
-    }, 4200);
-  }, [total]);
 
   const stopAutoPlay = useCallback(() => {
     if (autoPlayTimerRef.current) {
@@ -135,13 +142,50 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
     }
   }, []);
 
+  const syncAutoPlay = useCallback(() => {
+    stopAutoPlay();
+    if (
+      total <= 1 ||
+      prefersReducedMotion ||
+      !isInViewRef.current ||
+      isHoveredRef.current ||
+      document.hidden
+    ) {
+      return;
+    }
+    autoPlayTimerRef.current = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, 4200);
+  }, [prefersReducedMotion, stopAutoPlay, total]);
+
+  // Viewport + visibility gated autoplay lifecycle
   useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, [startAutoPlay, stopAutoPlay]);
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInViewRef.current = entries.some((entry) => entry.isIntersecting);
+        syncAutoPlay();
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+
+    const onVisibilityChange = () => syncAutoPlay();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    syncAutoPlay();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      stopAutoPlay();
+    };
+  }, [syncAutoPlay, stopAutoPlay]);
 
   const handleDragStart = (clientX: number) => {
     isDraggingRef.current = true;
+    didDragRef.current = false;
     startXRef.current = clientX;
     dragDistanceRef.current = 0;
     stopAutoPlay();
@@ -149,12 +193,21 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
 
   const handleDragMove = (clientX: number) => {
     if (!isDraggingRef.current) return;
-    dragDistanceRef.current = clientX - startXRef.current;
+    const delta = clientX - startXRef.current;
+    dragDistanceRef.current = delta;
+    if (Math.abs(delta) >= 12) {
+      didDragRef.current = true;
+    }
   };
 
   const handleDragEnd = () => {
     if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
+    if (total <= 1) {
+      dragDistanceRef.current = 0;
+      didDragRef.current = false;
+      return;
+    }
 
     const threshold = 35;
     if (dragDistanceRef.current < -threshold) {
@@ -162,26 +215,56 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
     } else if (dragDistanceRef.current > threshold) {
       setActiveIndex((prev) => (prev - 1 + total) % total);
     }
-    startAutoPlay();
+    dragDistanceRef.current = 0;
+    window.setTimeout(() => {
+      didDragRef.current = false;
+    }, 0);
+    syncAutoPlay();
+  };
+
+  const handleRegionKeyDown = (e: React.KeyboardEvent) => {
+    if (total <= 1) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % total);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + total) % total);
+    }
   };
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full flex flex-col items-center justify-between select-none outline-none focus:outline-none overflow-hidden"
-      onMouseEnter={stopAutoPlay}
-      onMouseLeave={startAutoPlay}
+      className="relative w-full flex flex-col items-center justify-between select-none overflow-hidden"
+      onMouseEnter={() => {
+        isHoveredRef.current = true;
+        stopAutoPlay();
+      }}
+      onMouseLeave={() => {
+        isHoveredRef.current = false;
+        syncAutoPlay();
+      }}
+      onFocusCapture={() => {
+        isHoveredRef.current = true;
+        stopAutoPlay();
+      }}
+      onBlurCapture={() => {
+        isHoveredRef.current = false;
+        syncAutoPlay();
+      }}
+      onKeyDown={handleRegionKeyDown}
       role="region"
       aria-roledescription="carousel"
       aria-label="TMR Product Vault Curved Runway"
     >
-      {/* Both Corners Edge Fade Masks matching reference image */}
-      <div className="absolute top-0 bottom-0 left-0 w-24 sm:w-48 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
-      <div className="absolute top-0 bottom-0 right-0 w-24 sm:w-48 bg-gradient-to-l from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
+      {/* Edge Fade Masks */}
+      <div className="absolute top-0 bottom-0 left-0 w-12 sm:w-36 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
+      <div className="absolute top-0 bottom-0 right-0 w-12 sm:w-36 bg-gradient-to-l from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
 
       {/* 3D Perspective Curved Arc Stage */}
       <div
-        className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] flex items-center justify-center cursor-grab active:cursor-grabbing"
+        className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
         style={{ perspective: '1200px' }}
         onMouseDown={(e) => handleDragStart(e.clientX)}
         onMouseMove={(e) => handleDragMove(e.clientX)}
@@ -191,77 +274,106 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
         onTouchMove={(e) => handleDragMove(e.touches[0].clientX)}
         onTouchEnd={handleDragEnd}
       >
-        {/* Soft Ambient Studio Lighting Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] aspect-square rounded-full bg-[#FF4B00]/10 blur-[100px] pointer-events-none z-0" />
+        {/* Lightweight Radial Ambient Glow (zero expensive 100px GPU blur) */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[560px] aspect-square rounded-full bg-[radial-gradient(circle,rgba(255,75,0,0.14)_0%,transparent_70%)] pointer-events-none z-0"
+        />
 
         {/* Curved Track Items */}
         <div className="relative w-full h-full flex items-center justify-center transform-style-3d">
           {products.map((prod, idx) => {
             const isActive = idx === activeIndex;
             return (
-              <div
+              <button
                 key={prod.id}
+                type="button"
                 ref={(el) => (itemsRef.current[idx] = el)}
+                aria-pressed={isActive}
+                aria-label={`${prod.name} (${prod.category})`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  // Bring clicked product directly to center if not heavy drag
-                  if (Math.abs(dragDistanceRef.current) < 15) {
-                    setActiveIndex(idx);
-                    if (onSelectProduct) onSelectProduct(prod);
-                    stopAutoPlay();
-                    startAutoPlay();
+                  if (didDragRef.current) {
+                    didDragRef.current = false;
+                    return;
                   }
+                  setActiveIndex(idx);
+                  if (onSelectProduct) onSelectProduct(prod);
                 }}
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center cursor-pointer pointer-events-auto transition-all duration-700 ${
-                  !isActive ? 'hover:scale-[1.03] hover:brightness-110' : ''
+                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center cursor-pointer pointer-events-auto text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4B00] rounded-2xl sm:rounded-3xl ${
+                  !isActive ? 'hover:scale-[1.03] hover:brightness-110 transition-transform duration-300' : ''
                 }`}
                 style={{ transformStyle: 'preserve-3d' }}
               >
-                {/* Reference Card Container with Rounded Corners & Dark Studio Backdrop */}
                 <div
-                  className={`relative w-48 sm:w-60 md:w-72 lg:w-80 h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden transition-all duration-700 ${
+                  className={`relative w-48 sm:w-60 md:w-72 lg:w-80 h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden transition-colors duration-500 ${
                     isActive
                       ? 'bg-[#141414] border-2 border-[#FF4B00]/60 shadow-[0_25px_50px_rgba(0,0,0,0.9)]'
                       : 'bg-[#111111]/90 border border-white/10 shadow-[0_15px_30px_rgba(0,0,0,0.6)]'
                   }`}
                 >
-                  {/* Top Badge Inside Card */}
                   <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-[#858585] z-10">
                     <span />
                     {isActive && <span className="text-[#FF4B00]">TMR VAULT</span>}
                   </div>
 
-                  {/* Product Image Center */}
                   <div className="relative w-full h-[65%] my-auto flex items-center justify-center">
                     <img
                       src={prod.image}
                       alt={prod.name}
-                      className={`max-h-full w-auto object-contain transition-all duration-700 ${
+                      width={260}
+                      height={260}
+                      className={`max-h-full w-auto object-contain transition-transform duration-500 ${
                         isActive
                           ? 'scale-105 drop-shadow-[0_15px_25px_rgba(0,0,0,0.9)]'
                           : 'drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] filter brightness-90'
                       }`}
                       onError={(e) => {
-                        // Prevent loading fallback stock photos; hide image if fails
                         (e.target as HTMLImageElement).style.display = 'none';
                       }}
                     />
                   </div>
 
-                  {/* Bottom Title Inside Card */}
                   <div className="pt-3 border-t border-white/10 z-10">
-                    <h3 className={`font-manrope font-bold text-xs sm:text-sm uppercase line-clamp-1 ${
-                      isActive ? 'text-[#F5F4EF]' : 'text-white/60'
-                    }`}>
+                    <span
+                      className={`block font-manrope font-bold text-xs sm:text-sm uppercase line-clamp-1 ${
+                        isActive ? 'text-[#F5F4EF]' : 'text-white/60'
+                      }`}
+                    >
                       {prod.name}
-                    </h3>
+                    </span>
                   </div>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
       </div>
+
+      {/* Accessible Previous / Next Runway Controls */}
+      {total > 1 && (
+        <div className="relative z-40 flex items-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => setActiveIndex((prev) => (prev - 1 + total) % total)}
+            aria-label="Previous featured product"
+            className="min-h-[44px] min-w-[44px] px-3 rounded-full border border-white/20 bg-black/60 text-white hover:border-[#FF4B00] hover:text-[#FF4B00] transition-colors flex items-center justify-center text-sm"
+          >
+            ←
+          </button>
+          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-white/60">
+            {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            onClick={() => setActiveIndex((prev) => (prev + 1) % total)}
+            aria-label="Next featured product"
+            className="min-h-[44px] min-w-[44px] px-3 rounded-full border border-white/20 bg-black/60 text-white hover:border-[#FF4B00] hover:text-[#FF4B00] transition-colors flex items-center justify-center text-sm"
+          >
+            →
+          </button>
+        </div>
+      )}
     </div>
   );
 };

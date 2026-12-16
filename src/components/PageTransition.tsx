@@ -9,13 +9,15 @@ interface PageTransitionProps {
 export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
   const location = useLocation();
   const { lenis } = useLenis();
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
   const isInitialMountRef = useRef(true);
   const [isProgressVisible, setIsProgressVisible] = useState(false);
   const [scaleProgress, setScaleProgress] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    lenis?.scrollTo(0, { immediate: true });
+    lenisRef.current?.scrollTo(0, { immediate: true });
 
     // Never block initial page paint/LCP with a transition curtain.
     if (isInitialMountRef.current) {
@@ -42,7 +44,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
       window.clearTimeout(doneTimer);
       window.clearTimeout(hideTimer);
     };
-  }, [location.pathname, lenis]);
+  }, [location.pathname]);
 
   return (
     <>

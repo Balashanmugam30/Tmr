@@ -18,11 +18,31 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
   const lastPosRef = useRef<{ x: number; y: number; time: number }>({ x: 0.5, y: 0.5, time: Date.now() });
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const container = canvasRef.current?.parentElement;
-      if (!container) return;
+    if (!webglSupported) return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches || window.matchMedia('(pointer: coarse)').matches) return;
 
-      const rect = container.getBoundingClientRect();
+    let inView = true;
+    const container = canvasRef.current?.parentElement;
+    const visObserver =
+      container && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((entry) => entry.isIntersecting);
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+    if (container && visObserver) {
+      visObserver.observe(container);
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!inView || motionQuery.matches || document.hidden) return;
+      const el = canvasRef.current?.parentElement;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
       const rawX = (e.clientX - rect.left) / rect.width;
       const rawY = (e.clientY - rect.top) / rect.height;
 
@@ -37,9 +57,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist > 0.001) {
-          // Direction vector of motion
           targetDirRef.current = { x: dx / dist, y: dy / dist };
-          // Velocity impulse
           const speed = Math.min(1.5, (dist / dt) * 120.0);
           velocityRef.current = velocityRef.current * 0.7 + speed * 0.3;
         }
@@ -54,18 +72,35 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       isHoveredRef.current = false;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      visObserver?.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, []);
+  }, [webglSupported]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      hardwareConcurrency?: number;
+      connection?: { saveData?: boolean };
+    };
+    const isLowPowerDevice =
+      Boolean(nav.connection?.saveData) ||
+      (window.innerWidth < 768 &&
+        ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
+          (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2)));
+
+    if (isLowPowerDevice) {
+      setWebglSupported(false);
+      return;
+    }
 
     const gl = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
     if (!gl) {
@@ -73,8 +108,8 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       return;
     }
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) {
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mqReduced.matches) {
       setWebglSupported(false);
       return;
     }
@@ -213,9 +248,10 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     let hoverValue = 0;
     let isVisible = false;
     let isRunning = false;
+    let isDisposedOrLost = false;
 
     const wakeLoop = () => {
-      if (isVisible && !isRunning) {
+      if (!isDisposedOrLost && isVisible && !isRunning && !mqReduced.matches && !document.hidden) {
         isRunning = true;
         animationFrameId = requestAnimationFrame(render);
       }
@@ -234,15 +270,16 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     };
 
     const render = (time: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.hidden || mqReduced.matches) {
         isRunning = false;
         return;
       }
 
       if (canvas.parentElement) {
-        const width = canvas.parentElement.clientWidth;
-        const height = canvas.parentElement.clientHeight;
-        if (canvas.width !== width || canvas.height !== height) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const width = Math.round(canvas.parentElement.clientWidth * dpr);
+        const height = Math.round(canvas.parentElement.clientHeight * dpr);
+        if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
           canvas.width = width;
           canvas.height = height;
           gl.viewport(0, 0, width, height);
@@ -321,13 +358,49 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
 
     observer.observe(canvas);
 
-    return () => {
-      cancelAnimationFrame(animationFrameId);
+    const detachListeners = () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityOrMotion);
+      mqReduced.removeEventListener('change', onVisibilityOrMotion);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       if (parentEl) {
         parentEl.removeEventListener('pointermove', wakeLoop);
         parentEl.removeEventListener('pointerenter', wakeLoop);
       }
+    };
+
+    const onVisibilityOrMotion = () => {
+      if (mqReduced.matches) {
+        isDisposedOrLost = true;
+        isVisible = false;
+        isRunning = false;
+        cancelAnimationFrame(animationFrameId);
+        detachListeners();
+        setWebglSupported(false);
+        return;
+      }
+      if (!document.hidden && isVisible) {
+        wakeLoop();
+      }
+    };
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      isDisposedOrLost = true;
+      isRunning = false;
+      cancelAnimationFrame(animationFrameId);
+      detachListeners();
+      setWebglSupported(false);
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityOrMotion);
+    mqReduced.addEventListener('change', onVisibilityOrMotion);
+    canvas.addEventListener('webglcontextlost', onContextLost);
+
+    return () => {
+      isDisposedOrLost = true;
+      cancelAnimationFrame(animationFrameId);
+      detachListeners();
       gl.deleteTexture(texture);
       gl.deleteBuffer(positionBuffer);
       gl.deleteBuffer(texCoordBuffer);

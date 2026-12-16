@@ -22,14 +22,17 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // GSAP Shell Dimension Morphing & Content Crossfade Animation
+  // GSAP Shell Dimension Morphing & Content Crossfade Animation (respecting reduced motion)
   useEffect(() => {
     if (!panelRef.current || !contentRef.current) return;
 
-    // Calculate dynamic responsive target width
     const viewportMaxWidth = Math.min(config.targetWidth, window.innerWidth - 32);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      panelRef.current.style.width = `${viewportMaxWidth}px`;
+      return;
+    }
 
-    // Shell Geometry Morphing
     gsap.to(panelRef.current, {
       width: `${viewportMaxWidth}px`,
       duration: 0.32,

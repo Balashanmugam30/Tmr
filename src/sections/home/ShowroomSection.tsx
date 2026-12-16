@@ -107,7 +107,7 @@ export const ShowroomSection: React.FC = () => {
               href={companyData.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Get Google Maps driving directions to TMR AI Car Care studio in Tiruppur"
+              aria-label="GET DIRECTIONS — Google Maps driving directions to TMR AI Car Care studio in Tiruppur"
               className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
             >
               <span className="inline-flex items-center gap-2">

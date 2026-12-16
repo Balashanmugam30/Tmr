@@ -86,6 +86,8 @@ export const StandardSection: React.FC = () => {
               <img
                 src="https://lh3.googleusercontent.com/aida/AP1WRLvaj89qN3bHgHU3YftHLoiYNRMYT-mgXeNJh9jDHwzdmj_D3rCflseXIQwLZAa8iIMBQGF3OtxlCK5e5iSHQ8vTvqUG7jccudrbCzlgoseyxZKr1kKZU1QzYlGsTmYb2BRHVsXPLg52swp8fHJ0vajjOGEvI5JzE-BOjHanaXb1owLHnr5iDIZU_75jh1EVzXTPiJuBZJ-VDYboanWzkEnQcWnfHmXrD_r7Xk02DdEbMgv0vmJFc8U6frk"
                 alt="Precision paint inspection with LED light"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
               />
             </div>

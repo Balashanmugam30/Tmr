@@ -1,8 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
+import { useVideoViewportPlayback } from '@/hooks/useVideoViewportPlayback';
 
 export const AboutPage: React.FC = () => {
+  const beliefVideoRef = useRef<HTMLVideoElement | null>(null);
+  useVideoViewportPlayback(beliefVideoRef, { rootMargin: '250px 0px', threshold: 0.05 });
   useEffect(() => {
     // Primary Page Title — Brand + Local Identity + Experience Intent
     document.title = "About TMR AI Car Care | Automotive Detailing in Tiruppur | Experience Since 2009";
@@ -307,11 +310,11 @@ export const AboutPage: React.FC = () => {
         <div id="standard" className="scroll-mt-24 pointer-events-none" />
         
         {/* Full-Width Video Frame */}
-        <div className="relative w-full h-[540px] sm:h-[620px] lg:h-[680px] overflow-hidden bg-black flex flex-col justify-between">
+        <div className="relative w-full min-h-[540px] h-auto sm:min-h-[620px] lg:h-[680px] overflow-hidden bg-black flex flex-col justify-between">
           
           {/* Layer 0: Video Background */}
           <video
-            autoPlay
+            ref={beliefVideoRef}
             muted
             loop
             playsInline
@@ -356,7 +359,7 @@ export const AboutPage: React.FC = () => {
             <div className="pt-1">
               <Link
                 to="/services/detailing-paint-care"
-                className="inline-flex items-center gap-3 font-['Geist','Manrope',sans-serif] font-bold text-xs uppercase tracking-[0.2em] text-[#FF4B00] hover:text-white transition-colors group"
+                className="inline-flex items-center gap-3 font-['Geist','Manrope',sans-serif] font-bold text-xs uppercase tracking-[0.2em] text-[#FF4B00] hover:text-white transition-colors group py-2 min-h-[44px]"
               >
                 <span>EXPLORE OUR SERVICES</span>
                 <span className="text-base group-hover:translate-x-1.5 transition-transform duration-300">→</span>
@@ -500,7 +503,7 @@ export const AboutPage: React.FC = () => {
                   href={companyData.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 sm:px-7 py-3.5 bg-[#111111] text-white font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-[#FF4B00] transition-colors rounded-md shadow-md inline-flex items-center justify-center gap-2 group text-center"
+                  className="px-6 sm:px-7 py-3.5 min-h-[44px] bg-[#111111] text-white font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-[#FF4B00] transition-colors rounded-md shadow-md inline-flex items-center justify-center gap-2 group text-center"
                 >
                   <span>GET DIRECTIONS</span>
                   <span className="text-sm group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
@@ -508,7 +511,7 @@ export const AboutPage: React.FC = () => {
 
                 <Link
                   to="/contact"
-                  className="px-6 sm:px-7 py-3.5 bg-transparent border border-[#111111]/30 text-[#111111] font-manrope font-extrabold text-xs uppercase tracking-widest hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-colors rounded-md inline-flex items-center justify-center gap-2 group text-center"
+                  className="px-6 sm:px-7 py-3.5 min-h-[44px] bg-transparent border border-[#111111]/30 text-[#111111] font-manrope font-extrabold text-xs uppercase tracking-widest hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-colors rounded-md inline-flex items-center justify-center gap-2 group text-center"
                 >
                   <span>CONTACT STUDIO</span>
                   <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
@@ -579,7 +582,7 @@ export const AboutPage: React.FC = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Link
                 to="/contact"
-                className="px-7 py-3.5 bg-[#FF4B00] text-white rounded-md font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors shadow-xl text-center inline-flex items-center justify-center gap-2 group"
+                className="px-7 py-3.5 min-h-[44px] bg-[#FF4B00] text-white rounded-md font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors shadow-xl text-center inline-flex items-center justify-center gap-2 group"
               >
                 <span>BOOK AN INSPECTION</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
@@ -589,7 +592,7 @@ export const AboutPage: React.FC = () => {
                 href={`https://wa.me/${companyData.contact.whatsapp}?text=About%20Page%20Enquiry`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-md font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors text-center inline-flex items-center justify-center gap-2 group"
+                className="px-7 py-3.5 min-h-[44px] bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-md font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors text-center inline-flex items-center justify-center gap-2 group"
               >
                 <span>WHATSAPP THE TEAM</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
@@ -599,7 +602,7 @@ export const AboutPage: React.FC = () => {
             {/* Location & Gallery Links Line */}
             <div className="pt-4 border-t border-white/15 text-xs text-[#858585] uppercase tracking-widest font-semibold flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#FF4B00] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#FF4B00] motion-safe:animate-pulse" />
                 <span>Tiruppur, Tamil Nadu • Arulpuram</span>
               </div>
               <span className="text-white/30">•</span>

@@ -72,7 +72,7 @@ export const PpfSection: React.FC = React.memo(() => {
           <div className="ppf-anim-item pt-3 sm:pt-4 flex flex-wrap items-center gap-6 sm:gap-8 font-intertight">
             <Link
               to="/services/ppf-paint-protection"
-              aria-label="Explore TMR self-healing paint protection film packages"
+              aria-label="EXPLORE PPF — TMR self-healing paint protection film packages"
               className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
             >
               <span className="inline-flex items-center gap-2">

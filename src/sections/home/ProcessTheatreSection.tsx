@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
@@ -16,24 +16,34 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const [activeStageIndex, setActiveStageIndex] = useState<number>(0);
+  const [isReducedMotion, setIsReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
 
   const currentStage: ProcessStage = processStages[activeStageIndex] || processStages[0];
 
   useEffect(() => {
-    if (!containerRef.current || !stickyRef.current) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setIsReducedMotion(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) return;
+  useEffect(() => {
+    if (!containerRef.current || !stickyRef.current || isReducedMotion) return;
 
     let lastIndex = -1;
 
     const ctx = gsap.context(() => {
-      // SINGLE STABLE SCROLLTRIGGER CREATED ONCE ON MOUNT (500VH TOTAL SCROLL TERRITORY = 100VH PER STAGE)
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: 'top top',
         end: 'bottom bottom',
         scrub: 0.1,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           const progress = Math.max(0, Math.min(1, self.progress));
 
@@ -41,61 +51,73 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
             onProgressUpdate(progress);
           }
 
-          // 5 PROCESS STAGES EQUALLY DISTRIBUTED ACROSS 500VH (20% PROGRESS PER STAGE)
           const index = Math.min(
             processStages.length - 1,
             Math.floor(progress * processStages.length)
           );
 
-          // Update React state ONLY when active index actually changes
           if (index !== lastIndex) {
             lastIndex = index;
             setActiveStageIndex(index);
-          }
-
-          // Smooth background color update on stickyRef.current
-          if (stickyRef.current) {
-            const targetColor = processStages[index].bgColor;
-            stickyRef.current.style.backgroundColor = targetColor;
           }
         },
       });
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [isReducedMotion, onProgressUpdate]);
+
+  const handleSelectStage = useCallback(
+    (idx: number) => {
+      setActiveStageIndex(idx);
+      if (isReducedMotion || !containerRef.current) return;
+
+      const el = containerRef.current;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const span = Math.max(1, el.offsetHeight - window.innerHeight);
+      const targetProgress = (idx + 0.35) / processStages.length;
+      const targetY = Math.round(top + span * Math.min(0.95, targetProgress));
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    },
+    [isReducedMotion]
+  );
 
   return (
     <div
       ref={containerRef}
       id="process-theatre"
-      className="relative w-full h-[500vh] z-20 selection:bg-[#FF4B00] selection:text-white"
+      className={`relative w-full z-20 selection:bg-[#FF4B00] selection:text-white ${
+        isReducedMotion
+          ? 'min-h-0 h-auto'
+          : 'h-[250svh] sm:h-[275svh] lg:h-[500vh]'
+      }`}
     >
-      {/* 100VH FULLSCREEN STICKY LIGHT PASTEL THEATRE VIEWPORT CONTAINER */}
+      {/* STICKY LIGHT PASTEL THEATRE VIEWPORT CONTAINER */}
       <div
         ref={stickyRef}
-        className="sticky top-0 left-0 w-full h-screen overflow-hidden flex flex-col justify-center transition-colors duration-700 ease-out text-[#111111]"
+        className={`${
+          isReducedMotion
+            ? 'relative py-12 sm:py-16 min-h-0'
+            : 'sticky top-0 left-0 h-[100svh] min-h-[100svh] overflow-hidden'
+        } w-full flex flex-col justify-center transition-colors duration-700 ease-out text-[#111111]`}
         style={{
           backgroundColor: currentStage.bgColor,
         }}
       >
-        <Container className="h-full flex flex-col justify-center py-4 md:py-6 lg:py-8 relative z-10 overflow-hidden">
-          {/* MAIN 12-COLUMN LIGHT EDITORIAL THEATRE GRID — NO TOP NAV */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center flex-1 min-h-0 my-auto relative overflow-hidden py-2 sm:py-4">
-            
-            {/* LEFT / EDITORIAL STAGE RAIL NAVIGATION (COLUMNS 1–5) */}
+        <Container className="h-full flex flex-col justify-center py-4 md:py-6 lg:py-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center flex-1 min-h-0 my-auto relative py-2 sm:py-4">
+
+            {/* LEFT / EDITORIAL STAGE RAIL NAVIGATION */}
             <div className="lg:col-span-5 relative z-10 space-y-4 sm:space-y-6">
-              {/* ACTIVE STAGE SUBTITLE / EYEBROW (High contrast against pastel surface) */}
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block">
                 {currentStage.subtitle}
               </span>
 
-              {/* ACTIVE STAGE DESCRIPTOR STATEMENT */}
               <p className="font-intertight font-extrabold text-base sm:text-lg md:text-xl lg:text-2xl uppercase leading-tight tracking-wide text-[#111111] max-w-[420px]">
                 "{currentStage.description}"
               </p>
 
-              {/* EDITORIAL LEFT-SIDE VERTICAL PROCESS RAIL NAVIGATION WITH LARGE BOLD ACTIVE ITEM (DESKTOP) */}
+              {/* DESKTOP VERTICAL PROCESS RAIL NAVIGATION */}
               <div className="hidden lg:block pt-2 sm:pt-4 border-l-2 border-black/20 space-y-3 sm:space-y-4 pl-4 sm:pl-6">
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
@@ -103,9 +125,9 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                     <button
                       key={stage.id}
                       type="button"
-                      onClick={() => setActiveStageIndex(idx)}
+                      onClick={() => handleSelectStage(idx)}
                       aria-current={isActive ? 'step' : undefined}
-                      className={`w-full text-left flex items-center justify-between cursor-pointer transition-all duration-300 font-intertight uppercase tracking-wider py-1.5 ${
+                      className={`w-full text-left flex items-center justify-between cursor-pointer transition-all duration-300 font-intertight uppercase tracking-wider py-1.5 min-h-[44px] ${
                         isActive
                           ? 'text-[#111111] font-black text-xl sm:text-2xl md:text-3xl translate-x-2'
                           : 'text-black/70 font-medium hover:text-black text-sm sm:text-base'
@@ -124,23 +146,27 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                         </span>
                       </div>
                       {isActive && (
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#B83200] motion-safe:animate-pulse shrink-0 ml-2" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#B83200] motion-safe:animate-pulse shrink-0 ml-2" aria-hidden="true" />
                       )}
                     </button>
                   );
                 })}
               </div>
 
-              {/* COMPACT HORIZONTAL STEP PILL INDICATOR (MOBILE & TABLET) */}
-              <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 pt-1 overflow-x-auto no-scrollbar py-1">
+              {/* MOBILE & TABLET STEP PILL NAVIGATION */}
+              <nav
+                className="flex lg:hidden flex-wrap sm:flex-nowrap items-center gap-2 pt-1 sm:overflow-x-auto no-scrollbar py-1"
+                aria-label="Detailing process stages"
+              >
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (
                     <button
                       key={stage.id}
-                      onClick={() => setActiveStageIndex(idx)}
+                      onClick={() => handleSelectStage(idx)}
                       type="button"
-                      className={`min-h-[44px] px-3 py-1.5 rounded-full font-mono text-xs font-bold transition-all duration-300 flex items-center gap-1.5 shrink-0 ${
+                      aria-current={isActive ? 'step' : undefined}
+                      className={`min-h-[44px] px-3.5 py-2 rounded-full font-mono text-xs font-bold transition-colors duration-200 flex items-center gap-1.5 shrink-0 ${
                         isActive
                           ? 'bg-[#111111] text-white shadow-md'
                           : 'bg-black/10 text-black/80 hover:bg-black/15'
@@ -151,29 +177,25 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                     </button>
                   );
                 })}
-              </div>
+              </nav>
             </div>
 
-            {/* RIGHT / RESPONSIVE ACTIVE DISPLAY TITLE & CINEMATIC STAGE VISUAL (COLUMNS 6–12) */}
+            {/* RIGHT / RESPONSIVE ACTIVE DISPLAY TITLE & STAGE VISUAL */}
             <div className="lg:col-span-7 relative w-full flex flex-col items-start lg:items-end justify-center">
-              
-              {/* RESPONSIVE CLAMPED DISPLAY TITLE */}
               <h2 className="font-intertight font-extrabold text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-[110px] uppercase text-[#111111] leading-[0.85] tracking-[-0.05em] mb-2 sm:mb-3 text-left lg:text-right w-full shrink-0">
                 <span className="text-[#B83200]">0{activeStageIndex + 1}</span>{' '}
                 <span className="text-[#111111]">{currentStage.title}</span>
               </h2>
 
-              {/* VIEWPORT-HEIGHT CONSTRAINED STAGE IMAGE FRAME */}
-              <div className="w-full aspect-[16/10] max-h-[25vh] sm:max-h-[32vh] lg:max-h-[42vh] relative overflow-hidden rounded-2xl border border-black/15 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-black shrink-0">
+              <div className="w-full aspect-[16/10] max-h-[28svh] sm:max-h-[34vh] lg:max-h-[42vh] relative overflow-hidden rounded-2xl border border-black/15 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-black shrink-0">
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (
                     <div
                       key={stage.id}
-                      className={`absolute inset-0 w-full h-full transition-all duration-700 ease-out ${
-                        isActive
-                          ? 'opacity-100 scale-100 clip-path-full z-10'
-                          : 'opacity-0 scale-105 clip-path-inset z-0'
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+                        isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                       }`}
                     >
                       <img
@@ -183,6 +205,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                         height={750}
                         loading="lazy"
                         decoding="async"
+                        fetchPriority="low"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
@@ -190,7 +213,6 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                   );
                 })}
               </div>
-
             </div>
 
           </div>

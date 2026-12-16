@@ -164,7 +164,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </aside>
 
           {/* DOCUMENT CONTENT (MAX WIDTH ~750PX READING COLUMN) */}
-          <main className="col-span-12 lg:col-span-8 max-w-[760px] space-y-16 text-sm sm:text-base text-[#33322E] leading-relaxed">
+          <main className="lg:col-span-8 w-full min-w-0 max-w-[760px] break-words space-y-16 text-sm sm:text-base text-[#33322E] leading-relaxed">
             
             {/* 1. OVERVIEW */}
             <section id="overview" className="scroll-mt-32 space-y-4">

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:unit": "node --test tests/heroEngine.test.mjs",
+    "test:e2e": "node tests/e2e-phase1.spec.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -185,7 +185,7 @@ export const ProductDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             
             {/* Left Content Column */}
-            <div className="col-span-12 md:col-span-6 flex flex-col z-10">
+            <div className="md:col-span-6 min-w-0 flex flex-col z-10">
               
               {/* Category & Family Badge */}
               <span className="text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest mb-2">
@@ -231,7 +231,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Right Product Image Column */}
-            <div className="col-span-12 md:col-span-6 relative mt-4 md:mt-0">
+            <div className="md:col-span-6 min-w-0 relative mt-4 md:mt-0">
               <div className="relative w-full aspect-[4/3] bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center p-8 shadow-2xl">
                 <div className="absolute inset-0 bg-radial from-[#FF4B00]/10 via-transparent to-black/80 pointer-events-none" />
                 <img
@@ -301,7 +301,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="w-full py-16 sm:py-24 border-b border-white/10 bg-gradient-to-b from-[#1C1B19] to-[#20201E]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-4">
+            <div className="md:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00] mb-2">
                 WHAT IT DOES.
               </h2>
@@ -310,7 +310,7 @@ export const ProductDetailPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="col-span-12 md:col-span-8">
+            <div className="md:col-span-8 min-w-0">
               <p className="font-manrope text-base sm:text-lg text-[#D8D8D5]/90 leading-relaxed max-w-3xl">
                 {product.fullDescription}
               </p>
@@ -334,11 +334,11 @@ export const ProductDetailPage: React.FC = () => {
 
             <div className="divide-y divide-white/10 border-t border-b border-white/10 max-w-4xl">
               {product.specs.map((spec, idx) => (
-                <div key={idx} className="py-4 flex justify-between items-center text-xs sm:text-sm">
-                  <span className="font-bold uppercase tracking-widest text-[#888888]">
+                <div key={idx} className="py-4 flex justify-between items-center gap-4 text-xs sm:text-sm">
+                  <span className="font-bold uppercase tracking-widest text-[#888888] shrink-0">
                     {spec.label}
                   </span>
-                  <span className="font-bold text-white text-right">
+                  <span className="font-bold text-white text-right break-words min-w-0">
                     {spec.value}
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="w-full py-16 sm:py-24 border-b border-white/10 bg-gradient-to-b from-[#171716] to-[#101010]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="col-span-12 md:col-span-8 space-y-4">
+            <div className="md:col-span-8 min-w-0 space-y-4">
               <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00]">
                 WORKFLOW INTEGRATION.
               </h2>
@@ -365,7 +365,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="pt-2">
                 <Link
                   to={serviceTarget.route}
-                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-white border-b-2 border-[#FF4B00] pb-1 hover:text-[#FF4B00] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-white border-b-2 border-[#FF4B00] pb-1 hover:text-[#FF4B00] transition-colors py-2 min-h-[44px]"
                 >
                   <span>EXPLORE {serviceTarget.name.toUpperCase()} SERVICE</span>
                   <span className="text-sm">→</span>
@@ -456,7 +456,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="w-full py-16 sm:py-24 border-b border-white/10 bg-gradient-to-b from-[#181816] via-[#141412] to-[#0E0E0D]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-4">
+            <div className="md:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00] mb-1">
                 KNOWLEDGE BASE.
               </h2>
@@ -465,7 +465,7 @@ export const ProductDetailPage: React.FC = () => {
               </h3>
             </div>
 
-            <div className="col-span-12 md:col-span-8 flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
+            <div className="md:col-span-8 min-w-0 flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
               {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (

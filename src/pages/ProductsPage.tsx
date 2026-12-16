@@ -5,6 +5,7 @@ import { productsData } from '@/data/products';
 import { ProductHeroCarousel, ProductItem } from '@/components/ProductHeroCarousel';
 import { EmptySearchState } from '@/components/EmptySearchState';
 import { ExternalProductSalesSection } from '@/sections/products/ExternalProductSalesSection';
+import { useVideoViewportPlayback } from '@/hooks/useVideoViewportPlayback';
 
 export const ProductsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -22,6 +23,7 @@ export const ProductsPage: React.FC = () => {
   });
 
   const runwayScrollRef = useRef<HTMLDivElement>(null);
+  const runwayVideoRef = useRef<HTMLVideoElement>(null);
   const isTrainHoveredRef = useRef<boolean>(false);
   const isMouseDownRef = useRef<boolean>(false);
   const startXRef = useRef<number>(0);
@@ -42,6 +44,7 @@ export const ProductsPage: React.FC = () => {
       'TOOLS',
       'ACCESSORIES',
     ];
+    let scrollTimer: ReturnType<typeof setTimeout> | null = null;
     const categoryParam = searchParams.get('category');
     if (categoryParam) {
       const upperCategory = categoryParam.trim().toUpperCase();
@@ -54,25 +57,27 @@ export const ProductsPage: React.FC = () => {
       // Smooth scroll to Section 07 Product Collection (#product-catalogue)
       const catalogueEl = document.getElementById('product-catalogue');
       if (catalogueEl) {
-        setTimeout(() => {
+        scrollTimer = setTimeout(() => {
           catalogueEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 150);
       }
     }
+    return () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+    };
   }, [location.search, searchParams]);
 
   // Continuous linear auto-drift loop (only active when marquee is onscreen & motion allowed)
   useEffect(() => {
     const el = runwayScrollRef.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!el) return;
 
     let animationFrameId = 0;
     let lastTime = performance.now();
 
     const animateTrain = (currentTime: number) => {
-      if (!isTrainVisibleRef.current) {
+      if (!isTrainVisibleRef.current || document.hidden || mq.matches) {
         animationFrameId = 0;
         return;
       }
@@ -99,24 +104,34 @@ export const ProductsPage: React.FC = () => {
       animationFrameId = requestAnimationFrame(animateTrain);
     };
 
+    const startLoopIfActive = () => {
+      if (isTrainVisibleRef.current && !document.hidden && !mq.matches && animationFrameId === 0) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(animateTrain);
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((e) => e.isIntersecting);
         isTrainVisibleRef.current = visible;
-        if (visible && animationFrameId === 0) {
-          lastTime = performance.now();
-          animationFrameId = requestAnimationFrame(animateTrain);
-        }
+        startLoopIfActive();
       },
       { threshold: 0.01 }
     );
 
     observer.observe(el);
+    document.addEventListener('visibilitychange', startLoopIfActive);
+    mq.addEventListener('change', startLoopIfActive);
     return () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', startLoopIfActive);
+      mq.removeEventListener('change', startLoopIfActive);
       if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
     };
   }, []);
+
+  useVideoViewportPlayback(runwayVideoRef, { rootMargin: '250px 0px', threshold: 0.05 });
 
   // Infinite reset boundary handler
   const handleRunwayScrollEvent = () => {
@@ -544,7 +559,7 @@ export const ProductsPage: React.FC = () => {
       <section className="w-full py-20 sm:py-32 bg-[#111111] text-[#F5F4EF] border-t border-white/10">
         <div className="max-w-[1360px] mx-auto px-5 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-7 flex flex-col">
+            <div className="md:col-span-7 min-w-0 flex flex-col">
               <div className="mb-8" />
 
               <div className="flex flex-col">
@@ -576,7 +591,7 @@ export const ProductsPage: React.FC = () => {
             </div>
 
             {/* Right Stage Preview */}
-            <div className="hidden md:flex col-span-5 flex-col justify-between pt-16">
+            <div className="hidden md:flex md:col-span-5 flex-col justify-between pt-16">
               <div className="relative w-full aspect-[4/5] bg-white/5 border border-white/10 flex items-center justify-center group overflow-hidden">
                 <img
                   src={categoryWorlds[activeCategoryWorld].image}
@@ -609,7 +624,7 @@ export const ProductsPage: React.FC = () => {
       <section data-navbar-theme="light" className="relative w-full bg-[#F5F4EF] border-b border-[#D8D8D5] overflow-hidden" id="featured-product">
         <div className="w-full grid grid-cols-1 md:grid-cols-12 min-h-[550px] md:min-h-[650px] items-stretch">
           {/* Left 50%: TRUE FULL-BLEED MEDIA - NO GAP, NO MARGIN, NO BORDER, NO CONTAINED CARD */}
-          <div className="col-span-12 md:col-span-6 relative bg-[#141414] overflow-hidden min-h-[350px] md:min-h-full flex items-center justify-center">
+          <div className="md:col-span-6 relative bg-[#141414] overflow-hidden min-h-[350px] md:min-h-full flex items-center justify-center">
             <img
               src="/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg"
               alt="3M™ Perfect-It™ EX AC Rubbing Compound"
@@ -618,7 +633,7 @@ export const ProductsPage: React.FC = () => {
           </div>
 
           {/* Right 50%: EDITORIAL CONTENT */}
-          <div className="col-span-12 md:col-span-6 flex flex-col justify-center p-8 sm:p-12 md:p-16 lg:p-24 bg-[#F5F4EF]">
+          <div className="md:col-span-6 min-w-0 flex flex-col justify-center p-8 sm:p-12 md:p-16 lg:p-24 bg-[#F5F4EF]">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none mb-6">
               ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">object.</span><br />
               ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">purpose.</span>
@@ -657,11 +672,12 @@ export const ProductsPage: React.FC = () => {
       <section className="relative w-full min-h-[75vh] bg-black text-white overflow-hidden flex items-center justify-center" id="product-runway">
         {/* Full-bleed edge-to-edge local MP4 video */}
         <video
+          ref={runwayVideoRef}
           src="/videos/products/products-paint-correction-practice.mp4"
-          autoPlay
           loop
           muted
           playsInline
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
         />
 
@@ -741,7 +757,7 @@ export const ProductsPage: React.FC = () => {
                     top: `calc(${inspectPos.y}% - 45px)`,
                   }}
                 >
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] animate-ping" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] motion-safe:animate-ping" />
                   <span>PN: 36060 | P1200+ REFINEMENT</span>
                 </div>
               )}
@@ -797,7 +813,7 @@ export const ProductsPage: React.FC = () => {
       <section className="relative w-full bg-gradient-to-b from-[#F5F4EF] via-[#141414] to-[#050505] text-white py-20 sm:py-32 overflow-hidden" id="product-catalogue">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16 pb-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start md:items-end mb-8">
-            <div className="col-span-12 md:col-span-5 lg:col-span-4">
+            <div className="md:col-span-5 lg:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-[#111111] leading-none mb-2">
                 THE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">products.</span>
               </h2>
@@ -806,7 +822,7 @@ export const ProductsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="col-span-12 md:col-span-7 lg:col-span-8 flex flex-col gap-5 items-start md:items-end">
+            <div className="md:col-span-7 lg:col-span-8 min-w-0 flex flex-col gap-5 items-start md:items-end">
               {/* FIND A PRODUCT Search Input */}
               <div className="relative w-full md:w-80">
                 <input
@@ -819,8 +835,10 @@ export const ProductsPage: React.FC = () => {
                 />
                 {searchQuery && (
                   <button
+                    type="button"
+                    aria-label="Clear product search"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-2.5 text-xs text-[#222222] hover:text-[#FF4B00]"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-xs text-[#222222] hover:text-[#FF4B00]"
                   >
                     ✕
                   </button>
@@ -851,16 +869,18 @@ export const ProductsPage: React.FC = () => {
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16 pb-4 flex justify-end items-center">
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => scrollRunway('left')}
               aria-label="Scroll products left"
-              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
             >
               ←
             </button>
             <button
+              type="button"
               onClick={() => scrollRunway('right')}
               aria-label="Scroll products right"
-              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
             >
               →
             </button>
@@ -946,7 +966,7 @@ export const ProductsPage: React.FC = () => {
       <section className="w-full py-20 sm:py-32 bg-[#050505] text-[#F5F4EF] border-t border-white/10">
         <div className="max-w-[1360px] mx-auto px-5 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-5">
+            <div className="md:col-span-5 min-w-0">
               <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl uppercase tracking-tighter text-white leading-none mb-6">
                 QUESTIONS &amp;<br />
                 <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">answers.</span>
@@ -956,7 +976,7 @@ export const ProductsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="col-span-12 md:col-span-7 flex flex-col divide-y divide-white/10">
+            <div className="md:col-span-7 min-w-0 flex flex-col divide-y divide-white/10">
               {faqs.map((faq, idx) => {
                 const isOpen = pinnedFaqs.has(idx) || hoveredFaq === idx;
                 return (

@@ -88,7 +88,7 @@ export const CeramicSection: React.FC = () => {
             <div className="prot-editorial-item pt-2">
               <Link
                 to="/services/ceramic-coating"
-                aria-label="Explore TMR 10H ceramic coating packages in Tiruppur"
+                aria-label="EXPLORE CERAMIC PACKAGES — TMR 10H ceramic coating in Tiruppur"
                 className="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
               >
                 <span className="inline-flex items-center gap-2">

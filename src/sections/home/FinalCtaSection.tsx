@@ -10,81 +10,125 @@ export const FinalCtaSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const loadedRef = useRef(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   const whatsappUrl = `https://wa.me/${companyData.contact.whatsapp}?text=${encodeURIComponent(
     'Hello TMR AI Car Care! I would like to book a consultation or request a detailing quote.'
   )}`;
 
-  // Defer 19 MB CTA video download completely until section nears viewport.
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || shouldLoadVideo) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldLoadVideo(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '400px 0px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [shouldLoadVideo]);
-
-  useEffect(() => {
-    if (!shouldLoadVideo || !videoRef.current) return;
-    videoRef.current.play().catch(() => {});
-  }, [shouldLoadVideo]);
-
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isInView = false;
 
-    const ctx = gsap.context(() => {
-      // SIMPLE CONTENT ENTRANCE TIMELINE (NORMAL STATIC SECTION REVEAL, NO SECTION TRANSLATION)
-      const tl = gsap.timeline({
-        paused: true,
-        defaults: { ease: 'power3.out' },
-      });
-
-      if (contentRef.current) {
-        const items = contentRef.current.querySelectorAll('.cta-anim-item');
-        tl.fromTo(
-          items,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 },
-          0
-        );
+    const syncVideoPlayback = (inView: boolean) => {
+      isInView = inView;
+      const video = videoRef.current;
+      if (!video) return;
+      if (inView && !mq.matches && !document.hidden) {
+        if (video.paused) {
+          video.play().catch(() => {});
+        }
+      } else if (!video.paused) {
+        video.pause();
       }
+    };
 
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top 75%',
-        end: 'bottom 20%',
-        onEnter: () => {
-          tl.restart();
-          if (videoRef.current && videoRef.current.paused) {
-            videoRef.current.play().catch(() => {});
-          }
-        },
-        onEnterBack: () => {
-          tl.restart();
-          if (videoRef.current && videoRef.current.paused) {
-            videoRef.current.play().catch(() => {});
-          }
-        },
-        onLeave: () => tl.pause(0),
-        onLeaveBack: () => tl.pause(0),
-      });
-    }, sectionRef);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const intersecting = entries.some((e) => e.isIntersecting);
+        if (intersecting && !loadedRef.current) {
+          loadedRef.current = true;
+          setShouldLoadVideo(true);
+        }
+        syncVideoPlayback(intersecting);
+      },
+      { rootMargin: '350px 0px', threshold: 0.01 }
+    );
 
-    return () => ctx.revert();
+    let ctx: gsap.Context | null = null;
+    const initTimeline = () => {
+      if (ctx || mq.matches || !sectionRef.current) return;
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          paused: true,
+          defaults: { ease: 'power3.out' },
+        });
+
+        if (contentRef.current) {
+          const items = contentRef.current.querySelectorAll('.cta-anim-item');
+          tl.fromTo(
+            items,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 },
+            0
+          );
+        }
+
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: 'top 75%',
+          end: 'bottom 20%',
+          onEnter: () => {
+            tl.restart();
+            syncVideoPlayback(true);
+          },
+          onEnterBack: () => {
+            tl.restart();
+            syncVideoPlayback(true);
+          },
+          onLeave: () => {
+            tl.pause(0);
+            syncVideoPlayback(false);
+          },
+          onLeaveBack: () => {
+            tl.pause(0);
+            syncVideoPlayback(false);
+          },
+        });
+      }, sectionRef);
+    };
+
+    const onVisibilityOrMotion = () => {
+      if (mq.matches) {
+        ctx?.revert();
+        ctx = null;
+        if (contentRef.current) {
+          gsap.set(contentRef.current.querySelectorAll('.cta-anim-item'), { clearProps: 'all', opacity: 1, y: 0 });
+        }
+        syncVideoPlayback(false);
+        return;
+      }
+      initTimeline();
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const near = rect.top < window.innerHeight + 350 && rect.bottom > -350;
+      syncVideoPlayback(near || isInView);
+    };
+
+    observer.observe(sectionRef.current);
+    document.addEventListener('visibilitychange', onVisibilityOrMotion);
+    mq.addEventListener('change', onVisibilityOrMotion);
+    initTimeline();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityOrMotion);
+      mq.removeEventListener('change', onVisibilityOrMotion);
+      ctx?.revert();
+      if (videoRef.current && !videoRef.current.paused) {
+        videoRef.current.pause();
+      }
+    };
   }, []);
+
+  useEffect(() => {
+    if (!shouldLoadVideo || !videoRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+    videoRef.current.play().catch(() => {});
+  }, [shouldLoadVideo]);
 
   return (
     <section
@@ -132,7 +176,7 @@ export const FinalCtaSection: React.FC = () => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Book a car detailing consultation with TMR AI Car Care via WhatsApp"
+              aria-label="BOOK A CONSULTATION — detailing consultation with TMR AI Car Care via WhatsApp"
               className="group inline-flex items-center justify-center gap-3 bg-[#FF4B00] text-white font-extrabold text-xs uppercase tracking-widest px-6 sm:px-8 h-[54px] rounded-[14px] border border-white/20 hover:bg-white hover:text-black transition-all duration-300 shadow-[0_8px_24px_rgba(255,75,0,0.35)] hover:-translate-y-0.5 text-center"
             >
               <span>BOOK A CONSULTATION</span>
@@ -143,7 +187,7 @@ export const FinalCtaSection: React.FC = () => {
               href={companyData.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Get Google Maps driving directions to TMR Studio in Tiruppur"
+              aria-label="GET DIRECTIONS — Google Maps driving directions to TMR Studio in Tiruppur"
               className="group inline-flex items-center justify-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-white/80 hover:text-white transition-colors py-2 min-h-[44px]"
             >
               <span>GET DIRECTIONS</span>

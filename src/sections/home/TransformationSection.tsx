@@ -70,7 +70,7 @@ export const TransformationSection: React.FC = () => {
             <div className="trans-anim-item flex items-center gap-6 font-intertight">
               <Link
                 to="/gallery#transformation"
-                aria-label="View TMR paint correction and detailing transformation gallery"
+                aria-label="SEE OUR WORK — TMR paint correction and detailing transformation gallery"
                 className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-[#111111] hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
               >
                 <span className="inline-flex items-center gap-2">

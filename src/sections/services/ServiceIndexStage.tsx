@@ -97,30 +97,30 @@ export const ServiceIndexStage: React.FC = () => {
     isTransitioningRef.current = true;
   };
 
-  // Play active video & pause all inactive videos whenever activeIndex changes
+  // Play active desktop WebGL video ONLY when desktop viewport, visible, and motion allowed
   useEffect(() => {
     activeIndexRef.current = activeIndex;
     prevIndexRef.current = prevIndex;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.innerWidth >= 1024;
     videoRefs.current.forEach((video, idx) => {
       if (!video) return;
 
-      if (idx === activeIndex) {
+      if (isDesktop && idx === activeIndex && !isReduced && !document.hidden) {
         const playPromise = video.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Autoplay safety fallback
-          });
+          playPromise.catch(() => {});
         }
-      } else if (idx !== prevIndex) {
+      } else if (!isDesktop || idx !== prevIndex || isReduced || document.hidden) {
         video.pause();
       }
     });
   }, [activeIndex, prevIndex]);
 
-  // WebGL Directional Liquid Displacement Shader Engine (single initialization + clean disposal)
+  // WebGL Directional Liquid Displacement Shader Engine (desktop >=1024px only + single initialization)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.innerWidth < 1024) return;
 
     const gl = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
     if (!gl) return;
@@ -285,7 +285,7 @@ export const ServiceIndexStage: React.FC = () => {
     let isRunning = false;
 
     const render = (time: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.hidden || window.innerWidth < 1024) {
         isRunning = false;
         return;
       }
@@ -374,23 +374,60 @@ export const ServiceIndexStage: React.FC = () => {
       animFrameRef.current = requestAnimationFrame(render);
     };
 
+    const resumeActiveDesktopVideo = () => {
+      if (isReducedMotion || document.hidden || window.innerWidth < 1024) return;
+      const activeVideo = videoRefs.current[activeIndexRef.current];
+      if (activeVideo && activeVideo.paused) {
+        activeVideo.play().catch(() => {});
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !isRunning) {
-            animFrameRef.current = requestAnimationFrame(render);
+          if (isVisible && !document.hidden && window.innerWidth >= 1024) {
+            resumeActiveDesktopVideo();
+            if (!isRunning) {
+              isRunning = true;
+              lastTime = performance.now();
+              animFrameRef.current = requestAnimationFrame(render);
+            }
+          } else if (!isVisible) {
+            videoRefs.current.forEach((v) => v?.pause());
           }
         });
       },
       { threshold: 0.01 }
     );
 
+    const handleVisibilityOrResize = () => {
+      if (document.hidden || window.innerWidth < 1024) {
+        isRunning = false;
+        if (animFrameRef.current) {
+          cancelAnimationFrame(animFrameRef.current);
+          animFrameRef.current = null;
+        }
+        videoRefs.current.forEach((v) => v?.pause());
+      } else if (isVisible) {
+        resumeActiveDesktopVideo();
+        if (!isRunning) {
+          isRunning = true;
+          lastTime = performance.now();
+          animFrameRef.current = requestAnimationFrame(render);
+        }
+      }
+    };
+
     observer.observe(canvas);
+    document.addEventListener('visibilitychange', handleVisibilityOrResize);
+    window.addEventListener('resize', handleVisibilityOrResize, { passive: true });
 
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
       observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityOrResize);
+      window.removeEventListener('resize', handleVisibilityOrResize);
       gl.deleteTexture(texPrev);
       gl.deleteTexture(texCurr);
       gl.deleteBuffer(positionBuffer);
@@ -434,12 +471,17 @@ export const ServiceIndexStage: React.FC = () => {
                   <div
                     key={item.id}
                     onMouseEnter={() => handleServiceHover(idx)}
-                    className={`group border-b border-[#D8D8D5] pb-6 sm:pb-8 cursor-pointer transition-all duration-300 ${
+                    className={`group border-b border-[#D8D8D5] pb-6 sm:pb-8 transition-all duration-300 ${
                       isActive ? 'pl-2 sm:pl-4' : 'hover:pl-2'
                     }`}
                   >
-                    {/* Row Header */}
-                    <div className="flex items-baseline gap-4">
+                    {/* Row Header (accessible toggle trigger on click/keyboard) */}
+                    <button
+                      type="button"
+                      onClick={() => handleServiceHover(idx)}
+                      aria-expanded={isActive}
+                      className="w-full text-left flex items-baseline gap-4 min-h-[44px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4B00]"
+                    >
                       <span
                         className={`font-editorial text-3xl sm:text-4xl italic font-normal transition-colors duration-300 ${
                           isActive ? 'text-[#FF4B00]' : 'text-[#858585] group-hover:text-[#111111]'
@@ -448,7 +490,7 @@ export const ServiceIndexStage: React.FC = () => {
                         {item.indexNumber}
                       </span>
 
-                      <h3
+                      <span
                         className={`font-intertight font-extrabold tracking-tight uppercase leading-none transition-all duration-300 ${
                           isActive
                             ? 'text-3xl sm:text-4xl md:text-5xl text-[#111111] translate-x-1'
@@ -456,8 +498,8 @@ export const ServiceIndexStage: React.FC = () => {
                         }`}
                       >
                         {item.title}
-                      </h3>
-                    </div>
+                      </span>
+                    </button>
 
                     {/* Active Service Content (Revealed ONLY when active) */}
                     <div
@@ -472,8 +514,8 @@ export const ServiceIndexStage: React.FC = () => {
                       <div className="pt-4">
                         <Link
                           to={`/services/${item.slug}`}
-                          className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#FF4B00] hover:text-[#111111] transition-colors"
-                          aria-label={`Explore ${item.title} service page`}
+                          className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#FF4B00] hover:text-[#111111] transition-colors min-h-[44px] py-2"
+                          aria-label={`EXPLORE SERVICE — ${item.title}`}
                         >
                           <span>EXPLORE SERVICE</span>
                           <span className="text-base group-hover:translate-x-1 transition-transform">↗</span>
@@ -487,10 +529,21 @@ export const ServiceIndexStage: React.FC = () => {
                         <div className="aspect-[16/9] w-full overflow-hidden relative border border-[#D8D8D5] bg-[#050505]">
                           <video
                             src={item.videoSrc}
+                            width={640}
+                            height={360}
+                            preload="metadata"
                             muted
                             loop
                             playsInline
-                            autoPlay
+                            ref={(el) => {
+                              if (!el || typeof window === 'undefined') return;
+                              const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                              if (isReduced || document.hidden) {
+                                el.pause();
+                              } else if (el.paused) {
+                                el.play().catch(() => {});
+                              }
+                            }}
                             className="w-full h-full object-cover block"
                           />
                         </div>
