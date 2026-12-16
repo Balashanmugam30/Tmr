@@ -62,39 +62,43 @@ Key engineering outcomes verified locally after the final code edit:
 
 *Note: Local Preview Verification values below are from `phase1_local_verified.json` captured AFTER all final edits; Live Vercel Preview verification metrics will be populated after Step 7 deployment.*
 
-| Scenario / Metric | Production Baseline (`ea3da97`) | Verified Local Build (Post-Final Edit) | Delta / Outcome | Live Vercel Preview (Step 7) |
+| Scenario / Metric | Production Baseline (`ea3da97`) | Verified Local Build (Post-Final Edit) | Delta / Outcome (Local) | Live Vercel Preview (`5e55818` / `dpl_HRD6T81H3zc5fq5ekNiqiRbuyt97`) |
 |---|---|---|---|---|
-| **Desktop Cold (3x Med)** FPS / MaxHold | `60.0 fps` / `667.5 ms` | `60.0 fps` / `53.1 ms` | **`-92.0%` MaxHold (`614.4 ms` faster)** | Pending Step 7 |
-| **Desktop Cold (3x Med)** Decoded Cache / Atlas | `111` frames (`~941 MiB`) / None | `30` frames (`237.3 MiB`) / `atlasLoaded: true` (`24–38` draws) | **~75% decoded VRAM reduction** | Pending Step 7 |
-| **Desktop Cold (3x Range)** LCP / Aborted | `[4056, 920, 776] ms` / — | `[1908, 500, 532] ms` / `0` aborts | Median `532 ms`, `0` aborts | Pending Step 7 |
-| **Desktop Warm** LCP / MaxHold / FPS | `300 ms` / `200.0 ms` / `60.0 fps` | `172 ms` / `49.8 ms` / `60.0 fps` | **`-75.1%` MaxHold**, `-42.7%` LCP | Pending Step 7 |
-| **Mobile Slow 4G + 4x CPU (3x Med)** LCP | `2,684 ms` (`[2672, 2752, 2684]`) | `2,092 ms` (`[2328, 2092, 2048]`) | **`-592 ms` (`-22.1%` faster LCP)** | Pending Step 7 |
-| **Mobile Slow 4G + 4x CPU (3x Med)** P95 / MaxHold | `1,625.9 ms` (`[1513.2, 1842.1, 1625.9]`) | `556.0 ms` (`[519.6, 556.0, 590.2]`) | **`-1,069.9 ms` (`-65.8%` hold reduction)** | Pending Step 7 |
-| **Mobile Slow 4G + 4x CPU (3x Med)** Reverse MaxHold | — | `85.9 ms` (`[96.5, 85.9, 137.8]`) | Sub-140ms reverse scrubbing | Pending Step 7 |
-| **Mobile Slow 4G + 4x CPU (3x Med)** Unique Frames / Aborts | `[6, 5, 4]` / `1` abort med | `[14, 13, 12]` (`atlasDraws: [13, 12, 11]`) / `0` aborts | **~2.6x more frames, `0` aborts** | Pending Step 7 |
-| **Mobile Mid-Tier (`4.5 Mbps`, `70ms` RTT, `4x` CPU)** LCP / MaxHold / Unique | `1,712 ms` / `331.7 ms` / `7` frames | `1,220 ms` / `105.0 ms` / `18` frames (`atlasDraws: 18`) | **`-68.3%` MaxHold, 2.6x frames** | Pending Step 7 |
-| **Mobile Reduced Motion** LCP / Fetches / Cache | `644 ms` / `0` / `0` | `540 ms` / `0` / `0` | `0` sequence fetches | Pending Step 7 |
-| **Mobile Section Heights** Hero / ProcessTheatre | `6,752 px` / `4,220 px` | `3,544.8 px` / `2,110 px` | **`-47.5%` Hero / `-50.0%` Theatre height** | Pending Step 7 |
-| **Offscreen FinalCTA Video & Hidden CTA `tabIndex`** | `paused: false` / `tabIndex: 0` | `paused: true` / `tabIndex: -1` | Fixed | Pending Step 7 |
+| **Desktop Cold (3x Med)** FPS / MaxHold | `60.0 fps` / `667.5 ms` | `60.0 fps` / `53.1 ms` | **`-92.0%` MaxHold (`614.4 ms` faster)** | `60.0 fps` / `p95Hold: 67.5 ms`, `maxHold: 533.3 ms` |
+| **Desktop Cold (3x Med)** Decoded Cache / Atlas | `111` frames (`~941 MiB`) / None | `30` frames (`237.3 MiB`) / `atlasLoaded: true` (`24–38` draws) | **~75% decoded VRAM reduction** | `237.3 MiB` cap / `atlasLoaded: true` (`46–53` draws) |
+| **Desktop Cold (3x Range)** LCP / Aborted | `[4056, 920, 776] ms` / — | `[1908, 500, 532] ms` / `0` aborts | Median `532 ms`, `0` aborts | `[288, 456, 504] ms` (median **`456 ms`**) |
+| **Desktop Warm** LCP / MaxHold / FPS | `300 ms` / `200.0 ms` / `60.0 fps` | `172 ms` / `49.8 ms` / `60.0 fps` | **`-75.1%` MaxHold**, `-42.7%` LCP | `208 ms` / `181.8 ms` / `60.0 fps` (`settled: true`) |
+| **Mobile Slow 4G + 4x CPU (3x Med)** LCP | `2,684 ms` (`[2672, 2752, 2684]`) | `2,092 ms` (`[2328, 2092, 2048]`) | **`-592 ms` (`-22.1%` faster LCP)** | **`936 ms`** (`[1284, 936, 868]`, **`-65.1%` vs prod**) |
+| **Mobile Slow 4G + 4x CPU (3x Med)** P95 / MaxHold | `1,625.9 ms` (`[1513.2, 1842.1, 1625.9]`) | `556.0 ms` (`[519.6, 556.0, 590.2]`) | **`-1,069.9 ms` (`-65.8%` hold reduction)** | **`115.8 ms`** (`[119.1, 115.8, 104.4]`, **`-92.9%` vs prod**) |
+| **Mobile Slow 4G + 4x CPU (3x Med)** Reverse MaxHold | — | `85.9 ms` (`[96.5, 85.9, 137.8]`) | Sub-140ms reverse scrubbing | **`85.1 ms`** (`[121.2, 85.1, 68.8]`) |
+| **Mobile Slow 4G + 4x CPU (3x Med)** Unique Frames / Aborts | `[6, 5, 4]` / `1` abort med | `[14, 13, 12]` (`atlasDraws: [13, 12, 11]`) / `0` aborts | **~2.6x more frames, `0` aborts** | **`[19, 19, 19]`** (`atlasDraws: 18` x3, `maxJump: 65`) / **`0` aborts** |
+| **Mobile Mid-Tier (`4.5 Mbps`, `70ms` RTT, `4x` CPU)** LCP / MaxHold / Unique | `1,712 ms` / `331.7 ms` / `7` frames | `1,220 ms` / `105.0 ms` / `18` frames (`atlasDraws: 18`) | **`-68.3%` MaxHold, 2.6x frames** | **`820 ms`** / **`80.4 ms`** / **`19` frames** (`atlasDraws: 18`) |
+| **Mobile Reduced Motion** LCP / Fetches / Cache | `644 ms` / `0` / `0` | `540 ms` / `0` / `0` | `0` sequence fetches | `1,256 ms` (preview auth session) / `0` / `0` |
+| **Mobile Section Heights** Hero / ProcessTheatre | `6,752 px` / `4,220 px` | `3,544.8 px` / `2,110 px` | **`-47.5%` Hero / `-50.0%` Theatre height** | Verified (`3,544.8 px` / `2,110 px` in Preview DOM) |
+| **Offscreen FinalCTA Video & Hidden CTA `tabIndex`** | `paused: false` / `tabIndex: 0` | `paused: true` / `tabIndex: -1` | Fixed | Verified on Preview |
 
 ### 2. Chrome DevTools MCP Trace & Lighthouse Audit Summary
 
-| Audit Metric | Production Baseline | Local Build (Chrome DevTools MCP) | Live Vercel Preview (Step 7) |
+| Audit Metric | Production Baseline | Local Build (Chrome DevTools MCP) | Live Vercel Preview (`dpl_HRD6T81H3zc5fq5ekNiqiRbuyt97`) |
 |---|---|---|---|
-| **Desktop (`1440×900`, `1x`) LCP / Render Delay / CLS** | `1,054 ms` / `958 ms` / `0.00` | `740 ms` / `733 ms` / `0.00` | Pending Step 7 |
-| **Desktop ForcedReflow / Lighthouse (A11y / BP / SEO / Agentic)** | `220 ms` / `100 / 100 / 100 / 50` | `216 ms` / **`100 / 100 / 100 / 50`** | Pending Step 7 |
-| **Mobile (`390×844x2`, `4x` CPU, `Slow 4G`) LCP / Render Delay / CLS** | `3,412 ms` / `2,847 ms` / `0.01` | `3,485 ms` / `808 ms` / `0.00` | Pending Step 7 |
-| **Mobile Lighthouse (A11y / BP / SEO / Agentic)** | `100 / 100 / 100 / 50` (note: pre-ProcessTheatre pills) | **`100 / 100 / 100 / 50`** (post-ARIA `<nav>` fix) | Pending Step 7 |
+| **Desktop (`1440×900`, `1x`) LCP / Render Delay / CLS** | `1,054 ms` / `958 ms` / `0.00` | `740 ms` / `733 ms` / `0.00` | **`705 ms`** (`TTFB: 62 ms`, `Render delay: 643 ms`) / **`0.00`** |
+| **Desktop ForcedReflow / Lighthouse (A11y / BP / SEO / Agentic)** | `220 ms` / `100 / 100 / 100 / 50` | `216 ms` / **`100 / 100 / 100 / 50`** | **`55 ms`** (`-75%`) / `100 / 92* / 61** / 50` |
+| **Mobile (`390×844x2`, `4x` CPU, `Slow 4G`) LCP / Render Delay / CLS** | `3,412 ms` / `2,847 ms` / `0.01` | `3,485 ms` / `808 ms` / `0.00` | `3,538 ms` (`TTFB: 566 ms`, `Load: 2,065 ms`, `Render delay: 826 ms`) / **`0.00`** |
+| **Mobile ForcedReflow / Lighthouse (A11y / BP / SEO / Agentic)** | `174 ms` / `100 / 100 / 100 / 50` | `336 ms` / **`100 / 100 / 100 / 50`** | **`167 ms`** / **`100 / 92* / 69** / 50`** |
+
+*\*Preview Best Practices `92`: sole console flag is Vercel Preview's injected toolbar (`https://vercel.live/_next-live/feedback/feedback.js`) blocked intentionally by production CSP `script-src 'self' https://va.vercel-scripts.com` (local production build scored `100`).*  
+*\*\*Preview SEO `61/69`: Vercel injects `X-Robots-Tag: noindex` and protects `robots.txt` on preview environments automatically (local production build scored `100`).*
 
 ---
 
 ## E. Responsive test matrix
 
-Executed via `tests/e2e-phase1.spec.mjs` against local `http://127.0.0.1:4173` (preview results will be appended in Step 7):
-- **Viewport widths tested (`16`):** `320, 360, 375, 390, 412, 430, 640, 768, 834, 1024, 1280, 1366, 1440, 1536, 1920, 2560` px.
-- **Route templates verified (`15`):** `/`, `/services`, `/services/car-wash-cleaning`, `/services/detailing-paint-care`, `/services/ceramic-coating`, `/services/ppf-paint-protection`, `/services/sun-control-films`, `/services/car-accessories`, `/products`, `/products/3m-perfect-it-ex-ac-rubbing-compound`, `/gallery`, `/about`, `/contact`, `/privacy-policy`, `/terms` (`240/240` viewport-route checks passed with `0` horizontal overflow > 1px).
-- **All product catalog routes (`63/63`):** Every `detailRoute` in `src/data/products.ts` rendered cleanly at `390×844` mobile with HTTP `< 400`, non-empty product `<h1>`, `0` horizontal overflow, and `0` console/page errors; fallback `*` (`NotFound`) route verified cleanly.
-- **Cross-browser engines:** Chromium (desktop + mobile touch + reduced motion), Firefox (`1280×800` smoke + gallery Lightbox Escape), and WebKit (`1280×800` smoke + gallery Lightbox Escape) all passed with `0` unhandled errors.
+Executed via `tests/e2e-phase1.spec.mjs` against local `http://127.0.0.1:4173` AND verified directly on live Vercel Preview (`dpl_HRD6T81H3zc5fq5ekNiqiRbuyt97`):
+- **Viewport widths tested (`16` locally / `5` key breakpoints `[320, 390, 768, 1440, 2560]` on Preview):** `320, 360, 375, 390, 412, 430, 640, 768, 834, 1024, 1280, 1366, 1440, 1536, 1920, 2560` px.
+- **Route templates verified (`15`):** `/`, `/services`, `/services/car-wash-cleaning`, `/services/detailing-paint-care`, `/services/ceramic-coating`, `/services/ppf-paint-protection`, `/services/sun-control-films`, `/services/car-accessories`, `/products`, `/products/3m-perfect-it-ex-ac-rubbing-compound`, `/gallery`, `/about`, `/contact`, `/privacy-policy`, `/terms` (`240/240` local checks + `70/70` preview checks passed with `0` horizontal overflow > 1px).
+- **All product catalog routes (`63/63`):** Every `detailRoute` in `src/data/products.ts` rendered cleanly at `390×844` mobile on **both local preview and live Vercel Preview** with HTTP `< 400`, non-empty product `<h1>`, `0` horizontal overflow, and `0` application errors; fallback `*` (`NotFound`) route verified locally.
+- **Cross-browser engines:** Chromium (desktop + mobile touch + reduced motion), Firefox (`1280×800` smoke), and WebKit (`1280×800` smoke) passed cleanly on both local `vite preview` and live Vercel Preview.
+- **Preview CDN Header Verification:** Live `/hero-atlas/hero-fallback-atlas-60.webp` returned `Cache-Control: public, max-age=31536000, immutable`.
 
 ---
 
@@ -109,17 +113,22 @@ All original 960 desktop and 960 mobile frames remain **100% bit-for-bit unmodif
 
 ## G. Automated tests
 
-- **TypeScript & Production Bundle:** `npx tsc --noEmit` & `npm run build` (`vite build`, `1,658` modules, `0` errors) — verified after final code edit.
+- **TypeScript & Production Bundle:** `npx tsc --noEmit` & `npm run build` (`vite build`, `1,658` modules, `0` errors) — verified locally AND inside Vercel Preview build (`bld_7h0zhvc69`).
 - **Unit Test Suite (`npm run test:unit` -> [tests/heroEngine.test.mjs](tests/heroEngine.test.mjs)):** `14/14` passing subtests (`163.0 ms`) covering `0..959` URL clamping, `FALLBACK_ATLAS_*` invariants, `estimateFrameByteSize`, `getMobileFocalX` & `computeHeroCanvasRect`, `detectHeroProfile` tier byte caps, `adaptProfileForRuntime`, `computeHeroGeometry`, `buildKeyframePlan`, stride/velocity lead scaling, `updatePriorityQueue`/`pickNextQueuedJob`, `selectRequestsToCancel` protections, `findNearestAtlasTile` directional monotonicity, `selectBestRenderSource` tie-breaking & `displayedIsAtlas` phantom-cache prevention, and `selectEvictionCandidate`.
-- **Browser E2E & Responsive Regression Suite (`npm run test:e2e` -> [tests/e2e-phase1.spec.mjs](tests/e2e-phase1.spec.mjs)):** All suites passed against local `vite preview` in `55.2 s`: desktop scroll/reverse/settle/`PageDown`/`SKIP INTRO`/`inert` panels/mid-request navigation/`ProductHeroCarousel` semantics & keyboard/`FinalCtaSection` offscreen pause, mobile `390×844` hero framing & `<dialog>` Escape/resize-to-desktop scroll restoration, `prefers-reduced-motion: reduce`, `240` responsive checks (`16` widths × `15` route templates), all `63` product slugs + `NotFound`, plus Firefox & WebKit cross-browser smoke suites.
+- **Browser E2E & Responsive Regression Suite (`npm run test:e2e` -> [tests/e2e-phase1.spec.mjs](tests/e2e-phase1.spec.mjs)):** Passed locally in `55.2 s` across Chromium, Firefox, WebKit, `240` viewport-route cells, `63/63` product slugs, `<dialog>` Escape & desktop resize recovery, reduced motion, Carousel accessibility, and offscreen `<video>` pause. Live Vercel Preview script confirmed matching `0` overflow across routes + `63/63` product routes, `drawerClosedOnResize: true`, and Firefox/WebKit smoke pass (`exit code 0`).
 
 ---
 
 ## H. GitHub and deployment
 
 - **Production Safety Guarantee:** `main` branch (`ea3da97c4090b30df73587542c78d6c20066560a`) and live production `https://tmraicarcare.com/` (`dpl_45udTmD49jASCFVMd79wSvjraFJq`) remain completely untouched.
-- **Branch Push:** Pending commit & `git push -u origin perf/phase-1-mobile-rendering` (Step 6).
-- **Vercel Preview Deployment:** Pending preview deploy (`vercel deploy`, NOT `--prod`) & full live preview verification (Steps 7–8).
+- **GitHub Branch:** `perf/phase-1-mobile-rendering` pushed to `origin` (Phase 1 implementation commit `5e55818b11f0b19e7dd197bc1675a3027c3f0b55`, followed by this final documentation update commit).
+- **Verified Vercel Preview Deployment:**
+  - **Deployment ID:** `dpl_HRD6T81H3zc5fq5ekNiqiRbuyt97` (`READY`, `iad1`, target: Preview / non-production)
+  - **Commit SHA:** `5e55818b11f0b19e7dd197bc1675a3027c3f0b55`
+  - **Preview URL:** `https://tmraicarcare-in0brrbsk-balashanmugam-ss-projects-171c4097.vercel.app`
+  - **Branch Alias URL:** `https://tmraicarcare-git-perf-da28c2-balashanmugam-ss-projects-171c4097.vercel.app`
+  - **Production Protection Note:** Preview uses standard Vercel Authentication protection (verified during QA via authenticated Chrome DevTools & Playwright session without modifying production deployment settings).
 
 ---
 
