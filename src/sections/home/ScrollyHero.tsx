@@ -700,11 +700,9 @@ export const ScrollyHero: React.FC = () => {
       const checkNow = performance.now();
       let recovered = false;
       for (const [idx, rec] of inFlightRef.current.entries()) {
-        // Give active targets and decoding / already-received slow-network responses extra grace instead of aborting prematurely
-        const isActiveTarget = idx === targetFrameRef.current || rec.role === 'target';
-        const targetGraceMs = isActiveTarget ? 4200 : 0;
-        const decodeGraceMs = rec.state === 'DECODING' || rec.responseReceivedAt !== null ? 2600 : 0;
-        if (checkNow - rec.startedAt > rec.timeoutMs + 200 + targetGraceMs + decodeGraceMs) {
+        // Protect active payloads once headers/decode begin, while allowing stalled byte-0 requests to timeout and retry
+        const decodeGraceMs = rec.state === 'DECODING' || rec.responseReceivedAt !== null ? 3600 : 0;
+        if (checkNow - rec.startedAt > rec.timeoutMs + 200 + decodeGraceMs) {
           rec.cancelReason = 'timeout';
           rec.state = 'FAILED';
           if (rec.timeoutId !== null) {
@@ -960,8 +958,7 @@ export const ScrollyHero: React.FC = () => {
         Math.min(11000, Math.round(ewmaLoadMsRef.current * 2.8))
       );
       const adaptiveTimeout =
-        ewmaScaledTimeout +
-        (nextJob.priority >= JobPriority.KEYFRAME ? 1200 : nextJob.index === target ? 4200 : 0);
+        ewmaScaledTimeout + (nextJob.priority >= JobPriority.KEYFRAME ? 1200 : 0);
 
       const record: ActiveRequestRecord = {
         requestId,
@@ -980,11 +977,9 @@ export const ScrollyHero: React.FC = () => {
       const armRequestTimeout = (waitMs: number) => {
         record.timeoutId = window.setTimeout(() => {
           if (!isMountedRef.current || inFlightRef.current.get(idx) !== record) return;
-          const isCurrentTarget = idx === targetFrameRef.current || record.role === 'target';
-          const maxWait = adaptiveTimeout + (isCurrentTarget ? 4200 : 2600);
           if (
-            (isCurrentTarget || record.state === 'DECODING' || record.responseReceivedAt !== null) &&
-            performance.now() - startedAt < maxWait
+            (record.state === 'DECODING' || record.responseReceivedAt !== null) &&
+            performance.now() - startedAt < adaptiveTimeout + 3600
           ) {
             armRequestTimeout(2600);
             return;

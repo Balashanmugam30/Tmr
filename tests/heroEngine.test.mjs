@@ -789,9 +789,14 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
     { deviceMemory: 16, hardwareConcurrency: 12, connection: { effectiveType: '4g' } },
     () => engine.detectHeroProfile()
   );
-  assert.ok(highDesktopProfile.requestTimeoutMs >= 4800);
+  assert.ok(highDesktopProfile.requestTimeoutMs >= 4200);
 
-  const settledDesktopQ = new Map();
+  const settledDesktopQ = new Map([
+    [400, { index: 400, priority: engine.JobPriority.REFINE, role: 'refine', distance: 50, ladderOrder: 9999 }],
+    [420, { index: 420, priority: engine.JobPriority.REFINE, role: 'refine', distance: 30, ladderOrder: 9999 }],
+    [445, { index: 445, priority: engine.JobPriority.REVERSE, role: 'reverse', distance: 5, ladderOrder: 9999 }],
+    [480, { index: 480, priority: engine.JobPriority.REFINE, role: 'refine', distance: 30, ladderOrder: 9999 }],
+  ]);
   engine.updatePriorityQueue({
     queueMap: settledDesktopQ,
     target: 450,
@@ -808,6 +813,9 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
     allowDenseRefinement: true,
   });
   assert.ok(settledDesktopQ.size <= 6, `expected <=6 settled desktop neighbors (1 concurrent batch), got ${settledDesktopQ.size}`);
+  assert.equal(settledDesktopQ.has(400), false);
+  assert.equal(settledDesktopQ.has(445), false);
+  assert.equal(settledDesktopQ.has(480), false);
 
   // Verify active target bypasses normal retry cap exhaustion when isTarget=true
   const retryExhaustedQ = new Map();

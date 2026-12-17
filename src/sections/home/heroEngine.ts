@@ -311,7 +311,7 @@ export function detectHeroProfile(): HeroTierProfile {
       forwardWindow: 16,
       reverseWindow: 10,
       keyframeStride: 24,
-      requestTimeoutMs: 4800,
+      requestTimeoutMs: 4200,
       allowBackgroundWarmup: true,
     };
   }
@@ -327,7 +327,7 @@ export function detectHeroProfile(): HeroTierProfile {
     forwardWindow: 12,
     reverseWindow: 8,
     keyframeStride: 32,
-    requestTimeoutMs: 4800,
+    requestTimeoutMs: 4400,
     allowBackgroundWarmup: true,
   };
 }
@@ -529,7 +529,9 @@ export function updatePriorityQueue(params: {
 
   const aheadSlots = stride === 1 ? profile.forwardWindow : Math.min(8, Math.ceil(profile.forwardWindow / 2));
   const reverseSlots = stride >= 4 ? Math.min(4, profile.reverseWindow) : profile.reverseWindow;
-  const maxLocalRetentionRadius = Math.max(profile.forwardWindow * Math.max(1, Math.min(stride, 4)), 32);
+  const maxLocalRetentionRadius = isSettling
+    ? Math.max(4, Math.min(aheadSlots, 4))
+    : Math.max(profile.forwardWindow * Math.max(1, Math.min(stride, 4)), 32);
 
   for (const [idx, job] of queueMap.entries()) {
     const isTarget = idx === target;
@@ -545,13 +547,15 @@ export function updatePriorityQueue(params: {
       continue;
     }
 
-    if (!canRetry(idx, idx === target)) {
+    if (!canRetry(idx, isTarget)) {
       queueMap.delete(idx);
       continue;
     }
 
     const dist = Math.abs(idx - target);
-    if (dist > maxLocalRetentionRadius) {
+    const signedOffset = (idx - target) * direction;
+    const isTrailingOverBudget = isSettling && !isTarget && signedOffset < -2;
+    if (!isTarget && (dist > maxLocalRetentionRadius || isTrailingOverBudget)) {
       queueMap.delete(idx);
       continue;
     }
