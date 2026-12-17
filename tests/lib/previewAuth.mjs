@@ -91,6 +91,42 @@ export function assertSafePreviewTarget(baseUrl, options = {}) {
   return parsed.origin;
 }
 
+async function getWithTransientRetry(requestCtx, url, reqOptions, maxAttempts = 3) {
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await requestCtx.get(url, reqOptions);
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err?.message || err);
+      const isTransient = /ECONNRESET|ETIMEDOUT|ECONNABORTED|EPIPE|EAI_AGAIN|socket hang up/i.test(msg);
+      if (!isTransient || attempt === maxAttempts) throw err;
+      await new Promise((r) => setTimeout(r, 150 * attempt));
+    }
+  }
+  throw lastErr;
+}
+
+async function bootstrapOriginChecked(requestCtx, requestUrl, authorizedOrigin, headers, label) {
+  const fetchOpts = {
+    ...(headers ? { headers } : {}),
+    maxRedirects: 0,
+    failOnStatusCode: false,
+  };
+  const resp = await getWithTransientRetry(requestCtx, requestUrl, fetchOpts);
+  const status = resp.status();
+  if (status >= 300 && status < 400) {
+    const location = resp.headers()['location'];
+    if (location) {
+      const redirectUrl = new URL(location, authorizedOrigin);
+      if (redirectUrl.origin !== authorizedOrigin) {
+        throw new Error(`Blocked cross-origin redirect from ${label} to ${redirectUrl.origin}`);
+      }
+      await getWithTransientRetry(requestCtx, redirectUrl.toString(), fetchOpts);
+    }
+  }
+}
+
 /**
  * Initializes isolated preview authentication on a Playwright BrowserContext WITHOUT setting
  * context-wide extraHTTPHeaders (which would leak bypass secrets to third-party origins or redirects).
@@ -139,26 +175,7 @@ export async function authenticatePreviewContext(context, baseUrl, options = {})
 
     // Bootstrap via APIRequestContext (shares cookies with BrowserContext, does NOT warm HTML/image caches in a tab)
     try {
-      const resp = await context.request.get(shareUrl, {
-        maxRedirects: 0,
-        failOnStatusCode: false,
-      });
-      const status = resp.status();
-      if (status >= 300 && status < 400) {
-        const location = resp.headers()['location'];
-        if (location) {
-          const redirectUrl = new URL(location, authorizedOrigin);
-          if (redirectUrl.origin !== authorizedOrigin) {
-            throw new Error(
-              `Blocked cross-origin redirect from share auth bootstrap to ${redirectUrl.origin}`
-            );
-          }
-          await context.request.get(redirectUrl.toString(), {
-            maxRedirects: 0,
-            failOnStatusCode: false,
-          });
-        }
-      }
+      await bootstrapOriginChecked(context.request, shareUrl, authorizedOrigin, undefined, 'share auth bootstrap');
       const cookies = await context.cookies(authorizedOrigin);
       cookieEstablished = cookies.some((c) => c.name === '_vercel_jwt' || c.name.includes('vercel'));
     } catch (err) {
@@ -168,35 +185,16 @@ export async function authenticatePreviewContext(context, baseUrl, options = {})
 
   if (bypassToken) {
     try {
-      const bootstrapResp = await context.request.get(`${authorizedOrigin}/`, {
-        headers: {
+      await bootstrapOriginChecked(
+        context.request,
+        `${authorizedOrigin}/`,
+        authorizedOrigin,
+        {
           'x-vercel-protection-bypass': bypassToken,
           'x-vercel-set-bypass-cookie': 'true',
         },
-        maxRedirects: 0,
-        failOnStatusCode: false,
-      });
-
-      const status = bootstrapResp.status();
-      if (status >= 300 && status < 400) {
-        const location = bootstrapResp.headers()['location'];
-        if (location) {
-          const redirectUrl = new URL(location, authorizedOrigin);
-          if (redirectUrl.origin !== authorizedOrigin) {
-            throw new Error(
-              `Blocked cross-origin redirect during bypass bootstrap to ${redirectUrl.origin}`
-            );
-          }
-          await context.request.get(redirectUrl.toString(), {
-            headers: {
-              'x-vercel-protection-bypass': bypassToken,
-              'x-vercel-set-bypass-cookie': 'true',
-            },
-            maxRedirects: 0,
-            failOnStatusCode: false,
-          });
-        }
-      }
+        'bypass bootstrap'
+      );
 
       const cookies = await context.cookies(authorizedOrigin);
       cookieEstablished = cookies.some((c) => c.name === '_vercel_jwt' || c.name.includes('vercel'));

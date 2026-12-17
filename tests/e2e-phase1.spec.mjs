@@ -109,7 +109,10 @@ function urlFor(routePath, debug = false) {
 function shouldIgnoreConsoleError(text) {
   if (!IS_REMOTE_VERCEL_PREVIEW) return false;
   // Vercel platform injects vercel.live preview toolbar script which our strict production CSP intentionally blocks
-  return text.includes('https://vercel.live/_next-live/feedback/feedback.js') && text.includes('Content Security Policy');
+  return (
+    text.includes('https://vercel.live/_next-live/feedback/feedback.js') &&
+    /content[- ]security[- ]policy|script-src/i.test(text)
+  );
 }
 
 function attachStrictErrorListeners(page, store) {
@@ -135,6 +138,8 @@ function attachStrictErrorListeners(page, store) {
     if (
       isBenignAbort &&
       (reqUrl.includes('/hero-sequence') ||
+        reqUrl.includes('/hero-atlas/') ||
+        /\.(mp4|webm)(\?|$)/i.test(reqUrl) ||
         req.resourceType() === 'media' ||
         req.resourceType() === 'image')
     ) {
@@ -817,31 +822,68 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
   }
   await touchContext.close();
 
+  async function runWithRemoteTransientRetry(routeErrStore, fn) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const prevConsole = routeErrStore.consoleErrors.length;
+      const prevReq = routeErrStore.failedRequiredRequests.length;
+      try {
+        await fn();
+      } catch (err) {
+        if (
+          !IS_REMOTE_VERCEL_PREVIEW ||
+          attempt === 2 ||
+          !/ERR_CONNECTION_RESET|NS_ERROR_ABORT|NS_ERROR_NET_RESET|ECONNRESET/i.test(String(err))
+        ) {
+          throw err;
+        }
+        routeErrStore.consoleErrors.length = prevConsole;
+        routeErrStore.failedRequiredRequests.length = prevReq;
+        await page.waitForTimeout(350);
+        continue;
+      }
+      const addedConsole = routeErrStore.consoleErrors.slice(prevConsole);
+      const addedReq = routeErrStore.failedRequiredRequests.slice(prevReq);
+      const onlyTransientReset =
+        (addedConsole.length > 0 || addedReq.length > 0) &&
+        addedConsole.every((m) => m.includes('net::ERR_CONNECTION_RESET')) &&
+        addedReq.every((m) => m.includes('net::ERR_CONNECTION_RESET'));
+      if (IS_REMOTE_VERCEL_PREVIEW && attempt === 1 && onlyTransientReset) {
+        routeErrStore.consoleErrors.length = prevConsole;
+        routeErrStore.failedRequiredRequests.length = prevReq;
+        await page.waitForTimeout(400);
+        continue;
+      }
+      break;
+    }
+  }
+
   // 5B. Full 20-width x 15-template matrix + strict H1 assertion
   const overflowFailures = [];
   for (const route of routeTemplates) {
-    const resp = await page.goto(urlFor(route), { waitUntil: 'domcontentloaded' });
-    assert.ok(resp && resp.status() < 400, `Route ${route} failed HTTP status ${resp?.status()}`);
-    await page.waitForSelector('h1', { state: 'visible', timeout: 10000 });
-    const h1Text = await page.evaluate(() => document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim() || '');
-    assert.ok(h1Text.length > 0, `Route ${route} missing visible H1 text`);
-    const expectedRe = EXPECTED_ROUTE_HEADINGS[route];
-    if (expectedRe) {
-      assert.match(h1Text, expectedRe, `Route ${route} H1 "${h1Text}" did not match expected pattern ${expectedRe}`);
-    }
-
-    for (const width of VIEWPORT_WIDTHS) {
-      const height = width <= 430 ? 844 : width <= 834 ? 1024 : 900;
-      await page.setViewportSize({ width, height });
-      await page.waitForTimeout(30);
-      const overflow = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
-      }));
-      if (overflow.scrollWidth > overflow.innerWidth + 1) {
-        overflowFailures.push(`${route} @ ${width}px: scrollWidth=${overflow.scrollWidth} > innerWidth=${overflow.innerWidth}`);
+    await runWithRemoteTransientRetry(errs, async () => {
+      const resp = await page.goto(urlFor(route), { waitUntil: 'domcontentloaded', timeout: 25000 });
+      assert.ok(resp && resp.status() < 400, `Route ${route} failed HTTP status ${resp?.status()}`);
+      await page.waitForSelector('h1', { state: 'visible', timeout: 10000 });
+      const h1Text = await page.evaluate(() => document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim() || '');
+      assert.ok(h1Text.length > 0, `Route ${route} missing visible H1 text`);
+      const expectedRe = EXPECTED_ROUTE_HEADINGS[route];
+      if (expectedRe) {
+        assert.match(h1Text, expectedRe, `Route ${route} H1 "${h1Text}" did not match expected pattern ${expectedRe}`);
       }
-    }
+
+      for (const width of VIEWPORT_WIDTHS) {
+        const height = width <= 430 ? 844 : width <= 834 ? 1024 : 900;
+        await page.setViewportSize({ width, height });
+        await page.waitForTimeout(30);
+        const overflow = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        }));
+        if (overflow.scrollWidth > overflow.innerWidth + 1) {
+          overflowFailures.push(`${route} @ ${width}px: scrollWidth=${overflow.scrollWidth} > innerWidth=${overflow.innerWidth}`);
+        }
+      }
+    });
   }
   assert.equal(overflowFailures.length, 0, `Horizontal overflow found:\n${overflowFailures.join('\n')}`);
 
@@ -849,26 +891,28 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
   await page.setViewportSize({ width: 390, height: 844 });
   const badProducts = [];
   for (const item of productCatalog) {
-    const resp = await page.goto(urlFor(item.route), { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('h1', { state: 'visible', timeout: 10000 });
-    const check = await page.evaluate(() => ({
-      h1: document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim() || '',
-      bodyText: document.body.innerText || '',
-      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-    }));
-    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const matchesH1 = norm(check.h1) === norm(item.expectedH1);
-    const matchesSku = !item.sku || check.bodyText.toLowerCase().includes(item.sku.toLowerCase());
-    if (!resp || resp.status() >= 400 || !check.h1 || !matchesH1 || !matchesSku || check.overflow) {
-      badProducts.push({
-        route: item.route,
-        expectedH1: item.expectedH1,
-        sku: item.sku,
-        h1: check.h1,
-        matchesSku,
-        overflow: check.overflow,
-      });
-    }
+    await runWithRemoteTransientRetry(errs, async () => {
+      const resp = await page.goto(urlFor(item.route), { waitUntil: 'domcontentloaded', timeout: 25000 });
+      await page.waitForSelector('h1', { state: 'visible', timeout: 10000 });
+      const check = await page.evaluate(() => ({
+        h1: document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim() || '',
+        bodyText: document.body.innerText || '',
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      }));
+      const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      const matchesH1 = norm(check.h1) === norm(item.expectedH1);
+      const matchesSku = !item.sku || check.bodyText.toLowerCase().includes(item.sku.toLowerCase());
+      if (!resp || resp.status() >= 400 || !check.h1 || !matchesH1 || !matchesSku || check.overflow) {
+        badProducts.push({
+          route: item.route,
+          expectedH1: item.expectedH1,
+          sku: item.sku,
+          h1: check.h1,
+          matchesSku,
+          overflow: check.overflow,
+        });
+      }
+    });
   }
   assert.equal(badProducts.length, 0, `Failed product routes: ${JSON.stringify(badProducts)}`);
 
@@ -895,15 +939,44 @@ async function runCrossBrowserSmoke(browserType, name) {
   const browser = await browserType.launch({ headless: true });
   try {
     const context = await newAuthedContext(browser, { viewport: { width: 1280, height: 800 } });
-    const page = await context.newPage();
     const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
-    attachStrictErrorListeners(page, errs);
 
     for (const route of ['/', '/services', '/products', '/gallery', '/contact']) {
-      const resp = await page.goto(urlFor(route, route === '/'), { waitUntil: 'load' });
+      const page = await context.newPage();
+      attachStrictErrorListeners(page, errs);
+      const targetUrl = urlFor(route, route === '/');
+      let resp;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          resp = await page.goto(targetUrl, { waitUntil: route === '/' ? 'load' : 'domcontentloaded', timeout: 25000 });
+          break;
+        } catch (err) {
+          if (attempt === 2 || !/NS_ERROR_ABORT|NS_ERROR_NET_RESET|ECONNRESET/i.test(String(err))) {
+            throw err;
+          }
+          await page.waitForTimeout(250);
+        }
+      }
       assert.ok(resp && resp.status() < 400, `${name} ${route} status ${resp?.status()}`);
       await page.waitForSelector('h1', { state: 'visible', timeout: 15000 });
       await page.evaluate(() => Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3000))])).catch(() => {});
+      await page
+        .evaluate(() =>
+          Promise.all(
+            [...document.images]
+              .filter((img) => img.loading !== 'lazy' || img.getBoundingClientRect().top < window.innerHeight * 1.5)
+              .map((img) =>
+                img.complete
+                  ? Promise.resolve()
+                  : new Promise((res) => {
+                      img.addEventListener('load', res, { once: true });
+                      img.addEventListener('error', res, { once: true });
+                      setTimeout(res, 6000);
+                    })
+              )
+          )
+        )
+        .catch(() => {});
       if (route === '/') {
         await page.evaluate(() => window.scrollTo(0, 1500));
         await waitForHeroSettled(page);
@@ -915,21 +988,39 @@ async function runCrossBrowserSmoke(browserType, name) {
           `${name} hero should scrub to targetFrame > 0 and converge cleanly (got ${JSON.stringify(heroState)})`
         );
       }
+      // Assert network/console/page errors BEFORE DOM image decode inspection so HTTP/socket errors surface directly
+      assert.equal(errs.pageErrors.length, 0, `${name} pageErrors: ${errs.pageErrors.join('; ')}`);
+      assert.equal(errs.consoleErrors.length, 0, `${name} consoleErrors: ${errs.consoleErrors.join('; ')}`);
+      assert.equal(errs.failedRequiredRequests.length, 0, `${name} failedRequests: ${errs.failedRequiredRequests.join('; ')}`);
+      const brokenImgs = await page.evaluate(() =>
+        [...document.images]
+          .filter((img) => {
+            const r = img.getBoundingClientRect();
+            const isNearViewport = r.width > 0 && r.height > 0 && r.top < window.innerHeight * 1.5 && r.bottom > -200;
+            return (img.loading !== 'lazy' || isNearViewport) && img.complete && img.naturalWidth === 0;
+          })
+          .map((img) => img.src)
+      );
+      assert.equal(brokenImgs.length, 0, `${name} ${route} broken images: ${brokenImgs.join(', ')}`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       assert.equal(overflow, false, `${name} overflow on ${route}`);
+      await page.close();
     }
 
-    // Gallery lightbox Escape check
-    await page.goto(urlFor('/gallery'), { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('button:has(img)', { state: 'visible', timeout: 10000 });
-    await page.locator('button:has(img)').first().click();
-    await page.waitForSelector('[aria-label="Image viewer"]', { state: 'visible', timeout: 5000 });
-    await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.body.classList.contains('lightbox-open'), undefined, { timeout: 5000 });
+    // Gallery lightbox Escape check on dedicated tab
+    const galleryPage = await context.newPage();
+    attachStrictErrorListeners(galleryPage, errs);
+    await galleryPage.goto(urlFor('/gallery'), { waitUntil: 'domcontentloaded' });
+    await galleryPage.waitForSelector('button:has(img)', { state: 'visible', timeout: 10000 });
+    await galleryPage.locator('button:has(img)').first().click();
+    await galleryPage.waitForSelector('[aria-label="Image viewer"]', { state: 'visible', timeout: 5000 });
+    await galleryPage.keyboard.press('Escape');
+    await galleryPage.waitForFunction(() => !document.body.classList.contains('lightbox-open'), undefined, { timeout: 5000 });
 
     assert.equal(errs.pageErrors.length, 0, `${name} pageErrors: ${errs.pageErrors.join('; ')}`);
     assert.equal(errs.consoleErrors.length, 0, `${name} consoleErrors: ${errs.consoleErrors.join('; ')}`);
     assert.equal(errs.failedRequiredRequests.length, 0, `${name} failedRequests: ${errs.failedRequiredRequests.join('; ')}`);
+    await galleryPage.close();
     await context.close();
   } finally {
     await browser.close();
