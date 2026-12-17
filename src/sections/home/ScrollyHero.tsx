@@ -710,6 +710,11 @@ export const ScrollyHero: React.FC = () => {
           rec.controller.abort();
           inFlightRef.current.delete(idx);
           statsRef.current.fetchTimedOut += 1;
+          // Reflect stall timeouts in EWMA so runtime adaptation dials back concurrency and opens retry headroom
+          ewmaLoadMsRef.current = Math.max(
+            ewmaLoadMsRef.current,
+            Math.min(2400, Math.round(rec.timeoutMs * 0.45))
+          );
 
           const prevRetry = retryMapRef.current.get(idx);
           const count = (prevRetry?.count ?? 0) + 1;
@@ -794,6 +799,10 @@ export const ScrollyHero: React.FC = () => {
         const count = (prevRetry?.count ?? 0) + 1;
         statsRef.current.fetchTimedOut += 1;
         statsRef.current.retryCount += 1;
+        ewmaLoadMsRef.current = Math.max(
+          ewmaLoadMsRef.current,
+          Math.min(2400, Math.round(record.timeoutMs * 0.45))
+        );
         retryMapRef.current.set(record.index, {
           count,
           lastFailedAt: now,
@@ -1046,6 +1055,7 @@ export const ScrollyHero: React.FC = () => {
           }
           record.state = 'FAILED';
           const failNow = performance.now();
+          ewmaLoadMsRef.current = Math.max(ewmaLoadMsRef.current, 1400);
           const prevRetry = retryMapRef.current.get(idx);
           const count = (prevRetry?.count ?? 0) + 1;
           statsRef.current.retryCount += 1;
@@ -1135,6 +1145,7 @@ export const ScrollyHero: React.FC = () => {
 
       const effectiveProfile: HeroTierProfile = {
         ...profile,
+        concurrency: runtimeWindows.concurrency,
         forwardWindow: runtimeWindows.forwardWindow,
         reverseWindow: runtimeWindows.reverseWindow,
       };

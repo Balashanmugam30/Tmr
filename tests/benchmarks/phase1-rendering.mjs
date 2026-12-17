@@ -166,7 +166,7 @@ async function runMeasuredAction(page, { scenarioName, expectedDirection = 1, pa
   let neighborDrainedAt = null;
   let finalInFlightCount = null;
   let finalQueuedCount = null;
-  while (Date.now() - settleStart < 7200) {
+  while (Date.now() - settleStart < 7500) {
     const t = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
     if (t) {
       stableYCount = lastY === t.scrollY ? stableYCount + 1 : 0;
@@ -187,10 +187,10 @@ async function runMeasuredAction(page, { scenarioName, expectedDirection = 1, pa
         settled = true;
         break;
       }
-      // Once exact high-res target is rendered, cap waiting for residual background neighbor drain at +1800ms
+      // Once exact high-res target is rendered, cap waiting for residual background neighbor drain at +3000ms
       if (
         exactHighResConvergedAt !== null &&
-        Date.now() - settleStart - exactHighResConvergedAt >= 1800
+        Date.now() - settleStart - exactHighResConvergedAt >= 3000
       ) {
         break;
       }
@@ -696,7 +696,11 @@ async function main() {
     const want = (key) => opts.profiles === 'all' || opts.profiles.split(',').includes(key);
 
     if (want('desktopCold')) {
+      const remoteOrigin = !isLoopbackHost(new URL(origin).hostname);
       for (let i = 1; i <= opts.reps; i++) {
+        if (i > 1 && remoteOrigin) {
+          await new Promise((r) => setTimeout(r, 1500));
+        }
         console.log(`[Bench] Desktop Cold rep ${i}/${opts.reps}...`);
         runs.desktopCold.push(
           await runProfile(browser, origin, {

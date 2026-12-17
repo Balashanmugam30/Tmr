@@ -491,6 +491,16 @@ test('resolveOriginScopedPreviewCookies enforces VERCEL_VERIFIED_DEPLOYMENT_ID a
       assert.equal(res.cookies.length, 1);
       assert.equal(res.cookies[0].url, origin);
       assert.equal(res.cookies[0].domain, undefined);
+
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const ctx = await browser.newContext();
+        await ctx.addCookies(res.cookies);
+        const stored = await ctx.cookies(origin);
+        assert.equal(stored.some((c) => c.name === '_vercel_jwt' && c.value === 'synthetic-lh-cookie'), true);
+      } finally {
+        await browser.close();
+      }
     } finally {
       preview.server.close();
     }

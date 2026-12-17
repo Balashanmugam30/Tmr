@@ -782,4 +782,48 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
     grid: bootstrapGrid,
   });
   assert.equal(noOvershoot?.frameIndex, 384);
+
+  // 6. Settling desktop neighbor buffer stays compact (<=6 ahead + <=4 reverse) & throttled runtime defers neighbors
+  const highDesktopProfile = withMockBrowserEnv(
+    { innerWidth: 1440, devicePixelRatio: 1, matchMedia: () => ({ matches: false }) },
+    { deviceMemory: 16, hardwareConcurrency: 12, connection: { effectiveType: '4g' } },
+    () => engine.detectHeroProfile()
+  );
+  assert.ok(highDesktopProfile.requestTimeoutMs >= 4800);
+
+  const settledDesktopQ = new Map();
+  engine.updatePriorityQueue({
+    queueMap: settledDesktopQ,
+    target: 450,
+    direction: 1,
+    stride: 1,
+    profile: highDesktopProfile,
+    keyframePlan: engine.buildKeyframePlan(highDesktopProfile.keyframeStride),
+    cacheHas: (idx) => idx === 450,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: false,
+    isSettling: true,
+    allowDenseRefinement: true,
+  });
+  assert.ok(settledDesktopQ.size <= 12, `expected <=12 settled desktop neighbors, got ${settledDesktopQ.size}`);
+
+  const throttledDesktopQ = new Map();
+  engine.updatePriorityQueue({
+    queueMap: throttledDesktopQ,
+    target: 450,
+    direction: 1,
+    stride: 1,
+    profile: { ...highDesktopProfile, concurrency: 3 },
+    keyframePlan: engine.buildKeyframePlan(highDesktopProfile.keyframeStride),
+    cacheHas: () => false,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: true,
+    isSettling: true,
+    allowDenseRefinement: true,
+  });
+  assert.deepEqual([...throttledDesktopQ.keys()].sort((a, b) => a - b), [450, 451]);
 });

@@ -311,7 +311,7 @@ export function detectHeroProfile(): HeroTierProfile {
       forwardWindow: 16,
       reverseWindow: 10,
       keyframeStride: 24,
-      requestTimeoutMs: 3800,
+      requestTimeoutMs: 4800,
       allowBackgroundWarmup: true,
     };
   }
@@ -327,7 +327,7 @@ export function detectHeroProfile(): HeroTierProfile {
     forwardWindow: 12,
     reverseWindow: 8,
     keyframeStride: 32,
-    requestTimeoutMs: 4200,
+    requestTimeoutMs: 4800,
     allowBackgroundWarmup: true,
   };
 }
@@ -594,10 +594,12 @@ export function updatePriorityQueue(params: {
     upsert(target, JobPriority.RUNWAY, 'runway');
   }
 
-  // On slow networks / mobile while settling an uncached target, prioritize target + 1 neighbor first
+  // On slow/mobile or throttled runtime while settling an uncached target, prioritize target + 1 neighbor first
   // so scarce HTTP concurrency isn't saturated with surrounding frames ahead of exact convergence.
   const deferNeighborsForSlowTarget =
-    isSettling && (profile.isSlowNetwork || profile.useMobileFrames) && !cacheHas(target);
+    isSettling &&
+    (profile.isSlowNetwork || profile.useMobileFrames || profile.concurrency <= 4) &&
+    !cacheHas(target);
   if (deferNeighborsForSlowTarget) {
     for (const [k, existingJob] of queueMap.entries()) {
       if (
@@ -621,15 +623,13 @@ export function updatePriorityQueue(params: {
     return;
   }
 
-  // Keep post-settle buffer focused on slow/mobile profiles so lingering downloads do not starve the next gesture
-  const boundedAhead =
-    isSettling && (profile.isSlowNetwork || profile.useMobileFrames)
-      ? Math.min(4, aheadSlots)
-      : aheadSlots;
-  const boundedReverse =
-    isSettling && (profile.isSlowNetwork || profile.useMobileFrames)
-      ? Math.min(3, reverseSlots)
-      : reverseSlots;
+  // Keep post-settle buffer compact across tiers so lingering background prefetches do not saturate links or starve next gesture
+  const boundedAhead = isSettling
+    ? Math.min(profile.isSlowNetwork || profile.useMobileFrames ? 4 : 6, aheadSlots)
+    : aheadSlots;
+  const boundedReverse = isSettling
+    ? Math.min(profile.isSlowNetwork || profile.useMobileFrames ? 3 : 4, reverseSlots)
+    : reverseSlots;
 
   if (stride === 1) {
     const immediateAhead = Math.min(4, boundedAhead);

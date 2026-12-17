@@ -541,7 +541,7 @@ export async function resolveOriginScopedPreviewCookies(requestApi, baseUrl, opt
         return dom === targetHost && secureOk && (c.name === '_vercel_jwt' || c.name.includes('vercel'));
       })
       .map((c) => {
-        const { domain: _ignoredDomain, ...rest } = c;
+        const { domain: _ignoredDomain, path: _ignoredPath, ...rest } = c;
         return {
           ...rest,
           url: authorizedOrigin,
