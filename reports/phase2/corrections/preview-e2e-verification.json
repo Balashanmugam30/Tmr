@@ -1,0 +1,127 @@
+{
+  "origin": "https://tmraicarcare-f64yta72i-balashanmugam-ss-projects-171c4097.vercel.app",
+  "passedAt": "2026-12-17T17:09:26.881Z",
+  "durationSec": 67.6,
+  "routesChecked": 18,
+  "routeResults": [
+    {
+      "route": "/",
+      "heroLeaks": 5,
+      "externalFonts": 0,
+      "optImgs": 23,
+      "totalImgs": 24
+    },
+    {
+      "route": "/services",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 20,
+      "totalImgs": 20
+    },
+    {
+      "route": "/services/car-wash-cleaning",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 10,
+      "totalImgs": 10
+    },
+    {
+      "route": "/services/detailing-paint-care",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 8,
+      "totalImgs": 8
+    },
+    {
+      "route": "/services/ceramic-coating",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 8,
+      "totalImgs": 8
+    },
+    {
+      "route": "/services/ppf-paint-protection",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 8,
+      "totalImgs": 8
+    },
+    {
+      "route": "/services/sun-control-films",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 8,
+      "totalImgs": 8
+    },
+    {
+      "route": "/services/car-accessories",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 8,
+      "totalImgs": 8
+    },
+    {
+      "route": "/products",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 90,
+      "totalImgs": 90
+    },
+    {
+      "route": "/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 10,
+      "totalImgs": 10
+    },
+    {
+      "route": "/products/meguiars-gold-class-car-wash-shampoo-conditioner",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 10,
+      "totalImgs": 10
+    },
+    {
+      "route": "/products/wurth-cockpit-cleaning-and-care-spray",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 10,
+      "totalImgs": 10
+    },
+    {
+      "route": "/gallery",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 38,
+      "totalImgs": 38
+    },
+    {
+      "route": "/about",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 11,
+      "totalImgs": 11
+    },
+    {
+      "route": "/contact",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 7,
+      "totalImgs": 7
+    },
+    {
+      "route": "/privacy-policy",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 6,
+      "totalImgs": 6
+    },
+    {
+      "route": "/terms",
+      "heroLeaks": 0,
+      "externalFonts": 0,
+      "optImgs": 6,
+      "totalImgs": 6
+    }
+  ]
+}

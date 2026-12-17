@@ -433,6 +433,36 @@ async function runProfile(browser, origin, cfg) {
     await setupPageObservers(page);
 
     const cdp = await ctx.newCDPSession(page);
+    if (process.env.BENCH_DEBUG_NET === '1') {
+      const reqStarts = new Map();
+      cdp.on('Network.requestWillBeSent', (e) => {
+        reqStarts.set(e.requestId, { url: e.request.url.split('/').pop(), t: Date.now() });
+      });
+      cdp.on('Network.responseReceived', (e) => {
+        const info = reqStarts.get(e.requestId);
+        const dt = Date.now() - (info?.t || Date.now());
+        if (info) info.resAt = Date.now();
+        if (e.response.status >= 400 || dt > 1200) {
+          console.log(`[NetDebug][${cfg.name}] HTTP ${e.response.status} (${e.response.protocol}) ${info?.url} (${dt}ms)`);
+        }
+      });
+      cdp.on('Network.loadingFinished', (e) => {
+        const info = reqStarts.get(e.requestId);
+        const dt = Date.now() - (info?.t || Date.now());
+        if (dt > 1200) {
+          console.log(`[NetDebug][${cfg.name}] DONE ${info?.url} (${dt}ms)`);
+        }
+        reqStarts.delete(e.requestId);
+      });
+      cdp.on('Network.loadingFailed', (e) => {
+        const info = reqStarts.get(e.requestId);
+        const dt = Date.now() - (info?.t || Date.now());
+        console.log(
+          `[NetDebug][${cfg.name}] FAIL ${info?.url} canceled=${e.canceled} err=${e.errorText} reason=${e.blockedReason || ''} (${dt}ms)`
+        );
+        reqStarts.delete(e.requestId);
+      });
+    }
     if (cfg.cpuRate && cfg.cpuRate > 1) {
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: cfg.cpuRate });
     }
@@ -448,7 +478,7 @@ async function runProfile(browser, origin, cfg) {
     }
 
     if (cfg.warm) {
-      await page.goto(`${origin}/?heroDebug=1`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${origin}/?heroDebug=1`, { waitUntil: 'load', timeout: 90000 });
       await page.waitForTimeout(800);
     }
 
@@ -459,7 +489,7 @@ async function runProfile(browser, origin, cfg) {
       }
     });
 
-    await page.goto(`${origin}/?heroDebug=1`, { waitUntil: 'load', timeout: 60000 });
+    await page.goto(`${origin}/?heroDebug=1`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForSelector('h1', { state: 'visible', timeout: 25000 });
     await page.waitForTimeout(cfg.network ? 1200 : 800);
 

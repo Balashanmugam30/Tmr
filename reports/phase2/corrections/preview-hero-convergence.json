@@ -1,0 +1,34 @@
+{
+  "origin": "https://tmraicarcare-f64yta72i-balashanmugam-ss-projects-171c4097.vercel.app",
+  "passedAt": "2026-12-17T17:08:14.945Z",
+  "durationSec": 41.2,
+  "desktop": {
+    "preScrollFrameRequests": 2,
+    "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+    "idleDrawDelta": 0,
+    "midConvergeMs": 1102
+  },
+  "mobileSlow4G": {
+    "slowForward": {
+      "converged": true,
+      "convergenceMs": 841,
+      "target": 430,
+      "displayed": 430
+    },
+    "stopAndResume": {
+      "converged": true,
+      "convergenceMs": 3060,
+      "target": 690,
+      "displayed": 690
+    },
+    "multiPauseAndSmallSteps": {
+      "converged": true
+    },
+    "endToEndZero": {
+      "converged": true,
+      "finalAtlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+      "abortedCount": 0,
+      "retryCount": 0
+    }
+  }
+}
