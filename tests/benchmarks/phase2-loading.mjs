@@ -114,6 +114,19 @@ async function attachObservers(page) {
 }
 
 async function measureColdRoute(browser, origin, route, profile) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await measureColdRouteOnce(browser, origin, route, profile);
+    } catch (err) {
+      if (attempt === 2 || !/ERR_TIMED_OUT|ERR_CONNECTION_RESET|ERR_NETWORK_CHANGED|ECONNRESET/i.test(String(err))) {
+        throw err;
+      }
+      console.warn(`[Phase2 Bench] Transient network retry (${attempt}/2) for ${route}: ${String(err).split('\n')[0]}`);
+    }
+  }
+}
+
+async function measureColdRouteOnce(browser, origin, route, profile) {
   const isRemote = !['127.0.0.1', 'localhost', '::1'].includes(new URL(origin).hostname);
   const ctx = await browser.newContext({
     viewport: profile.viewport,

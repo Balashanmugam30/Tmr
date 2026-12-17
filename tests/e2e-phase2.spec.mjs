@@ -57,8 +57,8 @@ async function suiteRoutesMediaAndZeroHeroLeaks(browser) {
   const ctx = await newAuthedContext(browser, { viewport: { width: 1440, height: 900 } });
   const results = [];
   try {
-    const page = await ctx.newPage();
     for (const r of PUBLIC_ROUTES) {
+      const page = await ctx.newPage();
       const externalFontReqs = [];
       const heroAssetReqs = [];
       const failedUrls = [];
@@ -99,79 +99,92 @@ async function suiteRoutesMediaAndZeroHeroLeaks(browser) {
       page.on('pageerror', onErr);
       page.on('console', onCon);
 
-      await page.goto(`${TARGET_ORIGIN}${r.path}`, { waitUntil: 'load', timeout: 45000 });
-      await page.waitForSelector('h1', { state: 'visible', timeout: 15000 });
-      const h1Text = (await page.locator('h1').first().textContent()) || '';
-      assert.match(h1Text, r.h1, `Unexpected H1 on ${r.path}: "${h1Text}"`);
+      try {
+        await page.goto(`${TARGET_ORIGIN}${r.path}`, { waitUntil: 'load', timeout: 45000 });
+        await page.waitForSelector('h1', { state: 'visible', timeout: 15000 });
+        const h1Text = (await page.locator('h1').first().textContent()) || '';
+        assert.match(h1Text, r.h1, `Unexpected H1 on ${r.path}: "${h1Text}"`);
 
-      // Scroll slightly cleanly to verify loaded visible/above-fold images
-      await page.waitForTimeout(300);
-      const imageCheck = await page.evaluate(() => {
-        const broken = [];
-        const loadedCount = { total: 0, optUsed: 0 };
-        for (const img of document.querySelectorAll('img')) {
-          loadedCount.total += 1;
-          const src = img.currentSrc || img.src || '';
-          if (src.includes('/opt/')) loadedCount.optUsed += 1;
-          if (img.complete && img.naturalWidth === 0 && !src.startsWith('data:')) {
-            broken.push(src);
+        // Scroll slightly cleanly to verify loaded visible/above-fold images
+        await page.waitForTimeout(300);
+        const imageCheck = await page.evaluate(() => {
+          const broken = [];
+          const loadedCount = { total: 0, optUsed: 0 };
+          for (const img of document.querySelectorAll('img')) {
+            loadedCount.total += 1;
+            const src = img.currentSrc || img.src || '';
+            if (src.includes('/opt/')) loadedCount.optUsed += 1;
+            if (img.complete && img.naturalWidth === 0 && !src.startsWith('data:')) {
+              broken.push(src);
+            }
           }
+          return { broken, ...loadedCount };
+        });
+
+        assert.equal(externalFontReqs.length, 0, `External font request on ${r.path}: ${externalFontReqs.join(', ')}`);
+        assert.equal(failedUrls.length, 0, `Failed requests on ${r.path}: ${failedUrls.join(', ')}`);
+        assert.equal(pageErrors.length, 0, `Page errors on ${r.path}: ${pageErrors.join(', ')}`);
+        assert.equal(consoleErrors.length, 0, `Console errors on ${r.path}: ${consoleErrors.join(', ')}`);
+        assert.equal(imageCheck.broken.length, 0, `Broken images on ${r.path}: ${imageCheck.broken.join(', ')}`);
+        if (!r.isHome) {
+          assert.equal(
+            heroAssetReqs.length,
+            0,
+            `Homepage hero asset leak on ${r.path}: ${heroAssetReqs.join(', ')}`
+          );
         }
-        return { broken, ...loadedCount };
-      });
 
-      assert.equal(externalFontReqs.length, 0, `External font request on ${r.path}: ${externalFontReqs.join(', ')}`);
-      assert.equal(failedUrls.length, 0, `Failed requests on ${r.path}: ${failedUrls.join(', ')}`);
-      assert.equal(pageErrors.length, 0, `Page errors on ${r.path}: ${pageErrors.join(', ')}`);
-      assert.equal(consoleErrors.length, 0, `Console errors on ${r.path}: ${consoleErrors.join(', ')}`);
-      assert.equal(imageCheck.broken.length, 0, `Broken images on ${r.path}: ${imageCheck.broken.join(', ')}`);
-      if (!r.isHome) {
-        assert.equal(
-          heroAssetReqs.length,
-          0,
-          `Homepage hero asset leak on ${r.path}: ${heroAssetReqs.join(', ')}`
-        );
+        if (IS_REMOTE_VERCEL && optCacheHeaders.length > 0) {
+          assert.ok(
+            optCacheHeaders.every((h) => h.includes('immutable') && h.includes('31536000')),
+            `Expected immutable cache header on /opt/ assets on Vercel: ${optCacheHeaders[0]}`
+          );
+        }
+
+        results.push({
+          route: r.path,
+          heroLeaks: heroAssetReqs.length,
+          externalFonts: externalFontReqs.length,
+          optImgs: imageCheck.optUsed,
+          totalImgs: imageCheck.total,
+        });
+      } finally {
+        page.off('request', onReq);
+        page.off('response', onRes);
+        page.off('pageerror', onErr);
+        page.off('console', onCon);
+        await page.close();
       }
-
-      if (IS_REMOTE_VERCEL && optCacheHeaders.length > 0) {
-        assert.ok(
-          optCacheHeaders.every((h) => h.includes('immutable') && h.includes('31536000')),
-          `Expected immutable cache header on /opt/ assets on Vercel: ${optCacheHeaders[0]}`
-        );
-      }
-
-      results.push({
-        route: r.path,
-        heroLeaks: heroAssetReqs.length,
-        externalFonts: externalFontReqs.length,
-        optImgs: imageCheck.optUsed,
-        totalImgs: imageCheck.total,
-      });
-
-      page.off('request', onReq);
-      page.off('response', onRes);
-      page.off('pageerror', onErr);
-      page.off('console', onCon);
     }
 
-    // Also test 404 fallback route with zero hero leak
+    // Also test 404 fallback route in an isolated page with zero hero leak
+    const page404 = await ctx.newPage();
     const leak404 = [];
     const onReq404 = (req) => {
       if (/\/opt\/hero\/|hero-sequence|HomePage-/.test(req.url())) leak404.push(req.url());
     };
-    page.on('request', onReq404);
-    await page.goto(`${TARGET_ORIGIN}/nonexistent-route-phase2-check`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('h1', { state: 'visible', timeout: 10000 });
-    assert.equal(leak404.length, 0, '404 route must not preload Hero assets');
-    page.off('request', onReq404);
+    page404.on('request', onReq404);
+    try {
+      await page404.goto(`${TARGET_ORIGIN}/nonexistent-route-phase2-check`, { waitUntil: 'domcontentloaded' });
+      await page404.waitForSelector('h1', { state: 'visible', timeout: 10000 });
+      assert.equal(leak404.length, 0, '404 route must not preload Hero assets');
+    } finally {
+      page404.off('request', onReq404);
+      await page404.close();
+    }
 
     // Capture screenshots of key routes for visual inspection
+    const shotPage = await ctx.newPage();
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-    for (const [slug, route] of [['home', '/'], ['services', '/services'], ['products', '/products'], ['gallery', '/gallery'], ['about', '/about']]) {
-      await page.goto(`${TARGET_ORIGIN}${route}`, { waitUntil: 'load', timeout: 45000 });
-      await page.waitForSelector('h1', { state: 'visible', timeout: 15000 });
-      await page.waitForTimeout(450);
-      await page.screenshot({ path: path.join(SCREENSHOT_DIR, `desktop-${slug}.png`) });
+    try {
+      for (const [slug, route] of [['home', '/'], ['services', '/services'], ['products', '/products'], ['gallery', '/gallery'], ['about', '/about']]) {
+        await shotPage.goto(`${TARGET_ORIGIN}${route}`, { waitUntil: 'load', timeout: 45000 });
+        await shotPage.waitForSelector('h1', { state: 'visible', timeout: 15000 });
+        await shotPage.waitForTimeout(450);
+        await shotPage.screenshot({ path: path.join(SCREENSHOT_DIR, `desktop-${slug}.png`) });
+      }
+    } finally {
+      await shotPage.close();
     }
   } finally {
     await ctx.close();

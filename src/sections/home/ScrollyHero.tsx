@@ -157,9 +157,24 @@ export const ScrollyHero: React.FC = () => {
       : false
   );
 
-  // Engine runtime refs (zero React re-renders per scroll frame)
-  const profileRef = useRef<HeroTierProfile>(detectHeroProfile());
-  const keyframePlanRef = useRef<KeyframePlan>(buildKeyframePlan(profileRef.current.keyframeStride));
+  // Engine runtime refs (lazy init once before DOM commit; zero per-render work or post-commit forced reflow)
+  const initialBootRef = useRef<{
+    profile: HeroTierProfile;
+    vw: number;
+    vh: number;
+  } | null>(null);
+  if (initialBootRef.current === null) {
+    initialBootRef.current = {
+      profile: detectHeroProfile(),
+      vw: typeof window !== 'undefined' ? Math.max(1, window.innerWidth) : 1440,
+      vh: typeof window !== 'undefined' ? Math.max(1, window.innerHeight) : 900,
+    };
+  }
+  const profileRef = useRef<HeroTierProfile>(initialBootRef.current.profile);
+  const keyframePlanRef = useRef<KeyframePlan>(null as unknown as KeyframePlan);
+  if (!keyframePlanRef.current) {
+    keyframePlanRef.current = buildKeyframePlan(profileRef.current.keyframeStride);
+  }
   const cacheRef = useRef<Map<number, CachedFrameEntry>>(new Map());
   const cachedBytesRef = useRef(0);
   const atlasMediaRef = useRef<DecodedFrameMedia | null>(null);
@@ -1404,59 +1419,78 @@ export const ScrollyHero: React.FC = () => {
       );
     };
 
-    // Synchronous initial estimate using viewport metrics ONLY (zero forced layout reads during mount commit),
-    // followed by exact ResizeObserver / rAF DOM measurement immediately after first paint.
+    // Synchronous initial estimate using pre-commit viewport metrics ONLY (zero forced layout reads during mount commit),
+    // followed by exact DOM measurement and ResizeObserver attachment cleanly after Frame 1 paints.
+    let postPaintTimerId: number | null = null;
+    let observer: ResizeObserver | null = null;
+    let listenersAttached = false;
     {
-      const { nextProfile, sourceChanged } = syncProfileSwitch();
-      const vw = Math.max(1, window.innerWidth);
-      const vh = Math.max(1, window.innerHeight);
-      const estContainerFactor = vw < 768 ? 7.5 : 9.5;
+      const boot = initialBootRef.current ?? {
+        profile: profileRef.current,
+        vw: 1440,
+        vh: 900,
+      };
+      const estContainerFactor = boot.vw < 768 ? 7.5 : 9.5;
       applyGeometryAndCanvas(
-        nextProfile,
-        sourceChanged,
+        boot.profile,
+        false,
         {
           containerTop: 0,
-          containerHeight: Math.round(vh * estContainerFactor),
-          viewportHeight: vh,
-          manifestoOverlapPx: vh,
-          cssW: vw,
-          cssH: vh,
+          containerHeight: Math.round(boot.vh * estContainerFactor),
+          viewportHeight: boot.vh,
+          manifestoOverlapPx: boot.vh,
+          cssW: boot.vw,
+          cssH: boot.vh,
         },
         false
       );
     }
+
+    if (isReducedMotion) {
+      return () => {};
+    }
+
     measureRafId = window.requestAnimationFrame(() => {
       measureRafId = null;
-      measureAndSizeCanvas();
-    });
-
-      if (isReducedMotion) {
-        return () => {};
-      }
-
-      const observer = new ResizeObserver(() => {
+      postPaintTimerId = window.setTimeout(() => {
+        postPaintTimerId = null;
         measureAndSizeCanvas();
         lastSyncScrollYRef.current = -9999;
         syncScrollPosition();
-      });
-      observer.observe(container);
-      observer.observe(canvas);
-      window.addEventListener('resize', measureAndSizeCanvas, { passive: true });
-      window.addEventListener('orientationchange', measureAndSizeCanvas, { passive: true });
+        if (typeof ResizeObserver !== 'undefined') {
+          observer = new ResizeObserver(() => {
+            measureAndSizeCanvas();
+            lastSyncScrollYRef.current = -9999;
+            syncScrollPosition();
+          });
+          observer.observe(container);
+          observer.observe(canvas);
+        }
+        window.addEventListener('resize', measureAndSizeCanvas, { passive: true });
+        window.addEventListener('orientationchange', measureAndSizeCanvas, { passive: true });
+        listenersAttached = true;
+      }, 0);
+    });
 
-      return () => {
-        observer.disconnect();
-        if (measureRafId !== null) {
-          window.cancelAnimationFrame(measureRafId);
-          measureRafId = null;
-        }
-        if (resizeRefreshRafRef.current !== null) {
-          window.cancelAnimationFrame(resizeRefreshRafRef.current);
-          resizeRefreshRafRef.current = null;
-        }
+    return () => {
+      if (observer) observer.disconnect();
+      if (measureRafId !== null) {
+        window.cancelAnimationFrame(measureRafId);
+        measureRafId = null;
+      }
+      if (postPaintTimerId !== null) {
+        window.clearTimeout(postPaintTimerId);
+        postPaintTimerId = null;
+      }
+      if (resizeRefreshRafRef.current !== null) {
+        window.cancelAnimationFrame(resizeRefreshRafRef.current);
+        resizeRefreshRafRef.current = null;
+      }
+      if (listenersAttached) {
         window.removeEventListener('resize', measureAndSizeCanvas);
         window.removeEventListener('orientationchange', measureAndSizeCanvas);
-      };
+      }
+    };
   }, [drawSourceToCanvas, isReducedMotion, scheduleAroundTarget, syncScrollPosition]);
 
   // Effect 1: Hero Loader, Compact 60-Frame Fallback Atlas, & Telemetry Lifecycle
@@ -1987,7 +2021,7 @@ export const ScrollyHero: React.FC = () => {
             width={1920}
             height={1080}
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="hero-stage-media pointer-events-none z-0"
           />
         </picture>

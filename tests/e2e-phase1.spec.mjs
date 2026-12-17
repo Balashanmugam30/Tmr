@@ -20,6 +20,7 @@ const TARGET_ORIGIN = assertSafePreviewTarget(BASE_URL, {
 });
 const TARGET_HOST = new URL(TARGET_ORIGIN).hostname;
 const IS_REMOTE_TARGET = !['127.0.0.1', 'localhost', '::1'].includes(TARGET_HOST);
+const IS_REMOTE_VERCEL_PREVIEW = IS_REMOTE_TARGET && TARGET_HOST.endsWith('.vercel.app');
 const REPORT_OUT = process.env.E2E_REPORT_OUT || '';
 
 // Complete union of original 16 requested widths + supplementary intermediate widths (20 total)
@@ -165,7 +166,7 @@ async function waitForTelemetry(page) {
   return page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
 }
 
-async function waitForHeroSettled(page, timeoutMs = 6000) {
+async function waitForHeroSettled(page, timeoutMs = IS_REMOTE_TARGET ? 12000 : 6000) {
   const start = Date.now();
   let lastY = null;
   let stableCount = 0;
@@ -626,7 +627,7 @@ async function runHeroFailureAndLifecycleRecoverySuites(browser) {
     await page.evaluate((y) => window.scrollTo(0, y), scrollFor400);
     await page.waitForTimeout(350);
     await context.setOffline(false);
-    const afterReconnect = await waitForHeroSettled(page, 8000);
+    const afterReconnect = await waitForHeroSettled(page, IS_REMOTE_TARGET ? 14000 : 8000);
     assert.equal(afterReconnect.displayedFrame, afterReconnect.targetFrame, 'Hero must recover and converge after network reconnect');
 
     // pagehide with real in-flight request -> assert abort clears inFlightRequestCount to 0 -> scroll & settle after pageshow
@@ -954,7 +955,10 @@ async function runCrossBrowserSmoke(browserType, name) {
       let resp;
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
-          resp = await page.goto(targetUrl, { waitUntil: route === '/' ? 'load' : 'domcontentloaded', timeout: 25000 });
+          resp = await page.goto(targetUrl, {
+            waitUntil: route === '/' ? 'load' : 'domcontentloaded',
+            timeout: IS_REMOTE_TARGET ? 40000 : 25000,
+          });
           break;
         } catch (err) {
           if (attempt === 2 || !/NS_ERROR_ABORT|NS_ERROR_NET_RESET|ECONNRESET/i.test(String(err))) {
@@ -964,7 +968,7 @@ async function runCrossBrowserSmoke(browserType, name) {
         }
       }
       assert.ok(resp && resp.status() < 400, `${name} ${route} status ${resp?.status()}`);
-      await page.waitForSelector('h1', { state: 'visible', timeout: 15000 });
+      await page.waitForSelector('h1', { state: 'visible', timeout: IS_REMOTE_TARGET ? 30000 : 15000 });
       await page.evaluate(() => Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3000))])).catch(() => {});
       await page
         .evaluate(() =>
