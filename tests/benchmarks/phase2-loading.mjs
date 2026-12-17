@@ -118,7 +118,7 @@ async function measureColdRoute(browser, origin, route, profile) {
     try {
       return await measureColdRouteOnce(browser, origin, route, profile);
     } catch (err) {
-      if (attempt === 2 || !/ERR_TIMED_OUT|ERR_CONNECTION_RESET|ERR_NETWORK_CHANGED|ECONNRESET/i.test(String(err))) {
+      if (attempt === 2 || !/ERR_TIMED_OUT|ERR_CONNECTION_RESET|ERR_NETWORK_CHANGED|ECONNRESET|Timeout.*exceeded/i.test(String(err))) {
         throw err;
       }
       console.warn(`[Phase2 Bench] Transient network retry (${attempt}/2) for ${route}: ${String(err).split('\n')[0]}`);

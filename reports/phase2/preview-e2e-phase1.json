@@ -1,0 +1,48 @@
+{
+  "targetOrigin": "https://tmraicarcare-h9c2lblv5-balashanmugam-ss-projects-171c4097.vercel.app",
+  "passed": true,
+  "durationSec": 156.7,
+  "viewportWidthsChecked": [
+    320,
+    360,
+    375,
+    390,
+    412,
+    414,
+    430,
+    480,
+    600,
+    640,
+    768,
+    820,
+    834,
+    1024,
+    1280,
+    1366,
+    1440,
+    1536,
+    1920,
+    2560
+  ],
+  "geometryScenariosChecked": [
+    "mobile-se-320x568",
+    "mobile-360x640",
+    "mobile-375x667",
+    "mobile-390x844",
+    "mobile-414x896",
+    "mobile-landscape-844x390",
+    "tablet-portrait-768x1024",
+    "tablet-landscape-1024x768",
+    "desktop-short-1280x500",
+    "laptop-short-1366x768",
+    "desktop-1440x900"
+  ],
+  "routeTemplateCount": 15,
+  "productRoutesChecked": 63,
+  "browsersChecked": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "capturedAt": "2026-12-17T13:16:49.878Z"
+}

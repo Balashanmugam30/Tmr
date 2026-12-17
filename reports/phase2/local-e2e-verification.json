@@ -1,12 +1,12 @@
 {
   "origin": "http://127.0.0.1:4173",
-  "passedAt": "2026-12-17T12:04:17.284Z",
-  "durationSec": 55.5,
+  "passedAt": "2026-12-17T13:30:16.201Z",
+  "durationSec": 33.5,
   "routesChecked": 18,
   "routeResults": [
     {
       "route": "/",
-      "heroLeaks": 10,
+      "heroLeaks": 20,
       "externalFonts": 0,
       "optImgs": 23,
       "totalImgs": 24
