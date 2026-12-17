@@ -807,7 +807,26 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
     isSettling: true,
     allowDenseRefinement: true,
   });
-  assert.ok(settledDesktopQ.size <= 12, `expected <=12 settled desktop neighbors, got ${settledDesktopQ.size}`);
+  assert.ok(settledDesktopQ.size <= 6, `expected <=6 settled desktop neighbors (1 concurrent batch), got ${settledDesktopQ.size}`);
+
+  // Verify active target bypasses normal retry cap exhaustion when isTarget=true
+  const retryExhaustedQ = new Map();
+  engine.updatePriorityQueue({
+    queueMap: retryExhaustedQ,
+    target: 450,
+    direction: 1,
+    stride: 1,
+    profile: highDesktopProfile,
+    keyframePlan: engine.buildKeyframePlan(highDesktopProfile.keyframeStride),
+    cacheHas: () => false,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: (idx, isTarget) => !isTarget && idx === 451,
+    includeKeyframes: false,
+    isSettling: true,
+    allowDenseRefinement: true,
+  });
+  assert.ok(retryExhaustedQ.has(450) && !retryExhaustedQ.has(451));
 
   const throttledDesktopQ = new Map();
   engine.updatePriorityQueue({

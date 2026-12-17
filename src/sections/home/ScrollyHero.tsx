@@ -284,21 +284,23 @@ export const ScrollyHero: React.FC = () => {
       retryMapRef.current.delete(index);
       return true;
     }
-    if (rec.count > MAX_RETRIES_PER_FRAME) return false;
+    const cap = isTarget ? MAX_RETRIES_PER_FRAME + 3 : MAX_RETRIES_PER_FRAME;
+    if (rec.count > cap) return false;
     if (isTarget && now - rec.lastFailedAt >= 120) {
       return true;
     }
     return now >= rec.nextRetryAt;
   }, []);
 
-  const isRetryExhausted = useCallback((index: number): boolean => {
+  const isRetryExhausted = useCallback((index: number, isTarget = false): boolean => {
     const rec = retryMapRef.current.get(index);
     if (!rec) return false;
     if (performance.now() - rec.lastFailedAt > REQUEST_DEDUP_RETRY_WINDOW_MS) {
       retryMapRef.current.delete(index);
       return false;
     }
-    return rec.count > MAX_RETRIES_PER_FRAME;
+    const cap = isTarget ? MAX_RETRIES_PER_FRAME + 3 : MAX_RETRIES_PER_FRAME;
+    return rec.count > cap;
   }, []);
 
   const drawSourceToCanvas = useCallback(
@@ -698,9 +700,11 @@ export const ScrollyHero: React.FC = () => {
       const checkNow = performance.now();
       let recovered = false;
       for (const [idx, rec] of inFlightRef.current.entries()) {
-        // Give decoding / already-received slow-network responses extra grace instead of aborting completed payloads
+        // Give active targets and decoding / already-received slow-network responses extra grace instead of aborting prematurely
+        const isActiveTarget = idx === targetFrameRef.current || rec.role === 'target';
+        const targetGraceMs = isActiveTarget ? 4200 : 0;
         const decodeGraceMs = rec.state === 'DECODING' || rec.responseReceivedAt !== null ? 2600 : 0;
-        if (checkNow - rec.startedAt > rec.timeoutMs + 200 + decodeGraceMs) {
+        if (checkNow - rec.startedAt > rec.timeoutMs + 200 + targetGraceMs + decodeGraceMs) {
           rec.cancelReason = 'timeout';
           rec.state = 'FAILED';
           if (rec.timeoutId !== null) {
@@ -752,7 +756,11 @@ export const ScrollyHero: React.FC = () => {
       }
     }
     const targetRec = retryMapRef.current.get(targetFrameRef.current);
-    if (targetRec && targetRec.count <= MAX_RETRIES_PER_FRAME && !cacheRef.current.has(targetFrameRef.current)) {
+    if (
+      targetRec &&
+      targetRec.count <= MAX_RETRIES_PER_FRAME + 3 &&
+      !cacheRef.current.has(targetFrameRef.current)
+    ) {
       const waitTarget = Math.max(0, (targetRec.count === 1 ? targetRec.lastFailedAt + 120 : targetRec.nextRetryAt) - now);
       minWait = Math.min(minWait, waitTarget);
     }
@@ -934,7 +942,7 @@ export const ScrollyHero: React.FC = () => {
       const idx = nextJob.index;
       queueMap.delete(idx);
 
-      if (cacheRef.current.has(idx) || inFlight.has(idx) || isRetryExhausted(idx)) {
+      if (cacheRef.current.has(idx) || inFlight.has(idx) || isRetryExhausted(idx, idx === target)) {
         continue;
       }
 
@@ -952,7 +960,8 @@ export const ScrollyHero: React.FC = () => {
         Math.min(11000, Math.round(ewmaLoadMsRef.current * 2.8))
       );
       const adaptiveTimeout =
-        ewmaScaledTimeout + (nextJob.priority >= JobPriority.KEYFRAME ? 1200 : 0);
+        ewmaScaledTimeout +
+        (nextJob.priority >= JobPriority.KEYFRAME ? 1200 : nextJob.index === target ? 4200 : 0);
 
       const record: ActiveRequestRecord = {
         requestId,
@@ -971,9 +980,11 @@ export const ScrollyHero: React.FC = () => {
       const armRequestTimeout = (waitMs: number) => {
         record.timeoutId = window.setTimeout(() => {
           if (!isMountedRef.current || inFlightRef.current.get(idx) !== record) return;
+          const isCurrentTarget = idx === targetFrameRef.current || record.role === 'target';
+          const maxWait = adaptiveTimeout + (isCurrentTarget ? 4200 : 2600);
           if (
-            (record.state === 'DECODING' || record.responseReceivedAt !== null) &&
-            performance.now() - startedAt < adaptiveTimeout + 2600
+            (isCurrentTarget || record.state === 'DECODING' || record.responseReceivedAt !== null) &&
+            performance.now() - startedAt < maxWait
           ) {
             armRequestTimeout(2600);
             return;
@@ -1094,7 +1105,7 @@ export const ScrollyHero: React.FC = () => {
     const targetRetryRec = retryMapRef.current.get(target);
     if (
       targetRetryRec &&
-      targetRetryRec.count <= MAX_RETRIES_PER_FRAME &&
+      targetRetryRec.count <= MAX_RETRIES_PER_FRAME + 3 &&
       !cacheRef.current.has(target) &&
       !inFlight.has(target) &&
       !queueMap.has(target)

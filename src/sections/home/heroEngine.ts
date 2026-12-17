@@ -505,7 +505,7 @@ export function updatePriorityQueue(params: {
   cacheHas: (idx: number) => boolean;
   inFlightHas: (idx: number) => boolean;
   canRetry: (idx: number, isTarget: boolean) => boolean;
-  isRetryExhausted: (idx: number) => boolean;
+  isRetryExhausted: (idx: number, isTarget?: boolean) => boolean;
   includeKeyframes: boolean;
   isSettling: boolean;
   allowDenseRefinement: boolean;
@@ -532,7 +532,8 @@ export function updatePriorityQueue(params: {
   const maxLocalRetentionRadius = Math.max(profile.forwardWindow * Math.max(1, Math.min(stride, 4)), 32);
 
   for (const [idx, job] of queueMap.entries()) {
-    if (cacheHas(idx) || inFlightHas(idx) || isRetryExhausted(idx)) {
+    const isTarget = idx === target;
+    if (cacheHas(idx) || inFlightHas(idx) || isRetryExhausted(idx, isTarget)) {
       queueMap.delete(idx);
       continue;
     }
@@ -563,7 +564,7 @@ export function updatePriorityQueue(params: {
   const upsert = (index: number, priority: JobPriority, role: JobRole) => {
     if (index < 0 || index > LAST_FRAME_INDEX) return;
     const isTarget = index === target;
-    if (cacheHas(index) || inFlightHas(index) || isRetryExhausted(index)) return;
+    if (cacheHas(index) || inFlightHas(index) || isRetryExhausted(index, isTarget)) return;
     if (role !== 'keyframe' && !canRetry(index, isTarget)) return;
 
     const existing = queueMap.get(index);
@@ -623,12 +624,12 @@ export function updatePriorityQueue(params: {
     return;
   }
 
-  // Keep post-settle buffer compact across tiers so lingering background prefetches do not saturate links or starve next gesture
+  // Keep post-settle buffer compact across tiers so lingering background prefetches drain in a single batch
   const boundedAhead = isSettling
-    ? Math.min(profile.isSlowNetwork || profile.useMobileFrames ? 4 : 6, aheadSlots)
+    ? Math.min(4, aheadSlots)
     : aheadSlots;
   const boundedReverse = isSettling
-    ? Math.min(profile.isSlowNetwork || profile.useMobileFrames ? 3 : 4, reverseSlots)
+    ? Math.min(profile.isSlowNetwork || profile.useMobileFrames ? 2 : 2, reverseSlots)
     : reverseSlots;
 
   if (stride === 1) {
@@ -668,14 +669,12 @@ export function updatePriorityQueue(params: {
   }
 
   if (isSettling || allowDenseRefinement || stride === 1) {
-    const backfillRadius =
-      isSettling && (profile.isSlowNetwork || profile.useMobileFrames)
-        ? 3
-        : isSettling
-          ? 6
-          : 4;
-    for (let d = 1; d <= backfillRadius; d++) {
+    const aheadBackfillRadius = isSettling ? Math.min(3, boundedAhead) : 4;
+    const reverseBackfillRadius = isSettling ? Math.min(2, boundedReverse) : 4;
+    for (let d = 1; d <= aheadBackfillRadius; d++) {
       upsert(target + direction * d, JobPriority.REFINE, 'refine');
+    }
+    for (let d = 1; d <= reverseBackfillRadius; d++) {
       upsert(target - direction * d, JobPriority.BACKGROUND, 'background');
     }
   }
