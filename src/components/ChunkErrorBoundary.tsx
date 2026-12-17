@@ -53,6 +53,24 @@ export class ChunkErrorBoundary extends React.Component<
   }
 
   private handleRetry = () => {
+    if (
+      isChunkLoadError(this.state.errorMessage) &&
+      typeof window !== 'undefined' &&
+      window.navigator?.onLine !== false
+    ) {
+      try {
+        const reloadKey = `tmr:chunk-reload:${window.location.pathname}`;
+        const prev = Number(window.sessionStorage.getItem(reloadKey) || '0');
+        const now = Date.now();
+        if (!Number.isFinite(prev) || now - prev > 15000) {
+          window.sessionStorage.setItem(reloadKey, String(now));
+          window.location.reload();
+          return;
+        }
+      } catch {
+        // Ignore restricted sessionStorage contexts and fall through to React retry
+      }
+    }
     this.setState((prev) => ({
       hasError: false,
       retryToken: prev.retryToken + 1,

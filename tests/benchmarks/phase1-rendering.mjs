@@ -7,18 +7,20 @@ import {
   assertSafePreviewTarget,
   authenticatePreviewContext,
   getEnvPreviewSecrets,
+  isLoopbackHost,
   redactSecrets,
 } from '../lib/previewAuth.mjs';
 
 function parseArgs(argv) {
   const opts = {
     baseUrl: process.env.BASE_URL || 'http://127.0.0.1:4173',
-    out: process.env.OUT_PATH || 'reports/phase1/local-summary.json',
+    out: process.env.OUT_PATH || 'reports/phase2/corrections/local-hero.json',
     label: process.env.BENCH_LABEL || 'local-verified',
     deploymentId: process.env.DEPLOYMENT_ID || 'local-vite-preview',
     commit: process.env.GIT_COMMIT || '',
     reps: Number(process.env.BENCH_REPS || 3),
     profiles: process.env.BENCH_PROFILES || 'all',
+    allowFailDiagnostic: process.env.ALLOW_FAIL_DIAGNOSTIC === '1',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -29,6 +31,7 @@ function parseArgs(argv) {
     else if (a === '--commit' && argv[i + 1]) opts.commit = argv[++i];
     else if (a === '--reps' && argv[i + 1]) opts.reps = Math.max(1, Number(argv[++i]) || 3);
     else if (a === '--profiles' && argv[i + 1]) opts.profiles = argv[++i];
+    else if (a === '--allow-fail-diagnostic') opts.allowFailDiagnostic = true;
   }
   if (!opts.commit) {
     try {
@@ -153,18 +156,42 @@ async function runMeasuredAction(page, { scenarioName, expectedDirection = 1, pa
   await actionFn();
   const inputEndOffsetMs = Number((performance.now() - actionStartMs).toFixed(1));
 
-  // Wait up to 4500ms for Lenis scroll inertia AND target convergence to fully settle
+  // Wait up to 6500ms for Lenis scroll inertia AND exact high-res target convergence,
+  // tracking exact convergence duration separately from background neighbor queue draining.
   const settleStart = Date.now();
   let settled = false;
   let lastY = null;
-  let stableCount = 0;
-  while (Date.now() - settleStart < 4500) {
+  let stableYCount = 0;
+  let exactHighResConvergedAt = null;
+  let neighborDrainedAt = null;
+  let finalInFlightCount = null;
+  let finalQueuedCount = null;
+  while (Date.now() - settleStart < 7200) {
     const t = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
     if (t) {
-      stableCount = lastY === t.scrollY ? stableCount + 1 : 0;
+      stableYCount = lastY === t.scrollY ? stableYCount + 1 : 0;
       lastY = t.scrollY;
-      if (stableCount >= 2 && t.displayedFrame === t.targetFrame && t.inFlightRequestCount === 0) {
+      finalInFlightCount = t.inFlightRequestCount ?? 0;
+      finalQueuedCount = t.queuedCount ?? 0;
+      const isExactHighRes =
+        stableYCount >= 2 &&
+        t.displayedFrame === t.targetFrame &&
+        !t.displayedIsAtlas &&
+        Boolean(t.exactCacheHit);
+      const isDrained = finalInFlightCount === 0 && finalQueuedCount === 0;
+      if (isExactHighRes && exactHighResConvergedAt === null) {
+        exactHighResConvergedAt = Date.now() - settleStart;
+      }
+      if (isExactHighRes && isDrained) {
+        neighborDrainedAt = Date.now() - settleStart;
         settled = true;
+        break;
+      }
+      // Once exact high-res target is rendered, cap waiting for residual background neighbor drain at +1800ms
+      if (
+        exactHighResConvergedAt !== null &&
+        Date.now() - settleStart - exactHighResConvergedAt >= 1800
+      ) {
         break;
       }
     }
@@ -362,12 +389,27 @@ async function runMeasuredAction(page, { scenarioName, expectedDirection = 1, pa
     { pauseWindowsArg: pauseWindows, expectedDir: expectedDirection }
   );
 
+  const indexConverged = metrics.finalDisplayedFrame === metrics.finalTargetFrame;
+  const exactHighResConverged =
+    indexConverged && !metrics.finalDisplayedIsAtlas && metrics.finalExactCacheHit;
+  const neighborRequestsDrained =
+    (finalInFlightCount ?? 0) === 0 && (finalQueuedCount ?? 0) === 0;
+
   return {
     scenario: scenarioName,
     inputDurationMs: inputEndOffsetMs,
     settleDurationMs,
-    settled,
-    finalConverged: metrics.finalDisplayedFrame === metrics.finalTargetFrame,
+    exactConvergenceDurationMs: exactHighResConvergedAt,
+    neighborDrainDurationMs: neighborDrainedAt,
+    settled: Boolean(exactHighResConverged && neighborRequestsDrained),
+    indexConverged,
+    exactHighResConverged,
+    atlasFallback: metrics.finalDisplayedIsAtlas,
+    exactCacheHit: metrics.finalExactCacheHit,
+    neighborRequestsDrained,
+    finalInFlight: finalInFlightCount,
+    finalQueued: finalQueuedCount,
+    finalConverged: exactHighResConverged,
     startDisplayedFrame: before?.displayedFrame ?? -1,
     ...metrics,
   };
@@ -384,8 +426,8 @@ async function runProfile(browser, origin, cfg) {
 
   try {
     await authenticatePreviewContext(ctx, origin, {
-      allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
-      inspectVercelDeployment: !['127.0.0.1', 'localhost', '::1'].includes(new URL(origin).hostname),
+      allowCustomPreviewOrigin: process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN === '1',
+      inspectVercelDeployment: !isLoopbackHost(new URL(origin).hostname),
     });
     const page = await ctx.newPage();
     await setupPageObservers(page);
@@ -634,7 +676,7 @@ async function main() {
         process.env.VERCEL_AUTOMATION_BYPASS_SECRET ||
         process.env.VERCEL_SHARE_URL
     ),
-    allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
+    allowCustomPreviewOrigin: process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN === '1',
   });
 
   console.log(`[Bench] Target: ${origin} (label=${opts.label}, reps=${opts.reps})`);
@@ -662,6 +704,7 @@ async function main() {
             viewport: { width: 1440, height: 900 },
             dpr: 1,
             cold: true,
+            extendedScenarios: true,
           })
         );
       }
@@ -710,7 +753,7 @@ async function main() {
             networkName: 'CDP-Slow-4G (1.6Mbps/150ms)',
             network: mobileNetwork,
             stepWaitMs: 65,
-            extendedScenarios: i === 1,
+            extendedScenarios: true,
           })
         );
       }
@@ -753,40 +796,96 @@ async function main() {
     await browser.close();
   }
 
-  const aggGroup = (arr) => {
-    if (!arr.length) return null;
+  const aggScenario = (arr, name) => {
+    const items = arr.map((r) => r.scenarios?.[name]).filter(Boolean);
+    if (!items.length) return null;
     return {
-      lcpMs: numStats(arr.map((r) => r.loadMetrics.lcpMs)),
-      ttfbMs: numStats(arr.map((r) => r.loadMetrics.ttfbMs)),
-      fastForward: {
-        browserRafFps: numStats(arr.map((r) => r.scenarios.fastForward.browserRafFps)),
-        uniqueDisplayedFrames: numStats(arr.map((r) => r.scenarios.fastForward.uniqueDisplayedFrames)),
-        uniqueFrameRatePerSec: numStats(arr.map((r) => r.scenarios.fastForward.uniqueFrameRatePerSec)),
-        indexAdvanceRatePerSec: numStats(arr.map((r) => r.scenarios.fastForward.indexAdvanceRatePerSec)),
-        qualityRefinementCount: numStats(arr.map((r) => r.scenarios.fastForward.qualityRefinementCount)),
-        holdP50Ms: numStats(arr.map((r) => r.scenarios.fastForward.holdP50Ms)),
-        holdP95Ms: numStats(arr.map((r) => r.scenarios.fastForward.holdP95Ms)),
-        holdP99Ms: numStats(arr.map((r) => r.scenarios.fastForward.holdP99Ms)),
-        holdMaxMs: numStats(arr.map((r) => r.scenarios.fastForward.holdMaxMs)),
-        highResConvergeHoldMaxMs: numStats(arr.map((r) => r.scenarios.fastForward.highResConvergeHoldMaxMs)),
-        exactHighResDrawPct: numStats(arr.map((r) => r.scenarios.fastForward.exactHighResDrawPct)),
-        atlasFallbackDrawPct: numStats(arr.map((r) => r.scenarios.fastForward.atlasFallbackDrawPct)),
-        maxDisplayedJump: numStats(arr.map((r) => r.scenarios.fastForward.maxDisplayedJump)),
-        allConverged: arr.every((r) => r.scenarios.fastForward.finalConverged),
-      },
-      fastReverse: {
-        browserRafFps: numStats(arr.map((r) => r.scenarios.fastReverse.browserRafFps)),
-        uniqueDisplayedFrames: numStats(arr.map((r) => r.scenarios.fastReverse.uniqueDisplayedFrames)),
-        uniqueFrameRatePerSec: numStats(arr.map((r) => r.scenarios.fastReverse.uniqueFrameRatePerSec)),
-        holdP95Ms: numStats(arr.map((r) => r.scenarios.fastReverse.holdP95Ms)),
-        holdMaxMs: numStats(arr.map((r) => r.scenarios.fastReverse.holdMaxMs)),
-        allConverged: arr.every((r) => r.scenarios.fastReverse.finalConverged),
-      },
+      runCount: items.length,
+      browserRafFps: numStats(items.map((s) => s.browserRafFps)),
+      uniqueDisplayedFrames: numStats(items.map((s) => s.uniqueDisplayedFrames)),
+      uniqueFrameRatePerSec: numStats(items.map((s) => s.uniqueFrameRatePerSec)),
+      indexAdvanceRatePerSec: numStats(items.map((s) => s.indexAdvanceRatePerSec)),
+      qualityRefinementCount: numStats(items.map((s) => s.qualityRefinementCount)),
+      holdP50Ms: numStats(items.map((s) => s.holdP50Ms)),
+      holdP95Ms: numStats(items.map((s) => s.holdP95Ms)),
+      holdP99Ms: numStats(items.map((s) => s.holdP99Ms)),
+      holdMaxMs: numStats(items.map((s) => s.holdMaxMs)),
+      highResConvergeHoldMaxMs: numStats(items.map((s) => s.highResConvergeHoldMaxMs)),
+      exactConvergenceDurationMs: numStats(items.map((s) => s.exactConvergenceDurationMs)),
+      exactHighResDrawPct: numStats(items.map((s) => s.exactHighResDrawPct)),
+      atlasFallbackDrawPct: numStats(items.map((s) => s.atlasFallbackDrawPct)),
+      maxDisplayedJump: numStats(items.map((s) => s.maxDisplayedJump)),
+      abortedCount: numStats(items.map((s) => s.abortedCount)),
+      retryCount: numStats(items.map((s) => s.retryCount)),
+      allIndexConverged: items.every((s) => Boolean(s.indexConverged)),
+      allExactHighResConverged: items.every((s) => Boolean(s.exactHighResConverged)),
+      allConverged: items.every((s) => Boolean(s.finalConverged)),
+      allSettled: items.every((s) => Boolean(s.settled)),
+      allDirectionallyCorrect: items.every((s) => s.directionalCorrectness !== false),
     };
   };
 
+  const aggGroup = (arr) => {
+    if (!arr.length) return null;
+    const scenarioNames = ['fastForward', 'fastReverse', 'slowForward', 'stopAndResume', 'burstsAndReversal'];
+    const group = {
+      lcpMs: numStats(arr.map((r) => r.loadMetrics.lcpMs)),
+      renderDelayMs: numStats(arr.map((r) => r.loadMetrics.renderDelayMs)),
+      ttfbMs: numStats(arr.map((r) => r.loadMetrics.ttfbMs)),
+    };
+    for (const sc of scenarioNames) {
+      const agg = aggScenario(arr, sc);
+      if (agg) group[sc] = agg;
+    }
+    return group;
+  };
+
+  const collectGateFailures = () => {
+    const failures = [];
+    const inspectRun = (profileLabel, run) => {
+      if (!run?.scenarios) return;
+      for (const [scName, s] of Object.entries(run.scenarios)) {
+        if (!s) continue;
+        if (scName === 'reducedMotion' || scName === 'reducedMotionStaticCheck') {
+          if (!(s.allStaticChecksPassed ?? s.passed)) {
+            failures.push(`${profileLabel}.${scName}: allStaticChecksPassed=false`);
+          }
+          continue;
+        }
+        if (!s.exactHighResConverged) {
+          failures.push(
+            `${profileLabel}.${scName}: exactHighResConverged=false (tgt=${s.finalTargetFrame}, disp=${s.finalDisplayedFrame}, atlas=${s.finalDisplayedIsAtlas}, hit=${s.finalExactCacheHit})`
+          );
+        }
+        if (s.directionalCorrectness === false) {
+          failures.push(`${profileLabel}.${scName}: directionalCorrectness=false (inversions=${s.dirInversions})`);
+        }
+        const isSlowProfile = profileLabel.includes('mobile-slow4g');
+        const maxHoldCeilingMs = isSlowProfile ? 5000 : 2500;
+        if (typeof s.highResConvergeHoldMaxMs === 'number' && s.highResConvergeHoldMaxMs > maxHoldCeilingMs) {
+          failures.push(
+            `${profileLabel}.${scName}: highResConvergeHoldMaxMs=${s.highResConvergeHoldMaxMs} > ${maxHoldCeilingMs}`
+          );
+        }
+        if (!isSlowProfile && !s.settled) {
+          failures.push(`${profileLabel}.${scName}: settled=false on unconstrained profile`);
+        }
+      }
+    };
+    for (const r of runs.desktopCold) inspectRun(r.runName || 'desktopCold', r);
+    if (runs.desktopWarm) inspectRun(runs.desktopWarm.runName || 'desktopWarm', runs.desktopWarm);
+    if (runs.desktopExtended) inspectRun(runs.desktopExtended.runName || 'desktopExtended', runs.desktopExtended);
+    for (const r of runs.mobileSlow4G) inspectRun(r.runName || 'mobileSlow4G', r);
+    if (runs.mobileMidTier) inspectRun(runs.mobileMidTier.runName || 'mobileMidTier', runs.mobileMidTier);
+    if (runs.mobileReducedMotion) inspectRun(runs.mobileReducedMotion.runName || 'mobileReducedMotion', runs.mobileReducedMotion);
+    return failures;
+  };
+
+  const gateFailures = collectGateFailures();
+
   const summary = {
-    schemaVersion: 2,
+    schemaVersion: 3,
+    methodologyVersion: 'phase2-corrections-v3',
     label: opts.label,
     gitCommit: opts.commit,
     deploymentId: opts.deploymentId,
@@ -805,14 +904,19 @@ async function main() {
       qualityRefinementCount: 'Canvas draws replacing atlas/coarse fallback with an exact high-res frame at the SAME frame index.',
       holdP50_P95_P99_MaxMs: 'Duration a displayed frame remained unchanged ONLY while displayedFrame !== targetFrame; intentional pauses and initial settle before input are excluded.',
       highResConvergeHoldMaxMs: 'Maximum duration awaiting exact high-resolution convergence (displayedFrame !== targetFrame OR displayedIsAtlas === true), excluding intentional pauses.',
+      exactHighResConverged: 'Boolean: finalDisplayedFrame === finalTargetFrame AND finalDisplayedIsAtlas === false AND finalExactCacheHit === true.',
+      exactConvergenceDurationMs: 'Elapsed milliseconds from end of scroll input until exact high-res target stabilized on canvas.',
+      neighborRequestsDrained: 'Boolean: both inFlightRequestCount === 0 and queuedCount === 0 at settle end.',
       estimatedDecodedRgbaBytes: 'Software estimate sum(width * height * 4) of decoded cache entries (NOT measured hardware GPU VRAM).',
       lcpMs: 'Chrome PerformanceObserver largest-contentful-paint finalized before scroll probes via pointer interaction.',
     },
     knownLimitations: [
       'Lab synthetic emulation only (no CrUX / RUM field INP or field Core Web Vitals claimed).',
       'No physical Android device attached over ADB in this Windows environment; mobile timings reflect Chromium mobile + CDP CPU/network throttling.',
-      'CDP Slow-4G emulation applies raw latency=150ms without Chrome DevTools Lighthouse (~3.75x RTT) multiplier; TTFB and loadDuration differ cleanly by that multiplier.',
+      'CDP Slow-4G emulation applies raw latency=150ms without Chrome DevTools Lighthouse (~3.75x RTT) multiplier; official Google Lighthouse scores and metrics are recorded in dedicated Lighthouse artifacts.',
     ],
+    gatePassed: gateFailures.length === 0,
+    gateFailures,
     aggregates: {
       desktopCold: aggGroup(runs.desktopCold),
       mobileSlow4G: aggGroup(runs.mobileSlow4G),
@@ -822,13 +926,16 @@ async function main() {
 
   const outAbs = path.resolve(process.cwd(), opts.out);
   fs.mkdirSync(path.dirname(outAbs), { recursive: true });
-  fs.writeFileSync(outAbs, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(outAbs, redactSecrets(`${JSON.stringify(summary, null, 2)}\n`, getEnvPreviewSecrets()), 'utf8');
   console.log(`[Bench] Sanitized summary saved to ${opts.out}`);
   if (summary.aggregates.desktopCold) {
     console.log('[Bench] Desktop Cold Summary:', JSON.stringify(summary.aggregates.desktopCold));
   }
   if (summary.aggregates.mobileSlow4G) {
     console.log('[Bench] Mobile Slow 4G Summary:', JSON.stringify(summary.aggregates.mobileSlow4G));
+  }
+  if (gateFailures.length > 0 && !opts.allowFailDiagnostic) {
+    throw new Error(`Hero convergence/quality gate failed (${gateFailures.length}):\n - ${gateFailures.join('\n - ')}`);
   }
 }
 

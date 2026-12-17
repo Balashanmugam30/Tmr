@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { chromium } from 'playwright';
+import { chromium, request as pwRequest } from 'playwright';
 import {
   assertAuthorizedVercelDeploymentMetadata,
   assertSafePreviewTarget,
@@ -9,6 +9,7 @@ import {
   getEnvPreviewSecrets,
   inspectVercelDeploymentViaCli,
   redactSecrets,
+  resolveOriginScopedPreviewCookies,
 } from './lib/previewAuth.mjs';
 
 const SYNTHETIC_BYPASS_TOKEN = 'synthetic-test-bypass-token-not-real';
@@ -438,4 +439,63 @@ test('inspectVercelDeploymentViaCli validates hostnames and parses preview deplo
   const redactedSingle = redactSecrets(singleQuotedLog);
   assert.equal(redactedSingle.includes('secret-jwt-value'), false);
   assert.equal(redactedSingle.includes('tok-123'), false);
+
+  assert.throws(
+    () =>
+      assertAuthorizedVercelDeploymentMetadata(`https://${sampleHost}`, {
+        id: 'dpl_missing_hosts',
+        name: 'tmraicarcare',
+        target: 'preview',
+      }),
+    /absent from verified deployment metadata/
+  );
+});
+
+test('resolveOriginScopedPreviewCookies enforces VERCEL_VERIFIED_DEPLOYMENT_ID and host-only scoping', async () => {
+  const sampleHost = 'tmraicarcare-go2sb2i6n-balashanmugam-ss-projects-171c4097.vercel.app';
+  const prevId = process.env.VERCEL_VERIFIED_DEPLOYMENT_ID;
+  process.env.VERCEL_VERIFIED_DEPLOYMENT_ID = 'dpl_expected_id';
+  try {
+    await assert.rejects(
+      () =>
+        resolveOriginScopedPreviewCookies(pwRequest, `https://${sampleHost}`, {
+          bypassToken: 'synthetic-token',
+          verifyVercelMetadata: async () => ({
+            id: 'dpl_other_id',
+            name: 'tmraicarcare',
+            url: sampleHost,
+            target: 'preview',
+          }),
+        }),
+      /Deployment ID mismatch/
+    );
+
+    const preview = await listenServer((req, res) => {
+      if (req.headers['x-vercel-protection-bypass'] === 'synthetic-token') {
+        res.writeHead(200, {
+          'Set-Cookie': '_vercel_jwt=synthetic-lh-cookie; Path=/; HttpOnly',
+          'Content-Type': 'text/plain',
+        });
+        res.end('ok');
+        return;
+      }
+      res.writeHead(401).end('no');
+    }, '127.0.0.1');
+    try {
+      const origin = `http://127.0.0.1:${preview.port}`;
+      const res = await resolveOriginScopedPreviewCookies(pwRequest, origin, {
+        bypassToken: 'synthetic-token',
+        allowSyntheticLoopbackTest: true,
+      });
+      assert.equal(res.authorizedOrigin, origin);
+      assert.equal(res.cookies.length, 1);
+      assert.equal(res.cookies[0].url, origin);
+      assert.equal(res.cookies[0].domain, undefined);
+    } finally {
+      preview.server.close();
+    }
+  } finally {
+    if (prevId === undefined) delete process.env.VERCEL_VERIFIED_DEPLOYMENT_ID;
+    else process.env.VERCEL_VERIFIED_DEPLOYMENT_ID = prevId;
+  }
 });

@@ -6,6 +6,7 @@ import {
   assertSafePreviewTarget,
   authenticatePreviewContext,
   getEnvPreviewSecrets,
+  isLoopbackHost,
   redactSecrets,
 } from './lib/previewAuth.mjs';
 
@@ -16,9 +17,9 @@ const TARGET_ORIGIN = assertSafePreviewTarget(BASE_URL, {
       process.env.VERCEL_AUTOMATION_BYPASS_SECRET ||
       process.env.VERCEL_SHARE_URL
   ),
-  allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
+  allowCustomPreviewOrigin: process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN === '1',
 });
-const IS_REMOTE_TARGET = !['127.0.0.1', 'localhost', '::1'].includes(new URL(TARGET_ORIGIN).hostname);
+const IS_REMOTE_TARGET = !isLoopbackHost(new URL(TARGET_ORIGIN).hostname);
 const IS_REMOTE_VERCEL = new URL(TARGET_ORIGIN).hostname.endsWith('.vercel.app');
 const SCREENSHOT_DIR = path.resolve(process.cwd(), process.env.PHASE2_SCREENSHOT_DIR || 'reports/phase2/screenshots');
 const REPORT_OUT = process.env.PHASE2_E2E_OUT || '';
@@ -46,7 +47,7 @@ const PUBLIC_ROUTES = [
 async function newAuthedContext(browser, extra = {}) {
   const ctx = await browser.newContext(extra);
   await authenticatePreviewContext(ctx, TARGET_ORIGIN, {
-    allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
+    allowCustomPreviewOrigin: process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN === '1',
     inspectVercelDeployment: IS_REMOTE_TARGET,
   });
   return ctx;
@@ -266,20 +267,98 @@ async function suitePersistentShellChunkRecoveryAndNavigation(browser) {
     }));
     assert.equal(shellStillAlive.headerAlive, true, 'Navbar shell must survive chunk failure');
 
-    // Note: some browser module maps memoize failed ES dynamic import specifiers per document;
-    // verify Retry Loading recovers OR triggers clean recovery without blank crash.
+    // Transient failure recovery: Retry Loading MUST recover the actual Gallery view without alert
     blockGallery = false;
     await page.unroute('**/GalleryPage-*.js');
-    await page.locator('[role="alert"] button', { hasText: /Retry Loading/i }).click();
-    await page.waitForTimeout(600);
+    await Promise.all([
+      page.waitForEvent('load', { timeout: 15000 }),
+      page.locator('[role="alert"] button', { hasText: /Retry Loading/i }).click(),
+    ]);
+    await page.waitForFunction(
+      () => /automotive in focus/i.test(document.querySelector('h1')?.textContent || ''),
+      null,
+      { timeout: 15000 }
+    );
     const afterRetryState = await page.evaluate(() => ({
       hasGalleryHeading: /automotive in focus/i.test(document.querySelector('h1')?.textContent || ''),
       hasRecoveryAlert: Boolean(document.querySelector('[role="alert"]')),
     }));
-    assert.ok(
-      afterRetryState.hasGalleryHeading || afterRetryState.hasRecoveryAlert,
-      'Retry must either mount Gallery or preserve clean accessible recovery UI'
+    assert.equal(
+      afterRetryState.hasGalleryHeading,
+      true,
+      'Retry Loading after transient chunk failure must mount the actual Gallery heading'
     );
+    assert.equal(
+      afterRetryState.hasRecoveryAlert,
+      false,
+      'Recovery alert must disappear after Gallery mounts cleanly'
+    );
+
+    // Permanent chunk failure + loop protection + navigation away via persistent Navbar/Back Home
+    await page.route('**/AboutPage-*.js', (route) => route.abort('failed'));
+    await page.click('header nav a[href="/about"]');
+    await page.waitForSelector('[role="alert"]', { state: 'visible', timeout: 10000 });
+    // 1st click triggers single guarded document reload -> lands back safely on accessible fallback alert
+    await Promise.all([
+      page.waitForEvent('load', { timeout: 15000 }),
+      page.locator('[role="alert"] button', { hasText: /Retry Loading/i }).click(),
+    ]);
+    await page.waitForSelector('[role="alert"]', { state: 'visible', timeout: 10000 });
+
+    let aboutDocumentReloads = 0;
+    const onAboutDocReq = (req) => {
+      if (req.isNavigationRequest() && req.url().includes('/about')) {
+        aboutDocumentReloads += 1;
+      }
+    };
+    page.on('request', onAboutDocReq);
+    // 2nd click inside cooldown window must NOT trigger another document reload
+    await page.locator('[role="alert"] button', { hasText: /Retry Loading/i }).click();
+    await page.waitForTimeout(450);
+    page.off('request', onAboutDocReq);
+
+    const permUi = await page.evaluate(() => ({
+      hasAlert: Boolean(document.querySelector('[role="alert"]')),
+      hasRetryBtn: Boolean(document.querySelector('[role="alert"] button')),
+      hasBackHomeLink: Boolean(document.querySelector('[role="alert"] a[href="/"]')),
+    }));
+    assert.equal(permUi.hasAlert, true, 'Permanent chunk failure must retain accessible fallback alert');
+    assert.equal(permUi.hasRetryBtn, true, 'Permanent chunk failure must expose Retry Loading control');
+    assert.equal(permUi.hasBackHomeLink, true, 'Permanent chunk failure must expose Back Home link');
+    assert.equal(
+      aboutDocumentReloads,
+      0,
+      `Expected zero document reloads on permanent chunk retry inside cooldown, got ${aboutDocumentReloads}`
+    );
+
+    await page.click('[role="alert"] a[href="/"]');
+    await page.waitForFunction(() => window.location.pathname === '/' && /art of car care/i.test(document.querySelector('h1')?.textContent || ''));
+    await page.unroute('**/AboutPage-*.js');
+
+    // Offline -> online transition chunk recovery cleanly recovers /services/car-wash-cleaning once connectivity restores
+    await page.click('header nav a[href="/services"]');
+    await page.waitForFunction(() => window.location.pathname === '/services');
+    await page.waitForSelector('main a[href="/services/car-wash-cleaning"]', { state: 'visible', timeout: 10000 });
+    await page.locator('main a[href="/services/car-wash-cleaning"]').first().scrollIntoViewIfNeeded();
+    await ctx.setOffline(true);
+    await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+    await page.locator('main a[href="/services/car-wash-cleaning"]').first().click();
+    await page.waitForSelector('[role="alert"]', { state: 'visible', timeout: 10000 });
+    await page.locator('[role="alert"] button', { hasText: /Retry Loading/i }).click();
+    await page.waitForTimeout(300);
+    assert.equal(
+      await page.locator('[role="alert"]').isVisible(),
+      true,
+      'Retry while offline must remain on accessible alert rather than crashing'
+    );
+    await ctx.setOffline(false);
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await Promise.all([
+      page.waitForEvent('load', { timeout: 15000 }),
+      page.locator('[role="alert"] button', { hasText: /Retry Loading/i }).click(),
+    ]);
+    await page.waitForFunction(() => /car wash/i.test(document.querySelector('h1')?.textContent || ''), null, { timeout: 15000 });
+    assert.equal(Boolean(await page.locator('[role="alert"]').count()), false, 'Recovered service route must clear alert');
 
     // Hash anchor navigation & query filter preservation (?category=POLISHING)
     await page.goto(`${TARGET_ORIGIN}/services#services-index`, { waitUntil: 'load' });
@@ -365,6 +444,42 @@ async function suiteMobileReducedMotionAndVideoSizing(browser) {
     assert.equal(mp4Reqs.length, 0, `Reduced-motion mode must not stream MP4 videos: ${mp4Reqs.join(', ')}`);
   } finally {
     await rmCtx.close();
+  }
+
+  // LazyVideo + ResponsivePicture lifecycle: ref mounts lazily on intersect & swaps responsive MP4 on viewport resize
+  const videoCtx = await newAuthedContext(browser, { viewport: { width: 1440, height: 900 } });
+  try {
+    const vPage = await videoCtx.newPage();
+    await vPage.goto(`${TARGET_ORIGIN}/about`, { waitUntil: 'load', timeout: 45000 });
+    await vPage.waitForSelector('#method', { state: 'visible' });
+    await vPage.locator('#method').scrollIntoViewIfNeeded();
+    await vPage.waitForSelector('#method video', { state: 'attached', timeout: 10000 });
+    const desktopVideoSrc = await vPage.evaluate(() => document.querySelector('#method video')?.getAttribute('src') || '');
+    assert.ok(desktopVideoSrc.length > 0 && !desktopVideoSrc.includes('mobile'), `Expected desktop MP4 on 1440px, got "${desktopVideoSrc}"`);
+
+    await vPage.setViewportSize({ width: 390, height: 844 });
+    await vPage.waitForTimeout(350);
+    const mobileVideoSrc = await vPage.evaluate(() => document.querySelector('#method video')?.getAttribute('src') || '');
+    assert.ok(mobileVideoSrc.length > 0 && mobileVideoSrc !== desktopVideoSrc, `Expected responsive mobile MP4 swap on resize, got "${mobileVideoSrc}" (desktop "${desktopVideoSrc}")`);
+
+    // Scroll far away from #method after remount resize to confirm useVideoViewportPlayback re-attached & pauses offscreen
+    await vPage.evaluate(() => window.scrollTo(0, 0));
+    await vPage.waitForTimeout(350);
+    const pausedOffscreen = await vPage.evaluate(() => {
+      const vid = document.querySelector('#method video');
+      return vid ? vid.paused : null;
+    });
+    assert.equal(pausedOffscreen, true, 'Resized LazyVideo must re-attach viewport observer and pause offscreen');
+
+    const picStatus = await vPage.evaluate(() => {
+      const imgs = Array.from(document.querySelectorAll('picture img'));
+      return imgs.map((im) => ({ src: im.currentSrc || im.src, w: im.naturalWidth, complete: im.complete }));
+    });
+    assert.ok(picStatus.length > 0, 'Expected ResponsivePicture elements on /about');
+    const brokenPics = picStatus.filter((p) => p.complete && p.w === 0);
+    assert.equal(brokenPics.length, 0, `Broken ResponsivePicture images on /about: ${JSON.stringify(brokenPics)}`);
+  } finally {
+    await videoCtx.close();
   }
 
   // Quick WebKit AVIF + layout smoke across / and /products

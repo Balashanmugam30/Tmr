@@ -12,8 +12,10 @@
     "test:assets": "node --test tests/asset-integrity.test.mjs",
     "test:e2e": "node tests/e2e-phase1.spec.mjs",
     "test:e2e:phase2": "node tests/e2e-phase2.spec.mjs",
+    "test:hero-convergence": "node tests/hero-convergence.spec.mjs",
     "bench:phase1": "node tests/benchmarks/phase1-rendering.mjs",
-    "bench:phase2": "node tests/benchmarks/phase2-loading.mjs"
+    "bench:phase2": "node tests/benchmarks/phase2-loading.mjs",
+    "bench:lighthouse": "node tests/benchmarks/lighthouse-audit.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -32,7 +34,9 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "chrome-launcher": "^1.2.3",
     "esbuild": "^0.25.12",
+    "lighthouse": "^13.9.0",
     "playwright": "^1.62.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",

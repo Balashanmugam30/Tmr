@@ -681,3 +681,105 @@ test('findNearestAtlasTile & selectBestRenderSource support 16-frame bootstrap A
   assert.equal(picked?.index, 102);
   assert.equal(picked?.priority, engine.JobPriority.TARGET);
 });
+
+test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, fast-lane slot, compact idle warmup', () => {
+  // 1. Exact target already displayed must return null (zero idle refinement redraw inflation)
+  assert.equal(
+    engine.selectBestRenderSource({
+      target: 344,
+      displayed: 344,
+      displayedIsAtlas: false,
+      direction: 1,
+      isSettled: true,
+      cacheKeys: [343, 344, 345],
+      atlasLoaded: true,
+    }),
+    null
+  );
+
+  // 2. Close crisp high-res frame must not be downgraded to a farther sparse bootstrap atlas tile
+  const bootstrapGrid = {
+    indices: [0, 64, 128, 192, 256, 320, 384, 448, 511, 575, 639, 703, 767, 831, 895, 959],
+    cols: 4,
+    tileW: 192,
+    tileH: 108,
+    bytesRgba: 768 * 432 * 4,
+  };
+  assert.equal(
+    engine.selectBestRenderSource({
+      target: 434,
+      displayed: 430,
+      displayedIsAtlas: false,
+      direction: 1,
+      isSettled: true,
+      cacheKeys: [430],
+      atlasLoaded: true,
+      atlasGrid: bootstrapGrid,
+    }),
+    null
+  );
+
+  // 3. Constrained fast-lane holds 1 slot clear of background refinement jobs when activeCount >= maxConcurrency - 1
+  const qMap = new Map([
+    [105, { index: 105, priority: engine.JobPriority.REFINE, role: 'refine', distance: 5, ladderOrder: 9999 }],
+    [150, { index: 150, priority: engine.JobPriority.KEYFRAME, role: 'keyframe', distance: 50, ladderOrder: 1 }],
+  ]);
+  const blockedBg = engine.pickNextQueuedJob({
+    queueMap: qMap,
+    inFlight: [
+      { index: 99, role: 'runway', state: 'FETCHING', startedAt: 0, responseReceivedAt: null, timeoutMs: 4000, isKeyframe: false },
+      { index: 101, role: 'runway', state: 'FETCHING', startedAt: 0, responseReceivedAt: null, timeoutMs: 4000, isKeyframe: false },
+    ],
+    target: 100,
+    allowKeyframesNow: true,
+    canRetry: () => true,
+    maxConcurrency: 3,
+    reserveTargetLane: true,
+  });
+  assert.equal(blockedBg, null);
+
+  qMap.set(100, { index: 100, priority: engine.JobPriority.TARGET, role: 'target', distance: 0, ladderOrder: 9999 });
+  const allowedTarget = engine.pickNextQueuedJob({
+    queueMap: qMap,
+    inFlight: [
+      { index: 99, role: 'runway', state: 'FETCHING', startedAt: 0, responseReceivedAt: null, timeoutMs: 4000, isKeyframe: false },
+      { index: 101, role: 'runway', state: 'FETCHING', startedAt: 0, responseReceivedAt: null, timeoutMs: 4000, isKeyframe: false },
+    ],
+    target: 100,
+    allowKeyframesNow: true,
+    canRetry: () => true,
+    maxConcurrency: 3,
+    reserveTargetLane: true,
+  });
+  assert.equal(allowedTarget?.index, 100);
+
+  // 4. Compact pre-scroll idle warmup queues at most 2 ahead frames on desktop
+  const desktopProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
+  const idleQ = new Map();
+  engine.updatePriorityQueue({
+    queueMap: idleQ,
+    target: 0,
+    direction: 1,
+    stride: 1,
+    profile: desktopProfile,
+    keyframePlan: engine.buildKeyframePlan(desktopProfile.keyframeStride),
+    cacheHas: (idx) => idx === 0,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: false,
+    isSettling: true,
+    allowDenseRefinement: false,
+  });
+  assert.ok(idleQ.size <= 2 && idleQ.has(1) && idleQ.has(2), `expected <=2 idle jobs, got ${idleQ.size}`);
+
+  // 5. Monotonic settle guard prevents forward scroll at 384->434 from overshooting onto 448 and backtracking
+  const noOvershoot = engine.findNearestAtlasTile({
+    target: 434,
+    displayed: 384,
+    direction: 1,
+    isSettled: true,
+    grid: bootstrapGrid,
+  });
+  assert.equal(noOvershoot?.frameIndex, 384);
+});

@@ -345,17 +345,18 @@ export function adaptProfileForRuntime(
   const moderatelyConstrained = ewmaLoadMs > 420 || avgDecodeMs > 110;
 
   if (severelyConstrained) {
+    const extremelySlow = ewmaLoadMs > 1200;
     return {
       concurrency: Math.max(2, Math.min(base.concurrency, 3)),
-      forwardWindow: Math.max(4, Math.floor(base.forwardWindow * 0.55)),
-      reverseWindow: Math.max(3, Math.floor(base.reverseWindow * 0.5)),
+      forwardWindow: Math.max(3, Math.floor(base.forwardWindow * (extremelySlow ? 0.38 : 0.55))),
+      reverseWindow: Math.max(2, Math.floor(base.reverseWindow * (extremelySlow ? 0.4 : 0.5))),
       constrained: true,
     };
   }
   if (moderatelyConstrained) {
     return {
       concurrency: Math.max(3, Math.min(base.concurrency, 4)),
-      forwardWindow: Math.max(6, Math.floor(base.forwardWindow * 0.75)),
+      forwardWindow: Math.max(5, Math.floor(base.forwardWindow * 0.75)),
       reverseWindow: Math.max(4, Math.floor(base.reverseWindow * 0.75)),
       constrained: true,
     };
@@ -598,16 +599,44 @@ export function updatePriorityQueue(params: {
   const deferNeighborsForSlowTarget =
     isSettling && (profile.isSlowNetwork || profile.useMobileFrames) && !cacheHas(target);
   if (deferNeighborsForSlowTarget) {
+    for (const [k, existingJob] of queueMap.entries()) {
+      if (
+        k !== target &&
+        k !== target + direction &&
+        existingJob.priority >= JobPriority.REVERSE
+      ) {
+        queueMap.delete(k);
+      }
+    }
     upsert(target + direction, JobPriority.RUNWAY, 'runway');
     return;
   }
 
+  // Compact idle/minimal warmup pre-scroll: avoid eager 15-19 frame bursts at initial paint
+  if (!allowDenseRefinement && isSettling) {
+    const idleAhead = profile.useMobileFrames ? 1 : 2;
+    for (let s = 1; s <= idleAhead; s++) {
+      upsert(target + direction * s, JobPriority.RUNWAY, 'runway');
+    }
+    return;
+  }
+
+  // Keep post-settle buffer focused on slow/mobile profiles so lingering downloads do not starve the next gesture
+  const boundedAhead =
+    isSettling && (profile.isSlowNetwork || profile.useMobileFrames)
+      ? Math.min(4, aheadSlots)
+      : aheadSlots;
+  const boundedReverse =
+    isSettling && (profile.isSlowNetwork || profile.useMobileFrames)
+      ? Math.min(3, reverseSlots)
+      : reverseSlots;
+
   if (stride === 1) {
-    const immediateAhead = Math.min(4, aheadSlots);
+    const immediateAhead = Math.min(4, boundedAhead);
     for (let s = 1; s <= immediateAhead; s++) {
       upsert(target + direction * s, JobPriority.RUNWAY, 'runway');
     }
-    for (let s = immediateAhead + 1; s <= aheadSlots; s++) {
+    for (let s = immediateAhead + 1; s <= boundedAhead; s++) {
       upsert(target + direction * s, JobPriority.REFINE, 'refine');
     }
   } else {
@@ -616,18 +645,18 @@ export function updatePriorityQueue(params: {
       direction > 0
         ? Math.ceil((runwayOrigin + 1) / stride) * stride
         : Math.floor((runwayOrigin - 1) / stride) * stride;
-    for (let step = 0; step < aheadSlots; step++) {
+    for (let step = 0; step < boundedAhead; step++) {
       const candidate = alignedStart + direction * step * stride;
       if (candidate < 0 || candidate > LAST_FRAME_INDEX) break;
       upsert(candidate, step < 3 ? JobPriority.RUNWAY : JobPriority.REFINE, step < 3 ? 'runway' : 'refine');
     }
   }
 
-  const immediateReverse = Math.min(4, reverseSlots);
+  const immediateReverse = Math.min(4, boundedReverse);
   for (let s = 1; s <= immediateReverse; s++) {
     upsert(target - direction * s, JobPriority.REVERSE, 'reverse');
   }
-  for (let s = immediateReverse + 1; s <= reverseSlots; s++) {
+  for (let s = immediateReverse + 1; s <= boundedReverse; s++) {
     upsert(target - direction * s, JobPriority.REFINE, 'refine');
   }
 
@@ -639,7 +668,12 @@ export function updatePriorityQueue(params: {
   }
 
   if (isSettling || allowDenseRefinement || stride === 1) {
-    const backfillRadius = isSettling ? 6 : 4;
+    const backfillRadius =
+      isSettling && (profile.isSlowNetwork || profile.useMobileFrames)
+        ? 3
+        : isSettling
+          ? 6
+          : 4;
     for (let d = 1; d <= backfillRadius; d++) {
       upsert(target + direction * d, JobPriority.REFINE, 'refine');
       upsert(target - direction * d, JobPriority.BACKGROUND, 'background');
@@ -653,13 +687,25 @@ export function pickNextQueuedJob(params: {
   target: number;
   allowKeyframesNow: boolean;
   canRetry: (idx: number, isTarget: boolean) => boolean;
+  maxConcurrency?: number;
+  reserveTargetLane?: boolean;
 }): QueuedFrameJob | null {
-  const { queueMap, inFlight, target, allowKeyframesNow, canRetry } = params;
+  const {
+    queueMap,
+    inFlight,
+    target,
+    allowKeyframesNow,
+    canRetry,
+    maxConcurrency = Infinity,
+    reserveTargetLane = false,
+  } = params;
   if (queueMap.size === 0) return null;
 
+  let activeCount = 0;
   let activeKeyframeCount = 0;
   let targetInFlight = false;
   for (const req of inFlight) {
+    activeCount += 1;
     if (req.role === 'keyframe' || req.isKeyframe) activeKeyframeCount += 1;
     if (req.index === target) targetInFlight = true;
   }
@@ -669,6 +715,13 @@ export function pickNextQueuedJob(params: {
     return urgentJob;
   }
 
+  // Keep 1 fast-lane concurrency slot clear of background/refinement churn on constrained links
+  const backgroundSlotCap =
+    reserveTargetLane && Number.isFinite(maxConcurrency) && maxConcurrency >= 2
+      ? maxConcurrency - 1
+      : maxConcurrency;
+  const allowNonImmediateBackground = activeCount < backgroundSlotCap;
+
   let bestUrgent: QueuedFrameJob | null = null;
   let bestKeyframe: QueuedFrameJob | null = null;
 
@@ -676,7 +729,7 @@ export function pickNextQueuedJob(params: {
     if (!canRetry(job.index, job.index === target)) continue;
 
     if (job.role === 'keyframe') {
-      if (!allowKeyframesNow) continue;
+      if (!allowKeyframesNow || !allowNonImmediateBackground) continue;
       if (
         !bestKeyframe ||
         job.ladderOrder < bestKeyframe.ladderOrder ||
@@ -684,6 +737,10 @@ export function pickNextQueuedJob(params: {
       ) {
         bestKeyframe = job;
       }
+      continue;
+    }
+
+    if (job.priority >= JobPriority.REVERSE && job.distance > 1 && !allowNonImmediateBackground) {
       continue;
     }
 
@@ -749,22 +806,22 @@ export function selectRequestsToCancel(params: {
   if (!hasUrgentQueued) return [];
 
   const effectiveProtectMs =
-    minProtectMs ?? (isSettled ? 380 : Math.max(600, Math.round(clamp(ewmaLoadMs, 150, 1200) * 0.95)));
+    minProtectMs ?? (isSettled ? 450 : Math.max(700, Math.round(clamp(ewmaLoadMs, 150, 1400) * 1.05)));
   const ewmaSec = clamp(ewmaLoadMs / 1000, 0.1, 1.0);
   const behindHorizon = Math.max(
-    48,
-    profile.reverseWindow * 3 + Math.round(velocityFramesPerSec * ewmaSec * 1.15)
+    56,
+    profile.reverseWindow * 3 + Math.round(velocityFramesPerSec * ewmaSec * 1.25)
   );
   const aheadHorizon = Math.max(
-    64,
-    Math.round(profile.forwardWindow * 2 + velocityFramesPerSec * Math.max(0.55, ewmaSec))
+    72,
+    Math.round(profile.forwardWindow * 2.2 + velocityFramesPerSec * Math.max(0.6, ewmaSec))
   );
   const candidates: Array<{ index: number; obsolescenceScore: number }> = [];
 
   for (const req of inFlight) {
     if (req.state !== 'FETCHING' || req.responseReceivedAt !== null) continue;
     if (req.isKeyframe || req.role === 'keyframe') continue;
-    if (req.index === target || req.index === displayed || Math.abs(req.index - target) <= 3) continue;
+    if (req.index === target || req.index === displayed || Math.abs(req.index - target) <= 8) continue;
     if (req.index === 0 && displayed < 0) continue;
 
     if (now - req.startedAt < effectiveProtectMs) continue;
@@ -827,11 +884,25 @@ export function findNearestAtlasTile(params: {
   }
 
   if (isSettled) {
+    // Only allow settling across target onto the overshoot side when displayed is either unset or >55 frames stale;
+    // when already within 55 frames on the approaching side, keep progression monotonic toward target so exact settle never backtracks.
+    const approachingMonotonic =
+      displayed >= 0 &&
+      Math.abs(target - displayed) <= 55 &&
+      ((direction > 0 && displayed <= target) || (direction < 0 && displayed >= target));
+
     let bestNearestSlot = chosenSlot;
     let bestNearestDist =
       chosenSlot >= 0 ? Math.abs(indices[chosenSlot] - target) : Infinity;
     for (let i = 0; i < indices.length; i++) {
-      const d = Math.abs(indices[i] - target);
+      const f = indices[i];
+      if (approachingMonotonic && (f - target) * direction > 0) {
+        continue;
+      }
+      if (approachingMonotonic && displayed >= 0 && (f - displayed) * direction < 0) {
+        continue;
+      }
+      const d = Math.abs(f - target);
       if (d < bestNearestDist) {
         bestNearestDist = d;
         bestNearestSlot = i;
@@ -964,6 +1035,7 @@ export function selectBestRenderSource(params: {
       : null;
 
   if (hi.isExact && hiFrameIndex !== null) {
+    if (hiFrameIndex === displayed && !displayedIsAtlas) return null;
     return { source: 'cache', frameIndex: hiFrameIndex, isExact: true };
   }
 
@@ -976,12 +1048,19 @@ export function selectBestRenderSource(params: {
   const atlas = findNearestAtlasTile({ target, displayed, direction, isSettled, grid: atlasGrid });
   if (hiFrameIndex === null && !atlas) return null;
 
+  const isSparseBootstrapAtlas = (atlasGrid?.indices.length ?? 60) < 40;
+  const displayedHighResClose =
+    displayed >= 0 && !displayedIsAtlas && cacheSet.has(displayed) && Math.abs(target - displayed) <= 8;
+
   if (hiFrameIndex !== null && cacheSet.has(hiFrameIndex) && atlas) {
     const hiDist = Math.abs(target - hiFrameIndex);
     const atlasDist = Math.abs(target - atlas.frameIndex);
 
-    // Only use atlas when it is strictly closer to target than any available high-res frame
-    if (atlasDist < hiDist) {
+    // Only use atlas when it is meaningfully closer to target than any available high-res frame
+    const atlasWorthDowngrade = isSparseBootstrapAtlas
+      ? atlasDist * 2 < hiDist && hiDist > 12
+      : atlasDist < hiDist && (!displayedHighResClose || atlasDist + 3 < hiDist);
+    if (atlasWorthDowngrade) {
       if (atlas.frameIndex === displayed && displayedIsAtlas) return null;
       return { source: 'atlas', frameIndex: atlas.frameIndex, isExact: false, atlasTile: atlas };
     }
@@ -995,6 +1074,10 @@ export function selectBestRenderSource(params: {
   }
 
   if (atlas) {
+    // Do not downgrade an already close high-res frame into a distant coarse atlas tile when settling
+    if (displayedHighResClose && Math.abs(target - atlas.frameIndex) >= Math.abs(target - displayed)) {
+      return null;
+    }
     if (atlas.frameIndex === displayed && displayedIsAtlas) return null;
     return { source: 'atlas', frameIndex: atlas.frameIndex, isExact: false, atlasTile: atlas };
   }

@@ -1,0 +1,1695 @@
+{
+  "schemaVersion": 1,
+  "label": "prod-baseline",
+  "gitCommit": "ea3da97c4090b30df73587542c78d6c20066560a",
+  "deploymentId": "dpl_45udTmD49jASCFVMd79wSvjraFJq",
+  "baseOrigin": "https://tmraicarcare.com",
+  "capturedAt": "2026-12-17T14:15:35.241Z",
+  "desktopCold": [
+    {
+      "route": "/",
+      "elapsedMs": 5610,
+      "ttfbMs": 105,
+      "domContentLoadedMs": 3844,
+      "loadMs": 3844,
+      "fcpMs": 4220,
+      "lcpMs": 4220,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0018,
+      "layoutShiftCount": 3,
+      "tbtMs": 218,
+      "longTaskCount": 2,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 55,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 40,
+      "totalTransferKb": 9359.4,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 152.5,
+        "font": 90.2,
+        "image": 9096,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 4,
+        "font": 3,
+        "image": 45,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/images/manifesto/manifesto-editorial.webp",
+          "category": "image",
+          "kb": 1951.1
+        },
+        {
+          "url": "/hero-sequence/frame-0005.webp",
+          "category": "image",
+          "kb": 256.1
+        },
+        {
+          "url": "/hero-sequence/frame-0003.webp",
+          "category": "image",
+          "kb": 255.2
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.2
+        },
+        {
+          "url": "/hero-sequence/frame-0004.webp",
+          "category": "image",
+          "kb": 252.7
+        }
+      ]
+    },
+    {
+      "route": "/services",
+      "elapsedMs": 3198,
+      "ttfbMs": 58,
+      "domContentLoadedMs": 564,
+      "loadMs": 564,
+      "fcpMs": 956,
+      "lcpMs": 1448,
+      "lcpTag": "IMG",
+      "lcpUrl": "/images/services-hero-gloss.jpg",
+      "cls": 0.0041,
+      "layoutShiftCount": 1,
+      "tbtMs": 127,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:600:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 25,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 17043.1,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 163.7,
+        "font": 90.2,
+        "image": 11905.2,
+        "video": 4863.2,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 3,
+        "image": 12,
+        "video": 2,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/videos/services/car-wash.mp4",
+          "category": "video",
+          "kb": 2431.7
+        },
+        {
+          "url": "/videos/services/car-wash.mp4",
+          "category": "video",
+          "kb": 2431.6
+        },
+        {
+          "url": "/images/services/feature/ppf-feature.jpg",
+          "category": "image",
+          "kb": 2368.1
+        },
+        {
+          "url": "/images/services/feature/ceramic-feature.jpg",
+          "category": "image",
+          "kb": 2284.5
+        },
+        {
+          "url": "/images/services-hero-gloss.jpg",
+          "category": "image",
+          "kb": 1870.8
+        },
+        {
+          "url": "/images/services-hero-gloss.jpg",
+          "category": "image",
+          "kb": 1870.7
+        }
+      ]
+    },
+    {
+      "route": "/services/car-wash-cleaning",
+      "elapsedMs": 2448,
+      "ttfbMs": 83,
+      "domContentLoadedMs": 603,
+      "loadMs": 605,
+      "fcpMs": 1064,
+      "lcpMs": 1564,
+      "lcpTag": "IMG",
+      "lcpUrl": "/images/services/car-wash/car-wash-stitch-01.jpg",
+      "cls": 0.0272,
+      "layoutShiftCount": 3,
+      "tbtMs": 368,
+      "longTaskCount": 5,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Bricolage Grotesque:800:normal",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 20,
+      "failedCount": 0,
+      "externalRequests": 5,
+      "googleFontRequests": 5,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 11598.8,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 158.8,
+        "font": 165.2,
+        "image": 11254,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 4,
+        "image": 8,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/images/services/car-wash/car-wash-stitch-05.jpg",
+          "category": "image",
+          "kb": 2871.6
+        },
+        {
+          "url": "/images/services/car-wash/car-wash-stitch-06.jpg",
+          "category": "image",
+          "kb": 2752.2
+        },
+        {
+          "url": "/images/services/car-wash/car-wash-stitch-03.jpg",
+          "category": "image",
+          "kb": 2617.9
+        },
+        {
+          "url": "/images/services/car-wash/car-wash-stitch-01.jpg",
+          "category": "image",
+          "kb": 2597.1
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+          "category": "font",
+          "kb": 76.6
+        }
+      ]
+    },
+    {
+      "route": "/products",
+      "elapsedMs": 3273,
+      "ttfbMs": 68,
+      "domContentLoadedMs": 552,
+      "loadMs": 553,
+      "fcpMs": 1652,
+      "lcpMs": 2372,
+      "lcpTag": "IMG",
+      "lcpUrl": "/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg",
+      "cls": 0.0206,
+      "layoutShiftCount": 2,
+      "tbtMs": 439,
+      "longTaskCount": 6,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:600:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 80,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 7951.1,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 200.5,
+        "font": 90.2,
+        "image": 7622.4,
+        "video": 17.2,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 6,
+        "font": 3,
+        "image": 67,
+        "video": 1,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/images/products/meguiars/meguiars-iron-decon-d1801.jpg",
+          "category": "image",
+          "kb": 361.5
+        },
+        {
+          "url": "/images/products/meguiars/meguiars-gold-class-car-wash.jpg",
+          "category": "image",
+          "kb": 356.5
+        },
+        {
+          "url": "/images/products/meguiars/meguiars-ultimate-polish.jpg",
+          "category": "image",
+          "kb": 260.5
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        },
+        {
+          "url": "/images/products/meguiars/meguiars-ultimate-compound.jpg",
+          "category": "image",
+          "kb": 248.9
+        },
+        {
+          "url": "/images/products/meguiars/meguiars-ultimate-quik-wax.jpg",
+          "category": "image",
+          "kb": 224.2
+        }
+      ]
+    },
+    {
+      "route": "/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "elapsedMs": 22295,
+      "ttfbMs": 73,
+      "domContentLoadedMs": 19969,
+      "loadMs": 19969,
+      "fcpMs": 20680,
+      "lcpMs": 20680,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0017,
+      "layoutShiftCount": 1,
+      "tbtMs": 128,
+      "longTaskCount": 1,
+      "fontsLoadedCount": 8,
+      "fontsLoadedSample": [
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 19,
+      "failedCount": 1,
+      "externalRequests": 3,
+      "googleFontRequests": 3,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 650,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.8,
+        "js": 196.3,
+        "font": 68.4,
+        "image": 363.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 7,
+        "font": 2,
+        "image": 7,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/images/products/3m/3m-perfect-it-ex-machine-polish.jpg",
+          "category": "image",
+          "kb": 85.9
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.6
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 54
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.6
+        }
+      ]
+    },
+    {
+      "route": "/gallery",
+      "elapsedMs": 2498,
+      "ttfbMs": 58,
+      "domContentLoadedMs": 637,
+      "loadMs": 644,
+      "fcpMs": 1156,
+      "lcpMs": 1156,
+      "lcpTag": "IMG",
+      "lcpUrl": "/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg",
+      "cls": 0.002,
+      "layoutShiftCount": 1,
+      "tbtMs": 140,
+      "longTaskCount": 2,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 22,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 3946.4,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 164.2,
+        "font": 90.2,
+        "image": 3671.2,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 3,
+        "image": 11,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/images/gallery/team/tmr-ai-car-care-technician-door-jamb-cleaning.png",
+          "category": "image",
+          "kb": 945.8
+        },
+        {
+          "url": "/images/gallery/team/tmr-ai-car-care-full-detailing-team.png",
+          "category": "image",
+          "kb": 906.5
+        },
+        {
+          "url": "/images/gallery/team/tmr-ai-car-care-3m-uniform-embroidery.jpg",
+          "category": "image",
+          "kb": 353
+        },
+        {
+          "url": "/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg",
+          "category": "image",
+          "kb": 285.9
+        },
+        {
+          "url": "/images/gallery/team/tmr-ai-car-care-technician-microfibre-prep.jpg",
+          "category": "image",
+          "kb": 261.7
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        }
+      ]
+    },
+    {
+      "route": "/about",
+      "elapsedMs": 3077,
+      "ttfbMs": 64,
+      "domContentLoadedMs": 605,
+      "loadMs": 609,
+      "fcpMs": 1548,
+      "lcpMs": 1980,
+      "lcpTag": "IMG",
+      "lcpUrl": "/images/about/about-hero-static.jpg",
+      "cls": 0.0015,
+      "layoutShiftCount": 2,
+      "tbtMs": 309,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 21,
+      "fontsLoadedSample": [
+        "Bricolage Grotesque:800:normal",
+        "Geist:400:normal",
+        "Geist:600:normal",
+        "Geist:700:normal",
+        "Instrument Serif:400:italic",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal"
+      ],
+      "totalRequests": 29,
+      "failedCount": 0,
+      "externalRequests": 11,
+      "googleFontRequests": 11,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 6692.2,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 159.3,
+        "font": 320.4,
+        "image": 3505.9,
+        "video": 2685.8,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 10,
+        "image": 10,
+        "video": 1,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/videos/about/about-belief-cinematic.mp4",
+          "category": "video",
+          "kb": 2685.8
+        },
+        {
+          "url": "/images/about/about-hero-static.jpg",
+          "category": "image",
+          "kb": 1711
+        },
+        {
+          "url": "/images/about/tmr-ai-car-care-about-cta-indian-detailing-studio.jpg",
+          "category": "image",
+          "kb": 661.6
+        },
+        {
+          "url": "/images/about/tmr-ai-car-care-about-facility-tiruppur.jpg",
+          "category": "image",
+          "kb": 335
+        },
+        {
+          "url": "/images/about/about-belief-video-poster.jpg",
+          "category": "image",
+          "kb": 296.6
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "elapsedMs": 2868,
+      "ttfbMs": 67,
+      "domContentLoadedMs": 1018,
+      "loadMs": 1021,
+      "fcpMs": 1444,
+      "lcpMs": 2040,
+      "lcpTag": "IMG",
+      "lcpUrl": "/images/contact/contact-hero-generated.jpg",
+      "cls": 0.007,
+      "layoutShiftCount": 3,
+      "tbtMs": 156,
+      "longTaskCount": 2,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Bricolage Grotesque:800:normal",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 23,
+      "failedCount": 0,
+      "externalRequests": 11,
+      "googleFontRequests": 5,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 2900,
+      "transferKbByType": {
+        "html": 5.5,
+        "css": 17.3,
+        "js": 327.8,
+        "font": 165.2,
+        "image": 2384.2,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 2,
+        "css": 2,
+        "js": 10,
+        "font": 4,
+        "image": 5,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/images/contact/contact-hero-generated.jpg",
+          "category": "image",
+          "kb": 1969
+        },
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        },
+        {
+          "url": "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/main.js",
+          "category": "js",
+          "kb": 85.7
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+          "category": "font",
+          "kb": 76.2
+        },
+        {
+          "url": "https://maps.gstatic.com/maps-api-v3/embed/js/67/5c/init_embed.js",
+          "category": "js",
+          "kb": 74.7
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "elapsedMs": 2949,
+      "ttfbMs": 75,
+      "domContentLoadedMs": 626,
+      "loadMs": 626,
+      "fcpMs": 1248,
+      "lcpMs": 1248,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0.0008,
+      "layoutShiftCount": 1,
+      "tbtMs": 85,
+      "longTaskCount": 1,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:500:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 14,
+      "failedCount": 0,
+      "externalRequests": 3,
+      "googleFontRequests": 3,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 662,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 157.6,
+        "font": 68.4,
+        "image": 415.2,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 2,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 62
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.6
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 54.1
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        }
+      ]
+    },
+    {
+      "route": "/terms",
+      "elapsedMs": 2954,
+      "ttfbMs": 88,
+      "domContentLoadedMs": 645,
+      "loadMs": 649,
+      "fcpMs": 1300,
+      "lcpMs": 1300,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0012,
+      "layoutShiftCount": 1,
+      "tbtMs": 89,
+      "longTaskCount": 2,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:500:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 14,
+      "failedCount": 0,
+      "externalRequests": 3,
+      "googleFontRequests": 3,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 661.7,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 157.4,
+        "font": 68.4,
+        "image": 415.2,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 2,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence/frame-0001.webp",
+          "category": "image",
+          "kb": 253.3
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 62
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.6
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 54.4
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.7
+        }
+      ]
+    }
+  ],
+  "mobileSlow4GCold": [
+    {
+      "route": "/",
+      "elapsedMs": 4099,
+      "ttfbMs": 74,
+      "domContentLoadedMs": 1717,
+      "loadMs": 1717,
+      "fcpMs": 2056,
+      "lcpMs": 2056,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 234,
+      "longTaskCount": 1,
+      "fontsLoadedCount": 7,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal"
+      ],
+      "totalRequests": 11,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 341.4,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 152.5,
+        "font": 90.2,
+        "image": 78,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 4,
+        "font": 3,
+        "image": 1,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 62
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2",
+          "category": "font",
+          "kb": 44.4
+        },
+        {
+          "url": "/assets/motion-vendor-BUbfJI-N.js",
+          "category": "js",
+          "kb": 34.2
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+          "category": "font",
+          "kb": 24.1
+        }
+      ]
+    },
+    {
+      "route": "/services",
+      "elapsedMs": 4674,
+      "ttfbMs": 60,
+      "domContentLoadedMs": 1765,
+      "loadMs": 1766,
+      "fcpMs": 2532,
+      "lcpMs": 2532,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0035,
+      "layoutShiftCount": 1,
+      "tbtMs": 466,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:600:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 15,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 514.5,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 163.7,
+        "font": 90.2,
+        "image": 239.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 3,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 54.2
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        }
+      ]
+    },
+    {
+      "route": "/services/car-wash-cleaning",
+      "elapsedMs": 5394,
+      "ttfbMs": 56,
+      "domContentLoadedMs": 1872,
+      "loadMs": 1872,
+      "fcpMs": 2564,
+      "lcpMs": 2564,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0.0004,
+      "layoutShiftCount": 2,
+      "tbtMs": 476,
+      "longTaskCount": 5,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Bricolage Grotesque:800:normal",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 16,
+      "failedCount": 0,
+      "externalRequests": 5,
+      "googleFontRequests": 5,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 584.7,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 158.8,
+        "font": 165.2,
+        "image": 239.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 4,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+          "category": "font",
+          "kb": 76.2
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 54.2
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        }
+      ]
+    },
+    {
+      "route": "/products",
+      "elapsedMs": 16536,
+      "ttfbMs": 64,
+      "domContentLoadedMs": 1860,
+      "loadMs": 1862,
+      "fcpMs": 3828,
+      "lcpMs": 3828,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0.038,
+      "layoutShiftCount": 4,
+      "tbtMs": 1189,
+      "longTaskCount": 7,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:600:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 30,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 902.3,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 200.9,
+        "font": 90.2,
+        "image": 573.2,
+        "video": 17.3,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 6,
+        "font": 3,
+        "image": 17,
+        "video": 1,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.6
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.7
+        }
+      ]
+    },
+    {
+      "route": "/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "elapsedMs": 5076,
+      "ttfbMs": 60,
+      "domContentLoadedMs": 1804,
+      "loadMs": 1804,
+      "fcpMs": 3072,
+      "lcpMs": 3072,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0008,
+      "layoutShiftCount": 1,
+      "tbtMs": 589,
+      "longTaskCount": 5,
+      "fontsLoadedCount": 8,
+      "fontsLoadedSample": [
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 15,
+      "failedCount": 0,
+      "externalRequests": 3,
+      "googleFontRequests": 3,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 471.1,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 196.3,
+        "font": 68.4,
+        "image": 185.6,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 7,
+        "font": 2,
+        "image": 3,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 62
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.7
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2",
+          "category": "font",
+          "kb": 44.4
+        }
+      ]
+    },
+    {
+      "route": "/gallery",
+      "elapsedMs": 8151,
+      "ttfbMs": 136,
+      "domContentLoadedMs": 1829,
+      "loadMs": 1829,
+      "fcpMs": 3232,
+      "lcpMs": 3232,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0138,
+      "layoutShiftCount": 2,
+      "tbtMs": 727,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 15,
+      "failedCount": 0,
+      "externalRequests": 4,
+      "googleFontRequests": 4,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 515,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 164.1,
+        "font": 90.2,
+        "image": 239.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 3,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78.1
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.6
+        }
+      ]
+    },
+    {
+      "route": "/about",
+      "elapsedMs": 7021,
+      "ttfbMs": 94,
+      "domContentLoadedMs": 1946,
+      "loadMs": 1947,
+      "fcpMs": 2912,
+      "lcpMs": 2912,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0.002,
+      "layoutShiftCount": 1,
+      "tbtMs": 637,
+      "longTaskCount": 6,
+      "fontsLoadedCount": 21,
+      "fontsLoadedSample": [
+        "Bricolage Grotesque:800:normal",
+        "Geist:400:normal",
+        "Geist:600:normal",
+        "Geist:700:normal",
+        "Instrument Serif:400:italic",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal"
+      ],
+      "totalRequests": 23,
+      "failedCount": 0,
+      "externalRequests": 11,
+      "googleFontRequests": 11,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 740.3,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 159.2,
+        "font": 320.4,
+        "image": 239.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 10,
+        "image": 5,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+          "category": "font",
+          "kb": 76.2
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 62
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.6
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 54.2
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "elapsedMs": 4458,
+      "ttfbMs": 94,
+      "domContentLoadedMs": 1827,
+      "loadMs": 1827,
+      "fcpMs": 2412,
+      "lcpMs": 2412,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0.0559,
+      "layoutShiftCount": 3,
+      "tbtMs": 246,
+      "longTaskCount": 1,
+      "fontsLoadedCount": 10,
+      "fontsLoadedSample": [
+        "Bricolage Grotesque:800:normal",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 19,
+      "failedCount": 0,
+      "externalRequests": 9,
+      "googleFontRequests": 5,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 541.8,
+      "transferKbByType": {
+        "html": 5.5,
+        "css": 17.3,
+        "js": 167.7,
+        "font": 165.2,
+        "image": 186.1,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 2,
+        "css": 2,
+        "js": 8,
+        "font": 4,
+        "image": 3,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+          "category": "font",
+          "kb": 76.2
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 54.2
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.9
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "elapsedMs": 4643,
+      "ttfbMs": 63,
+      "domContentLoadedMs": 1826,
+      "loadMs": 1826,
+      "fcpMs": 2584,
+      "lcpMs": 2584,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0.0082,
+      "layoutShiftCount": 1,
+      "tbtMs": 167,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:500:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 14,
+      "failedCount": 0,
+      "externalRequests": 3,
+      "googleFontRequests": 3,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 486.7,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 157.5,
+        "font": 68.4,
+        "image": 239.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 2,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78.1
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 62
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.6
+        }
+      ]
+    },
+    {
+      "route": "/terms",
+      "elapsedMs": 4687,
+      "ttfbMs": 98,
+      "domContentLoadedMs": 1799,
+      "loadMs": 1799,
+      "fcpMs": 2628,
+      "lcpMs": 2628,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0.0321,
+      "layoutShiftCount": 1,
+      "tbtMs": 542,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 9,
+      "fontsLoadedSample": [
+        "Inter Tight:400:normal",
+        "Inter Tight:500:normal",
+        "Inter Tight:600:normal",
+        "Inter Tight:700:normal",
+        "Inter Tight:800:normal",
+        "Manrope:400:normal",
+        "Manrope:500:normal",
+        "Manrope:700:normal",
+        "Manrope:800:normal"
+      ],
+      "totalRequests": 14,
+      "failedCount": 0,
+      "externalRequests": 3,
+      "googleFontRequests": 3,
+      "heroAssetRequestsOnRoute": 1,
+      "totalTransferKb": 486.4,
+      "transferKbByType": {
+        "html": 3.5,
+        "css": 17.3,
+        "js": 157.3,
+        "font": 68.4,
+        "image": 239.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 5,
+        "font": 2,
+        "image": 4,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0001.webp",
+          "category": "image",
+          "kb": 78
+        },
+        {
+          "url": "/assets/index-CAKA8p3G.js",
+          "category": "js",
+          "kb": 61.9
+        },
+        {
+          "url": "/assets/react-vendor-DWwpzgYI.js",
+          "category": "js",
+          "kb": 54.6
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 54.5
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-light.png",
+          "category": "image",
+          "kb": 53.8
+        },
+        {
+          "url": "/images/tmr-ai-car-care-logo-dark.png",
+          "category": "image",
+          "kb": 53.6
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "navShellCheck": true,
+    "persistentShell": {
+      "headerSameNode": true,
+      "footerSameNode": true
+    },
+    "homeToServicesMs": 441,
+    "servicesToProductsMs": 1112,
+    "productsScrollBeforeDetail": 1552,
+    "detailScroll": 0,
+    "productsScrollAfterBack": 1552,
+    "backScrollRestoredWithin40Px": true
+  }
+}

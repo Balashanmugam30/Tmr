@@ -4,6 +4,7 @@ interface VideoPlaybackOptions {
   rootMargin?: string;
   threshold?: number;
   enabled?: boolean;
+  resetKey?: string | boolean;
 }
 
 /**
@@ -13,7 +14,7 @@ export function useVideoViewportPlayback(
   videoRef: RefObject<HTMLVideoElement | null>,
   options: VideoPlaybackOptions = {}
 ): void {
-  const { rootMargin = '250px 0px', threshold = 0.05, enabled = true } = options;
+  const { rootMargin = '250px 0px', threshold = 0.05, enabled = true, resetKey } = options;
 
   useEffect(() => {
     if (!enabled) return;
@@ -66,5 +67,5 @@ export function useVideoViewportPlayback(
       document.removeEventListener('visibilitychange', syncPlayback);
       video.pause();
     };
-  }, [videoRef, rootMargin, threshold, enabled]);
+  }, [videoRef, rootMargin, threshold, enabled, resetKey]);
 }

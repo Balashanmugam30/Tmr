@@ -15,7 +15,7 @@ const PRODUCTION_HOSTS = new Set([
 const TMR_VERCEL_PROJECT_NAME = 'tmraicarcare';
 const TMR_VERCEL_PREVIEW_HOST_RE = /^tmraicarcare-(?!git-main-)[a-z0-9-]+-balashanmugam-ss-projects-171c4097\.vercel\.app$/;
 
-function isLoopbackHost(hostname) {
+export function isLoopbackHost(hostname) {
   const host = String(hostname || '')
     .toLowerCase()
     .replace(/\.+$/, '');
@@ -73,7 +73,7 @@ export function assertAuthorizedVercelDeploymentMetadata(origin, metadata, autho
         }
       })
   );
-  if (knownHosts.size > 0 && !knownHosts.has(host)) {
+  if (knownHosts.size === 0 || !knownHosts.has(host)) {
     throw new Error(`Refusing preview credentials: host ${host} is absent from verified deployment metadata`);
   }
   return true;
@@ -108,9 +108,9 @@ const RFC_DNS_HOST_RE =
 /**
  * Redacts preview bypass credentials, cookies, and _vercel_share tokens from diagnostic text.
  */
-export function redactSecrets(input, secrets = []) {
+export function redactSecrets(input, secrets = getEnvPreviewSecrets()) {
   let out = String(input ?? '');
-  out = out.replace(/([?&]_vercel_share=)[^&\s"']+/gi, '$1[REDACTED]');
+  out = out.replace(/([?&\b]_vercel_share=)[^&\s"']+/gi, '$1[REDACTED]');
   out = out.replace(
     /((["']?)(?:x-vercel-protection-bypass|_vercel_jwt)\2\s*[:=]\s*(["']))(?:(?!\3)[^])+\3/gi,
     '$1[REDACTED]$3'
@@ -427,4 +427,134 @@ export async function authenticatePreviewContext(context, baseUrl, options = {})
     cookieEstablished,
     routeInstalled,
   };
+}
+
+/**
+ * Establishes strict host-only preview cookies (_vercel_jwt / vercel session cookies)
+ * using an ephemeral APIRequestContext so external CDP consumers (e.g. Google Lighthouse)
+ * never receive context-wide extraHTTPHeaders or cross-origin credentials.
+ */
+export async function resolveOriginScopedPreviewCookies(requestApi, baseUrl, options = {}) {
+  const envBypass =
+    process.env.VERCEL_BYPASS_TOKEN ??
+    process.env.VERCEL_AUTOMATION_BYPASS_SECRET ??
+    '';
+  const envShare = process.env.VERCEL_SHARE_URL ?? '';
+  const bypassToken = options.bypassToken ?? envBypass;
+  const shareUrl = options.shareUrl ?? envShare;
+  const hasCredentials = Boolean(bypassToken || shareUrl);
+  const usingEnvSecret =
+    (options.bypassToken === undefined && Boolean(envBypass)) ||
+    (options.shareUrl === undefined && Boolean(envShare));
+
+  let candidateHost = '';
+  try {
+    candidateHost = new URL(baseUrl).hostname;
+  } catch {
+    // assertSafePreviewTarget validates below
+  }
+  if (hasCredentials && isLoopbackHost(candidateHost) && usingEnvSecret) {
+    throw new Error('Refusing preview credentials against loopback target.');
+  }
+
+  const authorizedOrigin = assertSafePreviewTarget(baseUrl, {
+    allowCredentialedAuth: hasCredentials,
+    allowCustomPreviewOrigin: Boolean(options.allowCustomPreviewOrigin),
+    allowSyntheticLoopbackTest: Boolean(options.allowSyntheticLoopbackTest),
+    authorizedPreviewOrigin: options.authorizedPreviewOrigin,
+  });
+
+  if (!hasCredentials) {
+    return { authorizedOrigin, cookies: [] };
+  }
+
+  if (options.deploymentMetadata) {
+    assertAuthorizedVercelDeploymentMetadata(
+      authorizedOrigin,
+      options.deploymentMetadata,
+      options.authorizedProjectName || TMR_VERCEL_PROJECT_NAME
+    );
+  } else if (!isLoopbackHost(candidateHost)) {
+    const metadataVerifier =
+      typeof options.verifyVercelMetadata === 'function'
+        ? options.verifyVercelMetadata
+        : options.inspectVercelDeployment !== false
+          ? (orig) => inspectVercelDeploymentViaCli(orig)
+          : null;
+    if (metadataVerifier) {
+      const meta = await metadataVerifier(authorizedOrigin);
+      assertAuthorizedVercelDeploymentMetadata(
+        authorizedOrigin,
+        meta,
+        options.authorizedProjectName || TMR_VERCEL_PROJECT_NAME
+      );
+      if (
+        process.env.VERCEL_VERIFIED_DEPLOYMENT_ID &&
+        meta?.id !== process.env.VERCEL_VERIFIED_DEPLOYMENT_ID
+      ) {
+        throw new Error(
+          `Deployment ID mismatch for ${authorizedOrigin}: expected ${process.env.VERCEL_VERIFIED_DEPLOYMENT_ID}, got ${meta?.id || 'unknown'}`
+        );
+      }
+    }
+  }
+
+  const secrets = getEnvPreviewSecrets({
+    VERCEL_BYPASS_TOKEN: bypassToken,
+    VERCEL_SHARE_URL: shareUrl,
+  });
+  const reqCtx = await requestApi.newContext();
+  try {
+    if (shareUrl) {
+      let parsedShare;
+      try {
+        parsedShare = new URL(shareUrl);
+      } catch {
+        throw new Error('Invalid VERCEL_SHARE_URL provided.');
+      }
+      if (parsedShare.origin !== authorizedOrigin) {
+        throw new Error(`VERCEL_SHARE_URL origin (${parsedShare.origin}) mismatches ${authorizedOrigin}`);
+      }
+      await bootstrapOriginChecked(reqCtx, shareUrl, authorizedOrigin, undefined, 'share auth bootstrap');
+    }
+
+    if (bypassToken) {
+      await bootstrapOriginChecked(
+        reqCtx,
+        `${authorizedOrigin}/`,
+        authorizedOrigin,
+        {
+          'x-vercel-protection-bypass': bypassToken,
+          'x-vercel-set-bypass-cookie': 'true',
+        },
+        'bypass bootstrap'
+      );
+    }
+
+    const state = await reqCtx.storageState();
+    const targetHost = new URL(authorizedOrigin).hostname.toLowerCase();
+    const isHttps = authorizedOrigin.startsWith('https://');
+    const cookies = (state.cookies || [])
+      .filter((c) => {
+        const dom = String(c.domain || '').replace(/^\./, '').toLowerCase();
+        const secureOk = !isHttps || c.secure !== false;
+        return dom === targetHost && secureOk && (c.name === '_vercel_jwt' || c.name.includes('vercel'));
+      })
+      .map((c) => {
+        const { domain: _ignoredDomain, ...rest } = c;
+        return {
+          ...rest,
+          url: authorizedOrigin,
+        };
+      });
+
+    if (cookies.length === 0) {
+      throw new Error(`Origin-scoped _vercel_jwt cookie was not issued for ${authorizedOrigin}`);
+    }
+    return { authorizedOrigin, cookies };
+  } catch (err) {
+    throw new Error(`Lighthouse preview auth failed: ${redactSecrets(err?.message || err, secrets)}`);
+  } finally {
+    await reqCtx.dispose();
+  }
 }

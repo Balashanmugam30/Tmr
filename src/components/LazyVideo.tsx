@@ -35,7 +35,10 @@ export const LazyVideo = React.forwardRef<HTMLVideoElement, LazyVideoProps>(
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement | null>(null);
-    useImperativeHandle(forwardedRef, () => videoRef.current as HTMLVideoElement, []);
+    const [isMobileViewport, setIsMobileViewport] = useState(() =>
+      typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+    );
+    const [isConstrained, setIsConstrained] = useState(() => isConstrainedNetwork());
 
     const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
     const [videoFailed, setVideoFailed] = useState(false);
@@ -57,7 +60,7 @@ export const LazyVideo = React.forwardRef<HTMLVideoElement, LazyVideoProps>(
     }, []);
 
     useEffect(() => {
-      if (isReducedMotion || isConstrainedNetwork() || shouldLoadVideo) return;
+      if (isReducedMotion || isConstrained || shouldLoadVideo) return;
       const el = containerRef.current;
       if (!el || typeof IntersectionObserver === 'undefined') {
         setShouldLoadVideo(true);
@@ -75,21 +78,46 @@ export const LazyVideo = React.forwardRef<HTMLVideoElement, LazyVideoProps>(
       );
       io.observe(el);
       return () => io.disconnect();
-    }, [isReducedMotion, rootMargin, shouldLoadVideo]);
+    }, [isConstrained, isReducedMotion, rootMargin, shouldLoadVideo]);
 
-    const showFallbackPoster = isReducedMotion || isConstrainedNetwork() || videoFailed || !shouldLoadVideo;
-    useVideoViewportPlayback(videoRef, {
-      rootMargin: '250px 0px',
-      threshold,
-      enabled: !showFallbackPoster,
-    });
+    const showFallbackPoster = isReducedMotion || isConstrained || videoFailed || !shouldLoadVideo;
+    useImperativeHandle(
+      forwardedRef,
+      () => videoRef.current as HTMLVideoElement,
+      [showFallbackPoster, isMobileViewport]
+    );
 
-    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
+    useEffect(() => {
+      if (typeof window === 'undefined') return;
+      const mq = window.matchMedia('(max-width: 767px)');
+      const onMediaChange = () => setIsMobileViewport(mq.matches);
+      onMediaChange();
+      mq.addEventListener('change', onMediaChange);
+
+      const conn = (navigator as Navigator & {
+        connection?: { addEventListener?: (t: string, cb: () => void) => void; removeEventListener?: (t: string, cb: () => void) => void };
+      }).connection;
+      const onConnectionChange = () => setIsConstrained(isConstrainedNetwork());
+      conn?.addEventListener?.('change', onConnectionChange);
+
+      return () => {
+        mq.removeEventListener('change', onMediaChange);
+        conn?.removeEventListener?.('change', onConnectionChange);
+      };
+    }, []);
+
     const activeVideoSrc = entry
       ? isMobileViewport
         ? entry.mobile
         : entry.desktop
       : src;
+
+    useVideoViewportPlayback(videoRef, {
+      rootMargin: '250px 0px',
+      threshold,
+      enabled: !showFallbackPoster,
+      resetKey: activeVideoSrc,
+    });
 
     if (showFallbackPoster) {
       const hasExplicitPosition = /\b(absolute|fixed|sticky|static|relative)\b/.test(className);
@@ -132,6 +160,7 @@ export const LazyVideo = React.forwardRef<HTMLVideoElement, LazyVideoProps>(
     return (
       <div ref={containerRef} className="contents">
         <video
+          key={isMobileViewport ? 'mobile' : 'desktop'}
           ref={videoRef}
           src={activeVideoSrc}
           poster={posterUrl || undefined}
