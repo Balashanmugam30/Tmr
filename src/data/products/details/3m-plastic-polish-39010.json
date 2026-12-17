@@ -1,0 +1,75 @@
+{
+  "id": "3m-plastic-polish-39010",
+  "slug": "3m-plastic-polish-39010",
+  "sku": "PN 39010",
+  "name": "3M™ Plastic Polish",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "High-clarity finishing polish that restores optical gloss and deep transparency to clear automotive plastics and light covers.",
+  "fullDescription": "3M™ Plastic Polish PN 39010 is the definitive finishing step in automotive plastic care. Specially formulated with ultra-fine clarifying polymers, it restores deep optical clarity to clear plastics after cleaning or compounding. It leaves behind a slick, anti-static barrier that repels dust, moisture, and road contaminants while restoring showroom transparency.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "8 fl oz / 236 mL"
+    },
+    {
+      "label": "Formulation",
+      "value": "Ultra-fine clarifying polymer emulsion"
+    },
+    {
+      "label": "Application Method",
+      "value": "Hand buffing or soft foam finishing pad"
+    },
+    {
+      "label": "Compatible Surfaces",
+      "value": "Headlights, tail lamps, gauge lenses, helmets"
+    },
+    {
+      "label": "Finish Profile",
+      "value": "High-gloss optical transparency & water repellency"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Surface Cleaning",
+      "description": "Clean the target plastic surface with 3M Plastic Cleaner or mild car shampoo."
+    },
+    {
+      "step": 2,
+      "title": "Apply Polish",
+      "description": "Apply a small drop of 3M Plastic Polish to a clean microfiber applicator."
+    },
+    {
+      "step": 3,
+      "title": "Buffing",
+      "description": "Spread evenly across the lens with light, overlapping circular motions."
+    },
+    {
+      "step": 4,
+      "title": "Final Buff",
+      "description": "Wipe with a clean microfiber towel to reveal brilliant optical clarity."
+    }
+  ],
+  "image": "/images/products/3m/3m-plastic-polish-39010.jpg",
+  "detailRoute": "/products/3m-plastic-polish-39010",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/928222J/3m-plastic-polish-39010-8-fl-oz-6-per-case.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Plastic Polish PN 39010 | TMR AI Car Care",
+  "seoDescription": "Achieve crystal optical clarity and high gloss on vehicle light covers and clear plastics with 3M™ Plastic Polish PN 39010 at TMR AI Car Care.",
+  "seoH1": "3M™ Plastic Polish PN 39010",
+  "faqs": [
+    {
+      "q": "Does this polish remove heavy yellow oxidation?",
+      "a": "For heavy yellow oxidation, use the 3M Headlight Restoration Kit or 3M Plastic Cleaner first, followed by this polish as the final gloss step."
+    },
+    {
+      "q": "Is it safe on motorcycle helmet visors?",
+      "a": "Yes, it safely restores clarity on polycarbonate helmet visors and motorcycle fairings."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-plastic-cleaner-39017",
+    "3m-headlight-lens-restoration-kit-39008"
+  ]
+}

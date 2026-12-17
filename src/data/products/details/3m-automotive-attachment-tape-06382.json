@@ -1,0 +1,75 @@
+{
+  "id": "3m-automotive-attachment-tape-06382",
+  "slug": "3m-automotive-attachment-tape-06382",
+  "sku": "PN 06382",
+  "name": "3M™ Automotive Acrylic Plus Attachment Tape",
+  "brand": "3M™ Automotive",
+  "category": "TOOLS",
+  "shortDescription": "OEM-approved high-strength acrylic foam attachment tape for permanent mounting of automotive emblems, trims, moldings, and spoilers.",
+  "fullDescription": "3M™ Automotive Acrylic Plus Attachment Tape PN 06382 is an OEM-specified mounting tape designed for permanent exterior attachment. Featuring a black viscoelastic acrylic foam core with high-performance adhesive on both sides, it absorbs thermal expansion stress, resists vibrations, road salt, and harsh weather. It provides robust bond strength on automotive clear coats, plastics, and chrome.",
+  "specs": [
+    {
+      "label": "Dimensions",
+      "value": "1/2 in x 20 yds (12.7 mm x 18.2 m)"
+    },
+    {
+      "label": "Tape Thickness",
+      "value": "45 mil (1.14 mm) viscoelastic acrylic core"
+    },
+    {
+      "label": "Color",
+      "value": "Black foam with red release liner"
+    },
+    {
+      "label": "Weather Resistance",
+      "value": "100% UV, moisture, thermal, and solvent proof"
+    },
+    {
+      "label": "Applications",
+      "value": "Emblems, nameplates, side moldings, rocker trims, spoilers"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Surface Degrease",
+      "description": "Clean both the emblem and body panel with isopropyl alcohol and wipe dry."
+    },
+    {
+      "step": 2,
+      "title": "Apply Tape",
+      "description": "Apply tape firmly to the back of the trim and trim excess with a blade."
+    },
+    {
+      "step": 3,
+      "title": "Peel Liner",
+      "description": "Peel off the red release liner and position emblem accurately."
+    },
+    {
+      "step": 4,
+      "title": "Firm Pressure",
+      "description": "Apply firm pressure (minimum 15 PSI) across the emblem to ensure 100% bond wet-out."
+    }
+  ],
+  "image": "/images/products/3m/3m-automotive-attachment-tape-06382.jpg",
+  "detailRoute": "/products/3m-automotive-attachment-tape-06382",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/866455J/3m-automotive-acrylic-plus-attachment-tape-06382.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Automotive Acrylic Plus Attachment Tape PN 06382 | TMR AI Car Care",
+  "seoDescription": "Mount emblems, spoilers, and trims permanently with OEM-grade 3M™ Automotive Attachment Tape PN 06382 at TMR AI Car Care.",
+  "seoH1": "3M™ Automotive Acrylic Plus Attachment Tape PN 06382",
+  "faqs": [
+    {
+      "q": "How soon after application is the bond fully cured?",
+      "a": "Initial tack is instant. Maximum bond strength is reached within 72 hours at room temperature."
+    },
+    {
+      "q": "Will pressure washing lift the tape?",
+      "a": "No, once fully bonded, 3M Acrylic Plus tape is 100% waterproof and withstands commercial automatic and high-pressure washes."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-specialty-adhesive-remover-38987",
+    "3m-masking-tape"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-gold-class-carnauba-plus-paste-wax",
+  "slug": "meguiars-gold-class-carnauba-plus-premium-paste-wax",
+  "sku": "MEG-G7014J",
+  "name": "Meguiar's Gold Class Carnauba Plus Premium Paste Wax",
+  "brand": "Meguiar's",
+  "category": "PROTECTION",
+  "shortDescription": "Traditional carnauba paste wax enriched with polymer sealants for deep warm reflections and paint nourishment.",
+  "fullDescription": "Meguiar's Gold Class Carnauba Plus Premium Paste Wax (G7014J) blends pure carnauba with protecting polymers to create brilliant reflections and warm paint glow on dark vehicle colors.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G7014J"
+    },
+    {
+      "label": "Weight",
+      "value": "11 oz / 311 g"
+    },
+    {
+      "label": "Formula",
+      "value": "Pure Carnauba + Synthetic Polymers"
+    },
+    {
+      "label": "Included Accessory",
+      "value": "Soft Foam Applicator Pad"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Ensure surface is clean and cool.",
+    "Apply thin, even coat using included foam applicator.",
+    "Allow to dry to a light haze (3-5 minutes).",
+    "Buff off with a clean microfiber towel."
+  ],
+  "image": "/images/products/meguiars/meguiars-gold-class-carnauba-plus-paste-wax.jpg",
+  "detailRoute": "/products/meguiars-gold-class-carnauba-plus-premium-paste-wax",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Gold Class Carnauba Plus Paste Wax | TMR AI Car Care",
+  "seoDescription": "Meguiar's Gold Class Carnauba Plus Paste Wax (G7014J) at TMR AI Car Care. Premium warm carnauba shine for luxury cars.",
+  "seoH1": "MEGUIAR'S GOLD CLASS CARNAUBA PLUS PREMIUM PASTE WAX",
+  "relatedProductIds": [
+    "meguiars-gold-class-car-wash",
+    "meguiars-ultimate-polish",
+    "meguiars-quik-interior-detailer"
+  ],
+  "faqs": [
+    {
+      "q": "Why choose paste wax over liquid wax?",
+      "a": "Paste wax creates unparalleled optical warmth and depth on dark automotive paints."
+    },
+    {
+      "q": "How thin should paste wax be applied?",
+      "a": "Apply as thin as possible for easiest buff-off and maximum optical clarity."
+    },
+    {
+      "q": "How to perform the swipe test to check haze?",
+      "a": "Swipe a clean fingertip across the waxed panel; if paint is clear underneath, it is ready to buff off."
+    },
+    {
+      "q": "How long does carnauba paste wax last?",
+      "a": "Typically 2 to 3 months under Indian weather conditions."
+    }
+  ]
+}

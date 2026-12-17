@@ -1,0 +1,68 @@
+{
+  "id": "3m-synthetic-detail-clay-bar",
+  "slug": "3m-synthetic-detail-clay-bar",
+  "sku": "PN 38070",
+  "name": "3M™ Synthetic Detail Clay Bar",
+  "brand": "3M™ Automotive",
+  "category": "CLEANING",
+  "shortDescription": "Professional surface decontamination clay engineered to safely lift overspray, brake dust, rail dust, and industrial fallout.",
+  "fullDescription": "3M™ Synthetic Detail Clay Bar (PN 38070) extracts embedded micro-contaminants from exterior automotive paint, glass, and chrome, restoring glass-smooth surface feel before polishing or ceramic coating.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 38070"
+    },
+    {
+      "label": "Weight",
+      "value": "200 g"
+    },
+    {
+      "label": "Grade",
+      "value": "Medium-Fine Detailing Grade"
+    },
+    {
+      "label": "Compatibility",
+      "value": "Clear Coat, Glass, Chrome, Headlights"
+    },
+    {
+      "label": "Origin",
+      "value": "3M Automotive Division"
+    }
+  ],
+  "applicationSteps": [
+    "Wash and rinse vehicle thoroughly.",
+    "Spray clay lubricant liberally onto working panel.",
+    "Glide clay bar gently across paint in linear motions.",
+    "Knead clay to fresh surface as contaminants accumulate."
+  ],
+  "image": "/images/products/3m/3m-synthetic-detail-clay-bar.jpg",
+  "detailRoute": "/products/3m-synthetic-detail-clay-bar",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Synthetic Detail Clay Bar PN 38070 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Synthetic Detail Clay Bar (PN 38070) at TMR AI Car Care. Remove overspray, rail dust, and industrial fallout for glass-smooth paint.",
+  "seoH1": "3M™ SYNTHETIC DETAIL CLAY BAR (PN 38070)",
+  "relatedProductIds": [
+    "3m-perfect-it-ex-rubbing-compound",
+    "3m-quick-wax-spray",
+    "3m-ceramic-coating-kit"
+  ],
+  "faqs": [
+    {
+      "q": "What contaminants does 3M Synthetic Detail Clay remove?",
+      "a": "Industrial fallout, brake dust, tree sap, rail dust, road tar, and paint overspray that normal washing cannot dissolve."
+    },
+    {
+      "q": "When should clay decontamination be performed?",
+      "a": "Before any machine compounding, polishing, or ceramic coating installation."
+    },
+    {
+      "q": "What lubricant should be used?",
+      "a": "Use a dedicated clay lubricant or slick car wash solution to ensure smooth glide without marring."
+    },
+    {
+      "q": "Is the clay reusable?",
+      "a": "Yes, knead to expose clean clay after each panel until the bar is fully saturated."
+    }
+  ]
+}

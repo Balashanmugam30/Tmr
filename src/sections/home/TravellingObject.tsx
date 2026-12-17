@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -165,22 +166,20 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
         transform: 'translate3d(8vw, 18vh, 0) rotate(-5deg) scale(0.68)',
       }}
     >
-      <div className="relative max-w-[280px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[560px]">
+      <div className="relative w-[280px] sm:w-[380px] md:w-[480px] lg:w-[560px]">
         {/* Soft specular drop shadow layer */}
         <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-black/70 blur-2xl rounded-full scale-y-50 pointer-events-none" />
         
         {/* Isolated Transparent Polisher Object Image Element */}
-        <picture>
-          <source srcSet="/images/process/polisher-object.webp" type="image/webp" />
-          <img
-            src="/images/process/polisher-object.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="w-full h-auto object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
-          />
-        </picture>
+        <ResponsivePicture
+          src="/images/process/polisher-object.png"
+          alt=""
+          sizes="(max-width: 768px) 380px, 560px"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="w-full h-auto object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
+        />
 
         {/* LED Status Glow Indicator on Polisher Handle */}
         <div className="absolute top-[38%] left-[28%] w-2.5 h-2.5 rounded-full bg-[#FF4B00] animate-pulse shadow-[0_0_14px_#FF4B00]" />

@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-gold-class-leather-spray",
+  "slug": "meguiars-gold-class-rich-leather-3-in-1-spray",
+  "sku": "MEG-G10916",
+  "name": "Meguiar's Gold Class Rich Leather 3-in-1 Spray",
+  "brand": "Meguiar's",
+  "category": "PROTECTION",
+  "shortDescription": "Premium 3-in-1 formula that cleans, conditions, and protects automotive leather with aloe and UV blockers.",
+  "fullDescription": "Meguiar's Gold Class Rich Leather 3-in-1 Spray (G10916) combines gentle cleaners, rich aloe conditioners, and UV blocking polymers to keep leather soft, supple, and protected against premature aging.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G10916"
+    },
+    {
+      "label": "Volume",
+      "value": "15.2 oz / 450 ml"
+    },
+    {
+      "label": "Formula",
+      "value": "Aloe Conditioner + UV Guard"
+    },
+    {
+      "label": "Finish",
+      "value": "Soft Supple Satin"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Shake bottle well.",
+    "Spray onto microfiber applicator pad.",
+    "Work evenly into leather seats and bolsters.",
+    "Buff lightly with a clean microfiber towel."
+  ],
+  "image": "/images/products/meguiars/meguiars-gold-class-leather-spray.jpg",
+  "detailRoute": "/products/meguiars-gold-class-rich-leather-3-in-1-spray",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Gold Class Rich Leather 3-in-1 Spray G10916 | TMR AI Car Care",
+  "seoDescription": "Meguiar's Gold Class Rich Leather Spray (G10916) at TMR AI Car Care. Premium leather cleaner, conditioner, and UV protector.",
+  "seoH1": "MEGUIAR'S GOLD CLASS RICH LEATHER 3-IN-1 SPRAY",
+  "relatedProductIds": [
+    "meguiars-quik-interior-detailer",
+    "meguiars-perfect-clarity-glass-cleaner",
+    "meguiars-gold-class-car-wash"
+  ],
+  "faqs": [
+    {
+      "q": "Can it be used on perforated leather seats?",
+      "a": "Yes, spray onto the applicator cloth rather than directly onto perforated leather to prevent clogging holes."
+    },
+    {
+      "q": "Does it prevent leather cracking?",
+      "a": "Yes, natural oils and aloe maintain leather moisture and elasticity against sun drying."
+    },
+    {
+      "q": "Is it safe on vinyl seats?",
+      "a": "Yes, safe and effective on genuine leather, faux leather, and vinyl."
+    },
+    {
+      "q": "How often should leather be conditioned?",
+      "a": "Every 6 to 8 weeks for optimal softness."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "3m-perfect-it-detail-cloth-06016",
+  "slug": "3m-perfect-it-detail-cloth-06016",
+  "sku": "PN 06016",
+  "name": "3M™ Perfect-It™ Clean and Shine Microfiber Cloth",
+  "brand": "3M™ Automotive",
+  "category": "ACCESSORIES",
+  "shortDescription": "High-density non-scratch microfiber detailing cloth designed for safe, streak-free compound, polish, and wax residue removal.",
+  "fullDescription": "3M™ Perfect-It™ Clean and Shine Microfiber Cloth PN 06016 is engineered specifically for paint correction and detailing studios. Constructed with high-density polyester-polyamide microfibers, it traps and lifts abrasive residue, oily polishing oils, and finger marks without marring delicate clear coats. It is completely lint-free, silicone-free, and machine washable for hundreds of cycles.",
+  "specs": [
+    {
+      "label": "Dimensions",
+      "value": "32 cm x 36 cm (12.5 in x 14 in)"
+    },
+    {
+      "label": "Fiber Composition",
+      "value": "80% Polyester / 20% Polyamide blend"
+    },
+    {
+      "label": "Edge Construction",
+      "value": "Ultrasonic non-scratch sealed edge"
+    },
+    {
+      "label": "Lint Properties",
+      "value": "100% lint-free and silicone-free"
+    },
+    {
+      "label": "Care",
+      "value": "Machine washable without fabric softener"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Fold Cloth",
+      "description": "Fold cloth into quarters to provide eight clean wiping surfaces."
+    },
+    {
+      "step": 2,
+      "title": "Wipe Residue",
+      "description": "Use gentle linear strokes to lift compound and polish haze."
+    },
+    {
+      "step": 3,
+      "title": "Flip Side",
+      "description": "Flip to a fresh quarter for final streak-free buffing to high gloss."
+    },
+    {
+      "step": 4,
+      "title": "Washing",
+      "description": "Wash in warm water with dedicated microfiber detergent after use."
+    }
+  ],
+  "image": "/images/products/3m/3m-perfect-it-detail-cloth-06016.jpg",
+  "detailRoute": "/products/3m-perfect-it-detail-cloth-06016",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1091307J/3m-perfect-it-clean-and-shine-cloth-06016.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ Clean and Shine Cloth PN 06016 | TMR AI Car Care",
+  "seoDescription": "Remove polish residue safely without marring with 3M™ Perfect-It™ Clean and Shine Microfiber Cloth PN 06016 at TMR AI Car Care.",
+  "seoH1": "3M™ Perfect-It™ Clean and Shine Cloth PN 06016",
+  "faqs": [
+    {
+      "q": "Will this cloth scratch sensitive piano-black pillars?",
+      "a": "No, its plush microscopic fibers and edge-sealed construction ensure scratch-free wiping on high-gloss and piano-black finishes."
+    },
+    {
+      "q": "How often should it be washed?",
+      "a": "Wash after each compounding session to prevent embedded mineral grains from contacting painted surfaces."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-perfect-it-ex-machine-polish",
+    "3m-clean-and-shine-spray-06084"
+  ]
+}

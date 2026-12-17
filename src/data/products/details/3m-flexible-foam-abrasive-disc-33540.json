@@ -1,0 +1,76 @@
+{
+  "id": "3m-flexible-foam-abrasive-disc-33540",
+  "slug": "3m-flexible-foam-abrasive-disc-33540",
+  "sku": "PN 33540",
+  "name": "3M™ Flexible Foam Abrasive Disc P1500",
+  "brand": "3M™ Automotive",
+  "category": "ABRASIVES",
+  "shortDescription": "Ultra-conformable foam-backed abrasive disc engineered for sanding complex curved automotive body panels and blend areas.",
+  "fullDescription": "3M™ Flexible Foam Abrasive Disc PN 33540 combines high-performance aluminum oxide abrasive grains with a flexible foam backing. Designed for both machine and hand wet/dry sanding, it conforms effortlessly to intricate body lines, curved bumper fascias, door jambs, and swage lines without cut-through risk. It produces a uniform scratch pattern that compounds out quickly.",
+  "specs": [
+    {
+      "label": "Diameter",
+      "value": "6 in / 152 mm"
+    },
+    {
+      "label": "Grit Grade",
+      "value": "P1500 Flexible Micro-Mineral"
+    },
+    {
+      "label": "Attachment",
+      "value": "3M Hookit™ Hook-and-Loop System"
+    },
+    {
+      "label": "Usage Mode",
+      "value": "Wet or dry sanding versatility"
+    },
+    {
+      "label": "Backing",
+      "value": "High-density flexible conformable foam"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Mount Disc",
+      "description": "Attach the disc to a 3M Hookit back-up pad on a dual-action sander."
+    },
+    {
+      "step": 2,
+      "title": "Mist Surface",
+      "description": "Spray a light mist of clean water onto the panel for wet sanding lubrication."
+    },
+    {
+      "step": 3,
+      "title": "Sand Panel",
+      "description": "Operate sander with light, flat pressure across curved and contoured panels."
+    },
+    {
+      "step": 4,
+      "title": "Inspect Texture",
+      "description": "Wipe panel dry with a squeegee to inspect for uniform scratch refinement."
+    }
+  ],
+  "image": "/images/products/3m/3m-flexible-foam-abrasive-disc-33540.jpg",
+  "detailRoute": "/products/3m-flexible-foam-abrasive-disc-33540",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1655738J/3m-flexible-foam-abrasive-disc-p1500-33540.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Flexible Foam Abrasive Disc P1500 PN 33540 | TMR AI Car Care",
+  "seoDescription": "Level paint defects on complex curved automotive panels with 3M™ Flexible Foam Abrasive Disc P1500 PN 33540 at TMR AI Car Care.",
+  "seoH1": "3M™ Flexible Foam Abrasive Disc P1500 PN 33540",
+  "faqs": [
+    {
+      "q": "How is this different from rigid sandpaper discs?",
+      "a": "The integrated foam backing cushions the abrasive, distributing pressure evenly across convex and concave contours to prevent edge burn-through."
+    },
+    {
+      "q": "Can it be used by hand without a machine?",
+      "a": "Yes, it wraps around soft foam hand blocks for manual detail sanding."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-trizact-1500",
+    "3m-trizact-abrasives",
+    "3m-compounding-pad"
+  ]
+}

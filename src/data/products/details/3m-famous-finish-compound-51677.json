@@ -1,0 +1,76 @@
+{
+  "id": "3m-famous-finish-compound-51677",
+  "slug": "3m-famous-finish-compound-51677",
+  "sku": "PN 51677",
+  "name": "3M™ Perfect-It™ Famous Finish 1-Step Compound",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "Next-generation single-step finishing compound engineered to eliminate P3000 sand scratches and deliver brilliant high-gloss in one pass.",
+  "fullDescription": "3M™ Perfect-It™ Famous Finish PN 51677 is an advanced single-step polishing compound developed for modern OEM clear coats. Operating with engineered abrasive minerals, it removes P3000 Trizact scratch patterns rapidly while simultaneously polishing the surface to an ultra-deep gloss finish without haze or holograms. It drastically cuts workshop turnaround times while maintaining pristine clarity.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "1 kg / 1000 mL Bottle"
+    },
+    {
+      "label": "Technology",
+      "value": "Engineered 1-Step diminishing mineral system"
+    },
+    {
+      "label": "Scratch Removal",
+      "value": "Permanently eliminates P3000 Trizact scratches"
+    },
+    {
+      "label": "Splatter Level",
+      "value": "Low splatter / easy wipe-off formulation"
+    },
+    {
+      "label": "Finish Quality",
+      "value": "Hologram-free deep optical reflection"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Prep Panel",
+      "description": "Refine defects with 3M Trizact P3000 foam disc before compounding."
+    },
+    {
+      "step": 2,
+      "title": "Pad Priming",
+      "description": "Apply 3–4 drops of Famous Finish compound to a purple foam finishing pad."
+    },
+    {
+      "step": 3,
+      "title": "Machine Pass",
+      "description": "Work at 1200–1500 RPM with moderate pressure, reducing pressure as gloss emerges."
+    },
+    {
+      "step": 4,
+      "title": "Buff Off",
+      "description": "Wipe away compound residue with a 3M Microfiber Cloth for a finished gloss."
+    }
+  ],
+  "image": "/images/products/3m/3m-famous-finish-compound-51677.jpg",
+  "detailRoute": "/products/3m-famous-finish-compound-51677",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1655732J/3m-perfect-it-famous-finish-51677-1-kg.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ Famous Finish 1-Step Compound PN 51677 | TMR AI Car Care",
+  "seoDescription": "Remove P3000 scratches and achieve flawless high gloss in one step with 3M™ Famous Finish PN 51677 at TMR AI Car Care.",
+  "seoH1": "3M™ Perfect-It™ Famous Finish Compound PN 51677",
+  "faqs": [
+    {
+      "q": "Can this compound replace a 3-stage polishing process?",
+      "a": "On vehicles sanded with Trizact 3000/5000 or with light-to-medium swirl marks, Famous Finish delivers full correction and gloss in a single pass."
+    },
+    {
+      "q": "What machine is recommended for Famous Finish?",
+      "a": "It performs excellently on both rotary polishers and high-throw dual-action polishers."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-perfect-it-1-step-finishing-material",
+    "3m-trizact-5000",
+    "3m-perfect-it-ex-rubbing-compound"
+  ]
+}

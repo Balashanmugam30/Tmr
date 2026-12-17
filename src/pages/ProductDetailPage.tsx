@@ -2,15 +2,60 @@ import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { companyData } from '@/data/company';
-import { productsData, Product } from '@/data/products';
+import type { Product } from '@/data/products';
+import {
+  productsIndex,
+  getCachedProductDetail,
+  loadProductDetail,
+  prefetchProductDetail,
+} from '@/utils/productLoader';
 import { EXTERNAL_STORE_URL } from '@/sections/products/ExternalProductSalesSection';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import productMediaManifest from '@/data/productMediaManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+
+registerMediaManifest(productMediaManifest);
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const summary = productsIndex.find((p) => p.slug === slug);
+  const [loadedDetail, setLoadedDetail] = useState<Product | null>(() => getCachedProductDetail(slug) ?? null);
 
-  const product: Product | undefined = productsData.find((p) => p.slug === slug);
+  useEffect(() => {
+    const cached = getCachedProductDetail(slug);
+    if (cached) {
+      setLoadedDetail(cached);
+      return;
+    }
+    setLoadedDetail(null);
+    let active = true;
+    loadProductDetail(slug)
+      .then((d) => {
+        if (active && d) setLoadedDetail(d);
+      })
+      .catch(() => {
+        // Fallback cleanly to summary specs if per-product detail chunk fetch fails
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const product: Product | undefined =
+    loadedDetail && loadedDetail.slug === slug
+      ? loadedDetail
+      : summary
+        ? {
+            ...summary,
+            fullDescription: summary.shortDescription,
+            specs: [],
+            applicationSteps: [],
+            faqs: [],
+            relatedProductIds: [],
+          }
+        : undefined;
 
   const titleText = product
     ? product.seoTitle || `${product.name} (${product.sku}) | TMR AI Car Care Tiruppur`
@@ -115,8 +160,6 @@ export const ProductDetailPage: React.FC = () => {
       ],
     };
     breadcrumbSchema.textContent = JSON.stringify(breadcrumbLd);
-
-    window.scrollTo(0, 0);
   }, [slug, product, titleText, descText]);
 
   if (!product) {
@@ -162,10 +205,10 @@ export const ProductDetailPage: React.FC = () => {
   // Related products mapping
   const relatedProducts = (() => {
     if (product.relatedProductIds && product.relatedProductIds.length > 0) {
-      const matched = productsData.filter((p) => product.relatedProductIds?.includes(p.id));
+      const matched = productsIndex.filter((p) => product.relatedProductIds?.includes(p.id));
       if (matched.length > 0) return matched.slice(0, 3);
     }
-    return productsData.filter((p) => p.id !== product.id).slice(0, 3);
+    return productsIndex.filter((p) => p.id !== product.id).slice(0, 3);
   })();
 
   // Application spec finder for quick facts
@@ -234,9 +277,11 @@ export const ProductDetailPage: React.FC = () => {
             <div className="md:col-span-6 min-w-0 relative mt-4 md:mt-0">
               <div className="relative w-full aspect-[4/3] bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center p-8 shadow-2xl">
                 <div className="absolute inset-0 bg-radial from-[#FF4B00]/10 via-transparent to-black/80 pointer-events-none" />
-                <img
+                <ResponsivePicture
                   src={product.image}
                   alt={`${product.name} ${product.sku}`}
+                  sizes="(max-width: 768px) 90vw, 45vw"
+                  fetchPriority="high"
                   className="w-4/5 h-4/5 object-contain relative z-10 group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
                     e.currentTarget.style.opacity = '0.7';
@@ -394,13 +439,17 @@ export const ProductDetailPage: React.FC = () => {
                 <Link
                   key={relProd.id}
                   to={relProd.detailRoute}
+                  onMouseEnter={() => prefetchProductDetail(relProd.slug)}
+                  onFocus={() => prefetchProductDetail(relProd.slug)}
                   className="group block bg-[#141414] border border-white/10 hover:border-[#FF4B00]/60 transition-all p-6 rounded-lg flex flex-col justify-between"
                 >
                   <div>
                     <div className="aspect-[4/3] bg-[#1A1A1A] mb-4 relative overflow-hidden flex items-center justify-center p-4 rounded border border-white/5">
-                      <img
+                      <ResponsivePicture
                         src={relProd.image}
                         alt={relProd.name}
+                        sizes="(max-width: 640px) 85vw, 320px"
+                        loading="lazy"
                         className="w-3/4 h-3/4 object-contain group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>

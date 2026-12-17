@@ -1,0 +1,68 @@
+{
+  "id": "3m-perfect-it-ex-machine-polish",
+  "slug": "3m-perfect-it-ex-machine-polish",
+  "sku": "PN 06064",
+  "name": "3M™ Perfect-It™ EX Machine Polish",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "Step 2 machine polish designed to quickly refine compounding swirl marks and deliver a flawless reflection.",
+  "fullDescription": "3M™ Perfect-It™ EX Machine Polish quickly and effectively removes compounding swirls and paint imperfections. It stays wet longer, requiring less material and zero dusting during polishing passes.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 06064"
+    },
+    {
+      "label": "Stage",
+      "value": "Step 2 Intermediate Polish"
+    },
+    {
+      "label": "Application Area",
+      "value": "Automotive Clear Coat"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Origin",
+      "value": "3M Automotive Division"
+    }
+  ],
+  "applicationSteps": [
+    "Complete Step 1 compounding pass.",
+    "Apply 3-4 drops to a black foam polishing pad.",
+    "Work at 1200-1500 RPM with light to medium pressure.",
+    "Inspect clarity under high-CRI inspection LED lighting."
+  ],
+  "image": "/images/products/3m/3m-perfect-it-ex-machine-polish.jpg",
+  "detailRoute": "/products/3m-perfect-it-ex-machine-polish",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ EX Machine Polish PN 06064 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Perfect-It™ EX Machine Polish (PN 06064) at TMR AI Car Care. Removes compound swirls and produces deep gloss on automotive clear coats.",
+  "seoH1": "3M™ PERFECT-IT™ EX MACHINE POLISH (PN 06064)",
+  "relatedProductIds": [
+    "3m-perfect-it-ex-rubbing-compound",
+    "3m-perfect-it-ex-ultrafine-polish",
+    "3m-polishing-pad-05707"
+  ],
+  "faqs": [
+    {
+      "q": "What is the primary role of 3M Perfect-It EX Machine Polish?",
+      "a": "It removes compounding swirls and micro-scratches left by Step 1 rubbing compounds, preparing the surface for final ultrafine polishing."
+    },
+    {
+      "q": "Does it contain silicone or fillers?",
+      "a": "No, it contains no silicone or artificial glazes. The gloss achieved is genuine clear coat leveling."
+    },
+    {
+      "q": "Which polishing pad is recommended?",
+      "a": "Use with 3M Perfect-It Foam Polishing Pad PN 05707 (black waffle pad)."
+    },
+    {
+      "q": "Can it be used on dark paint finishes?",
+      "a": "Yes, it works excellently on all colors including black and dark metallics."
+    }
+  ]
+}

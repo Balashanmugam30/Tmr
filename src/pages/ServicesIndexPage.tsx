@@ -5,6 +5,10 @@ import { DiagnosticsSection } from '@/sections/services/DiagnosticsSection';
 import { ProtectionSpotlightSection } from '@/sections/services/ProtectionSpotlightSection';
 import { StudioProcessTimeline } from '@/sections/services/StudioProcessTimeline';
 import { ConsultationCtaSection } from '@/sections/services/ConsultationCtaSection';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const ServicesIndexPage: React.FC = () => {
   // Page SEO Metadata & Title
@@ -29,8 +33,6 @@ export const ServicesIndexPage: React.FC = () => {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', 'https://tmraicarcare.com/services');
-
-    window.scrollTo(0, 0);
   }, []);
 
   // Schema.org Structured Data

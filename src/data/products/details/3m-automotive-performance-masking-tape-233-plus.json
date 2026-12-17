@@ -1,0 +1,68 @@
+{
+  "id": "3m-masking-tape",
+  "slug": "3m-automotive-performance-masking-tape-233-plus",
+  "sku": "PN 26338",
+  "name": "3M™ Automotive Performance Masking Tape 233+",
+  "brand": "3M™ Automotive",
+  "category": "TOOLS",
+  "shortDescription": "High-performance green masking tape engineered for vehicle detailing, rubber trim protection, and razor-sharp paint lines.",
+  "fullDescription": "3M™ Automotive Performance Masking Tape 233+ adheres cleanly to automotive rubber molding, emblems, glass, and plastic trim. It resists temperature up to 250°F (121°C) and leaves zero adhesive residue upon removal.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 26338"
+    },
+    {
+      "label": "Width",
+      "value": "36 mm (1.41 in)"
+    },
+    {
+      "label": "Length",
+      "value": "55 m (60 yd)"
+    },
+    {
+      "label": "Temperature Rating",
+      "value": "250°F / 121°C for 30 min"
+    },
+    {
+      "label": "Origin",
+      "value": "3M USA"
+    }
+  ],
+  "applicationSteps": [
+    "Ensure trim surfaces are dry and free of wax or oil.",
+    "Apply tape firmly along rubber moldings, badges, and plastic edges.",
+    "Perform machine compounding and polishing passes safely.",
+    "Peel tape at a 45-degree angle without leaving residue."
+  ],
+  "image": "/images/products/3m/3m-masking-tape.jpg",
+  "detailRoute": "/products/3m-automotive-performance-masking-tape-233-plus",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Automotive Performance Masking Tape 233+ PN 26338 | TMR AI Car Care",
+  "seoDescription": "3M™ Performance Masking Tape 233+ (PN 26338) at TMR AI Car Care Tiruppur. Premium green automotive masking tape.",
+  "seoH1": "3M™ AUTOMOTIVE PERFORMANCE MASKING TAPE 233+ (PN 26338)",
+  "relatedProductIds": [
+    "3m-perfect-it-ex-rubbing-compound",
+    "3m-compounding-pad",
+    "3m-scotchgard-ppf-pro"
+  ],
+  "faqs": [
+    {
+      "q": "Why is green 233+ tape preferred by professional detailers?",
+      "a": "It conforms easily to curves, resists compounding chemicals and moisture, and removes cleanly without pulling trim or leaving glue residue."
+    },
+    {
+      "q": "Will rotary polishers shred this tape?",
+      "a": "The saturated crepe backing is highly durable and resists tearing even if grazed by rotating foam or wool pads."
+    },
+    {
+      "q": "Can it be left on the vehicle for multiple days?",
+      "a": "Yes, 3M 233+ has high UV and temperature resistance, allowing clean removal up to 3-5 days after application."
+    },
+    {
+      "q": "Is it safe on textured plastic moldings?",
+      "a": "Yes, it protects porous textured plastics from white compound staining."
+    }
+  ]
+}

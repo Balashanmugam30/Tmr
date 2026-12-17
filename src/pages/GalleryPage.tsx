@@ -1,10 +1,15 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { X, Maximize2, Phone, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { ReactCompareSlider, ReactCompareSliderImage, ReactCompareSliderHandle } from 'react-compare-slider';
 import { companyData } from '@/data/company';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { getOptimizedImageUrl, registerMediaManifest } from '@/utils/media';
+import galleryMediaManifest from '@/data/galleryMediaManifest.json';
+
+registerMediaManifest(galleryMediaManifest);
 
 // --- PHOTO CARD INTERFACE ---
 interface PhotoItem {
@@ -25,8 +30,8 @@ const AuthenticPhotoCard = React.memo<{
   photo: PhotoItem;
   index: number;
   photoCategory: string;
-  onClick: () => void;
-}>(({ photo, index, photoCategory, onClick }) => {
+  onSelectIndex: (index: number) => void;
+}>(({ photo, index, photoCategory, onSelectIndex }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -110,11 +115,11 @@ const AuthenticPhotoCard = React.memo<{
   return (
     <div
       ref={cardRef}
-      className="break-inside-avoid mb-6 w-full"
+      className="break-inside-avoid mb-6 w-full [content-visibility:auto] [contain-intrinsic-size:auto_340px]"
     >
       <button
         type="button"
-        onClick={onClick}
+        onClick={() => onSelectIndex(index)}
         aria-label={`View full image: ${photo.title}`}
         className="w-full relative block overflow-hidden rounded-xl border border-white/10 hover:border-[#FF4B00]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] bg-[#0d0d0d] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#FF4B00] transition-colors duration-300 text-left"
       >
@@ -130,10 +135,12 @@ const AuthenticPhotoCard = React.memo<{
               transform: 'scale(0.985)',
             }}
           >
-            <img
+            <ResponsivePicture
               ref={imgRef}
               src={photo.src}
               alt={photo.alt}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
               style={{ objectPosition: photo.objectPosition }}
@@ -207,8 +214,8 @@ export const GalleryPage: React.FC = () => {
     }
   }, [location.search, location.hash, searchParams]);
 
-  // Hero Section Parallax state
-  const [heroParallax, setHeroParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const heroPictureRef = useRef<HTMLImageElement>(null);
+  const parallaxRafRef = useRef<number>(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   // Track OS reduced-motion preference dynamically
@@ -221,8 +228,8 @@ export const GalleryPage: React.FC = () => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncMotion = () => {
       setIsReducedMotion(mq.matches);
-      if (mq.matches) {
-        setHeroParallax({ x: 0, y: 0 });
+      if (mq.matches && heroPictureRef.current) {
+        heroPictureRef.current.style.transform = 'none';
       }
     };
     syncMotion();
@@ -584,19 +591,39 @@ export const GalleryPage: React.FC = () => {
     alt: 'TMR AI Car Care detailing studio facade and vehicle delivery bay in Tiruppur',
   };
 
-  // Hero Section Parallax MouseMove Handler (Restricted to max +/- 12px for fine pointers only)
+  // Hero Section Parallax MouseMove Handler (direct GPU transform without React re-renders)
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isReducedMotion) return;
     if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 24;
-    setHeroParallax({ x, y });
+    const section = e.currentTarget;
+    const imgEl = heroPictureRef.current;
+    if (!imgEl) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (parallaxRafRef.current) return;
+    parallaxRafRef.current = window.requestAnimationFrame(() => {
+      parallaxRafRef.current = 0;
+      const rect = section.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((clientX - rect.left) / rect.width - 0.5) * 24;
+      const y = ((clientY - rect.top) / rect.height - 0.5) * 24;
+      imgEl.style.transform = `translate3d(${x * 0.4}px, ${y * 0.4}px, 0)`;
+    });
   };
 
   const handleHeroMouseLeave = () => {
-    setHeroParallax({ x: 0, y: 0 });
+    if (parallaxRafRef.current) {
+      window.cancelAnimationFrame(parallaxRafRef.current);
+      parallaxRafRef.current = 0;
+    }
+    if (heroPictureRef.current) {
+      heroPictureRef.current.style.transform = isReducedMotion ? 'none' : 'translate3d(0px, 0px, 0)';
+    }
   };
+
+  const handleSelectPhotoIndex = useCallback((idx: number) => {
+    setActiveLightboxIndex(idx);
+  }, []);
 
   // SEO Metadata Injection: Document Title, Meta Tags, Canonical Link & JSON-LD ImageGallery Schema
   useEffect(() => {
@@ -799,16 +826,16 @@ export const GalleryPage: React.FC = () => {
       >
         {/* Layer 1: Dedicated Authentic Establishing Photograph — Bright & Recognizable */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
+          <ResponsivePicture
+            ref={heroPictureRef}
             src={heroVisual.src}
             alt={heroVisual.alt}
+            sizes="100vw"
             loading="eager"
-            {...{ fetchpriority: 'high' }}
+            fetchPriority="high"
             className="w-full h-full object-cover will-change-transform scale-105 brightness-105 contrast-105"
             style={{
-              transform: isReducedMotion
-                ? 'none'
-                : `translate3d(${heroParallax.x * 0.4}px, ${heroParallax.y * 0.4}px, 0)`,
+              transform: isReducedMotion ? 'none' : 'translate3d(0px, 0px, 0)',
               transition: 'transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
               objectPosition: 'center 40%',
             }}
@@ -922,7 +949,7 @@ export const GalleryPage: React.FC = () => {
                 photo={photo}
                 index={index}
                 photoCategory={photoCategory}
-                onClick={() => setActiveLightboxIndex(index)}
+                onSelectIndex={handleSelectPhotoIndex}
               />
             ))}
           </div>
@@ -1053,8 +1080,10 @@ export const GalleryPage: React.FC = () => {
               itemOne={
                 <div className="relative w-full h-full">
                   <ReactCompareSliderImage
-                    src={transformationVisuals.before.src}
+                    src={getOptimizedImageUrl(transformationVisuals.before.src, 1200)}
                     alt={transformationVisuals.before.alt}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-10 px-3 sm:px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white/90 uppercase pointer-events-none shadow-lg">
@@ -1065,8 +1094,10 @@ export const GalleryPage: React.FC = () => {
               itemTwo={
                 <div className="relative w-full h-full">
                   <ReactCompareSliderImage
-                    src={transformationVisuals.after.src}
+                    src={getOptimizedImageUrl(transformationVisuals.after.src, 1200)}
                     alt={transformationVisuals.after.alt}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <div className="absolute top-4 sm:top-6 right-4 sm:right-6 z-10 px-3 sm:px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#FF4B00] uppercase pointer-events-none shadow-lg">
@@ -1105,9 +1136,11 @@ export const GalleryPage: React.FC = () => {
       <section className="relative w-full min-h-[75vh] md:min-h-[85vh] flex flex-col justify-end bg-[#050505] text-white overflow-hidden py-20 sm:py-32 font-intertight border-t border-white/10">
         {/* Layer 1: Dedicated Authentic Indian Detailing Bay Photograph */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
+          <ResponsivePicture
             src={finalCtaVisual.src}
             alt={finalCtaVisual.alt}
+            sizes="100vw"
+            loading="lazy"
             className="w-full h-full object-cover object-center scale-[1.02] transition-transform duration-[10000ms] ease-out hover:scale-105"
           />
         </div>
@@ -1238,10 +1271,11 @@ export const GalleryPage: React.FC = () => {
 
             {/* Centered Image (object-contain — full visual preserved, clean subtle shadow) */}
             <div className="flex-1 flex items-center justify-center h-full max-h-[70vh] sm:max-h-[74vh] px-1 sm:px-6">
-              <img
+              <ResponsivePicture
                 key={currentLightboxPhoto.id}
                 src={currentLightboxPhoto.src}
                 alt={currentLightboxPhoto.alt}
+                sizes="85vw"
                 className="max-h-[68vh] sm:max-h-[72vh] max-w-[85vw] object-contain rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] border border-white/15 animate-in fade-in zoom-in-95 duration-200"
               />
             </div>

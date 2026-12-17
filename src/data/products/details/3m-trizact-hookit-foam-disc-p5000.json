@@ -1,0 +1,68 @@
+{
+  "id": "3m-trizact-5000",
+  "slug": "3m-trizact-hookit-foam-disc-p5000",
+  "sku": "PN 30662",
+  "name": "3M™ Trizact™ Hookit™ Foam Disc P5000",
+  "brand": "3M™ Automotive",
+  "category": "ABRASIVES",
+  "shortDescription": "P5000 ultra-fine foam abrasive disc designed to eliminate compounding on delicate clear coats.",
+  "fullDescription": "3M™ Trizact™ Hookit™ Foam Disc P5000 refines P3000 scratches to near-polish clarity, allowing detailers to jump directly to machine polishing and preserve paint thickness.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 30662"
+    },
+    {
+      "label": "Grit Grade",
+      "value": "P5000"
+    },
+    {
+      "label": "Diameter",
+      "value": "6 Inch / 152 mm"
+    },
+    {
+      "label": "Backing",
+      "value": "Ultra-Conformable Foam"
+    },
+    {
+      "label": "Origin",
+      "value": "3M USA"
+    }
+  ],
+  "applicationSteps": [
+    "Pre-sand with Trizact 3000.",
+    "Lightly mist panel with water.",
+    "Perform 3-4 overlapping passes with DA sander.",
+    "Wipe clean and observe satin reflection."
+  ],
+  "image": "/images/products/3m/3m-trizact-5000.jpg",
+  "detailRoute": "/products/3m-trizact-hookit-foam-disc-p5000",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Trizact™ Hookit™ Foam Disc P5000 PN 30662 | TMR AI Car Care",
+  "seoDescription": "3M™ Trizact™ Hookit™ Foam Disc P5000 (PN 30662) at TMR AI Car Care Tiruppur. Ultra-fine micro-abrasive disc for paint perfection.",
+  "seoH1": "3M™ TRIZACT™ HOOKIT™ FOAM DISC P5000 (PN 30662)",
+  "relatedProductIds": [
+    "3m-trizact-abrasives",
+    "3m-perfect-it-1-step-finishing-material",
+    "3m-perfect-it-ex-machine-polish"
+  ],
+  "faqs": [
+    {
+      "q": "What is the benefit of P5000 refinement?",
+      "a": "It leaves a scratch pattern so shallow that Step 1 heavy compounding can be skipped entirely on many OEM paints."
+    },
+    {
+      "q": "Does P5000 remove orange peel?",
+      "a": "No, P5000 is for refining scratches left by P1500/P3000, not for initial orange peel leveling."
+    },
+    {
+      "q": "Can P5000 be used on spot repairs?",
+      "a": "Yes, ideal for spot blending clear coat repair margins seamlessly."
+    },
+    {
+      "q": "How do you know when P5000 is finished cutting?",
+      "a": "The surface will change from a matte appearance to a smooth satin sheen."
+    }
+  ]
+}

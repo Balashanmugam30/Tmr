@@ -385,6 +385,7 @@ async function runProfile(browser, origin, cfg) {
   try {
     await authenticatePreviewContext(ctx, origin, {
       allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
+      inspectVercelDeployment: !['127.0.0.1', 'localhost', '::1'].includes(new URL(origin).hostname),
     });
     const page = await ctx.newPage();
     await setupPageObservers(page);
@@ -466,7 +467,9 @@ async function runProfile(browser, origin, cfg) {
         const h1Rect = document.querySelector('h1')?.getBoundingClientRect();
         const cta = heroSection?.querySelector('a[href="/services"]') || document.querySelector('section a[href="/services"]');
         const ctaRect = cta?.getBoundingClientRect();
-        const heroImg = document.querySelector('section img[src*="frame-0001"]');
+        const heroImg = document.querySelector(
+          'section img[src*="frame-0001"], section img[src*="poster-"], section img.hero-stage-media'
+        );
         const heroImgReady = Boolean(
           heroImg && heroImg.complete && heroImg.naturalWidth > 0 && heroImg.getBoundingClientRect().height > 100
         );

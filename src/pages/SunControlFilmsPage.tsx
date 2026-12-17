@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import '@/styles/fonts-bricolage.css';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const SunControlFilmsPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -26,8 +32,6 @@ export const SunControlFilmsPage: React.FC = () => {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', 'https://tmraicarcare.com/services/sun-control-films');
-
-    window.scrollTo(0, 0);
   }, []);
 
   const faqs = [
@@ -169,9 +173,11 @@ export const SunControlFilmsPage: React.FC = () => {
 
         {/* Dedicated Hero Image 1 of 2 — Clean Photography Only */}
         <div className="mt-12 sm:mt-16 w-full h-[360px] sm:h-[520px] md:h-[640px] relative overflow-hidden rounded-2xl border border-[#D8D8D5] shadow-2xl bg-[#0A0A0A] group">
-          <img
+          <ResponsivePicture
             src="/images/services/sun-control/sun-control-hero.jpg"
             alt="Professional automotive sun-control film installation on a car window at TMR AI Car Care in Tiruppur"
+            sizes="(max-width: 768px) 95vw, 90vw"
+            fetchPriority="high"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
         </div>
@@ -408,9 +414,11 @@ export const SunControlFilmsPage: React.FC = () => {
 
           {/* Dedicated Supporting Image 2 of 2 — Clean Installation Detail Photography Only */}
           <div className="lg:col-span-7 h-[380px] sm:h-[500px] bg-[#0A0A0A] overflow-hidden rounded-2xl border border-[#D8D8D5] shadow-xl relative group">
-            <img
+            <ResponsivePicture
               src="/images/services/sun-control/sun-control-detail.jpg"
               alt="Technician fitting window film to a vehicle side glass during professional installation at TMR AI Car Care"
+              sizes="(max-width: 1024px) 92vw, 55vw"
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
           </div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -123,9 +124,10 @@ export const CeramicSection: React.FC = () => {
               ref={visualRef}
               className="relative w-full aspect-[16/10] max-h-[75vh] overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.7)] group bg-black"
             >
-              <img
+              <ResponsivePicture
                 src="/images/protection/protection-hero.webp"
                 alt="Hydrophobic water beading on 10H ceramic coated car paint surface at TMR Studio Tiruppur"
+                sizes="(max-width: 1024px) 92vw, 55vw"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.02]"

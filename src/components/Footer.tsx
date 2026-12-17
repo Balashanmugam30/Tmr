@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 import { Phone, MapPin, Clock, Instagram, Facebook, ArrowUpRight, ArrowUp } from 'lucide-react';
 import { companyData } from '@/data/company';
 import { navigationItems } from '@/data/navigation';
@@ -138,6 +139,7 @@ export const Footer: React.FC = () => {
                 <li key={item.href}>
                   <Link
                     to={item.href}
+                    {...getIntentPrefetchHandlers(item.href)}
                     className="group inline-flex items-center gap-1.5 text-[#F5F4EF]/85 hover:text-[#FF4B00] hover:translate-x-1 transition-all duration-300"
                   >
                     <span>{item.label}</span>
@@ -158,6 +160,7 @@ export const Footer: React.FC = () => {
                 <li key={service.id}>
                     <Link
                     to={`/services/${service.slug}`}
+                    {...getIntentPrefetchHandlers(`/services/${service.slug}`)}
                     className="group flex items-center justify-between py-2 sm:py-1 border-b border-white/10 hover:border-[#FF4B00] transition-colors"
                   >
                     <div className="flex items-center gap-2">
@@ -237,10 +240,18 @@ export const Footer: React.FC = () => {
           <p>© {new Date().getFullYear()} TMR AI CAR CARE. ALL RIGHTS RESERVED.</p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center">
+            <Link
+              to="/privacy-policy"
+              {...getIntentPrefetchHandlers('/privacy-policy')}
+              className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center"
+            >
               PRIVACY POLICY
             </Link>
-            <Link to="/terms" className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center">
+            <Link
+              to="/terms"
+              {...getIntentPrefetchHandlers('/terms')}
+              className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center"
+            >
               TERMS & CONDITIONS
             </Link>
             <span className="hidden sm:inline-block">TIRUPPUR, TAMIL NADU</span>

@@ -1,0 +1,4784 @@
+{
+  "summary": {
+    "nonHeroImagesCount": 145,
+    "nonHeroImagesTotalMiB": 96.0,
+    "unreferencedImages": [
+      "/images/tmr-ai-car-care-logo.png",
+      "/images/products/3m/meguiars-m210-finishing-polish.jpg",
+      "/images/about/1.jpg",
+      "/favicon.png"
+    ],
+    "mismatchedExtensionImages": [
+      {
+        "url": "/images/services/car-wash/car-wash-stitch-05.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2938771,
+        "kb": 2869.9,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/CarWashPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/car-wash/car-wash-stitch-06.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2816558,
+        "kb": 2750.5,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/CarWashPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/car-wash/car-wash-stitch-03.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2679051,
+        "kb": 2616.3,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/CarWashPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/car-wash/car-wash-stitch-01.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2657735,
+        "kb": 2595.4,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/services.ts",
+          "src/pages/CarWashPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/protection/protection-hero.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2585449,
+        "kb": 2524.9,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/CeramicSection.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/ppf/ppf-detail.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2546437,
+        "kb": 2486.8,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/PpfPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/ceramic/ceramic-hero.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2538438,
+        "kb": 2478.9,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/services.ts",
+          "src/pages/CeramicCoatingPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/ppf/ppf-hero.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2522557,
+        "kb": 2463.4,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/services.ts",
+          "src/pages/PpfPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/sun-control/sun-control-detail.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2512391,
+        "kb": 2453.5,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/SunControlFilmsPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/ceramic/ceramic-detail.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2427535,
+        "kb": 2370.6,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/CeramicCoatingPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/accessories/accessories-detail.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2426111,
+        "kb": 2369.2,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/CarAccessoriesPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/feature/ppf-feature.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2423479,
+        "kb": 2366.7,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/ProtectionSpotlightSection.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/feature/ceramic-feature.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2337907,
+        "kb": 2283.1,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/ProtectionSpotlightSection.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/accessories/accessories-hero.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2331943,
+        "kb": 2277.3,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/services.ts",
+          "src/pages/CarAccessoriesPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/process/reveal.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 2247425,
+        "kb": 2194.8,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/processSceneData.ts"
+        ]
+      },
+      {
+        "url": "/images/services/sun-control/sun-control-hero.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1536,
+        "h": 1024,
+        "bytes": 2228189,
+        "kb": 2176.0,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/services.ts",
+          "src/pages/SunControlFilmsPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/detailing/detail-paint-hero.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2208820,
+        "kb": 2157.1,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/services.ts",
+          "src/pages/DetailingPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/detailing/detail-paint-inspection.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2128719,
+        "kb": 2078.8,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/DetailingPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/journey/journey-confirm.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2099947,
+        "kb": 2050.7,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/StudioProcessTimeline.tsx"
+        ]
+      },
+      {
+        "url": "/images/process/prepare.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 2072666,
+        "kb": 2024.1,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/processSceneData.ts"
+        ]
+      },
+      {
+        "url": "/images/process/arrive.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 2072498,
+        "kb": 2023.9,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/processSceneData.ts"
+        ]
+      },
+      {
+        "url": "/images/services/journey/journey-choose.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2023079,
+        "kb": 1975.7,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/StudioProcessTimeline.tsx"
+        ]
+      },
+      {
+        "url": "/images/contact/contact-hero-generated.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1086,
+        "h": 1448,
+        "bytes": 2014997,
+        "kb": 1967.8,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/ContactPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/services/journey/journey-visit.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 2006827,
+        "kb": 1959.8,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/StudioProcessTimeline.tsx"
+        ]
+      },
+      {
+        "url": "/images/process/inspect.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 2005052,
+        "kb": 1958.1,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/processSceneData.ts"
+        ]
+      },
+      {
+        "url": "/images/manifesto/manifesto-editorial.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1122,
+        "h": 1402,
+        "bytes": 1996687,
+        "kb": 1949.9,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/ManifestoSection.tsx"
+        ]
+      },
+      {
+        "url": "/images/process/transform.webp",
+        "ext": ".webp",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 1962350,
+        "kb": 1916.4,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/home/processSceneData.ts"
+        ]
+      },
+      {
+        "url": "/images/services/journey/journey-enquire.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1448,
+        "h": 1086,
+        "bytes": 1937978,
+        "kb": 1892.6,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/StudioProcessTimeline.tsx"
+        ]
+      },
+      {
+        "url": "/images/services-hero-gloss.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 1914424,
+        "kb": 1869.6,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/sections/services/ServicesHero.tsx"
+        ]
+      },
+      {
+        "url": "/images/about/about-hero-static.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 1672,
+        "h": 941,
+        "bytes": 1750914,
+        "kb": 1709.9,
+        "decodedRgbaMb": 6.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/pages/AboutPage.tsx"
+        ]
+      },
+      {
+        "url": "/images/products/wurth/wurth-cockpit-spray.jpg",
+        "ext": ".jpg",
+        "fmt": "PNG",
+        "sig": "PNG",
+        "w": 512,
+        "h": 512,
+        "bytes": 68600,
+        "kb": 67.0,
+        "decodedRgbaMb": 1.0,
+        "alpha": false,
+        "mismatch": true,
+        "refs": [
+          "src/data/products.ts"
+        ]
+      }
+    ],
+    "videosCount": 10,
+    "videosTotalMiB": 51.3,
+    "videosWithAudio": [
+      "/videos/services/sun-control.mp4",
+      "/videos/about/about-belief-cinematic.mp4",
+      "/videos/services/detailing.mp4",
+      "/videos/services/ppf.mp4",
+      "/videos/services/accessories.mp4",
+      "/videos/services/ceramic-coating.mp4",
+      "/videos/services/car-wash.mp4"
+    ],
+    "videosWithoutFaststartMoovInHead": [
+      "/videos/products/products-paint-correction-practice.mp4",
+      "/videos/services/sun-control.mp4",
+      "/videos/about/about-belief-cinematic.mp4",
+      "/videos/services/detailing.mp4",
+      "/videos/services/ppf.mp4",
+      "/videos/services/accessories.mp4",
+      "/videos/services/ceramic-coating.mp4",
+      "/videos/services/car-wash.mp4"
+    ]
+  },
+  "topImages": [
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-05.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2938771,
+      "kb": 2869.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-06.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2816558,
+      "kb": 2750.5,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-03.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2679051,
+      "kb": 2616.3,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-01.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2657735,
+      "kb": 2595.4,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/protection/protection-hero.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2585449,
+      "kb": 2524.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/CeramicSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ppf/ppf-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2546437,
+      "kb": 2486.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/PpfPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ceramic/ceramic-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2538438,
+      "kb": 2478.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/CeramicCoatingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ppf/ppf-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2522557,
+      "kb": 2463.4,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/PpfPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/sun-control/sun-control-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2512391,
+      "kb": 2453.5,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/SunControlFilmsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ceramic/ceramic-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2427535,
+      "kb": 2370.6,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CeramicCoatingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/accessories/accessories-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2426111,
+      "kb": 2369.2,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarAccessoriesPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/feature/ppf-feature.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2423479,
+      "kb": 2366.7,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/ProtectionSpotlightSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/feature/ceramic-feature.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2337907,
+      "kb": 2283.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/ProtectionSpotlightSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/accessories/accessories-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2331943,
+      "kb": 2277.3,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/CarAccessoriesPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/reveal.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2247425,
+      "kb": 2194.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/services/sun-control/sun-control-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2228189,
+      "kb": 2176.0,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/SunControlFilmsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/detailing/detail-paint-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2208820,
+      "kb": 2157.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/DetailingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/detailing/detail-paint-inspection.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2128719,
+      "kb": 2078.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/DetailingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-confirm.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2099947,
+      "kb": 2050.7,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/prepare.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2072666,
+      "kb": 2024.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/process/arrive.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2072498,
+      "kb": 2023.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-choose.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2023079,
+      "kb": 1975.7,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/contact/contact-hero-generated.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1086,
+      "h": 1448,
+      "bytes": 2014997,
+      "kb": 1967.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/ContactPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-visit.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2006827,
+      "kb": 1959.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/inspect.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2005052,
+      "kb": 1958.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/manifesto/manifesto-editorial.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1122,
+      "h": 1402,
+      "bytes": 1996687,
+      "kb": 1949.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/ManifestoSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/transform.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 1962350,
+      "kb": 1916.4,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-enquire.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 1937978,
+      "kb": 1892.6,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/services-hero-gloss.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 1914424,
+      "kb": 1869.6,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/ServicesHero.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/about-hero-static.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 1750914,
+      "kb": 1709.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-3m-undershield-display-shelves.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1040631,
+      "kb": 1016.2,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-reception-lounge-standees.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1023218,
+      "kb": 999.2,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-retail-inventory-shelving-wall.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1021156,
+      "kb": 997.2,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-undershield-protective-coating-shelf.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1014417,
+      "kb": 990.6,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-technician-door-jamb-cleaning.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 967701,
+      "kb": 945.0,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-retail-showroom-inventory-wall.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 964547,
+      "kb": 941.9,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-technician-masking.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 460,
+      "h": 1024,
+      "bytes": 952243,
+      "kb": 929.9,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-brand-signage.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 941999,
+      "kb": 919.9,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-dashboard-dresser-ceramic-display.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 940547,
+      "kb": 918.5,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-anti-rust-display.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 460,
+      "h": 1024,
+      "bytes": 935449,
+      "kb": 913.5,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-full-detailing-team.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 927565,
+      "kb": 905.8,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-clean-finish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 838470,
+      "kb": 818.8,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-paint-correction.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 783705,
+      "kb": 765.3,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-ppf.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 780104,
+      "kb": 761.8,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-interior.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 765103,
+      "kb": 747.2,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/gallery-final-cta.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 700499,
+      "kb": 684.1,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/tmr-ai-car-care-about-cta-indian-detailing-studio.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 676971,
+      "kb": 661.1,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/gallery-tmr-vehicle-before.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 673403,
+      "kb": 657.6,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/BeforeAfterReveal.tsx",
+        "src/sections/home/TransformationSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/gallery-tmr-vehicle-after.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 671764,
+      "kb": 656.0,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/BeforeAfterReveal.tsx",
+        "src/sections/home/TransformationSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/polisher-object.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 747,
+      "bytes": 628613,
+      "kb": 613.9,
+      "decodedRgbaMb": 2.92,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/sections/home/TravellingObject.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-polisher-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 1024,
+      "bytes": 467628,
+      "kb": 456.7,
+      "decodedRgbaMb": 4.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-roadside-totem.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 606,
+      "h": 1024,
+      "bytes": 461822,
+      "kb": 451.0,
+      "decodedRgbaMb": 2.37,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-wash-bay-ramp.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 818,
+      "h": 1024,
+      "bytes": 437433,
+      "kb": 427.2,
+      "decodedRgbaMb": 3.2,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-ceramic-coating-shampoo-shelves.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 768,
+      "h": 1024,
+      "bytes": 402425,
+      "kb": 393.0,
+      "decodedRgbaMb": 3.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-detailing-trolley-supplies.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 728,
+      "h": 1024,
+      "bytes": 369981,
+      "kb": 361.3,
+      "decodedRgbaMb": 2.84,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-iron-decon-d1801.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 369805,
+      "kb": 361.1,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-3m-microfibre-cloth-display.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 768,
+      "h": 1024,
+      "bytes": 365012,
+      "kb": 356.5,
+      "decodedRgbaMb": 3.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-gold-class-car-wash.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 364678,
+      "kb": 356.1,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-3m-uniform-embroidery.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 684,
+      "h": 1024,
+      "bytes": 361156,
+      "kb": 352.7,
+      "decodedRgbaMb": 2.67,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-product-display-shelves.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 732,
+      "h": 1024,
+      "bytes": 346298,
+      "kb": 338.2,
+      "decodedRgbaMb": 2.86,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/tmr-ai-car-care-about-facility-tiruppur.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 750,
+      "h": 1024,
+      "bytes": 342691,
+      "kb": 334.7,
+      "decodedRgbaMb": 2.93,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-studio-facade.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 750,
+      "h": 1024,
+      "bytes": 342691,
+      "kb": 334.7,
+      "decodedRgbaMb": 2.93,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-team-workshop.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 549,
+      "bytes": 304169,
+      "kb": 297.0,
+      "decodedRgbaMb": 2.14,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/about-belief-video-poster.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 303381,
+      "kb": 296.3,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 461,
+      "bytes": 292355,
+      "kb": 285.5,
+      "decodedRgbaMb": 1.8,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/ShowroomSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-fortuner-swift-workshop-bay.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 577,
+      "bytes": 282719,
+      "kb": 276.1,
+      "decodedRgbaMb": 2.25,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-showroom-displays.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 460,
+      "h": 1024,
+      "bytes": 280328,
+      "kb": 273.8,
+      "decodedRgbaMb": 1.8,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-3m-plastic-restorer-display.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 768,
+      "h": 1024,
+      "bytes": 277023,
+      "kb": 270.5,
+      "decodedRgbaMb": 3.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-technician-microfibre-prep.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 681,
+      "h": 1024,
+      "bytes": 267669,
+      "kb": 261.4,
+      "decodedRgbaMb": 2.66,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 266389,
+      "kb": 260.1,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-detailing-technicians-thumbs-up.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 732,
+      "bytes": 265846,
+      "kb": 259.6,
+      "decodedRgbaMb": 2.86,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-3m-cleaner-chemicals-cart.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 585,
+      "h": 1024,
+      "bytes": 257731,
+      "kb": 251.7,
+      "decodedRgbaMb": 2.29,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-workshop-innova-xuv700-bay.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 537,
+      "bytes": 256771,
+      "kb": 250.8,
+      "decodedRgbaMb": 2.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 254529,
+      "kb": 248.6,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-quik-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 229242,
+      "kb": 223.9,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hot-rims-wheel-tire-cleaner.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 223579,
+      "kb": 218.3,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-gold-class-leather-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 214491,
+      "kb": 209.5,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hybrid-ceramic-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 212234,
+      "kb": 207.3,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-1-step-finishing-material.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 207898,
+      "kb": 203.0,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-gold-class-carnauba-plus-paste-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 207324,
+      "kb": 202.5,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-quik-interior-detailer.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 206228,
+      "kb": 201.4,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-non-acid-wheel-cleaner-d143.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 203809,
+      "kb": 199.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/tmr-ai-car-care-logo.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 341,
+      "bytes": 191236,
+      "kb": 186.8,
+      "decodedRgbaMb": 1.33,
+      "alpha": true,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hyper-dressing-d170.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 188387,
+      "kb": 184.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hot-shine-tire-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 172250,
+      "kb": 168.2,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-plastic-polish-39010.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 163992,
+      "kb": 160.1,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m105-ultra-cut-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 163450,
+      "kb": 159.6,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m110-pro-speed-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 161951,
+      "kb": 158.2,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-headlight-lens-restoration-kit-39008.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1697,
+      "bytes": 161399,
+      "kb": 157.6,
+      "decodedRgbaMb": 7.77,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m205-ultra-finishing-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 158963,
+      "kb": 155.2,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/meguiars-m210-finishing-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 158711,
+      "kb": 155.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m210-finishing-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 158711,
+      "kb": 155.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-wash-and-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 131244,
+      "kb": 128.2,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-plastic-cleaner-39017.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 129495,
+      "kb": 126.5,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-ceramic-coating-kit.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 125040,
+      "kb": 122.1,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/ppf/ppf-surface.webp",
+      "ext": ".webp",
+      "fmt": "WEBP",
+      "sig": "RIFF/WEBP",
+      "w": 1376,
+      "h": 768,
+      "bytes": 124104,
+      "kb": 121.2,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/home/PpfSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-tire-restorer.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 123348,
+      "kb": 120.5,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/process/polisher-object.webp",
+      "ext": ".webp",
+      "fmt": "WEBP",
+      "sig": "RIFF/WEBP",
+      "w": 1024,
+      "h": 747,
+      "bytes": 122610,
+      "kb": 119.7,
+      "decodedRgbaMb": 2.92,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/sections/home/TravellingObject.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-high-power-brake-cleaner-08880.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 122595,
+      "kb": 119.7,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-detail-cloth-06016.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1087,
+      "bytes": 122358,
+      "kb": 119.5,
+      "decodedRgbaMb": 4.98,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/about/1.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 576,
+      "bytes": 113483,
+      "kb": 110.8,
+      "decodedRgbaMb": 2.25,
+      "alpha": false,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-perfect-clarity-glass-cleaner.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 112473,
+      "kb": 109.8,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-famous-finish-compound-51677.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 800,
+      "bytes": 111970,
+      "kb": 109.3,
+      "decodedRgbaMb": 3.66,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-trizact-3000-sheet-02077.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 111185,
+      "kb": 108.6,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-trizact-abrasives.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 107774,
+      "kb": 105.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hyper-wash-d110.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 104797,
+      "kb": 102.3,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-cockpit-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 512,
+      "h": 512,
+      "bytes": 68600,
+      "kb": 67.0,
+      "decodedRgbaMb": 1.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    }
+  ],
+  "allImages": [
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-05.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2938771,
+      "kb": 2869.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-06.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2816558,
+      "kb": 2750.5,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-03.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2679051,
+      "kb": 2616.3,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/car-wash/car-wash-stitch-01.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2657735,
+      "kb": 2595.4,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/CarWashPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/protection/protection-hero.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2585449,
+      "kb": 2524.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/CeramicSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ppf/ppf-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2546437,
+      "kb": 2486.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/PpfPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ceramic/ceramic-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2538438,
+      "kb": 2478.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/CeramicCoatingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ppf/ppf-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2522557,
+      "kb": 2463.4,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/PpfPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/sun-control/sun-control-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2512391,
+      "kb": 2453.5,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/SunControlFilmsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/ceramic/ceramic-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2427535,
+      "kb": 2370.6,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CeramicCoatingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/accessories/accessories-detail.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2426111,
+      "kb": 2369.2,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/CarAccessoriesPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/feature/ppf-feature.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2423479,
+      "kb": 2366.7,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/ProtectionSpotlightSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/feature/ceramic-feature.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2337907,
+      "kb": 2283.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/ProtectionSpotlightSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/accessories/accessories-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2331943,
+      "kb": 2277.3,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/CarAccessoriesPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/reveal.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2247425,
+      "kb": 2194.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/services/sun-control/sun-control-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1536,
+      "h": 1024,
+      "bytes": 2228189,
+      "kb": 2176.0,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/SunControlFilmsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/detailing/detail-paint-hero.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2208820,
+      "kb": 2157.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/services.ts",
+        "src/pages/DetailingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/detailing/detail-paint-inspection.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2128719,
+      "kb": 2078.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/DetailingPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-confirm.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2099947,
+      "kb": 2050.7,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/prepare.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2072666,
+      "kb": 2024.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/process/arrive.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2072498,
+      "kb": 2023.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-choose.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2023079,
+      "kb": 1975.7,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/contact/contact-hero-generated.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1086,
+      "h": 1448,
+      "bytes": 2014997,
+      "kb": 1967.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/ContactPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-visit.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 2006827,
+      "kb": 1959.8,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/inspect.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 2005052,
+      "kb": 1958.1,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/manifesto/manifesto-editorial.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1122,
+      "h": 1402,
+      "bytes": 1996687,
+      "kb": 1949.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/ManifestoSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/transform.webp",
+      "ext": ".webp",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 1962350,
+      "kb": 1916.4,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/home/processSceneData.ts"
+      ]
+    },
+    {
+      "url": "/images/services/journey/journey-enquire.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1448,
+      "h": 1086,
+      "bytes": 1937978,
+      "kb": 1892.6,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/StudioProcessTimeline.tsx"
+      ]
+    },
+    {
+      "url": "/images/services-hero-gloss.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 1914424,
+      "kb": 1869.6,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/sections/services/ServicesHero.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/about-hero-static.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1672,
+      "h": 941,
+      "bytes": 1750914,
+      "kb": 1709.9,
+      "decodedRgbaMb": 6.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-3m-undershield-display-shelves.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1040631,
+      "kb": 1016.2,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-reception-lounge-standees.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1023218,
+      "kb": 999.2,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-retail-inventory-shelving-wall.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1021156,
+      "kb": 997.2,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-undershield-protective-coating-shelf.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 1014417,
+      "kb": 990.6,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-technician-door-jamb-cleaning.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 967701,
+      "kb": 945.0,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-retail-showroom-inventory-wall.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 964547,
+      "kb": 941.9,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-technician-masking.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 460,
+      "h": 1024,
+      "bytes": 952243,
+      "kb": 929.9,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-brand-signage.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 941999,
+      "kb": 919.9,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-dashboard-dresser-ceramic-display.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 940547,
+      "kb": 918.5,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-anti-rust-display.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 460,
+      "h": 1024,
+      "bytes": 935449,
+      "kb": 913.5,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-full-detailing-team.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 460,
+      "bytes": 927565,
+      "kb": 905.8,
+      "decodedRgbaMb": 1.8,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-clean-finish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 838470,
+      "kb": 818.8,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-paint-correction.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 783705,
+      "kb": 765.3,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-ppf.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 780104,
+      "kb": 761.8,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/services/diagnostic/diagnostic-interior.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 896,
+      "bytes": 765103,
+      "kb": 747.2,
+      "decodedRgbaMb": 4.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/services/DiagnosticsSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/gallery-final-cta.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 700499,
+      "kb": 684.1,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/tmr-ai-car-care-about-cta-indian-detailing-studio.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 676971,
+      "kb": 661.1,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/gallery-tmr-vehicle-before.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 673403,
+      "kb": 657.6,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/BeforeAfterReveal.tsx",
+        "src/sections/home/TransformationSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/gallery-tmr-vehicle-after.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 671764,
+      "kb": 656.0,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/BeforeAfterReveal.tsx",
+        "src/sections/home/TransformationSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/process/polisher-object.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 747,
+      "bytes": 628613,
+      "kb": 613.9,
+      "decodedRgbaMb": 2.92,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/sections/home/TravellingObject.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-polisher-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 1024,
+      "bytes": 467628,
+      "kb": 456.7,
+      "decodedRgbaMb": 4.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-roadside-totem.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 606,
+      "h": 1024,
+      "bytes": 461822,
+      "kb": 451.0,
+      "decodedRgbaMb": 2.37,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-wash-bay-ramp.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 818,
+      "h": 1024,
+      "bytes": 437433,
+      "kb": 427.2,
+      "decodedRgbaMb": 3.2,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-ceramic-coating-shampoo-shelves.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 768,
+      "h": 1024,
+      "bytes": 402425,
+      "kb": 393.0,
+      "decodedRgbaMb": 3.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-detailing-trolley-supplies.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 728,
+      "h": 1024,
+      "bytes": 369981,
+      "kb": 361.3,
+      "decodedRgbaMb": 2.84,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-iron-decon-d1801.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 369805,
+      "kb": 361.1,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-3m-microfibre-cloth-display.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 768,
+      "h": 1024,
+      "bytes": 365012,
+      "kb": 356.5,
+      "decodedRgbaMb": 3.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-gold-class-car-wash.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 364678,
+      "kb": 356.1,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-3m-uniform-embroidery.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 684,
+      "h": 1024,
+      "bytes": 361156,
+      "kb": 352.7,
+      "decodedRgbaMb": 2.67,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-product-display-shelves.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 732,
+      "h": 1024,
+      "bytes": 346298,
+      "kb": 338.2,
+      "decodedRgbaMb": 2.86,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/tmr-ai-car-care-about-facility-tiruppur.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 750,
+      "h": 1024,
+      "bytes": 342691,
+      "kb": 334.7,
+      "decodedRgbaMb": 2.93,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-studio-facade.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 750,
+      "h": 1024,
+      "bytes": 342691,
+      "kb": 334.7,
+      "decodedRgbaMb": 2.93,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-team-workshop.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 549,
+      "bytes": 304169,
+      "kb": 297.0,
+      "decodedRgbaMb": 2.14,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/about/about-belief-video-poster.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1376,
+      "h": 768,
+      "bytes": 303381,
+      "kb": 296.3,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 461,
+      "bytes": 292355,
+      "kb": 285.5,
+      "decodedRgbaMb": 1.8,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/ShowroomSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-fortuner-swift-workshop-bay.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 577,
+      "bytes": 282719,
+      "kb": 276.1,
+      "decodedRgbaMb": 2.25,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-showroom-displays.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 460,
+      "h": 1024,
+      "bytes": 280328,
+      "kb": 273.8,
+      "decodedRgbaMb": 1.8,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/studio/tmr-ai-car-care-3m-plastic-restorer-display.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 768,
+      "h": 1024,
+      "bytes": 277023,
+      "kb": 270.5,
+      "decodedRgbaMb": 3.0,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-technician-microfibre-prep.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 681,
+      "h": 1024,
+      "bytes": 267669,
+      "kb": 261.4,
+      "decodedRgbaMb": 2.66,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 266389,
+      "kb": 260.1,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/gallery/team/tmr-ai-car-care-detailing-technicians-thumbs-up.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 732,
+      "bytes": 265846,
+      "kb": 259.6,
+      "decodedRgbaMb": 2.86,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-3m-cleaner-chemicals-cart.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 585,
+      "h": 1024,
+      "bytes": 257731,
+      "kb": 251.7,
+      "decodedRgbaMb": 2.29,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/gallery/workshop/tmr-ai-car-care-workshop-innova-xuv700-bay.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 537,
+      "bytes": 256771,
+      "kb": 250.8,
+      "decodedRgbaMb": 2.1,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/GalleryPage.tsx",
+        "src/sections/home/GalleryShowcaseSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 254529,
+      "kb": 248.6,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-quik-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 229242,
+      "kb": 223.9,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hot-rims-wheel-tire-cleaner.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 223579,
+      "kb": 218.3,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-gold-class-leather-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 214491,
+      "kb": 209.5,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hybrid-ceramic-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 212234,
+      "kb": 207.3,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-1-step-finishing-material.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 207898,
+      "kb": 203.0,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-gold-class-carnauba-plus-paste-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 207324,
+      "kb": 202.5,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-quik-interior-detailer.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 206228,
+      "kb": 201.4,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-non-acid-wheel-cleaner-d143.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 203809,
+      "kb": 199.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/tmr-ai-car-care-logo.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 341,
+      "bytes": 191236,
+      "kb": 186.8,
+      "decodedRgbaMb": 1.33,
+      "alpha": true,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hyper-dressing-d170.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 188387,
+      "kb": 184.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hot-shine-tire-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 172250,
+      "kb": 168.2,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-plastic-polish-39010.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 163992,
+      "kb": 160.1,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m105-ultra-cut-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 163450,
+      "kb": 159.6,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m110-pro-speed-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 161951,
+      "kb": 158.2,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-headlight-lens-restoration-kit-39008.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1697,
+      "bytes": 161399,
+      "kb": 157.6,
+      "decodedRgbaMb": 7.77,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m205-ultra-finishing-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 158963,
+      "kb": 155.2,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/meguiars-m210-finishing-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 158711,
+      "kb": 155.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-m210-finishing-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 2000,
+      "h": 2000,
+      "bytes": 158711,
+      "kb": 155.0,
+      "decodedRgbaMb": 15.26,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-ultimate-wash-and-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 131244,
+      "kb": 128.2,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-plastic-cleaner-39017.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 129495,
+      "kb": 126.5,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-ceramic-coating-kit.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 125040,
+      "kb": 122.1,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/ppf/ppf-surface.webp",
+      "ext": ".webp",
+      "fmt": "WEBP",
+      "sig": "RIFF/WEBP",
+      "w": 1376,
+      "h": 768,
+      "bytes": 124104,
+      "kb": 121.2,
+      "decodedRgbaMb": 4.03,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/sections/home/PpfSection.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-tire-restorer.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 123348,
+      "kb": 120.5,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/process/polisher-object.webp",
+      "ext": ".webp",
+      "fmt": "WEBP",
+      "sig": "RIFF/WEBP",
+      "w": 1024,
+      "h": 747,
+      "bytes": 122610,
+      "kb": 119.7,
+      "decodedRgbaMb": 2.92,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/sections/home/TravellingObject.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-high-power-brake-cleaner-08880.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 122595,
+      "kb": 119.7,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-detail-cloth-06016.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1087,
+      "bytes": 122358,
+      "kb": 119.5,
+      "decodedRgbaMb": 4.98,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/about/1.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1024,
+      "h": 576,
+      "bytes": 113483,
+      "kb": 110.8,
+      "decodedRgbaMb": 2.25,
+      "alpha": false,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-perfect-clarity-glass-cleaner.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 112473,
+      "kb": 109.8,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-famous-finish-compound-51677.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 800,
+      "bytes": 111970,
+      "kb": 109.3,
+      "decodedRgbaMb": 3.66,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-trizact-3000-sheet-02077.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 111185,
+      "kb": 108.6,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-trizact-abrasives.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 107774,
+      "kb": 105.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/meguiars/meguiars-hyper-wash-d110.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1000,
+      "h": 1000,
+      "bytes": 104797,
+      "kb": 102.3,
+      "decodedRgbaMb": 3.81,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-trizact-5000.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 97624,
+      "kb": 95.3,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-trizact-1500.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 97516,
+      "kb": 95.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-chrome-and-metal-polish-39527.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 90083,
+      "kb": 88.0,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-flexible-foam-abrasive-disc-33540.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 89988,
+      "kb": 87.9,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/about/tmr-ai-car-care-founder-meenakshi-sundharam.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 640,
+      "h": 798,
+      "bytes": 88317,
+      "kb": 86.2,
+      "decodedRgbaMb": 1.95,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-ex-machine-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 87786,
+      "kb": 85.7,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-rubbing-compound-paste-39002.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 82118,
+      "kb": 80.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-specialty-adhesive-remover-38987.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 81875,
+      "kb": 80.0,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-glass-cleaner-professional.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 81681,
+      "kb": 79.8,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-clean-and-shine-spray-06084.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 564,
+      "bytes": 78461,
+      "kb": 76.6,
+      "decodedRgbaMb": 2.58,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-masking-tape.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 77329,
+      "kb": 75.5,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-quick-wax-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 73922,
+      "kb": 72.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-leather-and-vinyl-restorer.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 69014,
+      "kb": 67.4,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-synthetic-detail-clay-bar.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 68808,
+      "kb": 67.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-cockpit-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 512,
+      "h": 512,
+      "bytes": 68600,
+      "kb": 67.0,
+      "decodedRgbaMb": 1.0,
+      "alpha": false,
+      "mismatch": true,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-scotchgard-ppf-pro.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 68468,
+      "kb": 66.9,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-yellow-masking-tape-06654.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 60747,
+      "kb": 59.3,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-precision-poly-masking-tape-06525.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 57596,
+      "kb": 56.2,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/tmr-ai-car-care-logo-light.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 341,
+      "bytes": 54992,
+      "kb": 53.7,
+      "decodedRgbaMb": 1.33,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/components/Logo.tsx"
+      ]
+    },
+    {
+      "url": "/images/tmr-ai-car-care-logo-dark.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 1024,
+      "h": 341,
+      "bytes": 54722,
+      "kb": 53.4,
+      "decodedRgbaMb": 1.33,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "src/components/Logo.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-ex-ultrafine-polish.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 52374,
+      "kb": 51.1,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-automotive-attachment-tape-06382.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1612,
+      "bytes": 47296,
+      "kb": 46.2,
+      "decodedRgbaMb": 7.38,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 43625,
+      "kb": 42.6,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-ultrafine-polishing-pad-05708.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 42908,
+      "kb": 41.9,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-tyre-foam-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 33807,
+      "kb": 33.0,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/favicon.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 512,
+      "h": 512,
+      "bytes": 30228,
+      "kb": 29.5,
+      "decodedRgbaMb": 1.0,
+      "alpha": true,
+      "mismatch": false,
+      "refs": []
+    },
+    {
+      "url": "/images/products/wurth/wurth-leather-care-lotion.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 29437,
+      "kb": 28.7,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-active-glass-cleaner.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 26306,
+      "kb": 25.7,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-brake-cleaner-plus.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 26306,
+      "kb": 25.7,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-polishing-pad-05707.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 24288,
+      "kb": 23.7,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/3m/3m-compounding-pad.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 1200,
+      "h": 1200,
+      "bytes": 22802,
+      "kb": 22.3,
+      "decodedRgbaMb": 5.49,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-auto-shampoo.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 22788,
+      "kb": 22.3,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-microfibre-polishing-cloth.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 21962,
+      "kb": 21.4,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts",
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-rubber-care-spray.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 395,
+      "h": 403,
+      "bytes": 17225,
+      "kb": 16.8,
+      "decodedRgbaMb": 0.61,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-high-gloss-wax.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 14954,
+      "kb": 14.6,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/images/products/wurth/wurth-rost-off-penetrant.jpg",
+      "ext": ".jpg",
+      "fmt": "JPEG",
+      "sig": "JPEG",
+      "w": 576,
+      "h": 576,
+      "bytes": 12569,
+      "kb": 12.3,
+      "decodedRgbaMb": 1.27,
+      "alpha": false,
+      "mismatch": false,
+      "refs": [
+        "src/data/products.ts"
+      ]
+    },
+    {
+      "url": "/apple-touch-icon.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 180,
+      "h": 180,
+      "bytes": 8519,
+      "kb": 8.3,
+      "decodedRgbaMb": 0.12,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "index.html"
+      ]
+    },
+    {
+      "url": "/favicon-32x32.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 32,
+      "h": 32,
+      "bytes": 901,
+      "kb": 0.9,
+      "decodedRgbaMb": 0.0,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "index.html"
+      ]
+    },
+    {
+      "url": "/favicon-16x16.png",
+      "ext": ".png",
+      "fmt": "PNG",
+      "sig": "PNG",
+      "w": 16,
+      "h": 16,
+      "bytes": 321,
+      "kb": 0.3,
+      "decodedRgbaMb": 0.0,
+      "alpha": true,
+      "mismatch": false,
+      "refs": [
+        "index.html"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "url": "/videos/cta/cta-cinematic.mp4",
+      "bytes": 19452658,
+      "mb": 18.55,
+      "codec": "h264",
+      "w": 3840,
+      "h": 2160,
+      "pix_fmt": "yuv420p",
+      "fps": "25/1",
+      "duration": 6.4,
+      "videoBitrateKbps": 24312.2,
+      "hasAudio": false,
+      "audioBitrateKbps": 0,
+      "moovInFirst2K": true,
+      "refs": [
+        "src/sections/home/FinalCtaSection.tsx"
+      ]
+    },
+    {
+      "url": "/videos/approach/approach-cinematic.mp4",
+      "bytes": 10804751,
+      "mb": 10.3,
+      "codec": "h264",
+      "w": 1440,
+      "h": 2560,
+      "pix_fmt": "yuv420p",
+      "fps": "25/1",
+      "duration": 20.24,
+      "videoBitrateKbps": 4267.7,
+      "hasAudio": false,
+      "audioBitrateKbps": 0,
+      "moovInFirst2K": true,
+      "refs": [
+        "src/sections/home/ApproachSection.tsx"
+      ]
+    },
+    {
+      "url": "/videos/products/products-paint-correction-practice.mp4",
+      "bytes": 4965469,
+      "mb": 4.74,
+      "codec": "h264",
+      "w": 1920,
+      "h": 1080,
+      "pix_fmt": "yuv420p",
+      "fps": "60/1",
+      "duration": 8.0,
+      "videoBitrateKbps": 4958.8,
+      "hasAudio": false,
+      "audioBitrateKbps": 0,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/pages/ProductsPage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/services/sun-control.mp4",
+      "bytes": 2786462,
+      "mb": 2.66,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 2088.8,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.0,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/sections/services/ServiceIndexStage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/about/about-belief-cinematic.mp4",
+      "bytes": 2748049,
+      "mb": 2.62,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 2057.8,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.3,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/pages/AboutPage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/services/detailing.mp4",
+      "bytes": 2748049,
+      "mb": 2.62,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 2057.8,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.3,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/sections/services/ServiceIndexStage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/services/ppf.mp4",
+      "bytes": 2662579,
+      "mb": 2.54,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 1989.9,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.1,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/sections/services/ServiceIndexStage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/services/accessories.mp4",
+      "bytes": 2574322,
+      "mb": 2.46,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 1919.0,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.0,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/sections/services/ServiceIndexStage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/services/ceramic-coating.mp4",
+      "bytes": 2565853,
+      "mb": 2.45,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 1912.1,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.2,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/sections/services/ServiceIndexStage.tsx"
+      ]
+    },
+    {
+      "url": "/videos/services/car-wash.mp4",
+      "bytes": 2488454,
+      "mb": 2.37,
+      "codec": "h264",
+      "w": 720,
+      "h": 1280,
+      "pix_fmt": "yuv420p",
+      "fps": "24/1",
+      "duration": 10.01,
+      "videoBitrateKbps": 1850.4,
+      "hasAudio": true,
+      "audioBitrateKbps": 128.3,
+      "moovInFirst2K": false,
+      "refs": [
+        "src/sections/services/ServiceIndexStage.tsx"
+      ]
+    }
+  ]
+}

@@ -100,6 +100,22 @@ export interface FallbackAtlasTile {
   sh: number;
 }
 
+export interface AtlasGridDescriptor {
+  indices: number[];
+  cols: number;
+  tileW: number;
+  tileH: number;
+  bytesRgba: number;
+}
+
+export const FULL_FALLBACK_ATLAS_GRID: AtlasGridDescriptor = {
+  indices: FALLBACK_ATLAS_FRAME_INDICES,
+  cols: FALLBACK_ATLAS_COLS,
+  tileW: FALLBACK_ATLAS_TILE_W,
+  tileH: FALLBACK_ATLAS_TILE_H,
+  bytesRgba: FALLBACK_ATLAS_BYTES_RGBA,
+};
+
 export interface RenderSourceSelection {
   source: 'cache' | 'atlas';
   frameIndex: number;
@@ -649,7 +665,7 @@ export function pickNextQueuedJob(params: {
   }
 
   const urgentJob = queueMap.get(target);
-  if (urgentJob && !targetInFlight && canRetry(target, true)) {
+  if (urgentJob && urgentJob.priority <= JobPriority.TARGET && !targetInFlight && canRetry(target, true)) {
     return urgentJob;
   }
 
@@ -771,35 +787,37 @@ export function selectRequestsToCancel(params: {
 }
 
 /**
- * Resolve nearest tile from the 60-frame compact fallback atlas matching directional progression.
+ * Resolve nearest tile from a fallback sprite atlas matching directional progression.
  */
 export function findNearestAtlasTile(params: {
   target: number;
   displayed: number;
   direction: 1 | -1;
   isSettled: boolean;
+  grid?: AtlasGridDescriptor;
 }): FallbackAtlasTile | null {
-  const { target, displayed, direction, isSettled } = params;
+  const { target, displayed, direction, isSettled, grid = FULL_FALLBACK_ATLAS_GRID } = params;
+  const indices = grid.indices;
   let chosenSlot = -1;
 
   if (direction > 0 && (displayed < 0 || displayed <= target)) {
-    for (let i = 0; i < FALLBACK_ATLAS_FRAME_INDICES.length; i++) {
-      const f = FALLBACK_ATLAS_FRAME_INDICES[i];
+    for (let i = 0; i < indices.length; i++) {
+      const f = indices[i];
       if (f > target) continue;
       if (displayed >= 0 && f < displayed) continue;
       chosenSlot = i;
     }
   } else if (direction < 0 && (displayed < 0 || displayed >= target)) {
-    for (let i = FALLBACK_ATLAS_FRAME_INDICES.length - 1; i >= 0; i--) {
-      const f = FALLBACK_ATLAS_FRAME_INDICES[i];
+    for (let i = indices.length - 1; i >= 0; i--) {
+      const f = indices[i];
       if (f < target) continue;
       if (displayed >= 0 && f > displayed) continue;
       chosenSlot = i;
     }
   } else if (isSettled || Math.abs(displayed - target) > 12) {
     let bestDist = Infinity;
-    for (let i = 0; i < FALLBACK_ATLAS_FRAME_INDICES.length; i++) {
-      const f = FALLBACK_ATLAS_FRAME_INDICES[i];
+    for (let i = 0; i < indices.length; i++) {
+      const f = indices[i];
       const d = Math.abs(f - target);
       if (d < bestDist) {
         bestDist = d;
@@ -808,16 +826,35 @@ export function findNearestAtlasTile(params: {
     }
   }
 
+  if (isSettled) {
+    let bestNearestSlot = chosenSlot;
+    let bestNearestDist =
+      chosenSlot >= 0 ? Math.abs(indices[chosenSlot] - target) : Infinity;
+    for (let i = 0; i < indices.length; i++) {
+      const d = Math.abs(indices[i] - target);
+      if (d < bestNearestDist) {
+        bestNearestDist = d;
+        bestNearestSlot = i;
+      }
+    }
+    if (
+      chosenSlot < 0 ||
+      bestNearestDist < Math.abs(indices[chosenSlot] - target)
+    ) {
+      chosenSlot = bestNearestSlot;
+    }
+  }
+
   if (chosenSlot < 0) return null;
-  const col = chosenSlot % FALLBACK_ATLAS_COLS;
-  const row = Math.floor(chosenSlot / FALLBACK_ATLAS_COLS);
+  const col = chosenSlot % grid.cols;
+  const row = Math.floor(chosenSlot / grid.cols);
   return {
     atlasSlot: chosenSlot,
-    frameIndex: FALLBACK_ATLAS_FRAME_INDICES[chosenSlot],
-    sx: col * FALLBACK_ATLAS_TILE_W,
-    sy: row * FALLBACK_ATLAS_TILE_H,
-    sw: FALLBACK_ATLAS_TILE_W,
-    sh: FALLBACK_ATLAS_TILE_H,
+    frameIndex: indices[chosenSlot],
+    sx: col * grid.tileW,
+    sy: row * grid.tileH,
+    sw: grid.tileW,
+    sh: grid.tileH,
   };
 }
 
@@ -914,8 +951,9 @@ export function selectBestRenderSource(params: {
   isSettled: boolean;
   cacheKeys: Iterable<number>;
   atlasLoaded: boolean;
+  atlasGrid?: AtlasGridDescriptor;
 }): RenderSourceSelection | null {
-  const { target, displayed, displayedIsAtlas, direction, isSettled, cacheKeys, atlasLoaded } = params;
+  const { target, displayed, displayedIsAtlas, direction, isSettled, cacheKeys, atlasLoaded, atlasGrid } = params;
   const cacheSet = new Set(cacheKeys);
   const hi = selectRenderFrame({ target, displayed, direction, isSettled, cacheKeys: cacheSet });
 
@@ -935,7 +973,7 @@ export function selectBestRenderSource(params: {
     return { source: 'cache', frameIndex: hiFrameIndex, isExact: false };
   }
 
-  const atlas = findNearestAtlasTile({ target, displayed, direction, isSettled });
+  const atlas = findNearestAtlasTile({ target, displayed, direction, isSettled, grid: atlasGrid });
   if (hiFrameIndex === null && !atlas) return null;
 
   if (hiFrameIndex !== null && cacheSet.has(hiFrameIndex) && atlas) {

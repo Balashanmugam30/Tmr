@@ -1,0 +1,68 @@
+{
+  "id": "3m-trizact-1500",
+  "slug": "3m-trizact-hookit-foam-disc-p1500",
+  "sku": "PN 02088",
+  "name": "3M™ Trizact™ Hookit™ Foam Disc P1500",
+  "brand": "3M™ Automotive",
+  "category": "ABRASIVES",
+  "shortDescription": "Micro-replicated structured abrasive foam disc for leveling clear coat texture and removing deep defects.",
+  "fullDescription": "3M™ Trizact™ Hookit™ Foam Disc P1500 utilizes pyramid-structured abrasive mineral layers that wear evenly, providing consistent defect leveling and uniform scratch refinement.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 02088"
+    },
+    {
+      "label": "Grit Grade",
+      "value": "P1500"
+    },
+    {
+      "label": "Diameter",
+      "value": "6 Inch / 152 mm"
+    },
+    {
+      "label": "Backing",
+      "value": "Soft Foam Cushion Hookit™"
+    },
+    {
+      "label": "Origin",
+      "value": "3M USA"
+    }
+  ],
+  "applicationSteps": [
+    "Mist panel and disc with clean water.",
+    "Damp-sand panel using random orbital sander at medium speed.",
+    "Wipe slurry with squeegee and inspect surface uniformity.",
+    "Follow with Trizact 3000 for scratch refinement."
+  ],
+  "image": "/images/products/3m/3m-trizact-1500.jpg",
+  "detailRoute": "/products/3m-trizact-hookit-foam-disc-p1500",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Trizact™ Hookit™ Foam Disc P1500 PN 02088 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Trizact™ Hookit™ Foam Disc P1500 (PN 02088) at TMR AI Car Care. Precision clear coat texture leveling abrasive disc.",
+  "seoH1": "3M™ TRIZACT™ HOOKIT™ FOAM DISC P1500 (PN 02088)",
+  "relatedProductIds": [
+    "3m-trizact-abrasives",
+    "3m-trizact-5000",
+    "3m-perfect-it-ex-rubbing-compound"
+  ],
+  "faqs": [
+    {
+      "q": "What is 3M Trizact technology?",
+      "a": "Trizact features micro-replicated three-dimensional mineral pyramids that continuously expose fresh sharp abrasive as they wear, ensuring uniform cut throughout disc life."
+    },
+    {
+      "q": "Should Trizact 1500 be used wet or dry?",
+      "a": "Always use with a light water mist (damp sanding) to prevent loading and maintain cool panel temperature."
+    },
+    {
+      "q": "Does Trizact 1500 level orange peel?",
+      "a": "Yes, it is designed for controlled clear coat leveling and dirt nib removal."
+    },
+    {
+      "q": "What sander throw is recommended?",
+      "a": "3mm or 5mm random orbital pneumatic/electric sander."
+    }
+  ]
+}

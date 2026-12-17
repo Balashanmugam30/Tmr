@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LiquidGlassSurface } from './LiquidGlassSurface';
 import { useNavbarTheme } from '@/context/NavbarThemeContext';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 export const LOGO_LIGHT_TRANSPARENT_SRC = '/images/tmr-ai-car-care-logo-dark.png';
 export const LOGO_DARK_TRANSPARENT_SRC = '/images/tmr-ai-car-care-logo-light.png';
@@ -24,9 +25,10 @@ export const Logo: React.FC<LogoProps> = ({
   const content = (
     <div className={`relative flex items-center justify-center shrink-0 ${imgClassName} ${heightClassName} max-h-[50px]`}>
       {/* LIGHT LOGO VARIANT (White artwork for dark backgrounds) */}
-      <img
+      <ResponsivePicture
         src={LOGO_LIGHT_TRANSPARENT_SRC}
         alt="TMR AI Car Care"
+        sizes="180px"
         width={144}
         height={48}
         className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
@@ -35,10 +37,11 @@ export const Logo: React.FC<LogoProps> = ({
       />
 
       {/* DARK LOGO VARIANT (Dark artwork for light backgrounds) */}
-      <img
+      <ResponsivePicture
         src={LOGO_DARK_TRANSPARENT_SRC}
         alt=""
         aria-hidden="true"
+        sizes="180px"
         width={144}
         height={48}
         className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${

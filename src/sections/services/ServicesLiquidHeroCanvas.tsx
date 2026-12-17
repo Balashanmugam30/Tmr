@@ -1,12 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl } from '@/utils/media';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface ServicesLiquidHeroCanvasProps {
   imageSrc: string;
 }
 
+function isInitialWebglEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    hardwareConcurrency?: number;
+    connection?: { saveData?: boolean };
+  };
+  if (nav.connection?.saveData) return false;
+  if (
+    window.innerWidth < 768 &&
+    ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
+      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2))
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> = ({ imageSrc }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [webglSupported, setWebglSupported] = useState<boolean>(true);
+  const posterImgRef = useRef<HTMLImageElement | null>(null);
+  const [webglSupported, setWebglSupported] = useState<boolean>(isInitialWebglEnabled);
 
   // Shader state refs for 60fps performance without React re-renders
   const mouseRef = useRef<{ x: number; y: number }>({ x: 0.5, y: 0.5 });
@@ -197,16 +219,26 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     const vertShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
     const fragShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
     if (!vertShader || !fragShader) {
+      if (vertShader) gl.deleteShader(vertShader);
+      if (fragShader) gl.deleteShader(fragShader);
       setWebglSupported(false);
       return;
     }
 
     const program = gl.createProgram();
-    if (!program) return;
+    if (!program) {
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      setWebglSupported(false);
+      return;
+    }
     gl.attachShader(program, vertShader);
     gl.attachShader(program, fragShader);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      gl.deleteProgram(program);
       setWebglSupported(false);
       return;
     }
@@ -239,9 +271,6 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     );
 
     const texture = gl.createTexture();
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.src = imageSrc;
     let imageLoaded = false;
 
     let animationFrameId = 0;
@@ -249,6 +278,22 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     let isVisible = false;
     let isRunning = false;
     let isDisposedOrLost = false;
+    let cachedW = canvas.parentElement?.clientWidth || window.innerWidth;
+    let cachedH = canvas.parentElement?.clientHeight || window.innerHeight;
+
+    const ro =
+      canvas.parentElement && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const box = entries[0]?.contentRect;
+            if (box) {
+              cachedW = box.width;
+              cachedH = box.height;
+            }
+          })
+        : null;
+    if (ro && canvas.parentElement) {
+      ro.observe(canvas.parentElement);
+    }
 
     const wakeLoop = () => {
       if (!isDisposedOrLost && isVisible && !isRunning && !mqReduced.matches && !document.hidden) {
@@ -257,10 +302,11 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       }
     };
 
-    image.onload = () => {
+    const uploadTexture = (sourceEl: HTMLImageElement) => {
+      if (isDisposedOrLost || sourceEl.naturalWidth === 0) return;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceEl);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -269,16 +315,46 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       wakeLoop();
     };
 
+    // Reuse the primary <ResponsivePicture> bitmap (zero duplicate AVIF+WebP hero downloads)
+    const primaryImg = posterImgRef.current;
+    let fallbackImg: HTMLImageElement | null = null;
+    const onPrimaryLoad = () => {
+      if (primaryImg) uploadTexture(primaryImg);
+    };
+    const onPrimaryError = () => {
+      fallbackImg = new Image();
+      fallbackImg.crossOrigin = 'anonymous';
+      fallbackImg.onload = () => {
+        if (fallbackImg) uploadTexture(fallbackImg);
+      };
+      fallbackImg.src = getOptimizedImageUrl(imageSrc, 1200);
+    };
+
+    if (primaryImg) {
+      if (primaryImg.complete) {
+        if (primaryImg.naturalWidth > 0) {
+          uploadTexture(primaryImg);
+        } else {
+          onPrimaryError();
+        }
+      } else {
+        primaryImg.addEventListener('load', onPrimaryLoad, { once: true });
+        primaryImg.addEventListener('error', onPrimaryError, { once: true });
+      }
+    } else {
+      onPrimaryError();
+    }
+
     const render = (time: number) => {
       if (!isVisible || document.hidden || mqReduced.matches) {
         isRunning = false;
         return;
       }
 
-      if (canvas.parentElement) {
+      if (cachedW > 0 && cachedH > 0) {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const width = Math.round(canvas.parentElement.clientWidth * dpr);
-        const height = Math.round(canvas.parentElement.clientHeight * dpr);
+        const width = Math.round(cachedW * dpr);
+        const height = Math.round(cachedH * dpr);
         if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
           canvas.width = width;
           canvas.height = height;
@@ -400,6 +476,14 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     return () => {
       isDisposedOrLost = true;
       cancelAnimationFrame(animationFrameId);
+      ro?.disconnect();
+      if (primaryImg) {
+        primaryImg.removeEventListener('load', onPrimaryLoad);
+        primaryImg.removeEventListener('error', onPrimaryError);
+      }
+      if (fallbackImg) {
+        fallbackImg.onload = null;
+      }
       detachListeners();
       gl.deleteTexture(texture);
       gl.deleteBuffer(positionBuffer);
@@ -412,19 +496,26 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
 
   if (!webglSupported) {
     return (
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center opacity-85"
-        style={{ backgroundImage: `url(${imageSrc})` }}
+      <ResponsivePicture
+        src={imageSrc}
+        alt=""
+        aria-hidden="true"
+        sizes="100vw"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-85"
       />
     );
   }
 
   return (
     <>
-      <img
+      <ResponsivePicture
+        ref={posterImgRef}
         src={imageSrc}
         alt=""
         aria-hidden="true"
+        sizes="100vw"
         fetchPriority="high"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-85"

@@ -1,0 +1,11 @@
+TMR AI Car Care — Self-Hosted Latin Font Subsets (Web Optimization)
+All self-hosted WOFF2 files under /public/opt/fonts are open-source fonts licensed under permissive terms:
+- Manrope — SIL Open Font License 1.1 (https://fonts.google.com/specimen/Manrope)
+- Inter Tight — SIL Open Font License 1.1 (https://fonts.google.com/specimen/Inter+Tight)
+- Instrument Serif — SIL Open Font License 1.1 (https://fonts.google.com/specimen/Instrument+Serif)
+- Bricolage Grotesque — SIL Open Font License 1.1 (https://fonts.google.com/specimen/Bricolage+Grotesque)
+- Plus Jakarta Sans — SIL Open Font License 1.1 (https://fonts.google.com/specimen/Plus+Jakarta+Sans)
+- Syncopate — Apache License 2.0 (https://fonts.google.com/specimen/Syncopate)
+- Geist — SIL Open Font License 1.1 / MIT (https://fonts.google.com/specimen/Geist)
+
+Generated reproducibly via scripts/vendor-fonts.mjs (latin unicode-range subsets only).

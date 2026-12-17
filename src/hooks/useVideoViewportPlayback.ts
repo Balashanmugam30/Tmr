@@ -3,6 +3,7 @@ import { useEffect, RefObject } from 'react';
 interface VideoPlaybackOptions {
   rootMargin?: string;
   threshold?: number;
+  enabled?: boolean;
 }
 
 /**
@@ -12,9 +13,10 @@ export function useVideoViewportPlayback(
   videoRef: RefObject<HTMLVideoElement | null>,
   options: VideoPlaybackOptions = {}
 ): void {
-  const { rootMargin = '250px 0px', threshold = 0.05 } = options;
+  const { rootMargin = '250px 0px', threshold = 0.05, enabled = true } = options;
 
   useEffect(() => {
+    if (!enabled) return;
     const video = videoRef.current;
     if (!video || typeof window === 'undefined') return;
 
@@ -64,5 +66,5 @@ export function useVideoViewportPlayback(
       document.removeEventListener('visibilitychange', syncPlayback);
       video.pause();
     };
-  }, [videoRef, rootMargin, threshold]);
+  }, [videoRef, rootMargin, threshold, enabled]);
 }

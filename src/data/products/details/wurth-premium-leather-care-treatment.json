@@ -1,0 +1,68 @@
+{
+  "id": "wurth-leather-care-lotion",
+  "slug": "wurth-premium-leather-care-treatment",
+  "sku": "Art. 08930129",
+  "name": "Würth Premium Leather Care Treatment",
+  "brand": "Würth",
+  "category": "PROTECTION",
+  "shortDescription": "Solvent-free conditioning lotion that cleans, moisturizes, and protects vehicle leather upholstery against aging.",
+  "fullDescription": "Würth Premium Leather Care Treatment (Art. 08930129) is a solvent-free emulsion formulated with natural oils and beeswax. It preserves leather elasticity, preventing brittle cracking while maintaining OEM breathability.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0893 0129"
+    },
+    {
+      "label": "Volume",
+      "value": "500 ml"
+    },
+    {
+      "label": "Ingredients",
+      "value": "Natural Conditioning Oils + Beeswax"
+    },
+    {
+      "label": "Properties",
+      "value": "Solvent-Free & Non-Greasy"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Vacuum and clean leather surface.",
+    "Apply lotion sparingly to a soft microfiber cloth.",
+    "Massage into leather grain in circular motions.",
+    "Buff off after a few minutes with a dry cloth."
+  ],
+  "image": "/images/products/wurth/wurth-leather-care-lotion.jpg",
+  "detailRoute": "/products/wurth-premium-leather-care-treatment",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Premium Leather Care Treatment Art. 08930129 | TMR AI Car Care",
+  "seoDescription": "Würth Leather Care (Art. 08930129) at TMR AI Car Care. Solvent-free beeswax leather lotion for luxury car interiors.",
+  "seoH1": "WÜRTH PREMIUM LEATHER CARE TREATMENT (ART. 08930129)",
+  "relatedProductIds": [
+    "wurth-cockpit-spray",
+    "wurth-rubber-care-spray",
+    "wurth-active-glass-cleaner"
+  ],
+  "faqs": [
+    {
+      "q": "Is Würth Leather Care safe on nappa and perforated leather?",
+      "a": "Yes, its light solvent-free lotion absorbs rapidly without blocking perforations."
+    },
+    {
+      "q": "Does it alter the color of leather?",
+      "a": "No, it restores natural color depth without tinting or discoloration."
+    },
+    {
+      "q": "Does it make seats slippery?",
+      "a": "No, it leaves a supple, non-slippery satin touch."
+    },
+    {
+      "q": "Can it be used on leather jackets and steering wheels?",
+      "a": "Yes, safe for all fine automotive and consumer leather goods."
+    }
+  ]
+}

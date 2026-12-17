@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface DiagnosticItem {
   id: string;
@@ -137,9 +138,11 @@ export const DiagnosticsSection: React.FC = () => {
                     {isActive && (
                       <div className="lg:hidden pt-4">
                         <div className="aspect-[4/3] w-full overflow-hidden relative border border-[#D8D8D5]">
-                          <img
+                          <ResponsivePicture
                             src={item.previewImage}
                             alt={item.altText}
+                            sizes="(max-width: 1024px) 92vw, 480px"
+                            loading="lazy"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -165,9 +168,11 @@ export const DiagnosticsSection: React.FC = () => {
                         : 'opacity-0 scale-98 translate-x-2 z-0 pointer-events-none'
                     }`}
                   >
-                    <img
+                    <ResponsivePicture
                       src={item.previewImage}
                       alt={item.altText}
+                      sizes="(max-width: 1024px) 92vw, 45vw"
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

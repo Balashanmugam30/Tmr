@@ -1,0 +1,68 @@
+{
+  "id": "3m-scotchgard-ppf-pro",
+  "slug": "3m-scotchgard-paint-protection-film-pro-series-200",
+  "sku": "Pro Series 200",
+  "name": "3M™ Scotchgard™ Paint Protection Film Pro Series 200",
+  "brand": "3M™ Automotive",
+  "category": "FILMS",
+  "shortDescription": "Industry-benchmark 8 mil self-healing TPU protective film offering invisible defense against stone chips and road debris.",
+  "fullDescription": "3M™ Scotchgard™ Paint Protection Film Pro Series 200 is engineered with advanced aliphatic polyurethane and a heat-activated self-healing clear coat. It resists yellowing, stains, and impact damage with an official 10-year warranty.",
+  "specs": [
+    {
+      "label": "Series",
+      "value": "Pro Series 200 (SGH6PRO)"
+    },
+    {
+      "label": "Thickness",
+      "value": "8.0 mil (203 microns)"
+    },
+    {
+      "label": "Top Coat",
+      "value": "Heat-Activated Self-Healing TPU"
+    },
+    {
+      "label": "Warranty",
+      "value": "10-Year Manufacturer Backed"
+    },
+    {
+      "label": "Origin",
+      "value": "3M USA"
+    }
+  ],
+  "applicationSteps": [
+    "Decontaminate and polish target vehicle panel.",
+    "Spray slip solution on paint and film backing.",
+    "Align film accurately and squeegee from center outwards.",
+    "Tack edges with tack solution and heat gun."
+  ],
+  "image": "/images/products/3m/3m-scotchgard-ppf-pro.jpg",
+  "detailRoute": "/products/3m-scotchgard-paint-protection-film-pro-series-200",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Scotchgard™ Paint Protection Film Pro 200 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Scotchgard™ PPF Pro Series 200 at TMR AI Car Care Tiruppur. 8 mil self-healing TPU stone chip protection film.",
+  "seoH1": "3M™ SCOTCHGARD™ PAINT PROTECTION FILM PRO SERIES 200",
+  "relatedProductIds": [
+    "3m-ceramic-coating-kit",
+    "3m-masking-tape",
+    "3m-perfect-it-ex-ultrafine-polish"
+  ],
+  "faqs": [
+    {
+      "q": "How does 3M Scotchgard self-healing work?",
+      "a": "Light scratches and swirl marks disappear automatically when exposed to sunlight or warm water."
+    },
+    {
+      "q": "Does 3M PPF yellow over time?",
+      "a": "No, Pro Series 200 uses UV-stable aliphatic polyurethane with anti-yellowing stabilizers."
+    },
+    {
+      "q": "Can ceramic coating be applied over PPF?",
+      "a": "Yes, ceramic coatings enhance the hydrophobicity and ease of washing on PPF."
+    },
+    {
+      "q": "What warranty does 3M provide?",
+      "a": "Official 10-year manufacturer warranty against bubbling, cracking, and yellowing."
+    }
+  ]
+}

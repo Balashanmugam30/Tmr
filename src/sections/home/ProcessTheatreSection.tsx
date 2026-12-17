@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { processStages, ProcessStage } from './processSceneData';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -198,9 +199,10 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                         isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
                       }`}
                     >
-                      <img
+                      <ResponsivePicture
                         src={stage.image}
                         alt={stage.alt}
+                        sizes="(max-width: 1024px) 92vw, 56vw"
                         width={1200}
                         height={750}
                         loading="lazy"

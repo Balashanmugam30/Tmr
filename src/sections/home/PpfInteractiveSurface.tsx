@@ -1,10 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl } from '@/utils/media';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface PpfInteractiveSurfaceProps {
   imageSrc: string;
   isHovered?: boolean;
   pointerPos?: { x: number; y: number };
   velocity?: number;
+}
+
+function isInitialPpfWebglEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    hardwareConcurrency?: number;
+    connection?: { saveData?: boolean };
+  };
+  if (nav.connection?.saveData) return false;
+  if (
+    window.innerWidth < 768 &&
+    ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
+      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2))
+  ) {
+    return false;
+  }
+  return true;
 }
 
 export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
@@ -14,7 +35,8 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
   velocity,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [webglSupported, setWebglSupported] = useState<boolean>(true);
+  const posterImgRef = useRef<HTMLImageElement | null>(null);
+  const [webglSupported, setWebglSupported] = useState<boolean>(isInitialPpfWebglEnabled);
 
   // Shader refs for 60fps performance without React re-renders
   const mouseRef = useRef<{ x: number; y: number }>({ x: 0.5, y: 0.5 });
@@ -135,16 +157,26 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     const vertShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
     const fragShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
     if (!vertShader || !fragShader) {
+      if (vertShader) gl.deleteShader(vertShader);
+      if (fragShader) gl.deleteShader(fragShader);
       setWebglSupported(false);
       return;
     }
 
     const program = gl.createProgram();
-    if (!program) return;
+    if (!program) {
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      setWebglSupported(false);
+      return;
+    }
     gl.attachShader(program, vertShader);
     gl.attachShader(program, fragShader);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      gl.deleteProgram(program);
       setWebglSupported(false);
       return;
     }
@@ -190,10 +222,9 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     );
 
     const texture = gl.createTexture();
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
     let imageRequested = false;
     let imageLoaded = false;
+    let fallbackImg: HTMLImageElement | null = null;
 
     // Direct pointer event listeners on the container to prevent React rerenders
     let lastTime = 0;
@@ -206,6 +237,22 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     let isVisible = false;
     let isRunning = false;
     let isDisposedOrLost = false;
+    let stageW = container?.clientWidth || window.innerWidth;
+    let stageH = container?.clientHeight || window.innerHeight;
+
+    const ro =
+      container && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const box = entries[0]?.contentRect;
+            if (box) {
+              stageW = box.width;
+              stageH = box.height;
+            }
+          })
+        : null;
+    if (ro && container) {
+      ro.observe(container);
+    }
 
     const wakeLoop = () => {
       if (!isDisposedOrLost && isVisible && !isRunning && !mqReduced.matches && !document.hidden) {
@@ -253,10 +300,10 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
         return;
       }
 
-      if (canvas.parentElement) {
+      if (stageW > 0 && stageH > 0) {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const width = Math.round(canvas.parentElement.clientWidth * dpr);
-        const height = Math.round(canvas.parentElement.clientHeight * dpr);
+        const width = Math.round(stageW * dpr);
+        const height = Math.round(stageH * dpr);
         if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
           canvas.width = width;
           canvas.height = height;
@@ -308,10 +355,11 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       animationFrameId = requestAnimationFrame(render);
     };
 
-    image.onload = () => {
+    const uploadTexture = (sourceEl: HTMLImageElement) => {
+      if (isDisposedOrLost || sourceEl.naturalWidth === 0) return;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceEl);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -320,7 +368,20 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       wakeLoop();
     };
 
-    // IntersectionObserver to pause rendering and defer texture download until near viewport
+    const primaryImg = posterImgRef.current;
+    const onPrimaryLoad = () => {
+      if (primaryImg) uploadTexture(primaryImg);
+    };
+    const onPrimaryError = () => {
+      fallbackImg = new Image();
+      fallbackImg.crossOrigin = 'anonymous';
+      fallbackImg.onload = () => {
+        if (fallbackImg) uploadTexture(fallbackImg);
+      };
+      fallbackImg.src = getOptimizedImageUrl(imageSrc, 1200);
+    };
+
+    // IntersectionObserver to pause rendering and upload already-loaded <ResponsivePicture> texture
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -328,7 +389,20 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
           if (isVisible) {
             if (!imageRequested) {
               imageRequested = true;
-              image.src = imageSrc;
+              if (primaryImg) {
+                if (primaryImg.complete) {
+                  if (primaryImg.naturalWidth > 0) {
+                    uploadTexture(primaryImg);
+                  } else {
+                    onPrimaryError();
+                  }
+                } else {
+                  primaryImg.addEventListener('load', onPrimaryLoad, { once: true });
+                  primaryImg.addEventListener('error', onPrimaryError, { once: true });
+                }
+              } else {
+                onPrimaryError();
+              }
             }
             wakeLoop();
           }
@@ -382,6 +456,14 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     return () => {
       isDisposedOrLost = true;
       cancelAnimationFrame(animationFrameId);
+      ro?.disconnect();
+      if (primaryImg) {
+        primaryImg.removeEventListener('load', onPrimaryLoad);
+        primaryImg.removeEventListener('error', onPrimaryError);
+      }
+      if (fallbackImg) {
+        fallbackImg.onload = null;
+      }
       detachListeners();
       gl.deleteTexture(texture);
       gl.deleteBuffer(positionBuffer);
@@ -394,19 +476,26 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
 
   if (!webglSupported) {
     return (
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center opacity-60"
-        style={{ backgroundImage: `url(${imageSrc})` }}
+      <ResponsivePicture
+        src={imageSrc}
+        alt=""
+        aria-hidden="true"
+        sizes="(max-width: 768px) 95vw, 55vw"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"
       />
     );
   }
 
   return (
     <>
-      <img
+      <ResponsivePicture
+        ref={posterImgRef}
         src={imageSrc}
         alt=""
         aria-hidden="true"
+        sizes="(max-width: 768px) 95vw, 55vw"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"

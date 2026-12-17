@@ -1,0 +1,75 @@
+{
+  "id": "3m-clean-and-shine-spray-06084",
+  "slug": "3m-clean-and-shine-spray-06084",
+  "sku": "PN 06084",
+  "name": "3M™ Perfect-It™ Clean and Shine Spray",
+  "brand": "3M™ Automotive",
+  "category": "CLEANING",
+  "shortDescription": "Silicone-free inspection detailer spray that rapidly cleans compound dust, fingerprints, and smudges without smearing or filling defects.",
+  "fullDescription": "3M™ Perfect-It™ Clean and Shine Spray PN 06084 is a body-shop safe, silicone-free final inspection and detailing spray. Engineered for professional paint correction environments, it easily lifts compound residue, polishing sling, and fingerprints from painted surfaces without filling micro-scratches. It allows detailers to inspect true paint correction results under studio lighting.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "16 fl oz / 473 mL Spray"
+    },
+    {
+      "label": "Silicone Safety",
+      "value": "100% silicone-free (body shop safe)"
+    },
+    {
+      "label": "Function",
+      "value": "Lifts compound dust, polish oils, and fingerprints"
+    },
+    {
+      "label": "Residue Profile",
+      "value": "Zero gloss enhancers / true inspection finish"
+    },
+    {
+      "label": "Compatibility",
+      "value": "Safe on fresh paint, cured clear coats, and glass"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Mist Surface",
+      "description": "Spray a light, fine mist over the corrected vehicle panel."
+    },
+    {
+      "step": 2,
+      "title": "Spread & Lift",
+      "description": "Gently wipe with a folded 3M Perfect-It Microfiber Detail Cloth."
+    },
+    {
+      "step": 3,
+      "title": "Inspect Paint",
+      "description": "Examine the surface under swirl finder lights to verify defect removal."
+    },
+    {
+      "step": 4,
+      "title": "Final Wipe",
+      "description": "Buff dry with a clean cloth face for a streak-free clean surface."
+    }
+  ],
+  "image": "/images/products/3m/3m-clean-and-shine-spray-06084.jpg",
+  "detailRoute": "/products/3m-clean-and-shine-spray-06084",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1091311J/3m-perfect-it-clean-and-shine-06084-16-fl-oz.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ Clean and Shine Spray PN 06084 | TMR AI Car Care",
+  "seoDescription": "Inspect paint correction results accurately with silicone-free 3M™ Perfect-It™ Clean and Shine Spray PN 06084 at TMR AI Car Care.",
+  "seoH1": "3M™ Perfect-It™ Clean and Shine Spray PN 06084",
+  "faqs": [
+    {
+      "q": "Does this spray contain fillers or masking agents?",
+      "a": "No, it is 100% silicone-free and non-filling, ensuring you see the authentic clear coat finish during inspection."
+    },
+    {
+      "q": "Can it be used prior to ceramic coating application?",
+      "a": "Yes, it leaves no oily residue, making it ideal for final wipe-downs before panel wipe and coating."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-perfect-it-detail-cloth-06016",
+    "3m-ceramic-coating-kit"
+  ]
+}

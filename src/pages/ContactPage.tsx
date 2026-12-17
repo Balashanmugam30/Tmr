@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
 import { SubmissionSuccessState } from '@/components/SubmissionSuccessState';
 import { SubmissionErrorState } from '@/components/SubmissionErrorState';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import '@/styles/fonts-bricolage.css';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const ContactPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -66,8 +72,6 @@ export const ContactPage: React.FC = () => {
       }
     };
     schemaScript.textContent = JSON.stringify(contactLd);
-
-    window.scrollTo(0, 0);
   }, []);
 
   const faqs = [
@@ -203,6 +207,28 @@ export const ContactPage: React.FC = () => {
   const [formErrorMessage, setFormErrorMessage] = useState<string>('');
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState<boolean>(false);
+  const mapStageRef = React.useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (shouldLoadMap) return;
+    const el = mapStageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldLoadMap(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '100px 0px', threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shouldLoadMap]);
 
   const toggleFaq = (idx: number) => {
     setOpenFaq(openFaq === idx ? null : idx);
@@ -245,7 +271,7 @@ export const ContactPage: React.FC = () => {
 
       setGeneratedWhatsappUrl(url);
       setSubmitStatus('success');
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener,noreferrer');
     } catch {
       setFormErrorMessage("We couldn't send your enquiry right now. Please try again or contact us directly on WhatsApp.");
       setSubmitStatus('error');
@@ -300,9 +326,11 @@ export const ContactPage: React.FC = () => {
 
           {/* RIGHT PHOTOGRAPHIC PANEL: Dedicated Generated Automotive Detailing Photo */}
           <div className="lg:col-span-6 relative min-h-[360px] lg:h-full bg-[#0A0A0A] overflow-hidden">
-            <img
+            <ResponsivePicture
               src="/images/contact/contact-hero-generated.jpg"
               alt="Professional automotive detailing, vehicle paint care and surface refinement inside studio"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              fetchPriority="high"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -610,16 +638,34 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Real Google Maps Embed Container */}
-          <div className="w-full h-[400px] sm:h-[480px] rounded-2xl border border-white/15 overflow-hidden shadow-2xl relative">
-            <iframe
-              title="TMR AI Car Care Studio Location Map"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(companyData.address.fullText)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-              className="w-full h-full border-0 filter contrast-125 brightness-90 hover:filter-none transition-all duration-700"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          {/* Real Google Maps Embed Container (Intersection/Click Facade prevents eager 3rd-party cost on Slow-4G) */}
+          <div
+            ref={mapStageRef}
+            className="w-full h-[400px] sm:h-[480px] rounded-2xl border border-white/15 overflow-hidden shadow-2xl relative bg-[#111111] flex items-center justify-center"
+          >
+            {shouldLoadMap ? (
+              <iframe
+                title="TMR AI Car Care Studio Location Map"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(companyData.address.fullText)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                className="w-full h-full border-0 filter contrast-125 brightness-90 hover:filter-none transition-all duration-700"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            ) : (
+              <div className="p-8 text-center space-y-4">
+                <p className="font-mono text-xs uppercase tracking-widest text-white/60">
+                  TMR AI CAR CARE — ARULPURAM, TIRUPPUR
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShouldLoadMap(true)}
+                  className="bg-white/10 hover:bg-[#FF4B00] text-white px-6 py-3 rounded-lg font-manrope font-bold text-xs uppercase tracking-widest transition-colors"
+                >
+                  LOAD INTERACTIVE MAP
+                </button>
+              </div>
+            )}
           </div>
 
         </div>
@@ -633,7 +679,7 @@ export const ContactPage: React.FC = () => {
         {/* FAQPage JSON-LD Structured Data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
         />
 
         {/* Soft Radial Vignette Overlay */}

@@ -1,0 +1,75 @@
+{
+  "id": "3m-yellow-masking-tape-06654",
+  "slug": "3m-yellow-masking-tape-06654",
+  "sku": "PN 06654",
+  "name": "3M™ Automotive Refinish Masking Tape Yellow 06654",
+  "brand": "3M™ Automotive",
+  "category": "TOOLS",
+  "shortDescription": "High-conformability yellow crepe masking tape designed to adhere instantly to automotive rubbers, moldings, and curved panels.",
+  "fullDescription": "3M™ Automotive Refinish Masking Tape Yellow PN 06654 is a yellow crepe paper tape engineered for automotive refinish and detailing operations. It offers superior conformability around tight body curves, curves, and textured plastic trims. The proprietary adhesive resists heat, waterborne polishing fluids, and UV exposure while providing clean, sharp edge separation with no residue.",
+  "specs": [
+    {
+      "label": "Width & Length",
+      "value": "24 mm x 55 m"
+    },
+    {
+      "label": "Color & Backing",
+      "value": "High-visibility yellow conformable crepe"
+    },
+    {
+      "label": "Adhesive System",
+      "value": "Rubber-based high instant tack adhesive"
+    },
+    {
+      "label": "Temperature Rating",
+      "value": "Up to 110°C / 230°F bake cycles"
+    },
+    {
+      "label": "Fluid Resistance",
+      "value": "Waterborne and solvent polishing slurry resistant"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Clean Surface",
+      "description": "Ensure panel edges, weatherstrips, and moldings are degreased and dry."
+    },
+    {
+      "step": 2,
+      "title": "Tape Application",
+      "description": "Apply tape along trim contours, stretching slightly to navigate curves."
+    },
+    {
+      "step": 3,
+      "title": "Burnish Edges",
+      "description": "Press down firmly along edges to ensure complete seal against polish slurry."
+    },
+    {
+      "step": 4,
+      "title": "Removal",
+      "description": "Remove cleanly after polishing without leaving gummy residue."
+    }
+  ],
+  "image": "/images/products/3m/3m-yellow-masking-tape-06654.jpg",
+  "detailRoute": "/products/3m-yellow-masking-tape-06654",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1315760J/3m-automotive-refinish-masking-tape-yellow-06654.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Automotive Refinish Masking Tape Yellow 06654 | TMR AI Car Care",
+  "seoDescription": "Conform tightly around curves and protect rubber trims with 3M™ Automotive Yellow Masking Tape 06654 at TMR AI Car Care.",
+  "seoH1": "3M™ Automotive Yellow Masking Tape 06654",
+  "faqs": [
+    {
+      "q": "How is Yellow 06654 different from Green 233+ tape?",
+      "a": "Yellow 06654 offers extreme conformability for complex curves and high-tack adhesion to rubber moldings during intensive correction."
+    },
+    {
+      "q": "Does it peel cleanly from plastic trims?",
+      "a": "Yes, its specialized adhesive formulation ensures clean 1-piece removal without adhesive residue."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-masking-tape",
+    "3m-precision-poly-masking-tape-06525"
+  ]
+}

@@ -59,8 +59,10 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  // 2. Rate limiting check by IP
+  // 2. Rate limiting check by IP (prefer verified edge headers over client-controlled XFF prefix)
   const clientIp =
+    (req.headers['x-real-ip'] as string)?.trim() ||
+    (req.headers['x-vercel-forwarded-for'] as string)?.split(',')[0]?.trim() ||
     (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
     req.socket?.remoteAddress ||
     '127.0.0.1';
@@ -70,9 +72,13 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    // 3. Parse and normalize body
-    const body: EnquiryPayload =
-      typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+    // 3. Parse and validate JSON object body
+    const parsedRaw: unknown =
+      typeof req.body === 'string' ? JSON.parse(req.body) : req.body ?? {};
+    if (!parsedRaw || typeof parsedRaw !== 'object' || Array.isArray(parsedRaw)) {
+      return res.status(400).json({ error: 'Invalid enquiry payload.' });
+    }
+    const body = parsedRaw as EnquiryPayload;
 
     const { name, phone, vehicle, service, message, honeypot } = body;
 

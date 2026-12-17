@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 export const ProtectionSpotlightSection: React.FC = () => {
   return (
@@ -49,9 +50,11 @@ export const ProtectionSpotlightSection: React.FC = () => {
           {/* Right Column: Dedicated Ceramic Visual */}
           <div className="lg:col-span-6">
             <div className="aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#111111] relative group shadow-2xl">
-              <img
+              <ResponsivePicture
                 src="/images/services/feature/ceramic-feature.jpg"
                 alt="Hydrophobic ceramic coating water beading on a dark vehicle surface at TMR AI Car Care in Tiruppur"
+                sizes="(max-width: 1024px) 92vw, 46vw"
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
@@ -71,9 +74,11 @@ export const ProtectionSpotlightSection: React.FC = () => {
           {/* Left Column (Desktop): Dedicated PPF Visual */}
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#111111] relative group shadow-2xl">
-              <img
+              <ResponsivePicture
                 src="/images/services/feature/ppf-feature.jpg"
                 alt="Paint Protection Film installation on a dark vehicle panel at TMR AI Car Care in Tiruppur"
+                sizes="(max-width: 1024px) 92vw, 46vw"
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

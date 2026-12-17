@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import '@/styles/fonts-bricolage.css';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const CarWashPage: React.FC = () => {
   const [hoveredFaq, setHoveredFaq] = useState<number | null>(null);
@@ -28,8 +34,6 @@ export const CarWashPage: React.FC = () => {
       canonical.href = 'https://tmraicarcare.com/services/car-wash-cleaning';
       document.head.appendChild(canonical);
     }
-
-    window.scrollTo(0, 0);
   }, []);
 
   const faqs = [
@@ -199,9 +203,11 @@ export const CarWashPage: React.FC = () => {
 
         {/* Hero Image — Single Visual Anchor */}
         <div className="mt-12 sm:mt-16 w-full h-[360px] sm:h-[520px] md:h-[600px] relative overflow-hidden rounded-xl border border-[#D8D8D5] bg-[#0A0A0A] group">
-          <img
+          <ResponsivePicture
             src="/images/services/car-wash/car-wash-stitch-01.jpg"
             alt="Professional foam wash at TMR AI Car Care"
+            sizes="(max-width: 768px) 95vw, 90vw"
+            fetchPriority="high"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
@@ -262,9 +268,11 @@ export const CarWashPage: React.FC = () => {
 
         {/* Supporting Image 2 */}
         <div className="mt-16 w-full h-[260px] sm:h-[380px] relative overflow-hidden rounded-xl border border-[#D8D8D5] group">
-          <img
+          <ResponsivePicture
             src="/images/services/car-wash/car-wash-stitch-05.jpg"
             alt="Foam wash pre-cleaning process at TMR AI Car Care"
+            sizes="(max-width: 768px) 95vw, 90vw"
+            loading="lazy"
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
@@ -313,17 +321,21 @@ export const CarWashPage: React.FC = () => {
         {/* Supporting Image Grid 3 & 4 */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="h-[240px] sm:h-[320px] relative overflow-hidden rounded-xl border border-[#D8D8D5] group">
-            <img
+            <ResponsivePicture
               src="/images/services/car-wash/car-wash-stitch-03.jpg"
               alt="Car wheel and tyre cleaning service"
+              sizes="(max-width: 768px) 95vw, 45vw"
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
           </div>
           <div className="h-[240px] sm:h-[320px] relative overflow-hidden rounded-xl border border-[#D8D8D5] group">
-            <img
+            <ResponsivePicture
               src="/images/services/car-wash/car-wash-stitch-06.jpg"
               alt="Vehicle exterior cleaning at TMR AI Car Care"
+              sizes="(max-width: 768px) 95vw, 45vw"
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />

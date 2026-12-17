@@ -1,0 +1,76 @@
+{
+  "id": "3m-trizact-3000-sheet-02077",
+  "slug": "3m-trizact-3000-sheet-02077",
+  "sku": "PN 02077",
+  "name": "3M™ Trizact™ Hookit™ Foam Sheet P3000",
+  "brand": "3M™ Automotive",
+  "category": "ABRASIVES",
+  "shortDescription": "Precision rectangular micro-abrasive foam sheet engineered for hand damp-sanding tight curves, recesses, and edge contours.",
+  "fullDescription": "3M™ Trizact™ Hookit™ Foam Sheet PN 02077 features 3M's micro-replication technology in a rectangular 70 mm x 140 mm sheet format. Formulated with P3000 pyramidal aluminum oxide structures that wear evenly to expose fresh mineral, it delivers an ultra-consistent scratch pattern on door edges, pillar recesses, and complex curves where rotary sanders cannot reach.",
+  "specs": [
+    {
+      "label": "Dimensions",
+      "value": "70 mm x 140 mm (2.75 in x 5.5 in)"
+    },
+    {
+      "label": "Abrasive Grade",
+      "value": "P3000 Pyramidal Micro-Replicated Mineral"
+    },
+    {
+      "label": "Attachment System",
+      "value": "3M Hookit™ Hook-and-Loop"
+    },
+    {
+      "label": "Usage Method",
+      "value": "Damp hand sanding with soft backing block"
+    },
+    {
+      "label": "Target Areas",
+      "value": "Swage lines, panel edges, door handle cups, recesses"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Mount to Block",
+      "description": "Attach the Trizact sheet to a 3M Hookit foam hand sanding pad."
+    },
+    {
+      "step": 2,
+      "title": "Dampen Surface",
+      "description": "Lightly mist the sheet and panel with clean water."
+    },
+    {
+      "step": 3,
+      "title": "Hand Sand",
+      "description": "Sand panel recesses with light back-and-forth strokes until texture is uniform."
+    },
+    {
+      "step": 4,
+      "title": "Inspect & Wipe",
+      "description": "Squeegee water off and inspect for uniform micro-fine matte finish."
+    }
+  ],
+  "image": "/images/products/3m/3m-trizact-3000-sheet-02077.jpg",
+  "detailRoute": "/products/3m-trizact-3000-sheet-02077",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1066868J/3m-trizact-hookit-foam-sheet-02077-p3000-70-mm-x-140-mm.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Trizact™ Hookit™ Foam Sheet P3000 PN 02077 | TMR AI Car Care",
+  "seoDescription": "Refine scratches on intricate body lines and recesses with 3M™ Trizact™ Hookit™ Foam Sheet P3000 PN 02077 at TMR AI Car Care.",
+  "seoH1": "3M™ Trizact™ Hookit™ Foam Sheet P3000 PN 02077",
+  "faqs": [
+    {
+      "q": "Should Trizact sheets be used wet or dry?",
+      "a": "Trizact sheets must always be used damp with a light mist of water to prevent loading and ensure consistent scratch refinement."
+    },
+    {
+      "q": "How long does each sheet last?",
+      "a": "Because the mineral structures expose fresh abrasive as they wear, a single sheet lasts several full panels."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-trizact-abrasives",
+    "3m-trizact-5000",
+    "3m-flexible-foam-abrasive-disc-33540"
+  ]
+}

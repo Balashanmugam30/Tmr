@@ -67,8 +67,6 @@ export const TermsPage: React.FC = () => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.scrollTo(0, 0);
-
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };

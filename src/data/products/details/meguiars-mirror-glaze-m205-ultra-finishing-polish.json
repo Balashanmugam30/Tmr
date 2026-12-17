@@ -1,0 +1,67 @@
+{
+  "id": "meguiars-m205-ultra-finishing-polish",
+  "slug": "meguiars-mirror-glaze-m205-ultra-finishing-polish",
+  "sku": "MEG-M20532",
+  "name": "Meguiar's Mirror Glaze M205 Ultra Finishing Polish",
+  "brand": "Meguiar's",
+  "category": "POLISHING",
+  "shortDescription": "Advanced finishing polish that permanently eliminates swirls and creates a deep mirror-like gloss.",
+  "fullDescription": "Meguiar's Mirror Glaze M205 Ultra Finishing Polish uses microscopic abrasive technology to deliver rich gloss, high depth of color, and hologram-free clarity on all automotive finishes.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "M20532"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Finish",
+      "value": "Deep Mirror Reflection"
+    },
+    {
+      "label": "Wipe-off",
+      "value": "Fast & Effortless"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Dispense polish on foam finishing pad.",
+    "Work section with moderate pressure then lighten on final passes.",
+    "Buff clear with microfiber cloth."
+  ],
+  "image": "/images/products/meguiars/meguiars-m205-ultra-finishing-polish.jpg",
+  "detailRoute": "/products/meguiars-mirror-glaze-m205-ultra-finishing-polish",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Mirror Glaze M205 Ultra Finishing Polish | TMR AI Car Care",
+  "seoDescription": "Meguiar's M205 Ultra Finishing Polish at TMR AI Car Care. Precision swirl removal and deep mirror finish.",
+  "seoH1": "MEGUIAR'S MIRROR GLAZE M205 ULTRA FINISHING POLISH",
+  "relatedProductIds": [
+    "meguiars-m105-ultra-cut-compound",
+    "meguiars-m210-finishing-polish",
+    "meguiars-gold-class-carnauba-plus-paste-wax"
+  ],
+  "faqs": [
+    {
+      "q": "Can M205 be used as a 1-step polish on light swirls?",
+      "a": "Yes, with a medium foam pad M205 removes light swirls while finishing with exceptional gloss."
+    },
+    {
+      "q": "Does M205 contain silicone?",
+      "a": "No, completely silicone-free and paint shop safe."
+    },
+    {
+      "q": "How is M205 applied on DA polishers?",
+      "a": "Speed 4 with medium to light pressure."
+    },
+    {
+      "q": "Can it be used on headlights?",
+      "a": "Yes, excellent for polishing cloudy headlight plastic after sanding."
+    }
+  ]
+}

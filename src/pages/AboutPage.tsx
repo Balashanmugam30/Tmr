@@ -1,15 +1,20 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
-import { useVideoViewportPlayback } from '@/hooks/useVideoViewportPlayback';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { LazyVideo } from '@/components/LazyVideo';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import '@/styles/fonts-bricolage.css';
+import '@/styles/fonts-about.css';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const AboutPage: React.FC = () => {
   const beliefVideoRef = useRef<HTMLVideoElement | null>(null);
-  useVideoViewportPlayback(beliefVideoRef, { rootMargin: '250px 0px', threshold: 0.05 });
   useEffect(() => {
     // Primary Page Title — Brand + Local Identity + Experience Intent
     document.title = "About TMR AI Car Care | Automotive Detailing in Tiruppur | Experience Since 2009";
-    window.scrollTo(0, 0);
 
     // Dynamic Meta Description for SEO Intent
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -128,9 +133,11 @@ export const AboutPage: React.FC = () => {
       <section data-navbar-theme="dark" className="relative w-full min-h-[90vh] lg:min-h-screen flex flex-col justify-start pt-28 sm:pt-36 pb-16 px-6 md:px-16 overflow-hidden border-b border-white/10 bg-[#050505] text-white selection:bg-[#FF4B00]">
         
         {/* Layer 1: Dedicated Static Cinematic Automotive Hero Photo */}
-        <img
+        <ResponsivePicture
           src="/images/about/about-hero-static.jpg"
           alt="TMR AI Car Care detailing studio in Tiruppur"
+          sizes="100vw"
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
         />
 
@@ -226,9 +233,11 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
               <div className="w-full max-w-[460px] bg-white rounded-2xl overflow-hidden shadow-xl border border-[#E5E5E0] p-3 sm:p-4 transition-all duration-500 hover:shadow-2xl">
                 <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#111111]">
-                  <img
+                  <ResponsivePicture
                     src="/images/about/tmr-ai-car-care-founder-meenakshi-sundharam.jpg"
                     alt="Meenakshi Sundharam, founder of TMR AI Car Care"
+                    sizes="(max-width: 1024px) 92vw, 460px"
+                    loading="lazy"
                     className="w-full h-full object-cover object-top filter brightness-[1.01]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
@@ -313,23 +322,14 @@ export const AboutPage: React.FC = () => {
         <div className="relative w-full min-h-[540px] h-auto sm:min-h-[620px] lg:h-[680px] overflow-hidden bg-black flex flex-col justify-between">
           
           {/* Layer 0: Video Background */}
-          <video
+          <LazyVideo
             ref={beliefVideoRef}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/images/about/about-belief-video-poster.jpg"
+            src="/videos/about/about-belief-cinematic.mp4"
+            posterFallback="/images/about/about-belief-video-poster.jpg"
+            posterAlt="Machine polishing and paint refinement inside TMR AI Car Care studio"
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0"
             aria-label="Machine polishing and paint refinement inside TMR AI Car Care studio"
-          >
-            <source src="/videos/about/about-belief-cinematic.mp4" type="video/mp4" />
-            <img
-              src="/images/about/about-belief-video-poster.jpg"
-              alt="Machine polishing and paint refinement inside TMR AI Car Care studio"
-              className="w-full h-full object-cover"
-            />
-          </video>
+          />
 
           {/* Layer 1: Left-Heavy Dark Vignette Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/65 to-transparent z-10 pointer-events-none" />
@@ -521,9 +521,11 @@ export const AboutPage: React.FC = () => {
 
             {/* Right Column — Dominant Real Studio Facility Photograph */}
             <div className="lg:col-span-7 group relative h-[380px] sm:h-[480px] lg:h-[520px] rounded-2xl overflow-hidden border border-[#D8D8D5] bg-[#111111] shadow-xl hover:shadow-2xl transition-all duration-500">
-              <img
+              <ResponsivePicture
                 src="/images/about/tmr-ai-car-care-about-facility-tiruppur.jpg"
                 alt="TMR AI Car Care detailing studio facility in Arulpuram, Tiruppur"
+                sizes="(max-width: 1024px) 92vw, 55vw"
+                loading="lazy"
                 className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
               />
             </div>
@@ -541,9 +543,11 @@ export const AboutPage: React.FC = () => {
       <section id="cta" className="relative w-full min-h-[520px] lg:min-h-[580px] flex flex-col justify-center bg-[#050505] text-white overflow-hidden py-16 sm:py-20 lg:py-24 font-manrope">
         {/* Layer 1: Full-Bleed Authentic Indian Detailing Studio Visual */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
+          <ResponsivePicture
             src="/images/about/tmr-ai-car-care-about-cta-indian-detailing-studio.jpg"
             alt="Professionally detailed vehicle inside a premium automotive detailing studio"
+            sizes="100vw"
+            loading="lazy"
             className="w-full h-full object-cover object-[75%_center] sm:object-center scale-[1.01] transition-transform duration-1000 ease-out"
           />
         </div>

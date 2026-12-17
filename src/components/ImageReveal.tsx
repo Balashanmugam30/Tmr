@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,10 +75,11 @@ export const ImageReveal: React.FC<ImageRevealProps> = ({
       ref={containerRef}
       className={`relative overflow-hidden bg-tmr-softblack ${aspectClasses[aspectRatio]} ${className}`}
     >
-      <img
+      <ResponsivePicture
         ref={imageRef}
         src={src}
         alt={alt}
+        sizes="(max-width: 768px) 92vw, 45vw"
         className="w-full h-full object-cover"
         loading="lazy"
         onError={(e) => {

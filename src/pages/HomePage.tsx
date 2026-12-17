@@ -9,6 +9,10 @@ import { GalleryShowcaseSection } from '@/sections/home/GalleryShowcaseSection';
 import { ShowroomSection } from '@/sections/home/ShowroomSection';
 import { FaqCtaSection } from '@/sections/home/FaqCtaSection';
 import { FinalCtaSection } from '@/sections/home/FinalCtaSection';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const HomePage: React.FC = () => {
   React.useEffect(() => {

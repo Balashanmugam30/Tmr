@@ -1,0 +1,67 @@
+{
+  "id": "meguiars-quik-interior-detailer",
+  "slug": "meguiars-quik-interior-detailer-g13616",
+  "sku": "MEG-G13616",
+  "name": "Meguiar's Quik Interior Detailer Cleaner",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Gentle daily interior cleaner and UV protector safe on screens, leather, vinyl, plastics, and steering wheels.",
+  "fullDescription": "Meguiar's Quik Interior Detailer (G13616) safely cleans and restores the natural OEM satin look of all interior surfaces while adding sun-blocking UV protection without greasiness.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G13616"
+    },
+    {
+      "label": "Volume",
+      "value": "16 oz / 473 ml"
+    },
+    {
+      "label": "Finish",
+      "value": "Original Matte / Satin Non-Greasy"
+    },
+    {
+      "label": "Safety",
+      "value": "Safe on Infotainment Touchscreens"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Spray onto a microfiber detailing towel.",
+    "Gently wipe dashboard, console, door panels, and screens.",
+    "Flip towel to dry side and buff clean."
+  ],
+  "image": "/images/products/meguiars/meguiars-quik-interior-detailer.jpg",
+  "detailRoute": "/products/meguiars-quik-interior-detailer-g13616",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Quik Interior Detailer Cleaner G13616 | TMR AI Car Care",
+  "seoDescription": "Meguiar's Quik Interior Detailer (G13616) at TMR AI Car Care. OEM matte interior cleaner safe on touchscreens and leather.",
+  "seoH1": "MEGUIAR'S QUIK INTERIOR DETAILER CLEANER (G13616)",
+  "relatedProductIds": [
+    "meguiars-gold-class-leather-spray",
+    "meguiars-perfect-clarity-glass-cleaner",
+    "meguiars-hyper-dressing-d170"
+  ],
+  "faqs": [
+    {
+      "q": "Is Quik Interior Detailer safe on navigation touchscreens?",
+      "a": "Yes, its mild formula safely cleans infotainment screens without damage or residue."
+    },
+    {
+      "q": "Does it leave a greasy glare on the dashboard?",
+      "a": "No, it preserves the factory matte/satin finish with zero glare or stickiness."
+    },
+    {
+      "q": "Does it have a fragrance?",
+      "a": "It leaves a clean, fresh pleasant scent."
+    },
+    {
+      "q": "Can it be used on steering wheels?",
+      "a": "Yes, it leaves no slippery residue on leather or textured steering wheels."
+    }
+  ]
+}

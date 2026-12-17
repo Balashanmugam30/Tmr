@@ -1,0 +1,67 @@
+{
+  "id": "wurth-microfibre-polishing-cloth",
+  "slug": "wurth-ultra-microfibre-polishing-towel",
+  "sku": "Art. 0899900131",
+  "name": "Würth Ultra Microfibre Polishing Towel",
+  "brand": "Würth",
+  "category": "ACCESSORIES",
+  "shortDescription": "Seamless ultra-soft microfiber towel designed for scratch-free buffing of polishes, waxes, and ceramic coatings.",
+  "fullDescription": "Würth Ultra Microfibre Polishing Towel (Art. 0899900131) features ultra-fine split fibers with laser-cut ultrasonic edges to guarantee 100% scratch-free buffing on delicate clear coats.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0899 900 131"
+    },
+    {
+      "label": "Dimensions",
+      "value": "40 x 40 cm"
+    },
+    {
+      "label": "Edge",
+      "value": "Ultrasonic Laser-Cut Edgeless"
+    },
+    {
+      "label": "Material",
+      "value": "80% Polyester / 20% Polyamide"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Fold towel into quarters to create 8 fresh wiping surfaces.",
+    "Buff polish or wax residue using light overlapping strokes.",
+    "Flip to fresh quarter for final inspection wipe."
+  ],
+  "image": "/images/products/wurth/wurth-microfibre-polishing-cloth.jpg",
+  "detailRoute": "/products/wurth-ultra-microfibre-polishing-towel",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Ultra Microfibre Polishing Towel Art. 0899900131 | TMR AI Car Care",
+  "seoDescription": "Würth Edgeless Microfibre Towel (Art. 0899900131) at TMR AI Car Care. Professional scratch-free detailing cloth.",
+  "seoH1": "WÜRTH ULTRA MICROFIBRE POLISHING TOWEL (ART. 0899900131)",
+  "relatedProductIds": [
+    "wurth-high-gloss-wax",
+    "wurth-active-glass-cleaner",
+    "wurth-auto-shampoo"
+  ],
+  "faqs": [
+    {
+      "q": "Why is an edgeless ultrasonic towel safer for automotive clear coats?",
+      "a": "Traditional sewn hems and nylon threads can cause micro-scratches on soft clear coats. Laser-cut edgeless microfiber eliminates this risk."
+    },
+    {
+      "q": "How do you wash Würth microfiber towels?",
+      "a": "Machine wash in warm water with liquid detergent (no fabric softeners or bleach) and air dry."
+    },
+    {
+      "q": "Can it be used for ceramic coating removal?",
+      "a": "Yes, its split fibers level ceramic coating high spots with zero lint."
+    },
+    {
+      "q": "Is the towel reusable?",
+      "a": "Yes, it can be washed and reused over 300 times."
+    }
+  ]
+}

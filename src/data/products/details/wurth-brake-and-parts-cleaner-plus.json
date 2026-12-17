@@ -1,0 +1,67 @@
+{
+  "id": "wurth-brake-cleaner-plus",
+  "slug": "wurth-brake-and-parts-cleaner-plus",
+  "sku": "Art. 08901087",
+  "name": "Würth Brake & Parts Cleaner Plus",
+  "brand": "Würth",
+  "category": "CLEANING",
+  "shortDescription": "Fast-evaporating acetone-free cleaner for degreasing brake assemblies, clutch parts, and engine components.",
+  "fullDescription": "Würth Brake & Parts Cleaner Plus (Art. 08901087) rapidly dissolves oil, grease, brake fluid, and road grime without leaving residue. It is acetone-free and safe for surrounding paints, rubber, and plastics.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0890 1087"
+    },
+    {
+      "label": "Volume",
+      "value": "500 ml Aerosol"
+    },
+    {
+      "label": "Chemical Base",
+      "value": "Naphtha Solvent Blend"
+    },
+    {
+      "label": "Properties",
+      "value": "Acetone-Free & Silicone-Free"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Spray contaminated brake or mechanical parts generously.",
+    "Allow solvent to dissolve grease and flush away deposits.",
+    "Wipe with clean shop cloth or allow to air dry completely."
+  ],
+  "image": "/images/products/wurth/wurth-brake-cleaner-plus.jpg",
+  "detailRoute": "/products/wurth-brake-and-parts-cleaner-plus",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Brake & Parts Cleaner Plus Art. 08901087 | TMR AI Car Care",
+  "seoDescription": "Würth Brake Cleaner Plus (Art. 08901087) at TMR AI Car Care. Professional acetone-free fast-drying degreaser.",
+  "seoH1": "WÜRTH BRAKE & PARTS CLEANER PLUS (ART. 08901087)",
+  "relatedProductIds": [
+    "wurth-rost-off-penetrant",
+    "wurth-auto-shampoo",
+    "wurth-tyre-foam-spray"
+  ],
+  "faqs": [
+    {
+      "q": "Why is an acetone-free brake cleaner essential?",
+      "a": "Acetone damages rubber dust boots, O-rings, painted calipers, and sensitive plastics. Würth's acetone-free formula protects these components."
+    },
+    {
+      "q": "How fast does it evaporate?",
+      "a": "It flashes off completely within seconds, leaving zero oily or chemical residue."
+    },
+    {
+      "q": "Can it be used to degrease engine parts during detailing?",
+      "a": "Yes, excellent for cleaning metal linkages, brake calipers, and wheel hubs prior to ceramic coating."
+    },
+    {
+      "q": "Is it flammable?",
+      "a": "Yes, aerosol solvent blends are flammable and should be used away from open flames."
+    }
+  ]
+}

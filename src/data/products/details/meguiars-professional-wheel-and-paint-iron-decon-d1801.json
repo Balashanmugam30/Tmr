@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-iron-decon-d1801",
+  "slug": "meguiars-professional-wheel-and-paint-iron-decon-d1801",
+  "sku": "MEG-D180101",
+  "name": "Meguiar's Professional Wheel & Paint Iron Decon D1801",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Color-changing iron fallout remover that dissolves embedded brake dust and ferrous contamination on paint and wheels.",
+  "fullDescription": "Meguiar's Professional Wheel & Paint Iron Decon D1801 turns purple as it chemically dissolves embedded iron fallout, industrial contamination, and brake dust without abrasive rubbing.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "D180101"
+    },
+    {
+      "label": "Volume",
+      "value": "1 Gallon / 3.78 L"
+    },
+    {
+      "label": "Reaction",
+      "value": "Turns Purple on Iron Contact"
+    },
+    {
+      "label": "pH Balance",
+      "value": "pH Neutral Paint Safe"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Wash and rinse vehicle.",
+    "Spray Iron Decon across wheels and lower paint panels.",
+    "Wait 3-5 minutes as product turns deep purple.",
+    "Rinse thoroughly before product dries on surface."
+  ],
+  "image": "/images/products/meguiars/meguiars-iron-decon-d1801.jpg",
+  "detailRoute": "/products/meguiars-professional-wheel-and-paint-iron-decon-d1801",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Professional Iron Decon D1801 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's D1801 Iron Decon at TMR AI Car Care. Color-changing pH neutral iron fallout remover for paint and wheels.",
+  "seoH1": "MEGUIAR'S PROFESSIONAL WHEEL & PAINT IRON DECON D1801",
+  "relatedProductIds": [
+    "meguiars-non-acid-wheel-cleaner-d143",
+    "meguiars-hyper-wash-d110",
+    "meguiars-m110-pro-speed-compound"
+  ],
+  "faqs": [
+    {
+      "q": "Why does Iron Decon turn purple?",
+      "a": "The active chemical reaction with ferrous iron particles produces a water-soluble purple complex that rinses away easily."
+    },
+    {
+      "q": "Is Iron Decon safe on clear coat?",
+      "a": "Yes, its pH-neutral formula is safe on automotive paint, wheels, and glass."
+    },
+    {
+      "q": "Should it be used before claying?",
+      "a": "Yes, using Iron Decon first dissolves sharp metal particles, reducing paint marring during clay bar decontamination."
+    },
+    {
+      "q": "Can it be used on painted brake calipers?",
+      "a": "Yes, safe on factory painted calipers."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "wurth-auto-shampoo",
+  "slug": "wurth-auto-shampoo-concentrated-wash",
+  "sku": "Art. 0893012",
+  "name": "Würth Auto Shampoo Concentrated Wash",
+  "brand": "Würth",
+  "category": "CLEANING",
+  "shortDescription": "Concentrated pH-neutral automotive shampoo that foams away road grime while protecting clear coat and wax.",
+  "fullDescription": "Würth Auto Shampoo Concentrated Wash (Art. 0893012) delivers high-foaming lubrication that encapsulates abrasive grit particles, preventing wash swirls on vehicle paintwork.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0893 012"
+    },
+    {
+      "label": "Volume",
+      "value": "1000 ml / 1 L"
+    },
+    {
+      "label": "pH Balance",
+      "value": "Neutral pH Safe on All Paints"
+    },
+    {
+      "label": "Concentrate",
+      "value": "High Yield Concentrated Formula"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Dilute 50 ml of shampoo in 10 liters of warm water.",
+    "Rinse car with water to loosen surface dirt.",
+    "Wash car from top to bottom with a microfiber mitt.",
+    "Rinse thoroughly and dry."
+  ],
+  "image": "/images/products/wurth/wurth-auto-shampoo.jpg",
+  "detailRoute": "/products/wurth-auto-shampoo-concentrated-wash",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Auto Shampoo Concentrated Wash Art. 0893012 | TMR AI Car Care",
+  "seoDescription": "Würth Auto Shampoo (Art. 0893012) at TMR AI Car Care. High-lubricity pH-neutral car wash shampoo.",
+  "seoH1": "WÜRTH AUTO SHAMPOO CONCENTRATED WASH (ART. 0893012)",
+  "relatedProductIds": [
+    "wurth-high-gloss-wax",
+    "wurth-active-glass-cleaner",
+    "wurth-microfibre-polishing-cloth"
+  ],
+  "faqs": [
+    {
+      "q": "Is Würth Auto Shampoo safe on ceramic coated vehicles?",
+      "a": "Yes, its pH-neutral formula contains no harsh builders or waxes, leaving ceramic coatings clear and hydrophobic."
+    },
+    {
+      "q": "Can it be used in foam guns and pressure washers?",
+      "a": "Yes, it creates dense clinging foam in pressure washer foam cannons."
+    },
+    {
+      "q": "Does it leave water spots?",
+      "a": "Its sheeting action helps water roll off panels during the final rinse."
+    },
+    {
+      "q": "Is it safe on chrome, vinyl, and rubber?",
+      "a": "Yes, 100% safe on all automotive exterior trim and materials."
+    }
+  ]
+}

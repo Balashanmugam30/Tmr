@@ -1,0 +1,68 @@
+{
+  "id": "3m-perfect-it-ex-ultrafine-polish",
+  "slug": "3m-perfect-it-ex-ultrafine-machine-polish",
+  "sku": "PN 06068",
+  "name": "3M™ Perfect-It™ EX Ultrafine Machine Polish",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "Step 3 ultrafine finishing polish engineered to permanently eliminate holograms and buffer trails on dark clear coats.",
+  "fullDescription": "3M™ Perfect-It™ EX Ultrafine Machine Polish is the final step in the 3M 3-Step Paint Finishing System. It eliminates circular holograms, wheel marks, and buffer trails on difficult dark automotive paints.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 06068"
+    },
+    {
+      "label": "Stage",
+      "value": "Step 3 Final Polish"
+    },
+    {
+      "label": "Hologram Removal",
+      "value": "100% Guaranteed"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Origin",
+      "value": "3M Automotive Division"
+    }
+  ],
+  "applicationSteps": [
+    "Wipe panel after Step 2 machine polishing.",
+    "Apply drops to 3M Ultrafine Foam Polishing Pad (blue).",
+    "Operate buffer at 1000-1400 RPM with minimal downward pressure.",
+    "Wipe clean with a specialized 3M microfiber detailing cloth."
+  ],
+  "image": "/images/products/3m/3m-perfect-it-ex-ultrafine-polish.jpg",
+  "detailRoute": "/products/3m-perfect-it-ex-ultrafine-machine-polish",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ EX Ultrafine Machine Polish PN 06068 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Eliminate holograms and buffer trails with 3M™ Perfect-It™ EX Ultrafine Machine Polish PN 06068 at TMR AI Car Care Tiruppur.",
+  "seoH1": "3M™ PERFECT-IT™ EX ULTRAFINE MACHINE POLISH (PN 06068)",
+  "relatedProductIds": [
+    "3m-perfect-it-ex-machine-polish",
+    "3m-ultrafine-polishing-pad-05708",
+    "3m-ceramic-coating-kit"
+  ],
+  "faqs": [
+    {
+      "q": "Will 3M Ultrafine Machine Polish eliminate holograms permanently?",
+      "a": "Yes. It uses microscopic precision abrasives to mechanically level micro-imperfections rather than masking them with oil fillers."
+    },
+    {
+      "q": "What pad color should be used?",
+      "a": "Use the blue 3M Perfect-It Ultrafine Foam Polishing Pad (PN 05708)."
+    },
+    {
+      "q": "Is this step necessary for light colored cars?",
+      "a": "While essential for black and dark vehicles, it provides noticeable optical clarity and gloss enhancement on silver, white, and pearl finishes."
+    },
+    {
+      "q": "How does it perform in humid weather conditions?",
+      "a": "The EX chemical formula contains advanced lubricants that resist binding or stickiness even in hot and humid workshop climates."
+    }
+  ]
+}

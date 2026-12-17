@@ -1,0 +1,6244 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T07:42:15.672Z",
+  "images": {
+    "/images/services/car-wash/car-wash-stitch-05.jpg": {
+      "sourceSha256": "2677b476128266e0babbcaa30c24d36bbe81ba5e76814cd8032321469ca01b12",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__car-wash__car-wash-stitch-05/w1448.82667ae6.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w480.b02ebff8.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 48641
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w768.6034a99f.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 107199
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w1200.52f14145.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 196527
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w1448.5bdc2250.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 243029
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w480.f3424619.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 51884
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w768.435425e4.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 114924
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w1200.a2e9e2fc.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 224432
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w1448.82667ae6.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 286298
+        }
+      ],
+      "originalBytes": 2938771
+    },
+    "/images/services/car-wash/car-wash-stitch-06.jpg": {
+      "sourceSha256": "a6843dda70dfe7e5a155b7b2ca4a074d10b91319d987fc4a0b8147e5cf8ebe42",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__car-wash__car-wash-stitch-06/w1536.18c3ae26.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w480.db862a98.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 38998
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w768.21276c27.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 78847
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w1200.1708d310.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 136919
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w1536.3c134226.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 179146
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w480.a014161f.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 42034
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w768.b056b4e6.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 87482
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w1200.0b31c465.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 161776
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w1536.18c3ae26.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 219328
+        }
+      ],
+      "originalBytes": 2816558
+    },
+    "/images/services/car-wash/car-wash-stitch-03.jpg": {
+      "sourceSha256": "e5b6029640b90ae29172c036bd89c1d904d37aa4085bf0a7c1844e247677c68e",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__car-wash__car-wash-stitch-03/w1536.b82ef61d.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w480.0bf3d547.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 32500
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w768.5be7b00c.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 65777
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w1200.f623ea23.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 115804
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w1536.b06f94d3.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 152799
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w480.053f0896.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 35022
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w768.f0842231.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 73070
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w1200.03e3c071.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 134060
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w1536.b82ef61d.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 183508
+        }
+      ],
+      "originalBytes": 2679051
+    },
+    "/images/services/car-wash/car-wash-stitch-01.jpg": {
+      "sourceSha256": "2a687a5542b71cd2f33a312126847f75bc3887ace19c2d00059e7cf658bff149",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__car-wash__car-wash-stitch-01/w1448.9a6ebfef.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w480.936ec263.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 43121
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w768.7482ea37.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 89361
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w1200.5c8f38b5.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 155000
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w1448.f8e3b648.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 187830
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w480.0afb0e3a.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 46592
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w768.096f6e9e.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 98502
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w1200.a4a49298.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 182814
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w1448.9a6ebfef.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 228104
+        }
+      ],
+      "originalBytes": 2657735
+    },
+    "/images/protection/protection-hero.webp": {
+      "sourceSha256": "60f86793599549d3c4e3d7453daea6c29cb778a734b8afc3ddda06c0d0dd3f2d",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/protection__protection-hero/w1448.33dae884.webp",
+      "avif": [
+        {
+          "url": "/opt/images/protection__protection-hero/w480.bdc711ea.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 36179
+        },
+        {
+          "url": "/opt/images/protection__protection-hero/w768.05d63523.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 76782
+        },
+        {
+          "url": "/opt/images/protection__protection-hero/w1200.82628554.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 139541
+        },
+        {
+          "url": "/opt/images/protection__protection-hero/w1448.36f8341a.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 173756
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/protection__protection-hero/w480.86493e7d.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 40350
+        },
+        {
+          "url": "/opt/images/protection__protection-hero/w768.49976290.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 86802
+        },
+        {
+          "url": "/opt/images/protection__protection-hero/w1200.6b0fcffd.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 165208
+        },
+        {
+          "url": "/opt/images/protection__protection-hero/w1448.33dae884.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 210252
+        }
+      ],
+      "originalBytes": 2585449
+    },
+    "/images/services/ppf/ppf-detail.jpg": {
+      "sourceSha256": "b697aca8d3163b0efc33db48f1a0818f8ea91a099e3148caa4a60cba1d18f27f",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__ppf__ppf-detail/w1536.78d73996.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w480.71ce9e49.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 28621
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w768.eb1bd7ca.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 53838
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w1200.fc227c38.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 92773
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w1536.215ff322.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 122894
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w480.7e090355.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 32756
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w768.c093ee31.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 64198
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w1200.af7f3ab3.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 115034
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-detail/w1536.78d73996.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 159290
+        }
+      ],
+      "originalBytes": 2546437
+    },
+    "/images/services/ceramic/ceramic-hero.jpg": {
+      "sourceSha256": "22ffd40c9e34d85c79b656417b27f24130e2b4f6e818b3d527cd75aac1caa8ea",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__ceramic__ceramic-hero/w1536.242c6d10.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w480.4cc8ad1f.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 32560
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w768.df48c6ff.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 60421
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w1200.93179bcd.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 103948
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w1536.59f2e16b.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 135759
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w480.fd793785.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 36250
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w768.417f2029.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 70808
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w1200.ce1bac63.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 127672
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-hero/w1536.242c6d10.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 172998
+        }
+      ],
+      "originalBytes": 2538438
+    },
+    "/images/services/ppf/ppf-hero.jpg": {
+      "sourceSha256": "5f5a08e5b9b25054c12a82a4bc6b0b77596a9aa2ef0feb587dfa52c3f703125f",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__ppf__ppf-hero/w1536.d64cf170.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w480.023f51de.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 28898
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w768.0de8966c.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 53723
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w1200.9ab8830f.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 90795
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w1536.b01b2cc5.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 119178
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w480.9fc7f0cb.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 33690
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w768.11ea4d9f.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 65158
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w1200.d217e1ce.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 117376
+        },
+        {
+          "url": "/opt/images/services__ppf__ppf-hero/w1536.d64cf170.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 161420
+        }
+      ],
+      "originalBytes": 2522557
+    },
+    "/images/services/sun-control/sun-control-detail.jpg": {
+      "sourceSha256": "394894c0b3ed38d68ca457a1ec97ae47fd751d43c5c85f5fb074c998e1e1cd26",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__sun-control__sun-control-detail/w1536.0412c74f.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w480.569ea716.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 26502
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w768.d2208855.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 50891
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w1200.5a19a971.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 89605
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w1536.620dbceb.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 119525
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w480.95f86bc6.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 31072
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w768.6932f89b.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 61816
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w1200.fbda1546.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 114408
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-detail/w1536.0412c74f.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 159382
+        }
+      ],
+      "originalBytes": 2512391
+    },
+    "/images/services/ceramic/ceramic-detail.jpg": {
+      "sourceSha256": "26b00890c117b36f7ec38c967887e68be7488e9d6afe4740d51954dbd632ec17",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__ceramic__ceramic-detail/w1536.b3c37daf.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w480.0ccb093f.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 28276
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w768.b113f379.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 51008
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w1200.3583d5cd.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 84015
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w1536.35b68728.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 107933
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w480.d7e0de7e.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 32790
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w768.c28fe083.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 62688
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w1200.69c6f6bb.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 111420
+        },
+        {
+          "url": "/opt/images/services__ceramic__ceramic-detail/w1536.b3c37daf.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 147376
+        }
+      ],
+      "originalBytes": 2427535
+    },
+    "/images/services/accessories/accessories-detail.jpg": {
+      "sourceSha256": "07167b78e8bdeffab4fddd0217441056b5cdde6f332224f88653591edba4ca25",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__accessories__accessories-detail/w1536.10fad0e1.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w480.83a37723.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 17280
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w768.28e735d3.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 33151
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w1200.1be8c120.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 64482
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w1536.5c46ee36.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 91637
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w480.c5e5ae33.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 21432
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w768.f247bcba.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 42794
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w1200.077de1f7.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 85336
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-detail/w1536.10fad0e1.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 123690
+        }
+      ],
+      "originalBytes": 2426111
+    },
+    "/images/services/feature/ppf-feature.jpg": {
+      "sourceSha256": "bbc604a17a8aaa6749d689bd98b5389a8543d2f904d4bd4d2e08262e9fbacf66",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__feature__ppf-feature/w1448.d00df52f.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w480.8747f68a.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 30628
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w768.3eca12b5.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 58550
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w1200.144a1fb1.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 101988
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w1448.7cbaa2e1.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 125780
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w480.41a8ec93.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 35488
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w768.08e98412.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 69132
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w1200.d779b429.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 127960
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w1448.d00df52f.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 163578
+        }
+      ],
+      "originalBytes": 2423479
+    },
+    "/images/services/feature/ceramic-feature.jpg": {
+      "sourceSha256": "6d3beeaff5c9e7670156e73d008194129d35499c61f4ca63f992cbe05c1059eb",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__feature__ceramic-feature/w1448.3670e62d.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w480.c6557281.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 31795
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w768.86175a43.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 65381
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w1200.dcacb7b2.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 117618
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w1448.490b4e36.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 146170
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w480.4b0620ee.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 37400
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w768.7d8e26c3.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 76460
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w1200.e0ad4cca.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 142450
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w1448.3670e62d.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 182944
+        }
+      ],
+      "originalBytes": 2337907
+    },
+    "/images/services/accessories/accessories-hero.jpg": {
+      "sourceSha256": "9fd19229259281dac14e260db94c00cbe0867f7caf3eac96e801c5690180880f",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__accessories__accessories-hero/w1536.a7944513.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w480.9162c3e7.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 24746
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w768.e7eb0a71.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 46677
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w1200.985237f7.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 81492
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w1536.250b6bde.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 107818
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w480.bad01007.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 28938
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w768.e3abdf83.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 58148
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w1200.f01eaa5c.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 108052
+        },
+        {
+          "url": "/opt/images/services__accessories__accessories-hero/w1536.a7944513.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 145684
+        }
+      ],
+      "originalBytes": 2331943
+    },
+    "/images/process/reveal.webp": {
+      "sourceSha256": "f37cd532436f642cd8be8210d453b147b384c8806e058336bd4f6899c38d788f",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/process__reveal/w1600.ddec3d46.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__reveal/w480.7ae76672.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 19868
+        },
+        {
+          "url": "/opt/images/process__reveal/w768.0a38531f.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 43027
+        },
+        {
+          "url": "/opt/images/process__reveal/w1200.465d57b7.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 84896
+        },
+        {
+          "url": "/opt/images/process__reveal/w1600.6dcdda16.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 118915
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__reveal/w480.f10bd9d9.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 23686
+        },
+        {
+          "url": "/opt/images/process__reveal/w768.2ae1d730.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 52182
+        },
+        {
+          "url": "/opt/images/process__reveal/w1200.c4db62f7.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 107720
+        },
+        {
+          "url": "/opt/images/process__reveal/w1600.ddec3d46.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 157438
+        }
+      ],
+      "originalBytes": 2247425
+    },
+    "/images/services/sun-control/sun-control-hero.jpg": {
+      "sourceSha256": "bc11a13472a54efdcca3cbbc4d4d8fbe6212888a13f9b4d1e917d5ef287ed370",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__sun-control__sun-control-hero/w1536.99453871.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w480.1f295e51.avif",
+          "w": 480,
+          "h": 320,
+          "bytes": 20857
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w768.b17a28cf.avif",
+          "w": 768,
+          "h": 512,
+          "bytes": 36959
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w1200.7909ccbf.avif",
+          "w": 1200,
+          "h": 800,
+          "bytes": 61323
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w1536.24dbd24f.avif",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 79416
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w480.e51a2057.webp",
+          "w": 480,
+          "h": 320,
+          "bytes": 25260
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w768.328fdd0c.webp",
+          "w": 768,
+          "h": 512,
+          "bytes": 48106
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w1200.b4d3757d.webp",
+          "w": 1200,
+          "h": 800,
+          "bytes": 84876
+        },
+        {
+          "url": "/opt/images/services__sun-control__sun-control-hero/w1536.99453871.webp",
+          "w": 1536,
+          "h": 1024,
+          "bytes": 117096
+        }
+      ],
+      "originalBytes": 2228189
+    },
+    "/images/services/detailing/detail-paint-hero.jpg": {
+      "sourceSha256": "3cd60a8b84183be901a4cce4294ef3683e96cd83b8053ebf1fec1eb09ede2f0f",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__detailing__detail-paint-hero/w1448.510b207c.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w480.654d62c4.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 26933
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w768.28176d3a.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 48249
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w1200.c6c18cde.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 79801
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w1448.c34604bc.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 96652
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w480.4cf86896.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 31472
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w768.37eaef8e.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 59712
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w1200.ba43b3bf.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 106156
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-hero/w1448.510b207c.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 131356
+        }
+      ],
+      "originalBytes": 2208820
+    },
+    "/images/services/detailing/detail-paint-inspection.jpg": {
+      "sourceSha256": "54cde7407cfbbcdfdcf1a5d530f8baded815b257af70d14cd204d05de9955cfa",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__detailing__detail-paint-inspection/w1448.5c128934.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w480.e704dfac.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 23240
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w768.acac0eb8.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 41750
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w1200.9f2bc58b.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 69854
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w1448.101b2bf3.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 84994
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w480.ba1a44fa.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 26828
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w768.6e0bef5b.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 51068
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w1200.64f28e91.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 93180
+        },
+        {
+          "url": "/opt/images/services__detailing__detail-paint-inspection/w1448.5c128934.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 116028
+        }
+      ],
+      "originalBytes": 2128719
+    },
+    "/images/services/journey/journey-confirm.jpg": {
+      "sourceSha256": "bd7e8cebef2cc3e347ab0fe7adcf9bf9899621f6f650bc7a19bd4189943b1485",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__journey__journey-confirm/w1448.056656ab.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w480.34aef539.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 25604
+        },
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w768.c2c7b6f3.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 46061
+        },
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w1200.ccf503b4.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 75749
+        },
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w1448.2b67142a.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 90587
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w480.5c37205d.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 29948
+        },
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w768.d88e67e1.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 56594
+        },
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w1200.6ac18969.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 99298
+        },
+        {
+          "url": "/opt/images/services__journey__journey-confirm/w1448.056656ab.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 123580
+        }
+      ],
+      "originalBytes": 2099947
+    },
+    "/images/process/prepare.webp": {
+      "sourceSha256": "33fbee4410eb0ba22d31a58555516f89f561acf27c4773ac7344392602694ea3",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/process__prepare/w1600.622cace2.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__prepare/w480.0f8d3c36.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 17996
+        },
+        {
+          "url": "/opt/images/process__prepare/w768.57843014.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 32311
+        },
+        {
+          "url": "/opt/images/process__prepare/w1200.92a665a8.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 53496
+        },
+        {
+          "url": "/opt/images/process__prepare/w1600.8fe63e6c.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 69944
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__prepare/w480.f314829d.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 21786
+        },
+        {
+          "url": "/opt/images/process__prepare/w768.9647ddec.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 42234
+        },
+        {
+          "url": "/opt/images/process__prepare/w1200.9dfefa2f.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 74698
+        },
+        {
+          "url": "/opt/images/process__prepare/w1600.622cace2.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 104060
+        }
+      ],
+      "originalBytes": 2072666
+    },
+    "/images/process/arrive.webp": {
+      "sourceSha256": "eab563d3b8c3299085d1daa5d85b905e5010bef4325e6856a5310b9c74525de9",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/process__arrive/w1600.4484b161.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__arrive/w480.95602fb4.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 16022
+        },
+        {
+          "url": "/opt/images/process__arrive/w768.becfaf5f.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 31800
+        },
+        {
+          "url": "/opt/images/process__arrive/w1200.f99c5f23.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 58375
+        },
+        {
+          "url": "/opt/images/process__arrive/w1600.a64160f9.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 81000
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__arrive/w480.7b302544.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 18978
+        },
+        {
+          "url": "/opt/images/process__arrive/w768.5055da27.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 39630
+        },
+        {
+          "url": "/opt/images/process__arrive/w1200.ddd7e5da.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 77124
+        },
+        {
+          "url": "/opt/images/process__arrive/w1600.4484b161.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 112944
+        }
+      ],
+      "originalBytes": 2072498
+    },
+    "/images/services/journey/journey-choose.jpg": {
+      "sourceSha256": "0b0e29b9e010b733e07e6d8b32eebff45db00272a366a0bf5f479088b815beea",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__journey__journey-choose/w1448.075f620e.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__journey__journey-choose/w480.8e31f7eb.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 20478
+        },
+        {
+          "url": "/opt/images/services__journey__journey-choose/w768.45d0a2d5.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 36647
+        },
+        {
+          "url": "/opt/images/services__journey__journey-choose/w1200.6018aa91.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 61646
+        },
+        {
+          "url": "/opt/images/services__journey__journey-choose/w1448.d9d2c5ef.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 74514
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__journey__journey-choose/w480.bf15678a.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 23602
+        },
+        {
+          "url": "/opt/images/services__journey__journey-choose/w768.71878dc9.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 44402
+        },
+        {
+          "url": "/opt/images/services__journey__journey-choose/w1200.e815b977.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 80612
+        },
+        {
+          "url": "/opt/images/services__journey__journey-choose/w1448.075f620e.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 100210
+        }
+      ],
+      "originalBytes": 2023079
+    },
+    "/images/contact/contact-hero-generated.jpg": {
+      "sourceSha256": "6386603f63b949a3000a7b155819295af040e38077039597238aab5c9e02573d",
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": false,
+      "fallback": "/opt/images/contact__contact-hero-generated/w1086.67ec3245.webp",
+      "avif": [
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w480.2192050c.avif",
+          "w": 480,
+          "h": 640,
+          "bytes": 32896
+        },
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w768.c89a44f6.avif",
+          "w": 768,
+          "h": 1024,
+          "bytes": 60620
+        },
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w1086.0834b01d.avif",
+          "w": 1086,
+          "h": 1448,
+          "bytes": 89412
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w480.96b4f01c.webp",
+          "w": 480,
+          "h": 640,
+          "bytes": 40308
+        },
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w768.ff06da0c.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 78300
+        },
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w1086.67ec3245.webp",
+          "w": 1086,
+          "h": 1448,
+          "bytes": 123596
+        }
+      ],
+      "originalBytes": 2014997
+    },
+    "/images/services/journey/journey-visit.jpg": {
+      "sourceSha256": "43b5bd917288e4485ae6b9acc22205eb4af646235a52867ceca11208a181d97d",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__journey__journey-visit/w1448.a0953381.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__journey__journey-visit/w480.401c0875.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 22628
+        },
+        {
+          "url": "/opt/images/services__journey__journey-visit/w768.a7560059.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 43402
+        },
+        {
+          "url": "/opt/images/services__journey__journey-visit/w1200.e56fff36.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 74308
+        },
+        {
+          "url": "/opt/images/services__journey__journey-visit/w1448.2d2c6943.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 90089
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__journey__journey-visit/w480.fe6728f6.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 27284
+        },
+        {
+          "url": "/opt/images/services__journey__journey-visit/w768.36f41861.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 54626
+        },
+        {
+          "url": "/opt/images/services__journey__journey-visit/w1200.2ebb0cc5.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 99236
+        },
+        {
+          "url": "/opt/images/services__journey__journey-visit/w1448.a0953381.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 125156
+        }
+      ],
+      "originalBytes": 2006827
+    },
+    "/images/process/inspect.webp": {
+      "sourceSha256": "1d115a1f4cd66f634690424676bba7b0bd5d7b0016a11a49214c613369528dc8",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/process__inspect/w1600.2d718552.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__inspect/w480.5a68e780.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 14502
+        },
+        {
+          "url": "/opt/images/process__inspect/w768.1f4aeff1.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 25351
+        },
+        {
+          "url": "/opt/images/process__inspect/w1200.ac3f4c44.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 42595
+        },
+        {
+          "url": "/opt/images/process__inspect/w1600.f0103fc3.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 57254
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__inspect/w480.2d282c46.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 17156
+        },
+        {
+          "url": "/opt/images/process__inspect/w768.3cefabc0.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 32294
+        },
+        {
+          "url": "/opt/images/process__inspect/w1200.eae9ee81.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 57996
+        },
+        {
+          "url": "/opt/images/process__inspect/w1600.2d718552.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 83158
+        }
+      ],
+      "originalBytes": 2005052
+    },
+    "/images/manifesto/manifesto-editorial.webp": {
+      "sourceSha256": "16b339d170504f80c64d3f6646226d88ab64868868d21cbdc6ec54041b5c7399",
+      "width": 1122,
+      "height": 1402,
+      "hasAlpha": false,
+      "fallback": "/opt/images/manifesto__manifesto-editorial/w1122.53496059.webp",
+      "avif": [
+        {
+          "url": "/opt/images/manifesto__manifesto-editorial/w480.38c721e7.avif",
+          "w": 480,
+          "h": 600,
+          "bytes": 28682
+        },
+        {
+          "url": "/opt/images/manifesto__manifesto-editorial/w768.2661ff56.avif",
+          "w": 768,
+          "h": 960,
+          "bytes": 51266
+        },
+        {
+          "url": "/opt/images/manifesto__manifesto-editorial/w1122.0dade9c5.avif",
+          "w": 1122,
+          "h": 1402,
+          "bytes": 77565
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/manifesto__manifesto-editorial/w480.7c55c86f.webp",
+          "w": 480,
+          "h": 600,
+          "bytes": 36586
+        },
+        {
+          "url": "/opt/images/manifesto__manifesto-editorial/w768.afd57f8c.webp",
+          "w": 768,
+          "h": 960,
+          "bytes": 68868
+        },
+        {
+          "url": "/opt/images/manifesto__manifesto-editorial/w1122.53496059.webp",
+          "w": 1122,
+          "h": 1402,
+          "bytes": 111956
+        }
+      ],
+      "originalBytes": 1996687
+    },
+    "/images/process/transform.webp": {
+      "sourceSha256": "182db541a144ac025e9f0db9738392be3ddb22ab7f5da7d9de79c368f8502a87",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/process__transform/w1600.d4272765.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__transform/w480.78677f16.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 17031
+        },
+        {
+          "url": "/opt/images/process__transform/w768.44369f74.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 29576
+        },
+        {
+          "url": "/opt/images/process__transform/w1200.4a77a506.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 48606
+        },
+        {
+          "url": "/opt/images/process__transform/w1600.a63c22fa.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 64067
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__transform/w480.6d0fbc6a.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 19962
+        },
+        {
+          "url": "/opt/images/process__transform/w768.ef40c8f4.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 37654
+        },
+        {
+          "url": "/opt/images/process__transform/w1200.786b1071.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 66444
+        },
+        {
+          "url": "/opt/images/process__transform/w1600.d4272765.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 92686
+        }
+      ],
+      "originalBytes": 1962350
+    },
+    "/images/services/journey/journey-enquire.jpg": {
+      "sourceSha256": "28b1d62944ff4a4ca747ad6711ccfee418ca1076ddcedcac9dea9b4f7dd3fa58",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__journey__journey-enquire/w1448.6a49a6cd.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w480.3bbb60df.avif",
+          "w": 480,
+          "h": 360,
+          "bytes": 18717
+        },
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w768.c6e3044c.avif",
+          "w": 768,
+          "h": 576,
+          "bytes": 31141
+        },
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w1200.5ffccb47.avif",
+          "w": 1200,
+          "h": 900,
+          "bytes": 49030
+        },
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w1448.a7b3de76.avif",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 58517
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w480.3b5a7946.webp",
+          "w": 480,
+          "h": 360,
+          "bytes": 22320
+        },
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w768.df6db4fa.webp",
+          "w": 768,
+          "h": 576,
+          "bytes": 39632
+        },
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w1200.f7f6517a.webp",
+          "w": 1200,
+          "h": 900,
+          "bytes": 68226
+        },
+        {
+          "url": "/opt/images/services__journey__journey-enquire/w1448.6a49a6cd.webp",
+          "w": 1448,
+          "h": 1086,
+          "bytes": 85358
+        }
+      ],
+      "originalBytes": 1937978
+    },
+    "/images/services-hero-gloss.jpg": {
+      "sourceSha256": "a676c39e7d9fe0073f9a23e52faf14165b8e29e8ce7b0e7df33266a0634028b1",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services-hero-gloss/w1600.741ae2e4.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services-hero-gloss/w480.fb5d2945.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 14253
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w768.6d11e1de.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 27431
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w1200.674112f7.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 49059
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w1600.73e5b5a2.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 66805
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services-hero-gloss/w480.800d1a32.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 16162
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w768.5b045150.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 32870
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w1200.35b34cc6.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 62578
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w1600.741ae2e4.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 90618
+        }
+      ],
+      "originalBytes": 1914424
+    },
+    "/images/about/about-hero-static.jpg": {
+      "sourceSha256": "6447cb43bca0abed2c556bfc61e6b823590ae89fc238c06bca3350501815bd7a",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "fallback": "/opt/images/about__about-hero-static/w1600.a3ce6244.webp",
+      "avif": [
+        {
+          "url": "/opt/images/about__about-hero-static/w480.de53b4ea.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 9653
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w768.26cc85a6.avif",
+          "w": 768,
+          "h": 432,
+          "bytes": 18473
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w1200.605547d0.avif",
+          "w": 1200,
+          "h": 675,
+          "bytes": 33622
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w1600.de4f3b2c.avif",
+          "w": 1600,
+          "h": 900,
+          "bytes": 46330
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/about__about-hero-static/w480.74c680fa.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 11376
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w768.8a96386c.webp",
+          "w": 768,
+          "h": 432,
+          "bytes": 22796
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w1200.6b6bbcee.webp",
+          "w": 1200,
+          "h": 675,
+          "bytes": 44286
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w1600.a3ce6244.webp",
+          "w": 1600,
+          "h": 900,
+          "bytes": 65028
+        }
+      ],
+      "originalBytes": 1750914
+    },
+    "/images/gallery/studio/tmr-ai-car-care-3m-undershield-display-shelves.png": {
+      "sourceSha256": "7fea408171837396ba1bdfda11226da434a208d385f59eff974dd48ab765115c",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w1024.7108a04e.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w480.5f7d5eee.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 20753
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w768.a8df2923.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 38523
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w1024.a9b7fcad.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 56431
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w480.468144ef.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 22968
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w768.6b857a0e.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 44986
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-undershield-display-shelves/w1024.7108a04e.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 67920
+        }
+      ],
+      "originalBytes": 1040631
+    },
+    "/images/gallery/studio/tmr-ai-car-care-reception-lounge-standees.png": {
+      "sourceSha256": "525df45627efe66f71dad54030798cd41f1844342ec0ba1cc8a748985c05c1b9",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w1024.d3c57575.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w480.ec804b03.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 14158
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w768.effcfa5c.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 28780
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w1024.d041ea18.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 47518
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w480.d65b4454.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 16748
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w768.552dfd48.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 34582
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-reception-lounge-standees/w1024.d3c57575.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 58568
+        }
+      ],
+      "originalBytes": 1023218
+    },
+    "/images/gallery/studio/tmr-ai-car-care-retail-inventory-shelving-wall.png": {
+      "sourceSha256": "b4f5628f8936215f6c9fdb366b9e74064abdcb0e318b755bc9c5b676410125bc",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w1024.4eb1a80d.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w480.df250de0.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 21739
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w768.2ab51591.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 44690
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w1024.dc79f034.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 70870
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w480.61b64135.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 22844
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w768.4549d6eb.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 47866
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-inventory-shelving-wall/w1024.4eb1a80d.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 76216
+        }
+      ],
+      "originalBytes": 1021156
+    },
+    "/images/gallery/studio/tmr-ai-car-care-undershield-protective-coating-shelf.png": {
+      "sourceSha256": "6850898bff285e4eef04dd1bec55e7f49348e76b69bbb7c903db0d681a0e5253",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w1024.9a381293.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w480.902d0f46.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 19439
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w768.0223f334.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 37449
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w1024.52320281.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 56766
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w480.06e793fb.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 21162
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w768.b1cf62ac.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 42600
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-undershield-protective-coating-shelf/w1024.9a381293.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 65522
+        }
+      ],
+      "originalBytes": 1014417
+    },
+    "/images/gallery/team/tmr-ai-car-care-technician-door-jamb-cleaning.png": {
+      "sourceSha256": "2ff8b7df3562eb033929fb8901d20526c2143b3f21e6d03569b8f434fa530e0b",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w1024.56861ae5.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w480.fea6c244.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 12331
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w768.1924bc2b.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 22217
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w1024.03943440.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 32057
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w480.88296f36.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 14716
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w768.4d1a780a.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 27870
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-door-jamb-cleaning/w1024.56861ae5.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 41904
+        }
+      ],
+      "originalBytes": 967701
+    },
+    "/images/gallery/studio/tmr-ai-car-care-retail-showroom-inventory-wall.png": {
+      "sourceSha256": "44e847ae24ce418d8c9a3e5f88bc9506b6d2f9a53e34cc3468b6f196df25810d",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w1024.3308d750.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w480.3b52bfdb.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 16940
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w768.56056011.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 34240
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w1024.6584dae9.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 54027
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w480.c15782b3.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 19012
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w768.411b0278.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 38300
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-retail-showroom-inventory-wall/w1024.3308d750.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 60796
+        }
+      ],
+      "originalBytes": 964547
+    },
+    "/images/gallery/team/tmr-ai-car-care-technician-masking.png": {
+      "sourceSha256": "7a1511dec7ed2a55a1a8dbf764ddfe3b94e01eb4cda14f1c8b46360d8765b337",
+      "width": 460,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-technician-masking/w460.2e8894c3.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-masking/w460.c9308f72.avif",
+          "w": 460,
+          "h": 1024,
+          "bytes": 31590
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-masking/w460.2e8894c3.webp",
+          "w": 460,
+          "h": 1024,
+          "bytes": 39934
+        }
+      ],
+      "originalBytes": 952243
+    },
+    "/images/gallery/studio/tmr-ai-car-care-brand-signage.png": {
+      "sourceSha256": "b064a4a089a6a97c47ca8f176123ad1c5ddc48b166f81522a86943d742535dbf",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w1024.8aa2c1c1.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w480.ed5b592b.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 8672
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w768.23a6f466.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 15960
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w1024.451610fb.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 23149
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w480.6c3c1dcc.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 11228
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w768.97fdb48c.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 21526
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-brand-signage/w1024.8aa2c1c1.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 32718
+        }
+      ],
+      "originalBytes": 941999
+    },
+    "/images/gallery/studio/tmr-ai-car-care-dashboard-dresser-ceramic-display.png": {
+      "sourceSha256": "39a23f84e69a785207d2f55e868de30718782b9fc3e646390bd201a874d278ba",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w1024.cad498ad.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w480.f953b55e.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 17017
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w768.803f3b8b.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 31474
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w1024.937a2959.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 45495
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w480.7dbef8c2.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 19672
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w768.720d9de1.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 37860
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-dashboard-dresser-ceramic-display/w1024.cad498ad.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 56212
+        }
+      ],
+      "originalBytes": 940547
+    },
+    "/images/gallery/studio/tmr-ai-car-care-anti-rust-display.png": {
+      "sourceSha256": "539cf25324754a82234ad7bea27c4bd36f5d1859f584beaeb4cce0acb479bee0",
+      "width": 460,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-anti-rust-display/w460.f63148a0.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-anti-rust-display/w460.41e13410.avif",
+          "w": 460,
+          "h": 1024,
+          "bytes": 38518
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-anti-rust-display/w460.f63148a0.webp",
+          "w": 460,
+          "h": 1024,
+          "bytes": 47922
+        }
+      ],
+      "originalBytes": 935449
+    },
+    "/images/gallery/team/tmr-ai-car-care-full-detailing-team.png": {
+      "sourceSha256": "f02adff43252b32a66b9dab1eb44bc8cfe1133fca623c9c4aa238bc9b9c6f27d",
+      "width": 1024,
+      "height": 460,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w1024.635789ec.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w480.fb8b0f38.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 12378
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w768.bda5d4e7.avif",
+          "w": 768,
+          "h": 345,
+          "bytes": 22503
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w1024.c0802e80.avif",
+          "w": 1024,
+          "h": 460,
+          "bytes": 32315
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w480.fe4049e0.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 14490
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w768.f4caacec.webp",
+          "w": 768,
+          "h": 345,
+          "bytes": 26958
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-full-detailing-team/w1024.635789ec.webp",
+          "w": 1024,
+          "h": 460,
+          "bytes": 39974
+        }
+      ],
+      "originalBytes": 927565
+    },
+    "/images/services/diagnostic/diagnostic-clean-finish.jpg": {
+      "sourceSha256": "ead36eb9d82a2cea8c281ef521dea3a09f7681d79285103bf6d13cf58f1d5ba5",
+      "width": 1200,
+      "height": 896,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__diagnostic__diagnostic-clean-finish/w1200.021a4a7e.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w480.f7363dd3.avif",
+          "w": 480,
+          "h": 358,
+          "bytes": 25987
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w768.913f3a21.avif",
+          "w": 768,
+          "h": 573,
+          "bytes": 50961
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w1200.6846143f.avif",
+          "w": 1200,
+          "h": 896,
+          "bytes": 89280
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w480.b9bef360.webp",
+          "w": 480,
+          "h": 358,
+          "bytes": 31294
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w768.5d03fb18.webp",
+          "w": 768,
+          "h": 573,
+          "bytes": 64324
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w1200.021a4a7e.webp",
+          "w": 1200,
+          "h": 896,
+          "bytes": 119152
+        }
+      ],
+      "originalBytes": 838470
+    },
+    "/images/services/diagnostic/diagnostic-paint-correction.jpg": {
+      "sourceSha256": "3400440635ed8d54f0e20cf3d0b65ae171fd24888394d069911486f4a2ac24e7",
+      "width": 1200,
+      "height": 896,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__diagnostic__diagnostic-paint-correction/w1200.32e3f5fa.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-paint-correction/w480.013e4993.avif",
+          "w": 480,
+          "h": 358,
+          "bytes": 18319
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-paint-correction/w768.c8e2dd3a.avif",
+          "w": 768,
+          "h": 573,
+          "bytes": 34398
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-paint-correction/w1200.1369ab7c.avif",
+          "w": 1200,
+          "h": 896,
+          "bytes": 61031
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-paint-correction/w480.5e59cc3b.webp",
+          "w": 480,
+          "h": 358,
+          "bytes": 22612
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-paint-correction/w768.6c6b9145.webp",
+          "w": 768,
+          "h": 573,
+          "bytes": 43530
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-paint-correction/w1200.32e3f5fa.webp",
+          "w": 1200,
+          "h": 896,
+          "bytes": 82156
+        }
+      ],
+      "originalBytes": 783705
+    },
+    "/images/services/diagnostic/diagnostic-ppf.jpg": {
+      "sourceSha256": "0d155301259a9a75cbc2548e2754393e27ebf125f45cd4cc8df74f60c8a3b6d6",
+      "width": 1200,
+      "height": 896,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__diagnostic__diagnostic-ppf/w1200.4ffda870.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-ppf/w480.e6ddfdc7.avif",
+          "w": 480,
+          "h": 358,
+          "bytes": 21639
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-ppf/w768.caccb0eb.avif",
+          "w": 768,
+          "h": 573,
+          "bytes": 38384
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-ppf/w1200.f5e8b996.avif",
+          "w": 1200,
+          "h": 896,
+          "bytes": 65235
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-ppf/w480.423c0e3b.webp",
+          "w": 480,
+          "h": 358,
+          "bytes": 26318
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-ppf/w768.6733dbac.webp",
+          "w": 768,
+          "h": 573,
+          "bytes": 49526
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-ppf/w1200.4ffda870.webp",
+          "w": 1200,
+          "h": 896,
+          "bytes": 88868
+        }
+      ],
+      "originalBytes": 780104
+    },
+    "/images/services/diagnostic/diagnostic-interior.jpg": {
+      "sourceSha256": "c25cbe98287e41dab68410985f62e658569b639d7744296e68aa541d19447174",
+      "width": 1200,
+      "height": 896,
+      "hasAlpha": false,
+      "fallback": "/opt/images/services__diagnostic__diagnostic-interior/w1200.815bd8b0.webp",
+      "avif": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-interior/w480.c1402a08.avif",
+          "w": 480,
+          "h": 358,
+          "bytes": 18883
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-interior/w768.5e3ecb6c.avif",
+          "w": 768,
+          "h": 573,
+          "bytes": 33765
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-interior/w1200.09f59a2b.avif",
+          "w": 1200,
+          "h": 896,
+          "bytes": 57304
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-interior/w480.7cd811cb.webp",
+          "w": 480,
+          "h": 358,
+          "bytes": 23562
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-interior/w768.5b1236d2.webp",
+          "w": 768,
+          "h": 573,
+          "bytes": 45868
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-interior/w1200.815bd8b0.webp",
+          "w": 1200,
+          "h": 896,
+          "bytes": 83658
+        }
+      ],
+      "originalBytes": 765103
+    },
+    "/images/gallery/gallery-final-cta.jpg": {
+      "sourceSha256": "1c7bfbe41d0bc6d52b7fd7f7069934185a9de0c4424517022965e3bd1f3a3c29",
+      "width": 1376,
+      "height": 768,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__gallery-final-cta/w1200.a92c7d62.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__gallery-final-cta/w480.54582895.avif",
+          "w": 480,
+          "h": 268,
+          "bytes": 10209
+        },
+        {
+          "url": "/opt/images/gallery__gallery-final-cta/w768.3520d70a.avif",
+          "w": 768,
+          "h": 429,
+          "bytes": 19740
+        },
+        {
+          "url": "/opt/images/gallery__gallery-final-cta/w1200.39f5ccf9.avif",
+          "w": 1200,
+          "h": 670,
+          "bytes": 36415
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__gallery-final-cta/w480.9ef57511.webp",
+          "w": 480,
+          "h": 268,
+          "bytes": 13048
+        },
+        {
+          "url": "/opt/images/gallery__gallery-final-cta/w768.28fc5656.webp",
+          "w": 768,
+          "h": 429,
+          "bytes": 25952
+        },
+        {
+          "url": "/opt/images/gallery__gallery-final-cta/w1200.a92c7d62.webp",
+          "w": 1200,
+          "h": 670,
+          "bytes": 50800
+        }
+      ],
+      "originalBytes": 700499
+    },
+    "/images/about/tmr-ai-car-care-about-cta-indian-detailing-studio.jpg": {
+      "sourceSha256": "aee7e089d2446b4fd1fe366c28f9fabe5a1a66309bc8e6c126927130ac8fde98",
+      "width": 1376,
+      "height": 768,
+      "hasAlpha": false,
+      "fallback": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w1376.d2463283.webp",
+      "avif": [
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w480.ae433559.avif",
+          "w": 480,
+          "h": 268,
+          "bytes": 9482
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w768.8798e1f6.avif",
+          "w": 768,
+          "h": 429,
+          "bytes": 19322
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w1200.c8cf9247.avif",
+          "w": 1200,
+          "h": 670,
+          "bytes": 35217
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w1376.6e072981.avif",
+          "w": 1376,
+          "h": 768,
+          "bytes": 43110
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w480.03751901.webp",
+          "w": 480,
+          "h": 268,
+          "bytes": 12082
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w768.93cac826.webp",
+          "w": 768,
+          "h": 429,
+          "bytes": 25368
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w1200.30d9d24b.webp",
+          "w": 1200,
+          "h": 670,
+          "bytes": 48924
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w1376.d2463283.webp",
+          "w": 1376,
+          "h": 768,
+          "bytes": 60642
+        }
+      ],
+      "originalBytes": 676971
+    },
+    "/images/gallery/gallery-tmr-vehicle-before.jpg": {
+      "sourceSha256": "c6fb6c3febb25cbcbd69ecf5e0687023aed834a2beaaae2ec785b30932739a39",
+      "width": 1376,
+      "height": 768,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__gallery-tmr-vehicle-before/w1200.ca324536.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-before/w480.6a8bbc23.avif",
+          "w": 480,
+          "h": 268,
+          "bytes": 12237
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-before/w768.abc1ba7f.avif",
+          "w": 768,
+          "h": 429,
+          "bytes": 25176
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-before/w1200.0dca99c9.avif",
+          "w": 1200,
+          "h": 670,
+          "bytes": 47663
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-before/w480.718ea93b.webp",
+          "w": 480,
+          "h": 268,
+          "bytes": 14610
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-before/w768.d1e38f63.webp",
+          "w": 768,
+          "h": 429,
+          "bytes": 31226
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-before/w1200.ca324536.webp",
+          "w": 1200,
+          "h": 670,
+          "bytes": 61384
+        }
+      ],
+      "originalBytes": 673403
+    },
+    "/images/gallery/gallery-tmr-vehicle-after.jpg": {
+      "sourceSha256": "f72ad4577f97091d9dfe98a82b3947ece71d3cfab3f1f98b7d84de70e94d0d8e",
+      "width": 1376,
+      "height": 768,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__gallery-tmr-vehicle-after/w1200.a7d099a2.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-after/w480.0a40c7ef.avif",
+          "w": 480,
+          "h": 268,
+          "bytes": 13852
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-after/w768.8e20f17b.avif",
+          "w": 768,
+          "h": 429,
+          "bytes": 28739
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-after/w1200.5a4ca6ea.avif",
+          "w": 1200,
+          "h": 670,
+          "bytes": 53017
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-after/w480.b76ea448.webp",
+          "w": 480,
+          "h": 268,
+          "bytes": 16038
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-after/w768.918429e4.webp",
+          "w": 768,
+          "h": 429,
+          "bytes": 34372
+        },
+        {
+          "url": "/opt/images/gallery__gallery-tmr-vehicle-after/w1200.a7d099a2.webp",
+          "w": 1200,
+          "h": 670,
+          "bytes": 66582
+        }
+      ],
+      "originalBytes": 671764
+    },
+    "/images/process/polisher-object.png": {
+      "sourceSha256": "0fddd3312ded601c6e71dfc37f3e6fb535e59b94bdaea4aefefc1de1df9d6042",
+      "width": 1024,
+      "height": 747,
+      "hasAlpha": true,
+      "fallback": "/opt/images/process__polisher-object/w960.1c8348af.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__polisher-object/w360.f8a38af1.avif",
+          "w": 360,
+          "h": 263,
+          "bytes": 15554
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w640.900c7e44.avif",
+          "w": 640,
+          "h": 467,
+          "bytes": 30667
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w960.c1293baa.avif",
+          "w": 960,
+          "h": 700,
+          "bytes": 49374
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__polisher-object/w360.baa7f698.webp",
+          "w": 360,
+          "h": 263,
+          "bytes": 21534
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w640.b42e4455.webp",
+          "w": 640,
+          "h": 467,
+          "bytes": 42116
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w960.1c8348af.webp",
+          "w": 960,
+          "h": 700,
+          "bytes": 67702
+        }
+      ],
+      "originalBytes": 628613
+    },
+    "/images/gallery/workshop/tmr-ai-car-care-polisher-compound.jpg": {
+      "sourceSha256": "cb3d882830936e250eac853cd01889c61ef455b85e06dd6285576f39e615ddb5",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w1024.e89d656a.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w480.df3b0dcf.avif",
+          "w": 480,
+          "h": 480,
+          "bytes": 21437
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w768.2a73df92.avif",
+          "w": 768,
+          "h": 768,
+          "bytes": 45266
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w1024.332dcec5.avif",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 66780
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w480.8a2a47e6.webp",
+          "w": 480,
+          "h": 480,
+          "bytes": 25372
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w768.34ebfc6d.webp",
+          "w": 768,
+          "h": 768,
+          "bytes": 55660
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-polisher-compound/w1024.e89d656a.webp",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 84740
+        }
+      ],
+      "originalBytes": 467628
+    },
+    "/images/gallery/studio/tmr-ai-car-care-roadside-totem.jpg": {
+      "sourceSha256": "7df34267791a4dddfff7c6f4ce6080ed5f79356cab201b1b9e359834c89d2fce",
+      "width": 606,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-roadside-totem/w606.dbfdc6ac.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-roadside-totem/w480.302b521e.avif",
+          "w": 480,
+          "h": 811,
+          "bytes": 90483
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-roadside-totem/w606.c0d5db5a.avif",
+          "w": 606,
+          "h": 1024,
+          "bytes": 123842
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-roadside-totem/w480.a36537e9.webp",
+          "w": 480,
+          "h": 811,
+          "bytes": 100912
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-roadside-totem/w606.dbfdc6ac.webp",
+          "w": 606,
+          "h": 1024,
+          "bytes": 141714
+        }
+      ],
+      "originalBytes": 461822
+    },
+    "/images/gallery/workshop/tmr-ai-car-care-wash-bay-ramp.jpg": {
+      "sourceSha256": "838da58afe8aff1056b42fdc7e18ca5fb865f5097bc6b6d89105666cc88681ad",
+      "width": 818,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w818.0112a149.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w480.b96b9686.avif",
+          "w": 480,
+          "h": 601,
+          "bytes": 42092
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w768.0fea05b5.avif",
+          "w": 768,
+          "h": 961,
+          "bytes": 73554
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w818.e97aa6d7.avif",
+          "w": 818,
+          "h": 1024,
+          "bytes": 79472
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w480.c0d166c8.webp",
+          "w": 480,
+          "h": 601,
+          "bytes": 50552
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w768.df007f23.webp",
+          "w": 768,
+          "h": 961,
+          "bytes": 92498
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-wash-bay-ramp/w818.0112a149.webp",
+          "w": 818,
+          "h": 1024,
+          "bytes": 101638
+        }
+      ],
+      "originalBytes": 437433
+    },
+    "/images/gallery/studio/tmr-ai-car-care-ceramic-coating-shampoo-shelves.jpg": {
+      "sourceSha256": "64c30220641c9888ace477ead3ba150a6232fdcaa777a1de1d6b75f9e401fa19",
+      "width": 768,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-ceramic-coating-shampoo-shelves/w768.59aff54a.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-ceramic-coating-shampoo-shelves/w480.5e8f8a1a.avif",
+          "w": 480,
+          "h": 640,
+          "bytes": 45782
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-ceramic-coating-shampoo-shelves/w768.ebc89717.avif",
+          "w": 768,
+          "h": 1024,
+          "bytes": 87734
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-ceramic-coating-shampoo-shelves/w480.9a9d647b.webp",
+          "w": 480,
+          "h": 640,
+          "bytes": 51882
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-ceramic-coating-shampoo-shelves/w768.59aff54a.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 102554
+        }
+      ],
+      "originalBytes": 402425
+    },
+    "/images/gallery/workshop/tmr-ai-car-care-detailing-trolley-supplies.jpg": {
+      "sourceSha256": "5ec61a42300fbc8007c7199e9597f6b495312a9a1709dba0a4bc99a585604162",
+      "width": 728,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__workshop__tmr-ai-car-care-detailing-trolley-supplies/w728.b03b91b7.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-detailing-trolley-supplies/w480.3946014c.avif",
+          "w": 480,
+          "h": 675,
+          "bytes": 37538
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-detailing-trolley-supplies/w728.1d193479.avif",
+          "w": 728,
+          "h": 1024,
+          "bytes": 63419
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-detailing-trolley-supplies/w480.0f9c44ce.webp",
+          "w": 480,
+          "h": 675,
+          "bytes": 43898
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-detailing-trolley-supplies/w728.b03b91b7.webp",
+          "w": 728,
+          "h": 1024,
+          "bytes": 77516
+        }
+      ],
+      "originalBytes": 369981
+    },
+    "/images/products/meguiars/meguiars-iron-decon-d1801.jpg": {
+      "sourceSha256": "77f964c77bb0050a4f16ced583970c1eed749819853ab217238643120fe80f6a",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-iron-decon-d1801/w640.e13ffcf6.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-iron-decon-d1801/w320.50e8255e.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 9210
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-iron-decon-d1801/w640.05a7aeaa.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 26715
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-iron-decon-d1801/w320.7be709a5.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 10466
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-iron-decon-d1801/w640.e13ffcf6.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 32874
+        }
+      ],
+      "originalBytes": 369805
+    },
+    "/images/gallery/studio/tmr-ai-car-care-3m-microfibre-cloth-display.jpg": {
+      "sourceSha256": "a5d7e6e92da8e7617f41f48a2ea1bdaa3db50a7b7f6596da07641a0a26bb3408",
+      "width": 768,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-3m-microfibre-cloth-display/w768.50cf1de4.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-microfibre-cloth-display/w480.eae46f18.avif",
+          "w": 480,
+          "h": 640,
+          "bytes": 35087
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-microfibre-cloth-display/w768.9e624367.avif",
+          "w": 768,
+          "h": 1024,
+          "bytes": 70448
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-microfibre-cloth-display/w480.b377adc8.webp",
+          "w": 480,
+          "h": 640,
+          "bytes": 40082
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-microfibre-cloth-display/w768.50cf1de4.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 83600
+        }
+      ],
+      "originalBytes": 365012
+    },
+    "/images/products/meguiars/meguiars-gold-class-car-wash.jpg": {
+      "sourceSha256": "ce1df9641b8df3e2e7ce170bc5c7499cdb6b7b666a20f410a9ca7e8d1d464f1f",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-gold-class-car-wash/w640.4eed80a2.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-car-wash/w320.1d15087e.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 11604
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-car-wash/w640.176b135f.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 31704
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-car-wash/w320.0ac05a54.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 13670
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-car-wash/w640.4eed80a2.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 40098
+        }
+      ],
+      "originalBytes": 364678
+    },
+    "/images/gallery/team/tmr-ai-car-care-3m-uniform-embroidery.jpg": {
+      "sourceSha256": "2ba8ef2ddec5617b5bf728c3656aa60d3d1e7fbd6f1d3662e434beeae1a3e16d",
+      "width": 684,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-3m-uniform-embroidery/w684.ebd4a26d.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-3m-uniform-embroidery/w480.388ceba7.avif",
+          "w": 480,
+          "h": 719,
+          "bytes": 22468
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-3m-uniform-embroidery/w684.0421972a.avif",
+          "w": 684,
+          "h": 1024,
+          "bytes": 62916
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-3m-uniform-embroidery/w480.35cc2d5c.webp",
+          "w": 480,
+          "h": 719,
+          "bytes": 38184
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-3m-uniform-embroidery/w684.ebd4a26d.webp",
+          "w": 684,
+          "h": 1024,
+          "bytes": 90610
+        }
+      ],
+      "originalBytes": 361156
+    },
+    "/images/gallery/studio/tmr-ai-car-care-product-display-shelves.jpg": {
+      "sourceSha256": "d579068fdace9ddb4e21247ac47dfd252ac618a4803a1f1882775e886151e324",
+      "width": 732,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-product-display-shelves/w732.78eb8a0e.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-product-display-shelves/w480.55b83f11.avif",
+          "w": 480,
+          "h": 671,
+          "bytes": 33796
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-product-display-shelves/w732.6043913d.avif",
+          "w": 732,
+          "h": 1024,
+          "bytes": 56724
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-product-display-shelves/w480.e783408d.webp",
+          "w": 480,
+          "h": 671,
+          "bytes": 38836
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-product-display-shelves/w732.78eb8a0e.webp",
+          "w": 732,
+          "h": 1024,
+          "bytes": 69110
+        }
+      ],
+      "originalBytes": 346298
+    },
+    "/images/about/tmr-ai-car-care-about-facility-tiruppur.jpg": {
+      "sourceSha256": "edf79209977f5f63ac2c8cadde05f798b52c1708e56c5a29ff7f355cd2c8cb6f",
+      "width": 750,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/about__tmr-ai-car-care-about-facility-tiruppur/w750.a1939e60.webp",
+      "avif": [
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-facility-tiruppur/w480.e76605bc.avif",
+          "w": 480,
+          "h": 655,
+          "bytes": 31129
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-facility-tiruppur/w750.52df9854.avif",
+          "w": 750,
+          "h": 1024,
+          "bytes": 56060
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-facility-tiruppur/w480.060f9738.webp",
+          "w": 480,
+          "h": 655,
+          "bytes": 39286
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-facility-tiruppur/w750.a1939e60.webp",
+          "w": 750,
+          "h": 1024,
+          "bytes": 72568
+        }
+      ],
+      "originalBytes": 342691
+    },
+    "/images/gallery/studio/tmr-ai-car-care-studio-facade.jpg": {
+      "sourceSha256": "edf79209977f5f63ac2c8cadde05f798b52c1708e56c5a29ff7f355cd2c8cb6f",
+      "width": 750,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-studio-facade/w750.a1939e60.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-studio-facade/w480.e76605bc.avif",
+          "w": 480,
+          "h": 655,
+          "bytes": 31129
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-studio-facade/w750.52df9854.avif",
+          "w": 750,
+          "h": 1024,
+          "bytes": 56060
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-studio-facade/w480.060f9738.webp",
+          "w": 480,
+          "h": 655,
+          "bytes": 39286
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-studio-facade/w750.a1939e60.webp",
+          "w": 750,
+          "h": 1024,
+          "bytes": 72568
+        }
+      ],
+      "originalBytes": 342691
+    },
+    "/images/gallery/team/tmr-ai-car-care-team-workshop.jpg": {
+      "sourceSha256": "30ac43003062ca0060cd9e41bdf9480a3ab4e6e6480c856ee4444b618f4564a1",
+      "width": 1024,
+      "height": 549,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w1024.4ee06faf.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w480.64592a0f.avif",
+          "w": 480,
+          "h": 257,
+          "bytes": 17862
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w768.0e55264f.avif",
+          "w": 768,
+          "h": 412,
+          "bytes": 37213
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w1024.4673ddf5.avif",
+          "w": 1024,
+          "h": 549,
+          "bytes": 60488
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w480.f1f7a52a.webp",
+          "w": 480,
+          "h": 257,
+          "bytes": 20540
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w768.61cbb292.webp",
+          "w": 768,
+          "h": 412,
+          "bytes": 43322
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-team-workshop/w1024.4ee06faf.webp",
+          "w": 1024,
+          "h": 549,
+          "bytes": 72090
+        }
+      ],
+      "originalBytes": 304169
+    },
+    "/images/about/about-belief-video-poster.jpg": {
+      "sourceSha256": "6a6655b7fa56c3a8f6a4dd51f802248dd5294f7ea2f40e64593e62ee173d3fc3",
+      "width": 1376,
+      "height": 768,
+      "hasAlpha": false,
+      "fallback": "/opt/images/about__about-belief-video-poster/w1376.f1989adf.webp",
+      "avif": [
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w480.2b06f032.avif",
+          "w": 480,
+          "h": 268,
+          "bytes": 13100
+        },
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w768.3e23629c.avif",
+          "w": 768,
+          "h": 429,
+          "bytes": 22483
+        },
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w1200.37826628.avif",
+          "w": 1200,
+          "h": 670,
+          "bytes": 38625
+        },
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w1376.34a8c6bc.avif",
+          "w": 1376,
+          "h": 768,
+          "bytes": 46739
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w480.edd78a73.webp",
+          "w": 480,
+          "h": 268,
+          "bytes": 15988
+        },
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w768.80f8594d.webp",
+          "w": 768,
+          "h": 429,
+          "bytes": 30216
+        },
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w1200.c980af46.webp",
+          "w": 1200,
+          "h": 670,
+          "bytes": 54800
+        },
+        {
+          "url": "/opt/images/about__about-belief-video-poster/w1376.f1989adf.webp",
+          "w": 1376,
+          "h": 768,
+          "bytes": 66896
+        }
+      ],
+      "originalBytes": 303381
+    },
+    "/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg": {
+      "sourceSha256": "69c0f9257e385c06c6c5fd995508ecd090dcbb7027281060c5ba5cb81c485f90",
+      "width": 1024,
+      "height": 461,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.adc880db.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w480.7eb31fbe.avif",
+          "w": 480,
+          "h": 216,
+          "bytes": 17043
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w768.5bed3596.avif",
+          "w": 768,
+          "h": 346,
+          "bytes": 38202
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.3dfd7c1d.avif",
+          "w": 1024,
+          "h": 461,
+          "bytes": 66823
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w480.59eb1f7d.webp",
+          "w": 480,
+          "h": 216,
+          "bytes": 19520
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w768.5d48c577.webp",
+          "w": 768,
+          "h": 346,
+          "bytes": 44624
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.adc880db.webp",
+          "w": 1024,
+          "h": 461,
+          "bytes": 77614
+        }
+      ],
+      "originalBytes": 292355
+    },
+    "/images/gallery/workshop/tmr-ai-car-care-fortuner-swift-workshop-bay.jpg": {
+      "sourceSha256": "5f7f2589c35dd6b5af86a04e1652739a0ca53a76fe2a41b7ef80910d28f2a20a",
+      "width": 1024,
+      "height": 577,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w1024.44d518e3.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w480.27d45062.avif",
+          "w": 480,
+          "h": 270,
+          "bytes": 13588
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w768.963b2f7b.avif",
+          "w": 768,
+          "h": 433,
+          "bytes": 28641
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w1024.fa379025.avif",
+          "w": 1024,
+          "h": 577,
+          "bytes": 46338
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w480.2c4815b1.webp",
+          "w": 480,
+          "h": 270,
+          "bytes": 15986
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w768.7618bd69.webp",
+          "w": 768,
+          "h": 433,
+          "bytes": 35462
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-fortuner-swift-workshop-bay/w1024.44d518e3.webp",
+          "w": 1024,
+          "h": 577,
+          "bytes": 57664
+        }
+      ],
+      "originalBytes": 282719
+    },
+    "/images/gallery/studio/tmr-ai-car-care-showroom-displays.jpg": {
+      "sourceSha256": "1d08d8fd2b12eac7b3faa557f2901e2ebb207f1b74a0e0f65ff2c7aa42554285",
+      "width": 460,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-showroom-displays/w460.26041849.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-showroom-displays/w460.564c9473.avif",
+          "w": 460,
+          "h": 1024,
+          "bytes": 64390
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-showroom-displays/w460.26041849.webp",
+          "w": 460,
+          "h": 1024,
+          "bytes": 74372
+        }
+      ],
+      "originalBytes": 280328
+    },
+    "/images/gallery/studio/tmr-ai-car-care-3m-plastic-restorer-display.jpg": {
+      "sourceSha256": "638318b4b54110b5c431e1bda51aa9fdd63baf6a002de21b1b2d3ca7cc86c7d1",
+      "width": 768,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__studio__tmr-ai-car-care-3m-plastic-restorer-display/w768.5f0d17e0.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-plastic-restorer-display/w480.855375b4.avif",
+          "w": 480,
+          "h": 640,
+          "bytes": 21341
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-plastic-restorer-display/w768.7eb2d5f2.avif",
+          "w": 768,
+          "h": 1024,
+          "bytes": 36803
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-plastic-restorer-display/w480.98aabb66.webp",
+          "w": 480,
+          "h": 640,
+          "bytes": 25664
+        },
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-3m-plastic-restorer-display/w768.5f0d17e0.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 47144
+        }
+      ],
+      "originalBytes": 277023
+    },
+    "/images/gallery/team/tmr-ai-car-care-technician-microfibre-prep.jpg": {
+      "sourceSha256": "72f62f929b39c8ab32c2107d79c35ffbd3ca907939c0ce4a7aefa25ca829e030",
+      "width": 681,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-technician-microfibre-prep/w681.93e3c749.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-microfibre-prep/w480.2f77efb0.avif",
+          "w": 480,
+          "h": 722,
+          "bytes": 20908
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-microfibre-prep/w681.d531d968.avif",
+          "w": 681,
+          "h": 1024,
+          "bytes": 30930
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-microfibre-prep/w480.8883a31c.webp",
+          "w": 480,
+          "h": 722,
+          "bytes": 27052
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-technician-microfibre-prep/w681.93e3c749.webp",
+          "w": 681,
+          "h": 1024,
+          "bytes": 41990
+        }
+      ],
+      "originalBytes": 267669
+    },
+    "/images/products/meguiars/meguiars-ultimate-polish.jpg": {
+      "sourceSha256": "2c76454ca5c9fcc01da1afb2b3f2551d3b47711f337fb58d70e4c4c906fd90cd",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-ultimate-polish/w640.1f8f5706.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-polish/w320.99617029.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7791
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-polish/w640.75b13f6d.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 21381
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-polish/w320.49423deb.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8854
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-polish/w640.1f8f5706.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 26716
+        }
+      ],
+      "originalBytes": 266389
+    },
+    "/images/gallery/team/tmr-ai-car-care-detailing-technicians-thumbs-up.jpg": {
+      "sourceSha256": "29b6920f5575742aef69574edeb4a2846dc6e4fb6c729dc9e44fda4467ee75f2",
+      "width": 1024,
+      "height": 732,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w1024.a670cfed.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w480.f81caf11.avif",
+          "w": 480,
+          "h": 343,
+          "bytes": 15293
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w768.8694cb32.avif",
+          "w": 768,
+          "h": 549,
+          "bytes": 24984
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w1024.7038c3e5.avif",
+          "w": 1024,
+          "h": 732,
+          "bytes": 33023
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w480.ddfa541a.webp",
+          "w": 480,
+          "h": 343,
+          "bytes": 17710
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w768.9a7ce466.webp",
+          "w": 768,
+          "h": 549,
+          "bytes": 31592
+        },
+        {
+          "url": "/opt/images/gallery__team__tmr-ai-car-care-detailing-technicians-thumbs-up/w1024.a670cfed.webp",
+          "w": 1024,
+          "h": 732,
+          "bytes": 42854
+        }
+      ],
+      "originalBytes": 265846
+    },
+    "/images/gallery/workshop/tmr-ai-car-care-3m-cleaner-chemicals-cart.jpg": {
+      "sourceSha256": "3b468bcda2db0c3edda903a2c289f22a15de863b06b34918052b6102e3eb4f25",
+      "width": 585,
+      "height": 1024,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__workshop__tmr-ai-car-care-3m-cleaner-chemicals-cart/w585.9801f1a8.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-3m-cleaner-chemicals-cart/w480.35f04a59.avif",
+          "w": 480,
+          "h": 840,
+          "bytes": 34438
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-3m-cleaner-chemicals-cart/w585.0a74e109.avif",
+          "w": 585,
+          "h": 1024,
+          "bytes": 45794
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-3m-cleaner-chemicals-cart/w480.4c34f335.webp",
+          "w": 480,
+          "h": 840,
+          "bytes": 41712
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-3m-cleaner-chemicals-cart/w585.9801f1a8.webp",
+          "w": 585,
+          "h": 1024,
+          "bytes": 56910
+        }
+      ],
+      "originalBytes": 257731
+    },
+    "/images/gallery/workshop/tmr-ai-car-care-workshop-innova-xuv700-bay.jpg": {
+      "sourceSha256": "020c979360cd82f1dd3f77731463457b840990a56a050d0f8dccaeb0874039e6",
+      "width": 1024,
+      "height": 537,
+      "hasAlpha": false,
+      "fallback": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w1024.5ea1213f.webp",
+      "avif": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w480.a28833ca.avif",
+          "w": 480,
+          "h": 252,
+          "bytes": 13790
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w768.0c070311.avif",
+          "w": 768,
+          "h": 403,
+          "bytes": 26439
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w1024.bd727ea6.avif",
+          "w": 1024,
+          "h": 537,
+          "bytes": 39661
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w480.6041da56.webp",
+          "w": 480,
+          "h": 252,
+          "bytes": 15950
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w768.349b42fb.webp",
+          "w": 768,
+          "h": 403,
+          "bytes": 31972
+        },
+        {
+          "url": "/opt/images/gallery__workshop__tmr-ai-car-care-workshop-innova-xuv700-bay/w1024.5ea1213f.webp",
+          "w": 1024,
+          "h": 537,
+          "bytes": 49748
+        }
+      ],
+      "originalBytes": 256771
+    },
+    "/images/products/meguiars/meguiars-ultimate-compound.jpg": {
+      "sourceSha256": "5b14f51a24a0f394756149551a69a7402e347db1777e9335526fe152e344e58d",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-ultimate-compound/w640.f6d9fe98.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-compound/w320.dd6d3c59.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7475
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-compound/w640.8a9ae8cf.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 19783
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-compound/w320.8b698cb3.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8692
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-compound/w640.f6d9fe98.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 25912
+        }
+      ],
+      "originalBytes": 254529
+    },
+    "/images/products/meguiars/meguiars-ultimate-quik-wax.jpg": {
+      "sourceSha256": "6ca755c1e4b72ef071debf61209b6f5ceefec33adb4d389c8bb5523bb031ae68",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-ultimate-quik-wax/w640.08ffd7e3.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-quik-wax/w320.0b4ce51e.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 8001
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-quik-wax/w640.daa2f948.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 20164
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-quik-wax/w320.79418055.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9618
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-quik-wax/w640.08ffd7e3.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 26622
+        }
+      ],
+      "originalBytes": 229242
+    },
+    "/images/products/meguiars/meguiars-hot-rims-wheel-tire-cleaner.jpg": {
+      "sourceSha256": "48445a63b1bcb77ab01c7d0a2505ecd9f8eab79acb369d43444de00b5eeed126",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-hot-rims-wheel-tire-cleaner/w640.7cf27eed.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-rims-wheel-tire-cleaner/w320.efca96e5.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 8607
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-rims-wheel-tire-cleaner/w640.fdc189a5.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 22894
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-rims-wheel-tire-cleaner/w320.184fe9dc.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9884
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-rims-wheel-tire-cleaner/w640.7cf27eed.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 28332
+        }
+      ],
+      "originalBytes": 223579
+    },
+    "/images/products/meguiars/meguiars-gold-class-leather-spray.jpg": {
+      "sourceSha256": "a2f2dff8c6ba06365058cd764ff91ab54d544108fb2ee2938d228b9db7f87ae6",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-gold-class-leather-spray/w640.1b43d6e3.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-leather-spray/w320.9dfa001d.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7803
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-leather-spray/w640.3c292ac2.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 20176
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-leather-spray/w320.db0408c5.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9056
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-leather-spray/w640.1b43d6e3.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 26100
+        }
+      ],
+      "originalBytes": 214491
+    },
+    "/images/products/meguiars/meguiars-hybrid-ceramic-wax.jpg": {
+      "sourceSha256": "3cb5d7dd9818eb1da5f7229f00b83732255ec97ba4a86325902715b1c59aaba6",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-hybrid-ceramic-wax/w640.10d49dc1.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hybrid-ceramic-wax/w320.fdbc45ac.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7630
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hybrid-ceramic-wax/w640.daac9407.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 20897
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hybrid-ceramic-wax/w320.37850fe9.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8976
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hybrid-ceramic-wax/w640.10d49dc1.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 26644
+        }
+      ],
+      "originalBytes": 212234
+    },
+    "/images/products/3m/3m-perfect-it-1-step-finishing-material.jpg": {
+      "sourceSha256": "9a0578f73ba8f224f1588faa8943f8a71615463c2ad98290aec5a5800ef0e675",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w640.fcf2e045.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w320.a57cec08.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 31070
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w640.4019e109.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 102142
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w320.cadb2f09.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 35094
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w640.fcf2e045.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 121562
+        }
+      ],
+      "originalBytes": 207898
+    },
+    "/images/products/meguiars/meguiars-gold-class-carnauba-plus-paste-wax.jpg": {
+      "sourceSha256": "c75f06bf227cc6ceda7fac712a520a930b278abe6a3c8474c64d52f8645e2fc2",
+      "width": 1000,
+      "height": 1000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-gold-class-carnauba-plus-paste-wax/w640.ec0b229a.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-carnauba-plus-paste-wax/w320.7df50ead.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 18502
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-carnauba-plus-paste-wax/w640.bec5ac47.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 50450
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-carnauba-plus-paste-wax/w320.fcc44a51.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 22046
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-gold-class-carnauba-plus-paste-wax/w640.ec0b229a.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 62496
+        }
+      ],
+      "originalBytes": 207324
+    },
+    "/images/products/meguiars/meguiars-quik-interior-detailer.jpg": {
+      "sourceSha256": "2ff813b69f7b0649511012123bcbfa43035517213c55b442135229908aed8042",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-quik-interior-detailer/w640.872b13c8.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-quik-interior-detailer/w320.8231eaff.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7207
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-quik-interior-detailer/w640.32d752bc.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 18885
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-quik-interior-detailer/w320.efbed214.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8176
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-quik-interior-detailer/w640.872b13c8.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 24096
+        }
+      ],
+      "originalBytes": 206228
+    },
+    "/images/products/meguiars/meguiars-non-acid-wheel-cleaner-d143.jpg": {
+      "sourceSha256": "43f762d9258d2c6cb953fd3af6918756c4b312d3717d0d3d9c60645084f5e001",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-non-acid-wheel-cleaner-d143/w640.67131249.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-non-acid-wheel-cleaner-d143/w320.7cfeb381.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7069
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-non-acid-wheel-cleaner-d143/w640.4aded6b0.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 17501
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-non-acid-wheel-cleaner-d143/w320.1623c141.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7740
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-non-acid-wheel-cleaner-d143/w640.67131249.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 22132
+        }
+      ],
+      "originalBytes": 203809
+    },
+    "/images/products/meguiars/meguiars-hyper-dressing-d170.jpg": {
+      "sourceSha256": "18c1df9195b65b6355b846d5fcb8a78cb66430c9cba6beb53fdd9857f0470e39",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-hyper-dressing-d170/w640.5043bc28.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-dressing-d170/w320.9ac60cd9.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6105
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-dressing-d170/w640.b9c53f7b.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 15189
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-dressing-d170/w320.864deb2b.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 6750
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-dressing-d170/w640.5043bc28.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19570
+        }
+      ],
+      "originalBytes": 188387
+    },
+    "/images/products/meguiars/meguiars-hot-shine-tire-spray.jpg": {
+      "sourceSha256": "c0f9bd0110a88ea6d76ec124d0945099215c80de4892069b325accb84706cc05",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-hot-shine-tire-spray/w640.e61b5e7b.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-shine-tire-spray/w320.3f312a21.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7738
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-shine-tire-spray/w640.ee52532f.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 19941
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-shine-tire-spray/w320.5d2f0c04.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8594
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hot-shine-tire-spray/w640.e61b5e7b.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 24538
+        }
+      ],
+      "originalBytes": 172250
+    },
+    "/images/products/3m/3m-plastic-polish-39010.jpg": {
+      "sourceSha256": "8dea06d3c2d521dd7549fcef1f0e61cf25179f6b95fd61755d65973e35dd5a5b",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-plastic-polish-39010/w640.e1590054.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-plastic-polish-39010/w320.fe59cb1b.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 15112
+        },
+        {
+          "url": "/opt/images/products__3m__3m-plastic-polish-39010/w640.4ef38b5c.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 43845
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-plastic-polish-39010/w320.ddcb01e7.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 18362
+        },
+        {
+          "url": "/opt/images/products__3m__3m-plastic-polish-39010/w640.e1590054.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 56048
+        }
+      ],
+      "originalBytes": 163992
+    },
+    "/images/products/meguiars/meguiars-m105-ultra-cut-compound.jpg": {
+      "sourceSha256": "6850877fc16c17eb1593bb29551321e35ab51e8b36500e98f0915d2b00ea81ee",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-m105-ultra-cut-compound/w640.337829c6.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m105-ultra-cut-compound/w320.f779cf49.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6496
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m105-ultra-cut-compound/w640.d1e28d47.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 16255
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m105-ultra-cut-compound/w320.edfec740.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7080
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m105-ultra-cut-compound/w640.337829c6.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19804
+        }
+      ],
+      "originalBytes": 163450
+    },
+    "/images/products/meguiars/meguiars-m110-pro-speed-compound.jpg": {
+      "sourceSha256": "8c4262cf3944126d37a4c1e7524f446f0c88ae2e7a4092dc584b42732462dd4c",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-m110-pro-speed-compound/w640.8eb926ff.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m110-pro-speed-compound/w320.27bc3591.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6628
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m110-pro-speed-compound/w640.4d23fa49.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 15931
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m110-pro-speed-compound/w320.f14a7f9d.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7262
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m110-pro-speed-compound/w640.8eb926ff.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19422
+        }
+      ],
+      "originalBytes": 161951
+    },
+    "/images/products/3m/3m-headlight-lens-restoration-kit-39008.jpg": {
+      "sourceSha256": "117ecf2ce901330801399027ceb616c8306f0a7355a5883dc061702c8806d07e",
+      "width": 1200,
+      "height": 1697,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-headlight-lens-restoration-kit-39008/w640.684b1dec.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-headlight-lens-restoration-kit-39008/w320.54c17281.avif",
+          "w": 320,
+          "h": 453,
+          "bytes": 15092
+        },
+        {
+          "url": "/opt/images/products__3m__3m-headlight-lens-restoration-kit-39008/w640.700c4c5c.avif",
+          "w": 640,
+          "h": 905,
+          "bytes": 42022
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-headlight-lens-restoration-kit-39008/w320.dbc8a32a.webp",
+          "w": 320,
+          "h": 453,
+          "bytes": 16332
+        },
+        {
+          "url": "/opt/images/products__3m__3m-headlight-lens-restoration-kit-39008/w640.684b1dec.webp",
+          "w": 640,
+          "h": 905,
+          "bytes": 45766
+        }
+      ],
+      "originalBytes": 161399
+    },
+    "/images/products/meguiars/meguiars-m205-ultra-finishing-polish.jpg": {
+      "sourceSha256": "72b74906ba582fdd4cc208ebf63abb6fa540b2d680f86bbc9b415ae6fe0ce6a5",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-m205-ultra-finishing-polish/w640.3f45c2fd.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m205-ultra-finishing-polish/w320.6d43213f.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6422
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m205-ultra-finishing-polish/w640.4d91b496.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 15874
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m205-ultra-finishing-polish/w320.d31c2b6c.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7042
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m205-ultra-finishing-polish/w640.3f45c2fd.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19292
+        }
+      ],
+      "originalBytes": 158963
+    },
+    "/images/products/3m/meguiars-m210-finishing-polish.jpg": {
+      "sourceSha256": "5af45f056e0a23a029cd826782824639918900c760ad35f497fa86ab8de6e714",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__meguiars-m210-finishing-polish/w640.87d114cb.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__meguiars-m210-finishing-polish/w320.23516da0.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6559
+        },
+        {
+          "url": "/opt/images/products__3m__meguiars-m210-finishing-polish/w640.214d9e88.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 15787
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__meguiars-m210-finishing-polish/w320.1f30d4ce.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7130
+        },
+        {
+          "url": "/opt/images/products__3m__meguiars-m210-finishing-polish/w640.87d114cb.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19174
+        }
+      ],
+      "originalBytes": 158711
+    },
+    "/images/products/meguiars/meguiars-m210-finishing-polish.jpg": {
+      "sourceSha256": "5af45f056e0a23a029cd826782824639918900c760ad35f497fa86ab8de6e714",
+      "width": 2000,
+      "height": 2000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-m210-finishing-polish/w640.87d114cb.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m210-finishing-polish/w320.23516da0.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6559
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m210-finishing-polish/w640.214d9e88.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 15787
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m210-finishing-polish/w320.1f30d4ce.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7130
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-m210-finishing-polish/w640.87d114cb.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19174
+        }
+      ],
+      "originalBytes": 158711
+    },
+    "/images/products/meguiars/meguiars-ultimate-wash-and-wax.jpg": {
+      "sourceSha256": "fd2bf56c3e85f8ea09306059d15e57681e55b9ad8c84a340f5a8f1c60b30eb5f",
+      "width": 1000,
+      "height": 1000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-ultimate-wash-and-wax/w640.92a192a6.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-wash-and-wax/w320.faef978f.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 9025
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-wash-and-wax/w640.00fde150.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 26825
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-wash-and-wax/w320.b0734960.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 10798
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-ultimate-wash-and-wax/w640.92a192a6.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 33380
+        }
+      ],
+      "originalBytes": 131244
+    },
+    "/images/products/3m/3m-plastic-cleaner-39017.jpg": {
+      "sourceSha256": "d00eb1adb7bafbc17ab32c025cad1a31c24f7f93f46d491476ae6217a0f3c457",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-plastic-cleaner-39017/w640.ae06bc96.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-plastic-cleaner-39017/w320.981317e0.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 10679
+        },
+        {
+          "url": "/opt/images/products__3m__3m-plastic-cleaner-39017/w640.86810b05.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 30017
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-plastic-cleaner-39017/w320.d1383092.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 13836
+        },
+        {
+          "url": "/opt/images/products__3m__3m-plastic-cleaner-39017/w640.ae06bc96.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 39368
+        }
+      ],
+      "originalBytes": 129495
+    },
+    "/images/products/3m/3m-ceramic-coating-kit.jpg": {
+      "sourceSha256": "67392b8b3e285f22ccd21ab01dcbb06a285f385afa35619329f4c75a8da860d7",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-ceramic-coating-kit/w640.69489731.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-ceramic-coating-kit/w320.6f040889.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 11667
+        },
+        {
+          "url": "/opt/images/products__3m__3m-ceramic-coating-kit/w640.d1b60946.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 34823
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-ceramic-coating-kit/w320.e02effdb.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 13200
+        },
+        {
+          "url": "/opt/images/products__3m__3m-ceramic-coating-kit/w640.69489731.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 40622
+        }
+      ],
+      "originalBytes": 125040
+    },
+    "/images/ppf/ppf-surface.webp": {
+      "sourceSha256": "95dc1f3bbdd10d779b905a3519763809f030c78ca82f7a83e4def8f88fdb098b",
+      "width": 1376,
+      "height": 768,
+      "hasAlpha": false,
+      "fallback": "/opt/images/ppf__ppf-surface/w1376.b2820cac.webp",
+      "avif": [
+        {
+          "url": "/opt/images/ppf__ppf-surface/w480.561fe58e.avif",
+          "w": 480,
+          "h": 268,
+          "bytes": 7980
+        },
+        {
+          "url": "/opt/images/ppf__ppf-surface/w768.b281174a.avif",
+          "w": 768,
+          "h": 429,
+          "bytes": 14692
+        },
+        {
+          "url": "/opt/images/ppf__ppf-surface/w1200.69b2610b.avif",
+          "w": 1200,
+          "h": 670,
+          "bytes": 26577
+        },
+        {
+          "url": "/opt/images/ppf__ppf-surface/w1376.017a426f.avif",
+          "w": 1376,
+          "h": 768,
+          "bytes": 32836
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/ppf__ppf-surface/w480.8e2007ac.webp",
+          "w": 480,
+          "h": 268,
+          "bytes": 10134
+        },
+        {
+          "url": "/opt/images/ppf__ppf-surface/w768.80e9ea12.webp",
+          "w": 768,
+          "h": 429,
+          "bytes": 19592
+        },
+        {
+          "url": "/opt/images/ppf__ppf-surface/w1200.acab1324.webp",
+          "w": 1200,
+          "h": 670,
+          "bytes": 36448
+        },
+        {
+          "url": "/opt/images/ppf__ppf-surface/w1376.b2820cac.webp",
+          "w": 1376,
+          "h": 768,
+          "bytes": 45124
+        }
+      ],
+      "originalBytes": 124104
+    },
+    "/images/products/3m/3m-tire-restorer.jpg": {
+      "sourceSha256": "f703aeae0ee934c31f20aa9445f1080bbf93819e535b74cd7a9756a4107057f8",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-tire-restorer/w640.86cca543.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-tire-restorer/w320.78adc6ae.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 13412
+        },
+        {
+          "url": "/opt/images/products__3m__3m-tire-restorer/w640.c47a2ff8.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 38787
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-tire-restorer/w320.c294f066.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 15866
+        },
+        {
+          "url": "/opt/images/products__3m__3m-tire-restorer/w640.86cca543.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 47670
+        }
+      ],
+      "originalBytes": 123348
+    },
+    "/images/process/polisher-object.webp": {
+      "sourceSha256": "be7a49ca2b73cae690e65b37d6f729166d80c98526429720ff849baf895275bb",
+      "width": 1024,
+      "height": 747,
+      "hasAlpha": true,
+      "fallback": "/opt/images/process__polisher-object/w960.981a654d.webp",
+      "avif": [
+        {
+          "url": "/opt/images/process__polisher-object/w360.6f3654e8.avif",
+          "w": 360,
+          "h": 263,
+          "bytes": 15606
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w640.88d77143.avif",
+          "w": 640,
+          "h": 467,
+          "bytes": 30683
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w960.d5d39550.avif",
+          "w": 960,
+          "h": 700,
+          "bytes": 49392
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/process__polisher-object/w360.41d7b919.webp",
+          "w": 360,
+          "h": 263,
+          "bytes": 21484
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w640.776dc084.webp",
+          "w": 640,
+          "h": 467,
+          "bytes": 41952
+        },
+        {
+          "url": "/opt/images/process__polisher-object/w960.981a654d.webp",
+          "w": 960,
+          "h": 700,
+          "bytes": 67486
+        }
+      ],
+      "originalBytes": 122610
+    },
+    "/images/products/3m/3m-high-power-brake-cleaner-08880.jpg": {
+      "sourceSha256": "352dafa5ffbc586a6a85cc8a628761a78ec0a3b7c799166933e1ff6f626d8b62",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-high-power-brake-cleaner-08880/w640.5500bcdf.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-high-power-brake-cleaner-08880/w320.4a048956.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 10715
+        },
+        {
+          "url": "/opt/images/products__3m__3m-high-power-brake-cleaner-08880/w640.6ee43298.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 30626
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-high-power-brake-cleaner-08880/w320.8e83f315.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 13132
+        },
+        {
+          "url": "/opt/images/products__3m__3m-high-power-brake-cleaner-08880/w640.5500bcdf.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 38870
+        }
+      ],
+      "originalBytes": 122595
+    },
+    "/images/products/3m/3m-perfect-it-detail-cloth-06016.jpg": {
+      "sourceSha256": "6459f786547fb4a83bfbaded1eba856c59790bd660da4ba129e232673c73cc9b",
+      "width": 1200,
+      "height": 1087,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-perfect-it-detail-cloth-06016/w640.b1798f9c.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-detail-cloth-06016/w320.1d1b29f5.avif",
+          "w": 320,
+          "h": 290,
+          "bytes": 10967
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-detail-cloth-06016/w640.74ecdc35.avif",
+          "w": 640,
+          "h": 580,
+          "bytes": 28043
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-detail-cloth-06016/w320.369d82b8.webp",
+          "w": 320,
+          "h": 290,
+          "bytes": 13284
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-detail-cloth-06016/w640.b1798f9c.webp",
+          "w": 640,
+          "h": 580,
+          "bytes": 36074
+        }
+      ],
+      "originalBytes": 122358
+    },
+    "/images/products/meguiars/meguiars-perfect-clarity-glass-cleaner.jpg": {
+      "sourceSha256": "066b4657d61ac50e222de1a8d64b2a62236d6e8a1e12a69efbe5cb16c592108a",
+      "width": 1000,
+      "height": 1000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-perfect-clarity-glass-cleaner/w640.7b98e3b5.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-perfect-clarity-glass-cleaner/w320.a4059682.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 8864
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-perfect-clarity-glass-cleaner/w640.366b8aff.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 25450
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-perfect-clarity-glass-cleaner/w320.0ca54790.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9540
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-perfect-clarity-glass-cleaner/w640.7b98e3b5.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 30460
+        }
+      ],
+      "originalBytes": 112473
+    },
+    "/images/products/3m/3m-famous-finish-compound-51677.jpg": {
+      "sourceSha256": "aaff9a5836b3f74c67521eb9b4f724eef9f5bdf5becbdd6aa416ae50d44bbc05",
+      "width": 1200,
+      "height": 800,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-famous-finish-compound-51677/w640.f0807478.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-famous-finish-compound-51677/w320.df0822b3.avif",
+          "w": 320,
+          "h": 213,
+          "bytes": 12197
+        },
+        {
+          "url": "/opt/images/products__3m__3m-famous-finish-compound-51677/w640.474facc2.avif",
+          "w": 640,
+          "h": 427,
+          "bytes": 33148
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-famous-finish-compound-51677/w320.cd29bcb1.webp",
+          "w": 320,
+          "h": 213,
+          "bytes": 14102
+        },
+        {
+          "url": "/opt/images/products__3m__3m-famous-finish-compound-51677/w640.f0807478.webp",
+          "w": 640,
+          "h": 427,
+          "bytes": 41518
+        }
+      ],
+      "originalBytes": 111970
+    },
+    "/images/products/3m/3m-trizact-3000-sheet-02077.jpg": {
+      "sourceSha256": "ac55b9f92ab3022878bb6236917e907327a3492c7f2ccad9ab11201ca16afb8b",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-trizact-3000-sheet-02077/w640.404d3580.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-3000-sheet-02077/w320.1e2863c3.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6529
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-3000-sheet-02077/w640.7c297383.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 29274
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-3000-sheet-02077/w320.88b358ae.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7386
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-3000-sheet-02077/w640.404d3580.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 31168
+        }
+      ],
+      "originalBytes": 111185
+    },
+    "/images/products/3m/3m-trizact-abrasives.jpg": {
+      "sourceSha256": "2298055583f1adf4b44404909aff5c00041e3a91222f628fe06e3ea1b9d6e7a2",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-trizact-abrasives/w640.64d830e7.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-abrasives/w320.46a6ee91.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 9212
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-abrasives/w640.0cdc933d.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 41253
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-abrasives/w320.b671adc0.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 10360
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-abrasives/w640.64d830e7.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 43448
+        }
+      ],
+      "originalBytes": 107774
+    },
+    "/images/products/meguiars/meguiars-hyper-wash-d110.jpg": {
+      "sourceSha256": "7946795522a20fd22237a6c603ce2de1224a1ceec59ca0b922d166e50df22eaa",
+      "width": 1000,
+      "height": 1000,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__meguiars__meguiars-hyper-wash-d110/w640.45f30d31.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-wash-d110/w320.1d6f00de.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7878
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-wash-d110/w640.75629fb3.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 20754
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-wash-d110/w320.2d195da5.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9360
+        },
+        {
+          "url": "/opt/images/products__meguiars__meguiars-hyper-wash-d110/w640.45f30d31.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 26798
+        }
+      ],
+      "originalBytes": 104797
+    },
+    "/images/products/3m/3m-trizact-5000.jpg": {
+      "sourceSha256": "b37108a7da74d7c839a94fd72012b1e48f43e1cff06d0462830445d565a65057",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-trizact-5000/w640.7ef44912.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-5000/w320.7e9696c8.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 8569
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-5000/w640.a75ea826.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 37886
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-5000/w320.d887eb0f.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9350
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-5000/w640.7ef44912.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 39972
+        }
+      ],
+      "originalBytes": 97624
+    },
+    "/images/products/3m/3m-trizact-1500.jpg": {
+      "sourceSha256": "71615597a318dc773e009ba0f9a186086df6c66f36dede37670854b7dd62604d",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-trizact-1500/w640.21b3f475.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-1500/w320.3c007c6a.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7918
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-1500/w640.7b0399ab.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 36571
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-trizact-1500/w320.a0aca9ba.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8916
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-1500/w640.21b3f475.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 44026
+        }
+      ],
+      "originalBytes": 97516
+    },
+    "/images/products/3m/3m-chrome-and-metal-polish-39527.jpg": {
+      "sourceSha256": "a2e415ea88a2065b958a9d3d415f3bbc1aacc26a5b14b0a878ece5eaea63f87c",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-chrome-and-metal-polish-39527/w640.c7a6a185.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-chrome-and-metal-polish-39527/w320.0d14e1eb.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7236
+        },
+        {
+          "url": "/opt/images/products__3m__3m-chrome-and-metal-polish-39527/w640.aa688e68.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 19375
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-chrome-and-metal-polish-39527/w320.e76464d6.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8940
+        },
+        {
+          "url": "/opt/images/products__3m__3m-chrome-and-metal-polish-39527/w640.c7a6a185.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 25206
+        }
+      ],
+      "originalBytes": 90083
+    },
+    "/images/products/3m/3m-flexible-foam-abrasive-disc-33540.jpg": {
+      "sourceSha256": "c2288a5ac255bdbdb4f4f0053a247b6c841a3e95f009a0a887d0a632c649373f",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-flexible-foam-abrasive-disc-33540/w640.b632b57b.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-flexible-foam-abrasive-disc-33540/w320.4008eccc.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 8423
+        },
+        {
+          "url": "/opt/images/products__3m__3m-flexible-foam-abrasive-disc-33540/w640.0a891eac.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 19498
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-flexible-foam-abrasive-disc-33540/w320.bb12c1ea.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 11140
+        },
+        {
+          "url": "/opt/images/products__3m__3m-flexible-foam-abrasive-disc-33540/w640.b632b57b.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 28360
+        }
+      ],
+      "originalBytes": 89988
+    },
+    "/images/about/tmr-ai-car-care-founder-meenakshi-sundharam.jpg": {
+      "sourceSha256": "15f5284faa4ae249c44a329bc946c949a29a4fd1c74299e5d6474d693a942885",
+      "width": 640,
+      "height": 798,
+      "hasAlpha": false,
+      "fallback": "/opt/images/about__tmr-ai-car-care-founder-meenakshi-sundharam/w640.05d0a781.webp",
+      "avif": [
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-founder-meenakshi-sundharam/w480.b3beb790.avif",
+          "w": 480,
+          "h": 598,
+          "bytes": 11034
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-founder-meenakshi-sundharam/w640.d87f74c9.avif",
+          "w": 640,
+          "h": 798,
+          "bytes": 12792
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-founder-meenakshi-sundharam/w480.ddcec1c2.webp",
+          "w": 480,
+          "h": 598,
+          "bytes": 14816
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-founder-meenakshi-sundharam/w640.05d0a781.webp",
+          "w": 640,
+          "h": 798,
+          "bytes": 20448
+        }
+      ],
+      "originalBytes": 88317
+    },
+    "/images/products/3m/3m-perfect-it-ex-machine-polish.jpg": {
+      "sourceSha256": "8304a37ac0c888c8f744052d750235a66302265c417615fd2c8e5fd6bbfe6f8b",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-perfect-it-ex-machine-polish/w640.8232e487.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-machine-polish/w320.e93ad5cf.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6605
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-machine-polish/w640.196f7e28.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 17485
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-machine-polish/w320.2f61a282.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8470
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-machine-polish/w640.8232e487.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 23494
+        }
+      ],
+      "originalBytes": 87786
+    },
+    "/images/products/3m/3m-rubbing-compound-paste-39002.jpg": {
+      "sourceSha256": "48e8dad8e2617e8abafdc7e938c93e69bc018e294182bca8180c4b30fb6e3431",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-rubbing-compound-paste-39002/w640.2b983757.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-rubbing-compound-paste-39002/w320.5bf563eb.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6704
+        },
+        {
+          "url": "/opt/images/products__3m__3m-rubbing-compound-paste-39002/w640.b6eca012.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 17577
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-rubbing-compound-paste-39002/w320.c1aa3aca.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7950
+        },
+        {
+          "url": "/opt/images/products__3m__3m-rubbing-compound-paste-39002/w640.2b983757.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 22298
+        }
+      ],
+      "originalBytes": 82118
+    },
+    "/images/products/3m/3m-specialty-adhesive-remover-38987.jpg": {
+      "sourceSha256": "0b09b597e74273fe01e62314066ee50010bd55fa5c8127bf9bf2036afc4529c5",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-specialty-adhesive-remover-38987/w640.67a93dea.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-specialty-adhesive-remover-38987/w320.4c244352.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6561
+        },
+        {
+          "url": "/opt/images/products__3m__3m-specialty-adhesive-remover-38987/w640.a8facd9c.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 17678
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-specialty-adhesive-remover-38987/w320.2d46e28e.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8132
+        },
+        {
+          "url": "/opt/images/products__3m__3m-specialty-adhesive-remover-38987/w640.67a93dea.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 22460
+        }
+      ],
+      "originalBytes": 81875
+    },
+    "/images/products/3m/3m-glass-cleaner-professional.jpg": {
+      "sourceSha256": "34bfeb9d952e11a50ce889f3c83825009b4b828895f5dcc78922a004369b1ca6",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-glass-cleaner-professional/w640.b7faa023.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-glass-cleaner-professional/w320.7f75d104.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7269
+        },
+        {
+          "url": "/opt/images/products__3m__3m-glass-cleaner-professional/w640.8ffdf66f.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 20130
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-glass-cleaner-professional/w320.a17b85ee.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8494
+        },
+        {
+          "url": "/opt/images/products__3m__3m-glass-cleaner-professional/w640.b7faa023.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 24508
+        }
+      ],
+      "originalBytes": 81681
+    },
+    "/images/products/3m/3m-clean-and-shine-spray-06084.jpg": {
+      "sourceSha256": "ec5ae220c60bc8dfb78999f86b81204d484e52c3b683b14e64daf0f4093c42cf",
+      "width": 1200,
+      "height": 564,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-clean-and-shine-spray-06084/w640.83d647fe.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-clean-and-shine-spray-06084/w320.cfcd32cc.avif",
+          "w": 320,
+          "h": 150,
+          "bytes": 7626
+        },
+        {
+          "url": "/opt/images/products__3m__3m-clean-and-shine-spray-06084/w640.21dfd730.avif",
+          "w": 640,
+          "h": 301,
+          "bytes": 17812
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-clean-and-shine-spray-06084/w320.84fb95f5.webp",
+          "w": 320,
+          "h": 150,
+          "bytes": 9302
+        },
+        {
+          "url": "/opt/images/products__3m__3m-clean-and-shine-spray-06084/w640.83d647fe.webp",
+          "w": 640,
+          "h": 301,
+          "bytes": 22882
+        }
+      ],
+      "originalBytes": 78461
+    },
+    "/images/products/3m/3m-masking-tape.jpg": {
+      "sourceSha256": "ed9ee812239456cb9132eb7eb97fbdeb85148bb1f0e1cd73e15726b4d6e9c74e",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-masking-tape/w640.04435a79.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-masking-tape/w320.b30ec49c.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 5394
+        },
+        {
+          "url": "/opt/images/products__3m__3m-masking-tape/w640.6e9ab3c3.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 16284
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-masking-tape/w320.d26d6ec8.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7636
+        },
+        {
+          "url": "/opt/images/products__3m__3m-masking-tape/w640.04435a79.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 24320
+        }
+      ],
+      "originalBytes": 77329
+    },
+    "/images/products/3m/3m-quick-wax-spray.jpg": {
+      "sourceSha256": "7dbad0ade989742ba1f8e584e435fe070505d14f99793737c0b046926536fa0c",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-quick-wax-spray/w640.41dd1b3a.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-quick-wax-spray/w320.2987b604.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 7051
+        },
+        {
+          "url": "/opt/images/products__3m__3m-quick-wax-spray/w640.9503d74f.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 17937
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-quick-wax-spray/w320.931006be.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 8090
+        },
+        {
+          "url": "/opt/images/products__3m__3m-quick-wax-spray/w640.41dd1b3a.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 22170
+        }
+      ],
+      "originalBytes": 73922
+    },
+    "/images/products/3m/3m-leather-and-vinyl-restorer.jpg": {
+      "sourceSha256": "4c893a682db499e17d72032c148e1de1b71f043f98880db9f96c467753fef150",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-leather-and-vinyl-restorer/w640.a1e23041.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-leather-and-vinyl-restorer/w320.59de50a1.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6991
+        },
+        {
+          "url": "/opt/images/products__3m__3m-leather-and-vinyl-restorer/w640.065ca504.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 17572
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-leather-and-vinyl-restorer/w320.fe91c794.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7904
+        },
+        {
+          "url": "/opt/images/products__3m__3m-leather-and-vinyl-restorer/w640.a1e23041.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 21432
+        }
+      ],
+      "originalBytes": 69014
+    },
+    "/images/products/3m/3m-synthetic-detail-clay-bar.jpg": {
+      "sourceSha256": "4069f037272aeebf4062adaf2bd459058906f94e0cf373b484fea187dc0d02ed",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-synthetic-detail-clay-bar/w640.d2e6c29d.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-synthetic-detail-clay-bar/w320.9f0cac93.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6818
+        },
+        {
+          "url": "/opt/images/products__3m__3m-synthetic-detail-clay-bar/w640.20ad4931.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 16602
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-synthetic-detail-clay-bar/w320.abd64772.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 9052
+        },
+        {
+          "url": "/opt/images/products__3m__3m-synthetic-detail-clay-bar/w640.d2e6c29d.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 22560
+        }
+      ],
+      "originalBytes": 68808
+    },
+    "/images/products/wurth/wurth-cockpit-spray.jpg": {
+      "sourceSha256": "a7f5f6fba97a5335b730d918f723738e30db3716f31599892892e781eddbcf4f",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-cockpit-spray/w512.ecd631d6.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-cockpit-spray/w320.5b18a125.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 3614
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-cockpit-spray/w512.bc9b4ad6.avif",
+          "w": 512,
+          "h": 512,
+          "bytes": 6495
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-cockpit-spray/w320.dd4eacd1.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 4558
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-cockpit-spray/w512.ecd631d6.webp",
+          "w": 512,
+          "h": 512,
+          "bytes": 8834
+        }
+      ],
+      "originalBytes": 68600
+    },
+    "/images/products/3m/3m-scotchgard-ppf-pro.jpg": {
+      "sourceSha256": "62d5f8980cff99507379c956e971b1016e233a41240c9cd0f845d2676c24acfb",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-scotchgard-ppf-pro/w640.ae044b91.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-scotchgard-ppf-pro/w320.97f65495.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 6214
+        },
+        {
+          "url": "/opt/images/products__3m__3m-scotchgard-ppf-pro/w640.21c26a87.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 14579
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-scotchgard-ppf-pro/w320.8581cab2.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 7902
+        },
+        {
+          "url": "/opt/images/products__3m__3m-scotchgard-ppf-pro/w640.ae044b91.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 19864
+        }
+      ],
+      "originalBytes": 68468
+    },
+    "/images/products/3m/3m-yellow-masking-tape-06654.jpg": {
+      "sourceSha256": "60909b553c8f7f4e66bc7f0e20a5b860765f98a1fc5701ed04f5c7d475225723",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-yellow-masking-tape-06654/w640.ac3b3c1e.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-yellow-masking-tape-06654/w320.69e864c0.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 5316
+        },
+        {
+          "url": "/opt/images/products__3m__3m-yellow-masking-tape-06654/w640.27d7384b.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 12873
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-yellow-masking-tape-06654/w320.16caf061.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 5878
+        },
+        {
+          "url": "/opt/images/products__3m__3m-yellow-masking-tape-06654/w640.ac3b3c1e.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 15766
+        }
+      ],
+      "originalBytes": 60747
+    },
+    "/images/products/3m/3m-precision-poly-masking-tape-06525.jpg": {
+      "sourceSha256": "c71b3120575d854cf492217304dfc9696d545fef584573480d7c4679b00e5a98",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-precision-poly-masking-tape-06525/w640.0ae2e34b.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-precision-poly-masking-tape-06525/w320.34168a25.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 4068
+        },
+        {
+          "url": "/opt/images/products__3m__3m-precision-poly-masking-tape-06525/w640.e30cdc02.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 10748
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-precision-poly-masking-tape-06525/w320.de551fda.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 4502
+        },
+        {
+          "url": "/opt/images/products__3m__3m-precision-poly-masking-tape-06525/w640.0ae2e34b.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 13876
+        }
+      ],
+      "originalBytes": 57596
+    },
+    "/images/tmr-ai-car-care-logo-light.png": {
+      "sourceSha256": "4a2777c6beac677132bb9264be6a348a74a36c82ebee4aa53d8ce8c28ebdf58a",
+      "width": 1024,
+      "height": 341,
+      "hasAlpha": true,
+      "fallback": "/opt/images/tmr-ai-car-care-logo-light/w360.029b7826.webp",
+      "avif": [
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-light/w180.43da3651.avif",
+          "w": 180,
+          "h": 60,
+          "bytes": 2252
+        },
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-light/w360.ac0dc9a6.avif",
+          "w": 360,
+          "h": 120,
+          "bytes": 4057
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-light/w180.f503820c.webp",
+          "w": 180,
+          "h": 60,
+          "bytes": 3500
+        },
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-light/w360.029b7826.webp",
+          "w": 360,
+          "h": 120,
+          "bytes": 8016
+        }
+      ],
+      "originalBytes": 54992
+    },
+    "/images/tmr-ai-car-care-logo-dark.png": {
+      "sourceSha256": "46f6c83c056f757c205796b5df029cd8f1e036b5c16bb45ee39a90a98a266b95",
+      "width": 1024,
+      "height": 341,
+      "hasAlpha": true,
+      "fallback": "/opt/images/tmr-ai-car-care-logo-dark/w360.c7ae68a1.webp",
+      "avif": [
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-dark/w180.75715c6d.avif",
+          "w": 180,
+          "h": 60,
+          "bytes": 2208
+        },
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-dark/w360.3f6d7fe1.avif",
+          "w": 360,
+          "h": 120,
+          "bytes": 4050
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-dark/w180.437c0018.webp",
+          "w": 180,
+          "h": 60,
+          "bytes": 3348
+        },
+        {
+          "url": "/opt/images/tmr-ai-car-care-logo-dark/w360.c7ae68a1.webp",
+          "w": 360,
+          "h": 120,
+          "bytes": 7366
+        }
+      ],
+      "originalBytes": 54722
+    },
+    "/images/products/3m/3m-perfect-it-ex-ultrafine-polish.jpg": {
+      "sourceSha256": "170b9e7375cc560e70b2316767a0074a9e2adba51f2584674bc318da0574f1d6",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-perfect-it-ex-ultrafine-polish/w640.632119b0.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-ultrafine-polish/w320.af4a80f0.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 5184
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-ultrafine-polish/w640.a0b61fb4.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 12616
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-ultrafine-polish/w320.196c7d67.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 6356
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-ultrafine-polish/w640.632119b0.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 16182
+        }
+      ],
+      "originalBytes": 52374
+    },
+    "/images/products/3m/3m-automotive-attachment-tape-06382.jpg": {
+      "sourceSha256": "2795d8211a8cb083b85181b0b5765e703c48d4209198c69e3f11c7a2732a1e53",
+      "width": 1200,
+      "height": 1612,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-automotive-attachment-tape-06382/w640.a881727a.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-automotive-attachment-tape-06382/w320.220bff84.avif",
+          "w": 320,
+          "h": 430,
+          "bytes": 2170
+        },
+        {
+          "url": "/opt/images/products__3m__3m-automotive-attachment-tape-06382/w640.144c954a.avif",
+          "w": 640,
+          "h": 860,
+          "bytes": 4574
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-automotive-attachment-tape-06382/w320.c2b5e9d4.webp",
+          "w": 320,
+          "h": 430,
+          "bytes": 3228
+        },
+        {
+          "url": "/opt/images/products__3m__3m-automotive-attachment-tape-06382/w640.a881727a.webp",
+          "w": 640,
+          "h": 860,
+          "bytes": 7738
+        }
+      ],
+      "originalBytes": 47296
+    },
+    "/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg": {
+      "sourceSha256": "baa5d0631efb48cf5be10b00c1891053eaa7eed8a84659ea550c99e50dc23d61",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w640.28f8ff5a.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w320.c163d4de.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 5104
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w640.ab699ebc.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 13363
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w320.10714b87.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 5894
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w640.28f8ff5a.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 16222
+        }
+      ],
+      "originalBytes": 43625
+    },
+    "/images/products/3m/3m-ultrafine-polishing-pad-05708.jpg": {
+      "sourceSha256": "c92648d4cb6e4cf11ba259aee7c0e66c5ba0229bca4863479b3fd830277ae615",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-ultrafine-polishing-pad-05708/w640.ab018ac8.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-ultrafine-polishing-pad-05708/w320.008fd5dd.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 3782
+        },
+        {
+          "url": "/opt/images/products__3m__3m-ultrafine-polishing-pad-05708/w640.03082e63.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 14618
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-ultrafine-polishing-pad-05708/w320.f721fe22.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 3856
+        },
+        {
+          "url": "/opt/images/products__3m__3m-ultrafine-polishing-pad-05708/w640.ab018ac8.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 15528
+        }
+      ],
+      "originalBytes": 42908
+    },
+    "/images/products/wurth/wurth-tyre-foam-spray.jpg": {
+      "sourceSha256": "285b8d380d20ce335f9e0b4725224f5a2158c10179dda66f25b8be352d30904a",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-tyre-foam-spray/w576.687fec60.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-tyre-foam-spray/w320.3357fea3.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 4763
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-tyre-foam-spray/w576.b4510096.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 11329
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-tyre-foam-spray/w320.6ac3ce69.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 5324
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-tyre-foam-spray/w576.687fec60.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 13014
+        }
+      ],
+      "originalBytes": 33807
+    },
+    "/images/products/wurth/wurth-leather-care-lotion.jpg": {
+      "sourceSha256": "29588ee0604c8cadf81337a4e0ddaec3fd48808108213ab21fea9a52497d9f50",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-leather-care-lotion/w576.d6fccb08.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-leather-care-lotion/w320.c387adad.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 4601
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-leather-care-lotion/w576.c7dfa2d4.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 10020
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-leather-care-lotion/w320.b71c9c3e.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 4998
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-leather-care-lotion/w576.d6fccb08.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 12220
+        }
+      ],
+      "originalBytes": 29437
+    },
+    "/images/products/wurth/wurth-active-glass-cleaner.jpg": {
+      "sourceSha256": "640f66dcfdd83c21b1bd478aba8d92a50ddd81e5f46cb68ecbfe819f9e4faa43",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-active-glass-cleaner/w576.9bc034d2.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-active-glass-cleaner/w320.ec777d84.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 4471
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-active-glass-cleaner/w576.b6aec729.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 8857
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-active-glass-cleaner/w320.ed10d77f.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 4828
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-active-glass-cleaner/w576.9bc034d2.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 10944
+        }
+      ],
+      "originalBytes": 26306
+    },
+    "/images/products/wurth/wurth-brake-cleaner-plus.jpg": {
+      "sourceSha256": "640f66dcfdd83c21b1bd478aba8d92a50ddd81e5f46cb68ecbfe819f9e4faa43",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-brake-cleaner-plus/w576.9bc034d2.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-brake-cleaner-plus/w320.ec777d84.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 4471
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-brake-cleaner-plus/w576.b6aec729.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 8857
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-brake-cleaner-plus/w320.ed10d77f.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 4828
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-brake-cleaner-plus/w576.9bc034d2.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 10944
+        }
+      ],
+      "originalBytes": 26306
+    },
+    "/images/products/3m/3m-polishing-pad-05707.jpg": {
+      "sourceSha256": "66b8fb2838282b2d42ef94b42c44003604401691ea1a17b39386ccc65652bb14",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-polishing-pad-05707/w640.4bd356d6.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-polishing-pad-05707/w320.b2aade79.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 2311
+        },
+        {
+          "url": "/opt/images/products__3m__3m-polishing-pad-05707/w640.3fe6ef52.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 5062
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-polishing-pad-05707/w320.77facac9.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 2710
+        },
+        {
+          "url": "/opt/images/products__3m__3m-polishing-pad-05707/w640.4bd356d6.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 7274
+        }
+      ],
+      "originalBytes": 24288
+    },
+    "/images/products/3m/3m-compounding-pad.jpg": {
+      "sourceSha256": "470c22a6071e14fb1c75fb73d28dba06a400fa3c56acf15f6b6a6e2296ae0ce9",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__3m__3m-compounding-pad/w640.183cdd16.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__3m__3m-compounding-pad/w320.1d534d7d.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 2935
+        },
+        {
+          "url": "/opt/images/products__3m__3m-compounding-pad/w640.0ec9bbdb.avif",
+          "w": 640,
+          "h": 640,
+          "bytes": 6251
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__3m__3m-compounding-pad/w320.27cbfe7b.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 3694
+        },
+        {
+          "url": "/opt/images/products__3m__3m-compounding-pad/w640.183cdd16.webp",
+          "w": 640,
+          "h": 640,
+          "bytes": 9084
+        }
+      ],
+      "originalBytes": 22802
+    },
+    "/images/products/wurth/wurth-auto-shampoo.jpg": {
+      "sourceSha256": "4624770421e649e74a0d4898007a4bfee6ff4ce01f9ed30a508bfe4dcadffbca",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-auto-shampoo/w576.2685efec.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-auto-shampoo/w320.05f9a878.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 3138
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-auto-shampoo/w576.57f77556.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 6548
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-auto-shampoo/w320.379a53ad.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 2812
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-auto-shampoo/w576.2685efec.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 7162
+        }
+      ],
+      "originalBytes": 22788
+    },
+    "/images/products/wurth/wurth-microfibre-polishing-cloth.jpg": {
+      "sourceSha256": "bd8645d946dba5e6fe73246fee2dc955cf9cf4eef324df3518e088534503ce8f",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-microfibre-polishing-cloth/w576.79fb9c0f.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-microfibre-polishing-cloth/w320.c7079810.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 2824
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-microfibre-polishing-cloth/w576.23e39e84.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 4815
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-microfibre-polishing-cloth/w320.e2425b6b.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 3200
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-microfibre-polishing-cloth/w576.79fb9c0f.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 6808
+        }
+      ],
+      "originalBytes": 21962
+    },
+    "/images/products/wurth/wurth-rubber-care-spray.jpg": {
+      "sourceSha256": "363a6e8f33d5cfda9a714d9b395772d8590355f7ae2b8809ccbb86e2cc0249d4",
+      "width": 395,
+      "height": 403,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-rubber-care-spray/w395.4ec3dc65.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-rubber-care-spray/w320.98816f97.avif",
+          "w": 320,
+          "h": 326,
+          "bytes": 4655
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-rubber-care-spray/w395.f852d552.avif",
+          "w": 395,
+          "h": 403,
+          "bytes": 6123
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-rubber-care-spray/w320.ff4354aa.webp",
+          "w": 320,
+          "h": 326,
+          "bytes": 5756
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-rubber-care-spray/w395.4ec3dc65.webp",
+          "w": 395,
+          "h": 403,
+          "bytes": 7692
+        }
+      ],
+      "originalBytes": 17225
+    },
+    "/images/products/wurth/wurth-high-gloss-wax.jpg": {
+      "sourceSha256": "fff0f9dd8603f15ee423a507bf6a8be15a60952511dcb7ae843e246bbd881edc",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-high-gloss-wax/w576.81cce8c1.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-high-gloss-wax/w320.4b9d0466.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 2870
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-high-gloss-wax/w576.99e7396d.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 5080
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-high-gloss-wax/w320.42fe670d.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 2534
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-high-gloss-wax/w576.81cce8c1.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 5668
+        }
+      ],
+      "originalBytes": 14954
+    },
+    "/images/products/wurth/wurth-rost-off-penetrant.jpg": {
+      "sourceSha256": "e874848f9851dbc017de84b0ccf8cb1e23df44af528d17e247c2a810783fa543",
+      "width": 576,
+      "height": 576,
+      "hasAlpha": false,
+      "fallback": "/opt/images/products__wurth__wurth-rost-off-penetrant/w576.3fa6ffbb.webp",
+      "avif": [
+        {
+          "url": "/opt/images/products__wurth__wurth-rost-off-penetrant/w320.8908170a.avif",
+          "w": 320,
+          "h": 320,
+          "bytes": 2011
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-rost-off-penetrant/w576.8e11a1d2.avif",
+          "w": 576,
+          "h": 576,
+          "bytes": 3443
+        }
+      ],
+      "webp": [
+        {
+          "url": "/opt/images/products__wurth__wurth-rost-off-penetrant/w320.c9499b2b.webp",
+          "w": 320,
+          "h": 320,
+          "bytes": 1706
+        },
+        {
+          "url": "/opt/images/products__wurth__wurth-rost-off-penetrant/w576.3fa6ffbb.webp",
+          "w": 576,
+          "h": 576,
+          "bytes": 3810
+        }
+      ],
+      "originalBytes": 12569
+    }
+  },
+  "videos": {
+    "/videos/cta/cta-cinematic.mp4": {
+      "sourceSha256": "6a1bb9767721a7df9c35495c2170f26ca4ce8a944560f12afd584233993659ac",
+      "originalBytes": 19452658,
+      "width": 3840,
+      "height": 2160,
+      "desktop": {
+        "url": "/opt/videos/cta__cta-cinematic/desktop.572e8757.mp4",
+        "bytes": 1509801
+      },
+      "mobile": {
+        "url": "/opt/videos/cta__cta-cinematic/mobile.b9f07d96.mp4",
+        "bytes": 425877
+      },
+      "poster": {
+        "avif": "/opt/videos/cta__cta-cinematic/poster.394d8844.avif",
+        "webp": "/opt/videos/cta__cta-cinematic/poster.345f6e79.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "/videos/approach/approach-cinematic.mp4": {
+      "sourceSha256": "e3ab07fbbcc523679b25d194bd0527f1a257b52e8273cf2b0e87ccece4d23d6c",
+      "originalBytes": 10804751,
+      "width": 1440,
+      "height": 2560,
+      "desktop": {
+        "url": "/opt/videos/approach__approach-cinematic/desktop.53cb6695.mp4",
+        "bytes": 3144187
+      },
+      "mobile": {
+        "url": "/opt/videos/approach__approach-cinematic/mobile.8ac34477.mp4",
+        "bytes": 992459
+      },
+      "poster": {
+        "avif": "/opt/videos/approach__approach-cinematic/poster.ab35c93b.avif",
+        "webp": "/opt/videos/approach__approach-cinematic/poster.cb5db7b7.webp",
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "/videos/products/products-paint-correction-practice.mp4": {
+      "sourceSha256": "657416e88bb5366bbf62c5888c046a924b5cb42f96f50a774a05a3406211517b",
+      "originalBytes": 4965469,
+      "width": 1920,
+      "height": 1080,
+      "desktop": {
+        "url": "/opt/videos/products__products-paint-correction-practice/desktop.116ee82b.mp4",
+        "bytes": 2125868
+      },
+      "mobile": {
+        "url": "/opt/videos/products__products-paint-correction-practice/mobile.c68dc48a.mp4",
+        "bytes": 502380
+      },
+      "poster": {
+        "avif": "/opt/videos/products__products-paint-correction-practice/poster.f02e0eaf.avif",
+        "webp": "/opt/videos/products__products-paint-correction-practice/poster.3ba6c9b2.webp",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "/videos/services/sun-control.mp4": {
+      "sourceSha256": "72894fd89ecfbd29007a64d937abe057e411c8c4740f3941b7660adc34e5b5e2",
+      "originalBytes": 2786462,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/services__sun-control/desktop.de5ca974.mp4",
+        "bytes": 1694229
+      },
+      "mobile": {
+        "url": "/opt/videos/services__sun-control/mobile.426d32c3.mp4",
+        "bytes": 949895
+      },
+      "poster": {
+        "avif": "/opt/videos/services__sun-control/poster.a7a3b880.avif",
+        "webp": "/opt/videos/services__sun-control/poster.84e8188a.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "/videos/about/about-belief-cinematic.mp4": {
+      "sourceSha256": "48886838995a794f35721318c12f44e86940caceaf2acd23193633c4a97fe57e",
+      "originalBytes": 2748049,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/about__about-belief-cinematic/desktop.482c2506.mp4",
+        "bytes": 1406995
+      },
+      "mobile": {
+        "url": "/opt/videos/about__about-belief-cinematic/mobile.eee80cdb.mp4",
+        "bytes": 769470
+      },
+      "poster": {
+        "avif": "/opt/videos/about__about-belief-cinematic/poster.573240cb.avif",
+        "webp": "/opt/videos/about__about-belief-cinematic/poster.5ea0d3d9.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "/videos/services/detailing.mp4": {
+      "sourceSha256": "48886838995a794f35721318c12f44e86940caceaf2acd23193633c4a97fe57e",
+      "originalBytes": 2748049,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/services__detailing/desktop.457348fb.mp4",
+        "bytes": 1407557
+      },
+      "mobile": {
+        "url": "/opt/videos/services__detailing/mobile.526722b7.mp4",
+        "bytes": 769541
+      },
+      "poster": {
+        "avif": "/opt/videos/services__detailing/poster.573240cb.avif",
+        "webp": "/opt/videos/services__detailing/poster.5ea0d3d9.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "/videos/services/ppf.mp4": {
+      "sourceSha256": "8cf3ce37088610cdb124d6d691d0a5285da9a318089cd748104e40219b5fe5ca",
+      "originalBytes": 2662579,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/services__ppf/desktop.49984bb7.mp4",
+        "bytes": 1734809
+      },
+      "mobile": {
+        "url": "/opt/videos/services__ppf/mobile.7e9080f3.mp4",
+        "bytes": 974816
+      },
+      "poster": {
+        "avif": "/opt/videos/services__ppf/poster.797d4b7e.avif",
+        "webp": "/opt/videos/services__ppf/poster.cd87fbc5.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "/videos/services/accessories.mp4": {
+      "sourceSha256": "d72aae0517333580c3ffab35e6ef3b0d8cef7abe97d5d187e8e99c47ca430565",
+      "originalBytes": 2574322,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/services__accessories/desktop.20b0940a.mp4",
+        "bytes": 1374706
+      },
+      "mobile": {
+        "url": "/opt/videos/services__accessories/mobile.3a857764.mp4",
+        "bytes": 743941
+      },
+      "poster": {
+        "avif": "/opt/videos/services__accessories/poster.3f617f03.avif",
+        "webp": "/opt/videos/services__accessories/poster.760cc753.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "/videos/services/ceramic-coating.mp4": {
+      "sourceSha256": "d9400dbea50d5503c1bafc35b82d712867c5024c6021c4b1be683ce0591dcf9d",
+      "originalBytes": 2565853,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/services__ceramic-coating/desktop.cd5a4299.mp4",
+        "bytes": 1411043
+      },
+      "mobile": {
+        "url": "/opt/videos/services__ceramic-coating/mobile.d2e5a833.mp4",
+        "bytes": 758521
+      },
+      "poster": {
+        "avif": "/opt/videos/services__ceramic-coating/poster.53680f1a.avif",
+        "webp": "/opt/videos/services__ceramic-coating/poster.c33d5e3d.webp",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "/videos/services/car-wash.mp4": {
+      "sourceSha256": "41aad40e8467ef8a8bc5279c39d961c1d1a337d0e8a8f616167c75398cd00dd5",
+      "originalBytes": 2488454,
+      "width": 720,
+      "height": 1280,
+      "desktop": {
+        "url": "/opt/videos/services__car-wash/desktop.6bfdc3cc.mp4",
+        "bytes": 1857682
+      },
+      "mobile": {
+        "url": "/opt/videos/services__car-wash/mobile.b1b9e685.mp4",
+        "bytes": 1005480
+      },
+      "poster": {
+        "avif": "/opt/videos/services__car-wash/poster.446db026.avif",
+        "webp": "/opt/videos/services__car-wash/poster.91e35c53.webp",
+        "width": 720,
+        "height": 1280
+      }
+    }
+  }
+}

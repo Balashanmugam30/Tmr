@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -297,13 +298,14 @@ export const ManifestoSection: React.FC = () => {
               ref={imageRef}
               className="relative rounded-[16px] overflow-hidden bg-[#ECEAE3] shadow-[0_25px_60px_rgba(0,0,0,0.14)] border border-black/10 aspect-[4/5] max-w-[460px] mx-auto lg:max-w-none group cursor-pointer"
             >
-              <img
+              <ResponsivePicture
                 src={
                   shouldLoadVisual
                     ? '/images/manifesto/manifesto-editorial.webp'
                     : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
                 }
                 alt="TMR AI Car Care studio detailing craftsmanship"
+                sizes="(max-width: 1024px) 92vw, 40vw"
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"

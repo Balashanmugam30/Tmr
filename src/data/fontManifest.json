@@ -1,0 +1,143 @@
+{
+  "groups": {
+    "core": [
+      {
+        "family": "Instrument Serif",
+        "style": "italic",
+        "weight": "400",
+        "url": "/opt/fonts/instrument-serif-italic-400.5a51946d.woff2",
+        "bytes": 22128
+      },
+      {
+        "family": "Instrument Serif",
+        "style": "normal",
+        "weight": "400",
+        "url": "/opt/fonts/instrument-serif-normal-400.5eb09b5a.woff2",
+        "bytes": 21032
+      },
+      {
+        "family": "Inter Tight",
+        "style": "normal",
+        "weight": "400 800",
+        "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+        "bytes": 44872
+      },
+      {
+        "family": "Manrope",
+        "style": "normal",
+        "weight": "400 800",
+        "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+        "bytes": 24532
+      }
+    ],
+    "bricolage": [
+      {
+        "family": "Bricolage Grotesque",
+        "style": "normal",
+        "weight": "700 800",
+        "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+        "bytes": 77836
+      }
+    ],
+    "about": [
+      {
+        "family": "Geist",
+        "style": "normal",
+        "weight": "400 700",
+        "url": "/opt/fonts/geist-normal-400-700.19f9c925.woff2",
+        "bytes": 29400
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "style": "italic",
+        "weight": "400",
+        "url": "/opt/fonts/plus-jakarta-sans-italic-400.e3d33148.woff2",
+        "bytes": 12592
+      },
+      {
+        "family": "Plus Jakarta Sans",
+        "style": "normal",
+        "weight": "400 700",
+        "url": "/opt/fonts/plus-jakarta-sans-normal-400-700.153fc85b.woff2",
+        "bytes": 27348
+      },
+      {
+        "family": "Syncopate",
+        "style": "normal",
+        "weight": "400",
+        "url": "/opt/fonts/syncopate-normal-400.b57f964d.woff2",
+        "bytes": 32344
+      },
+      {
+        "family": "Syncopate",
+        "style": "normal",
+        "weight": "700",
+        "url": "/opt/fonts/syncopate-normal-700.8a462650.woff2",
+        "bytes": 17432
+      }
+    ]
+  },
+  "uniqueFiles": {
+    "/opt/fonts/instrument-serif-italic-400.5a51946d.woff2": {
+      "family": "Instrument Serif",
+      "style": "italic",
+      "weight": "400",
+      "bytes": 22128
+    },
+    "/opt/fonts/instrument-serif-normal-400.5eb09b5a.woff2": {
+      "family": "Instrument Serif",
+      "style": "normal",
+      "weight": "400",
+      "bytes": 21032
+    },
+    "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2": {
+      "family": "Inter Tight",
+      "style": "normal",
+      "weight": "400 800",
+      "bytes": 44872
+    },
+    "/opt/fonts/manrope-normal-400-800.8c2def02.woff2": {
+      "family": "Manrope",
+      "style": "normal",
+      "weight": "400 800",
+      "bytes": 24532
+    },
+    "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2": {
+      "family": "Bricolage Grotesque",
+      "style": "normal",
+      "weight": "700 800",
+      "bytes": 77836
+    },
+    "/opt/fonts/geist-normal-400-700.19f9c925.woff2": {
+      "family": "Geist",
+      "style": "normal",
+      "weight": "400 700",
+      "bytes": 29400
+    },
+    "/opt/fonts/plus-jakarta-sans-italic-400.e3d33148.woff2": {
+      "family": "Plus Jakarta Sans",
+      "style": "italic",
+      "weight": "400",
+      "bytes": 12592
+    },
+    "/opt/fonts/plus-jakarta-sans-normal-400-700.153fc85b.woff2": {
+      "family": "Plus Jakarta Sans",
+      "style": "normal",
+      "weight": "400 700",
+      "bytes": 27348
+    },
+    "/opt/fonts/syncopate-normal-400.b57f964d.woff2": {
+      "family": "Syncopate",
+      "style": "normal",
+      "weight": "400",
+      "bytes": 32344
+    },
+    "/opt/fonts/syncopate-normal-700.8a462650.woff2": {
+      "family": "Syncopate",
+      "style": "normal",
+      "weight": "700",
+      "bytes": 17432
+    }
+  },
+  "totalUniqueBytes": 309516
+}

@@ -1,0 +1,75 @@
+{
+  "id": "3m-high-power-brake-cleaner-08880",
+  "slug": "3m-high-power-brake-cleaner-08880",
+  "sku": "PN 08880",
+  "name": "3M™ High Power Brake Cleaner Aerosol",
+  "brand": "3M™ Automotive",
+  "category": "CLEANING",
+  "shortDescription": "High-pressure flushing aerosol cleaner that instantly dissolves baked-on brake dust, oil, grease, and road grime from calipers and rotors.",
+  "fullDescription": "3M™ High Power Brake Cleaner PN 08880 is an industrial-strength non-chlorinated aerosol degreaser. Delivering a high-velocity spray pattern, it penetrates and flushes away stubborn brake pad dust, grease, road grime, and fluid residues from brake calipers, rotors, drums, and suspension hardware. It dries rapidly without leaving any oily residue.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "14 oz / 397 g Aerosol"
+    },
+    {
+      "label": "Chlorine Status",
+      "value": "Non-chlorinated fast-acting formula"
+    },
+    {
+      "label": "Spray Pattern",
+      "value": "High-power directional pinpoint blasting jet"
+    },
+    {
+      "label": "Evaporation Rate",
+      "value": "Ultra-fast drying / leaves surface dry"
+    },
+    {
+      "label": "Target Contaminants",
+      "value": "Brake dust, road film, grease, hydraulic fluids"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Position",
+      "description": "Ensure brakes are cool. Position nozzle 6–8 inches from brake assembly."
+    },
+    {
+      "step": 2,
+      "title": "Spray Jet",
+      "description": "Spray generously starting at the top of the caliper, working downwards."
+    },
+    {
+      "step": 3,
+      "title": "Flush Debris",
+      "description": "Allow high-pressure jet to flush contaminants into a drain basin."
+    },
+    {
+      "step": 4,
+      "title": "Air Dry",
+      "description": "Allow assembly to air dry completely in seconds before proceeding."
+    }
+  ],
+  "image": "/images/products/3m/3m-high-power-brake-cleaner-08880.jpg",
+  "detailRoute": "/products/3m-high-power-brake-cleaner-08880",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/928211J/3m-high-power-brake-cleaner-08880-14-fl-oz.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ High Power Brake Cleaner Aerosol PN 08880 | TMR AI Car Care",
+  "seoDescription": "Flush stubborn brake dust and grease rapidly with high-pressure 3M™ High Power Brake Cleaner PN 08880 at TMR AI Car Care.",
+  "seoH1": "3M™ High Power Brake Cleaner PN 08880",
+  "faqs": [
+    {
+      "q": "Is this cleaner safe for powder-coated or painted brake calipers?",
+      "a": "Test on an inconspicuous area first. Wipe off quickly from delicate custom finishes to prevent surface dulling."
+    },
+    {
+      "q": "Does it leave a residue that interferes with braking?",
+      "a": "No, it evaporates 100% cleanly, restoring clean friction surfaces."
+    }
+  ],
+  "relatedProductIds": [
+    "wurth-brake-cleaner-plus",
+    "meguiars-hot-rims-wheel-tire-cleaner"
+  ]
+}

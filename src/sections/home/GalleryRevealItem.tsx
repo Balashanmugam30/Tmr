@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface GalleryRevealItemProps {
   number?: string;
@@ -108,10 +109,11 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <img
+        <ResponsivePicture
           ref={imgRef}
           src={image}
           alt={`${title} - ${service} by TMR AI Car Care`}
+          sizes="(max-width: 768px) 92vw, 45vw"
           loading="lazy"
           decoding="async"
           width={800}

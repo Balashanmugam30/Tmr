@@ -7,10 +7,13 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test:unit": "node --test tests/heroEngine.test.mjs tests/previewAuth.test.mjs",
+    "test:unit": "node --test tests/heroEngine.test.mjs tests/previewAuth.test.mjs tests/asset-integrity.test.mjs",
     "test:security": "node --test tests/previewAuth.test.mjs",
+    "test:assets": "node --test tests/asset-integrity.test.mjs",
     "test:e2e": "node tests/e2e-phase1.spec.mjs",
-    "bench:phase1": "node tests/benchmarks/phase1-rendering.mjs"
+    "test:e2e:phase2": "node tests/e2e-phase2.spec.mjs",
+    "bench:phase1": "node tests/benchmarks/phase1-rendering.mjs",
+    "bench:phase2": "node tests/benchmarks/phase2-loading.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -20,7 +23,7 @@
     "react": "^18.3.1",
     "react-compare-slider": "^4.0.0",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "^7.18.8",
     "tailwind-merge": "^2.5.5"
   },
   "devDependencies": {
@@ -34,6 +37,6 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.16",
     "typescript": "^5.6.3",
-    "vite": "^6.0.1"
+    "vite": "^6.4.6"
   }
 }

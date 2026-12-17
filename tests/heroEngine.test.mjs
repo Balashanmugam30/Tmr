@@ -618,3 +618,66 @@ test('selectRequestsToCancel uses 380ms settled protect window and cancels obsol
   });
   assert.deepEqual(cancel, [300]);
 });
+
+test('findNearestAtlasTile & selectBestRenderSource support 16-frame bootstrap AtlasGridDescriptor', () => {
+  const bootstrapGrid = {
+    indices: [0, 64, 128, 192, 256, 320, 384, 448, 511, 575, 639, 703, 767, 831, 895, 959],
+    cols: 4,
+    tileW: 192,
+    tileH: 108,
+    bytesRgba: 768 * 432 * 4,
+  };
+  const sel = engine.selectBestRenderSource({
+    target: 350,
+    displayed: 100,
+    displayedIsAtlas: true,
+    direction: 1,
+    isSettled: false,
+    cacheKeys: [],
+    atlasLoaded: true,
+    atlasGrid: bootstrapGrid,
+  });
+  assert.equal(sel?.source, 'atlas');
+  assert.equal(sel?.frameIndex, 320);
+  assert.equal(sel?.atlasTile?.sx, 192);
+  assert.equal(sel?.atlasTile?.sy, 108);
+
+  // When settled on sparse 16-frame bootstrap atlas, snap nearest tile (64) rather than sticking on 0 when target=60
+  const settledSnap = engine.findNearestAtlasTile({
+    target: 60,
+    displayed: 0,
+    direction: 1,
+    isSettled: true,
+    grid: bootstrapGrid,
+  });
+  assert.equal(settledSnap?.frameIndex, 64);
+
+  // When effectiveLead holds TARGET priority ahead of RUNWAY target, pick TARGET (102) first
+  const desktopProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
+  const qMap = new Map();
+  engine.updatePriorityQueue({
+    queueMap: qMap,
+    target: 100,
+    direction: 1,
+    stride: 1,
+    profile: desktopProfile,
+    keyframePlan: engine.buildKeyframePlan(desktopProfile.keyframeStride),
+    cacheHas: () => false,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: false,
+    isSettling: false,
+    allowDenseRefinement: false,
+    leadFrames: 2,
+  });
+  const picked = engine.pickNextQueuedJob({
+    queueMap: qMap,
+    inFlight: [],
+    target: 100,
+    allowKeyframesNow: false,
+    canRetry: () => true,
+  });
+  assert.equal(picked?.index, 102);
+  assert.equal(picked?.priority, engine.JobPriority.TARGET);
+});

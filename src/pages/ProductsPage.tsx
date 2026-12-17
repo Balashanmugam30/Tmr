@@ -1,11 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { companyData } from '@/data/company';
-import { productsData } from '@/data/products';
+import { productsIndex, prefetchProductDetail } from '@/utils/productLoader';
 import { ProductHeroCarousel, ProductItem } from '@/components/ProductHeroCarousel';
 import { EmptySearchState } from '@/components/EmptySearchState';
 import { ExternalProductSalesSection } from '@/sections/products/ExternalProductSalesSection';
-import { useVideoViewportPlayback } from '@/hooks/useVideoViewportPlayback';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { LazyVideo } from '@/components/LazyVideo';
+import productMediaManifest from '@/data/productMediaManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+
+registerMediaManifest(productMediaManifest);
 
 export const ProductsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -16,13 +21,19 @@ export const ProductsPage: React.FC = () => {
   const [pinnedFaqs, setPinnedFaqs] = useState<Set<number>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('ALL');
-  const [inspectPos, setInspectPos] = useState<{ x: number; y: number; active: boolean }>({
-    x: 50,
-    y: 50,
-    active: false,
-  });
+
+  const inspectStageRef = useRef<HTMLDivElement>(null);
+  const inspectImgRef = useRef<HTMLImageElement>(null);
+  const inspectBadgeRef = useRef<HTMLDivElement>(null);
+  const inspectRafRef = useRef<number>(0);
 
   const runwayScrollRef = useRef<HTMLDivElement>(null);
+  const runwayMetricsRef = useRef<{ cardStep: number; tailWidth: number; mainWidth: number }>({
+    cardStep: 404,
+    tailWidth: 2424,
+    mainWidth: 25452,
+  });
+  const scrollAccumRef = useRef<number>(0);
   const runwayVideoRef = useRef<HTMLVideoElement>(null);
   const isTrainHoveredRef = useRef<boolean>(false);
   const isMouseDownRef = useRef<boolean>(false);
@@ -67,11 +78,87 @@ export const ProductsPage: React.FC = () => {
     };
   }, [location.search, searchParams]);
 
-  // Continuous linear auto-drift loop (only active when marquee is onscreen & motion allowed)
+  // Measure runway geometry outside rAF & scroll handlers via ResizeObserver
+  const filteredProducts = productsIndex.filter((product) => {
+    const filter = selectedCategoryFilter.toUpperCase();
+    const matchesCategory =
+      filter === 'ALL' ||
+      product.category.toUpperCase() === filter ||
+      (filter === '3M' && product.brand.toUpperCase().includes('3M')) ||
+      (filter === "MEGUIAR'S" && product.brand.toUpperCase().includes('MEGUIAR')) ||
+      (filter === 'WÜRTH' && product.brand.toUpperCase().includes('WÜRTH'));
+    const matchesSearch =
+      searchQuery.trim() === '' ||
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.sku.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  // Compact edge-clone window (up to 6 edge clones each side instead of 3x full list)
+  const edgeCloneCount = Math.min(filteredProducts.length, 6);
+  const infiniteProducts =
+    filteredProducts.length > 0
+      ? [
+          ...filteredProducts.slice(-edgeCloneCount),
+          ...filteredProducts,
+          ...filteredProducts.slice(0, edgeCloneCount),
+        ]
+      : [];
+
+  const runwayCount = infiniteProducts.length;
+  const mainProductCount = filteredProducts.length;
+
+  useEffect(() => {
+    const el = runwayScrollRef.current;
+    if (!el || mainProductCount === 0 || runwayCount === 0) return;
+
+    const measure = () => {
+      const firstCard = el.querySelector('a');
+      const gap = 24;
+      const cardStep = firstCard
+        ? (el.scrollWidth + gap) / runwayCount
+        : 404;
+      runwayMetricsRef.current = {
+        cardStep,
+        tailWidth: edgeCloneCount * cardStep,
+        mainWidth: mainProductCount * cardStep,
+      };
+    };
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => measure())
+        : null;
+    ro?.observe(el);
+
+    let innerTimerId: number | null = null;
+    const timer = window.setTimeout(() => {
+      measure();
+      const { tailWidth, mainWidth } = runwayMetricsRef.current;
+      if (tailWidth > 0 && mainWidth > el.clientWidth) {
+        isInitializingRef.current = true;
+        el.scrollLeft = tailWidth;
+        innerTimerId = window.setTimeout(() => {
+          isInitializingRef.current = false;
+        }, 50);
+      }
+    }, 60);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (innerTimerId !== null) window.clearTimeout(innerTimerId);
+      ro?.disconnect();
+    };
+  }, [selectedCategoryFilter, searchQuery, edgeCloneCount, mainProductCount, runwayCount]);
+
+  // Continuous linear auto-drift loop (zero layout reads per frame; subpixel accumulated)
   useEffect(() => {
     const el = runwayScrollRef.current;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!el) return;
+    if (!el || mainProductCount === 0) return;
 
     let animationFrameId = 0;
     let lastTime = performance.now();
@@ -82,7 +169,7 @@ export const ProductsPage: React.FC = () => {
         return;
       }
 
-      const deltaTime = (currentTime - lastTime) / 1000;
+      const deltaTime = Math.min(0.1, (currentTime - lastTime) / 1000);
       lastTime = currentTime;
 
       if (
@@ -93,11 +180,15 @@ export const ProductsPage: React.FC = () => {
       ) {
         const node = runwayScrollRef.current;
         const speed = 25;
-        node.scrollLeft += speed * deltaTime;
-
-        const singleSetWidth = node.scrollWidth / 3;
-        if (singleSetWidth > 0 && node.scrollLeft >= singleSetWidth * 2) {
-          node.scrollLeft -= singleSetWidth;
+        scrollAccumRef.current += speed * deltaTime;
+        const stepPx = Math.floor(scrollAccumRef.current);
+        if (stepPx >= 1) {
+          scrollAccumRef.current -= stepPx;
+          node.scrollLeft += stepPx;
+          const { tailWidth, mainWidth } = runwayMetricsRef.current;
+          if (mainWidth > node.clientWidth && node.scrollLeft >= tailWidth + mainWidth) {
+            node.scrollLeft -= mainWidth;
+          }
         }
       }
 
@@ -129,44 +220,37 @@ export const ProductsPage: React.FC = () => {
       mq.removeEventListener('change', startLoopIfActive);
       if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [mainProductCount]);
 
-  useVideoViewportPlayback(runwayVideoRef, { rootMargin: '250px 0px', threshold: 0.05 });
-
-  // Infinite reset boundary handler
+  // Infinite reset boundary handler using cached geometry
   const handleRunwayScrollEvent = () => {
     if (!runwayScrollRef.current || isInitializingRef.current) return;
     const el = runwayScrollRef.current;
-    const singleSetWidth = el.scrollWidth / 3;
-    if (singleSetWidth > 0) {
-      if (el.scrollLeft >= singleSetWidth * 2) {
-        el.scrollLeft -= singleSetWidth;
+    const { tailWidth, mainWidth } = runwayMetricsRef.current;
+    if (mainWidth > el.clientWidth) {
+      if (el.scrollLeft >= tailWidth + mainWidth) {
+        el.scrollLeft -= mainWidth;
       } else if (el.scrollLeft <= 10) {
-        el.scrollLeft += singleSetWidth;
+        el.scrollLeft += mainWidth;
       }
     }
   };
 
-  // Direct pixel step by 1 card width + gap (NO scrollBy smooth behavior)
+  // Direct pixel step by 1 card width + gap using cached geometry
   const scrollRunway = (direction: 'left' | 'right') => {
     if (!runwayScrollRef.current) return;
     const el = runwayScrollRef.current;
-    const firstCard = el.querySelector('a');
-    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 380;
-    const gap = 24; // 24px gap between cards
-    const step = cardWidth + gap;
+    const { cardStep, tailWidth, mainWidth } = runwayMetricsRef.current;
 
     if (direction === 'right') {
-      el.scrollLeft += step;
-      const singleSetWidth = el.scrollWidth / 3;
-      if (singleSetWidth > 0 && el.scrollLeft >= singleSetWidth * 2) {
-        el.scrollLeft -= singleSetWidth;
+      el.scrollLeft += cardStep;
+      if (mainWidth > el.clientWidth && el.scrollLeft >= tailWidth + mainWidth) {
+        el.scrollLeft -= mainWidth;
       }
     } else {
-      el.scrollLeft -= step;
-      const singleSetWidth = el.scrollWidth / 3;
-      if (singleSetWidth > 0 && el.scrollLeft <= 10) {
-        el.scrollLeft += singleSetWidth;
+      el.scrollLeft -= cardStep;
+      if (mainWidth > el.clientWidth && el.scrollLeft <= 10) {
+        el.scrollLeft += mainWidth;
       }
     }
   };
@@ -187,14 +271,14 @@ export const ProductsPage: React.FC = () => {
     const el = runwayScrollRef.current;
     el.scrollLeft = startScrollLeftRef.current - delta;
 
-    const singleSetWidth = el.scrollWidth / 3;
-    if (singleSetWidth > 0) {
-      if (el.scrollLeft >= singleSetWidth * 2) {
-        el.scrollLeft -= singleSetWidth;
+    const { tailWidth, mainWidth } = runwayMetricsRef.current;
+    if (mainWidth > 0) {
+      if (el.scrollLeft >= tailWidth + mainWidth) {
+        el.scrollLeft -= mainWidth;
         startXRef.current = e.clientX;
         startScrollLeftRef.current = el.scrollLeft;
       } else if (el.scrollLeft <= 10) {
-        el.scrollLeft += singleSetWidth;
+        el.scrollLeft += mainWidth;
         startXRef.current = e.clientX;
         startScrollLeftRef.current = el.scrollLeft;
       }
@@ -211,55 +295,41 @@ export const ProductsPage: React.FC = () => {
     isTrainHoveredRef.current = false;
   };
 
-  const filteredProducts = productsData.filter((product) => {
-    const filter = selectedCategoryFilter.toUpperCase();
-    const matchesCategory =
-      filter === 'ALL' ||
-      product.category.toUpperCase() === filter ||
-      (filter === '3M' && product.brand.toUpperCase().includes('3M')) ||
-      (filter === "MEGUIAR'S" && product.brand.toUpperCase().includes('MEGUIAR')) ||
-      (filter === 'WÜRTH' && product.brand.toUpperCase().includes('WÜRTH'));
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.sku.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
-
-  // Render-time 3-sequence clone array for seamless infinite product train
-  const infiniteProducts = filteredProducts.length > 0
-    ? [...filteredProducts, ...filteredProducts, ...filteredProducts]
-    : [];
-
-  // Initialize scroll position at middle clone Set B (singleSetWidth) on filter/search change
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!runwayScrollRef.current) return;
-      const el = runwayScrollRef.current;
-      const singleSetWidth = Math.round(el.scrollWidth / 3);
-      if (singleSetWidth > 0) {
-        isInitializingRef.current = true;
-        el.scrollLeft = singleSetWidth;
-        setTimeout(() => {
-          isInitializingRef.current = false;
-        }, 50);
-      }
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [selectedCategoryFilter, searchQuery]);
-
   const handleMouseMoveInspect = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setInspectPos({ x, y, active: true });
+    const stageEl = inspectStageRef.current;
+    if (!stageEl) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (inspectRafRef.current) return;
+    inspectRafRef.current = window.requestAnimationFrame(() => {
+      inspectRafRef.current = 0;
+      const rect = stageEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((clientX - rect.left) / rect.width) * 100;
+      const y = ((clientY - rect.top) / rect.height) * 100;
+      if (inspectImgRef.current) {
+        inspectImgRef.current.style.transformOrigin = `${x}% ${y}%`;
+        inspectImgRef.current.style.transform = 'scale(1.18)';
+      }
+      if (inspectBadgeRef.current) {
+        inspectBadgeRef.current.style.opacity = '1';
+        inspectBadgeRef.current.style.left = `calc(${x}% - 40px)`;
+        inspectBadgeRef.current.style.top = `calc(${y}% - 45px)`;
+      }
+    });
   };
 
   const handleMouseLeaveInspect = () => {
-    setInspectPos((prev) => ({ ...prev, active: false }));
+    if (inspectRafRef.current) {
+      window.cancelAnimationFrame(inspectRafRef.current);
+      inspectRafRef.current = 0;
+    }
+    if (inspectImgRef.current) {
+      inspectImgRef.current.style.transform = 'scale(1)';
+    }
+    if (inspectBadgeRef.current) {
+      inspectBadgeRef.current.style.opacity = '0';
+    }
   };
 
   useEffect(() => {
@@ -320,7 +390,7 @@ export const ProductsPage: React.FC = () => {
       "name": "3M Car Care & Professional Detailing Products in Tiruppur",
       "description": "Curated professional 3M automotive detailing compounds, abrasives, polishes, and surface protection products at TMR AI Car Care Tiruppur.",
       "url": "https://tmraicarcare.com/products",
-      "itemListElement": productsData.map((prod, index) => ({
+      "itemListElement": productsIndex.map((prod, index) => ({
         "@type": "ListItem",
         "position": index + 1,
         "item": {
@@ -338,8 +408,6 @@ export const ProductsPage: React.FC = () => {
       }))
     };
     schemaScript.textContent = JSON.stringify(jsonLdData);
-
-    window.scrollTo(0, 0);
   }, []);
 
   const heroProducts: ProductItem[] = [
@@ -593,9 +661,11 @@ export const ProductsPage: React.FC = () => {
             {/* Right Stage Preview */}
             <div className="hidden md:flex md:col-span-5 flex-col justify-between pt-16">
               <div className="relative w-full aspect-[4/5] bg-white/5 border border-white/10 flex items-center justify-center group overflow-hidden">
-                <img
+                <ResponsivePicture
                   src={categoryWorlds[activeCategoryWorld].image}
                   alt={categoryWorlds[activeCategoryWorld].alt}
+                  sizes="(max-width: 1024px) 90vw, 42vw"
+                  loading="lazy"
                   className="w-full h-full object-cover opacity-90 transition-all duration-500"
                 />
                 <div className="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
@@ -625,9 +695,11 @@ export const ProductsPage: React.FC = () => {
         <div className="w-full grid grid-cols-1 md:grid-cols-12 min-h-[550px] md:min-h-[650px] items-stretch">
           {/* Left 50%: TRUE FULL-BLEED MEDIA - NO GAP, NO MARGIN, NO BORDER, NO CONTAINED CARD */}
           <div className="md:col-span-6 relative bg-[#141414] overflow-hidden min-h-[350px] md:min-h-full flex items-center justify-center">
-            <img
+            <ResponsivePicture
               src="/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg"
               alt="3M™ Perfect-It™ EX AC Rubbing Compound"
+              sizes="(max-width: 768px) 95vw, 50vw"
+              loading="lazy"
               className="w-full h-full object-contain p-6 md:p-12 drop-shadow-2xl transition-transform duration-700 hover:scale-[1.03]"
             />
           </div>
@@ -671,13 +743,10 @@ export const ProductsPage: React.FC = () => {
       {/* SECTION 04 — PRODUCT IN PRACTICE (FULL-WIDTH CINEMATIC VIDEO - EDGE TO EDGE) */}
       <section className="relative w-full min-h-[75vh] bg-black text-white overflow-hidden flex items-center justify-center" id="product-runway">
         {/* Full-bleed edge-to-edge local MP4 video */}
-        <video
+        <LazyVideo
           ref={runwayVideoRef}
           src="/videos/products/products-paint-correction-practice.mp4"
-          loop
-          muted
-          playsInline
-          preload="metadata"
+          posterAlt="3M Perfect-It EX AC rubbing compound in action"
           className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
         />
 
@@ -720,17 +789,21 @@ export const ProductsPage: React.FC = () => {
           {/* Central Specimen Stage with Callouts & Cursor Magnification */}
           <div className="relative max-w-4xl mx-auto mb-16">
             <div
+              ref={inspectStageRef}
               onMouseMove={handleMouseMoveInspect}
               onMouseLeave={handleMouseLeaveInspect}
               className="relative aspect-square md:aspect-[16/10] bg-white border border-[#D8D8D5] flex items-center justify-center p-8 overflow-hidden cursor-crosshair group shadow-sm rounded-lg"
             >
-              <img
+              <ResponsivePicture
+                ref={inspectImgRef}
                 src="/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg"
                 alt="3M™ Perfect-It™ EX AC Rubbing Compound technical specimen view"
+                sizes="(max-width: 768px) 85vw, 520px"
+                loading="lazy"
                 className="w-3/5 h-3/5 object-contain transition-transform duration-300 ease-out"
                 style={{
-                  transform: inspectPos.active ? 'scale(1.18)' : 'scale(1)',
-                  transformOrigin: `${inspectPos.x}% ${inspectPos.y}%`,
+                  transform: 'scale(1)',
+                  transformOrigin: '50% 50%',
                 }}
               />
 
@@ -749,18 +822,18 @@ export const ProductsPage: React.FC = () => {
               </div>
 
               {/* Floating Technical Inspection Badge following cursor */}
-              {inspectPos.active && (
-                <div
-                  className="absolute pointer-events-none z-20 px-3 py-1.5 bg-[#111111] text-white rounded-md text-[10px] font-bold uppercase tracking-widest shadow-xl flex items-center gap-2 transition-opacity duration-200"
-                  style={{
-                    left: `calc(${inspectPos.x}% - 40px)`,
-                    top: `calc(${inspectPos.y}% - 45px)`,
-                  }}
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] motion-safe:animate-ping" />
-                  <span>PN: 36060 | P1200+ REFINEMENT</span>
-                </div>
-              )}
+              <div
+                ref={inspectBadgeRef}
+                className="absolute pointer-events-none z-20 px-3 py-1.5 bg-[#111111] text-white rounded-md text-[10px] font-bold uppercase tracking-widest shadow-xl flex items-center gap-2 transition-opacity duration-200"
+                style={{
+                  opacity: 0,
+                  left: '50%',
+                  top: '50%',
+                }}
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] motion-safe:animate-ping" />
+                <span>PN: 36060 | P1200+ REFINEMENT</span>
+              </div>
             </div>
           </div>
 
@@ -906,12 +979,15 @@ export const ProductsPage: React.FC = () => {
                 <Link
                   key={`${product.id}-train-${idx}`}
                   to={product.detailRoute}
+                  onMouseEnter={() => prefetchProductDetail(product.slug)}
+                  onFocus={() => prefetchProductDetail(product.slug)}
                   className="min-w-[82vw] sm:min-w-[340px] md:min-w-[380px] lg:min-w-[400px] max-w-[400px] flex-shrink-0 group flex flex-col bg-[#0F0F0F] border border-white/10 rounded-xl overflow-hidden hover:border-[#FF4B00]/60 transition-all duration-300 shadow-xl justify-between"
                 >
                   <div className="relative aspect-[4/3] bg-[#141414] overflow-hidden flex items-center justify-center p-6">
-                    <img
+                    <ResponsivePicture
                       src={product.image}
                       alt={`${product.name} ${product.sku}`}
+                      sizes="(max-width: 640px) 82vw, 380px"
                       loading="lazy"
                       decoding="async"
                       width={360}

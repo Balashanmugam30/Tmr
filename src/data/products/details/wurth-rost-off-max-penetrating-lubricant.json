@@ -1,0 +1,68 @@
+{
+  "id": "wurth-rost-off-penetrant",
+  "slug": "wurth-rost-off-max-penetrating-lubricant",
+  "sku": "Art. 08902",
+  "name": "Würth Rost-Off Max Penetrating Lubricant",
+  "brand": "Würth",
+  "category": "ACCESSORIES",
+  "shortDescription": "High-performance rust penetrant with OMC2 organomolybdenum technology that rapidly frees seized bolts and lubricates parts.",
+  "fullDescription": "Würth Rost-Off Max (Art. 08902) features extreme creeping capabilities and OMC2 organomolybdenum friction modifiers. It penetrates microscopic rust fissures instantly to free rusted fasteners and prevent future corrosion.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0890 2"
+    },
+    {
+      "label": "Volume",
+      "value": "300 ml Aerosol"
+    },
+    {
+      "label": "Technology",
+      "value": "OMC2 Liquid Organomolybdenum"
+    },
+    {
+      "label": "Properties",
+      "value": "Resin, Acid & Silicone-Free"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Shake can and spray directly onto seized or rusted fastener.",
+    "Allow product to creep into threads for 1-2 minutes.",
+    "Loosen fastener with appropriate tool.",
+    "Wipe clean."
+  ],
+  "image": "/images/products/wurth/wurth-rost-off-penetrant.jpg",
+  "detailRoute": "/products/wurth-rost-off-max-penetrating-lubricant",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Rost-Off Max Penetrating Lubricant Art. 08902 | TMR AI Car Care",
+  "seoDescription": "Würth Rost-Off Max (Art. 08902) at TMR AI Car Care. Professional OMC2 rust penetrant and anti-corrosion lubricant.",
+  "seoH1": "WÜRTH ROST-OFF MAX PENETRATING LUBRICANT (ART. 08902)",
+  "relatedProductIds": [
+    "wurth-brake-cleaner-plus",
+    "wurth-rubber-care-spray",
+    "wurth-active-glass-cleaner"
+  ],
+  "faqs": [
+    {
+      "q": "What is OMC2 technology in Rost-Off?",
+      "a": "Organomolybdenum compounds smooth metal friction surfaces at the microscopic level, facilitating easy fastener removal and lasting lubrication."
+    },
+    {
+      "q": "Can it be used on automotive hinges and locks?",
+      "a": "Yes, it penetrates door hinges, seat runners, and lock cylinders to eliminate squeaks and resist moisture."
+    },
+    {
+      "q": "Does it contain silicone?",
+      "a": "No, it is 100% silicone-free and body shop safe."
+    },
+    {
+      "q": "Does it protect against future rust?",
+      "a": "Yes, it leaves a microscopic protective film that repels moisture and prevents rust reoccurrence."
+    }
+  ]
+}

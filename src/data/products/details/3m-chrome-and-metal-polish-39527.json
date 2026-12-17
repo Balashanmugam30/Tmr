@@ -1,0 +1,75 @@
+{
+  "id": "3m-chrome-and-metal-polish-39527",
+  "slug": "3m-chrome-and-metal-polish-39527",
+  "sku": "PN 39527",
+  "name": "3M™ Chrome and Metal Polish",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "Premium metal polish that safely eliminates oxidation, pitting, and corrosion from chrome, stainless steel, aluminum, and brass trims.",
+  "fullDescription": "3M™ Chrome and Metal Polish PN 39527 is formulated to clean, polish, and protect all automotive metal surfaces. It safely removes surface rust, oxidation, corrosion, and water spotting from chrome bumpers, stainless steel exhaust tips, aluminum wheels, and brass fittings. It leaves a protective polymer film that inhibits future corrosion and maintains high luster.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "10 fl oz / 295 mL"
+    },
+    {
+      "label": "Substrates",
+      "value": "Chrome, stainless steel, aluminum, brass, copper"
+    },
+    {
+      "label": "Abrasive Grade",
+      "value": "Micro-fine brightening mineral particles"
+    },
+    {
+      "label": "Protection",
+      "value": "Corrosion-inhibiting polymer barrier"
+    },
+    {
+      "label": "Finish",
+      "value": "Mirror-like brilliant reflection"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Prep",
+      "description": "Wash and dry the metal surface to remove loose grit and dirt."
+    },
+    {
+      "step": 2,
+      "title": "Dispense",
+      "description": "Apply a small amount to a microfiber towel or applicator pad."
+    },
+    {
+      "step": 3,
+      "title": "Polish",
+      "description": "Rub the metal surface firmly until black residue appears."
+    },
+    {
+      "step": 4,
+      "title": "Buff",
+      "description": "Buff off residue with a clean, dry microfiber cloth to a brilliant shine."
+    }
+  ],
+  "image": "/images/products/3m/3m-chrome-and-metal-polish-39527.jpg",
+  "detailRoute": "/products/3m-chrome-and-metal-polish-39527",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/928226J/3m-chrome-and-metal-polish-39527-10-fl-oz-6-per-case.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Chrome and Metal Polish PN 39527 | TMR AI Car Care",
+  "seoDescription": "Eliminate corrosion and restore mirror shine to chrome exhaust tips and wheels with 3M™ Chrome and Metal Polish PN 39527 at TMR AI Car Care.",
+  "seoH1": "3M™ Chrome and Metal Polish PN 39527",
+  "faqs": [
+    {
+      "q": "Can I use this on chrome-plated plastic trim?",
+      "a": "Yes, but use light hand pressure only to avoid buffing through thin decorative plating."
+    },
+    {
+      "q": "Does it remove blue heat stains from exhaust pipes?",
+      "a": "Yes, with repeated application and firm microfiber rubbing, it breaks down thermal oxidation on stainless steel."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-perfect-it-ex-rubbing-compound",
+    "3m-quick-wax-spray"
+  ]
+}

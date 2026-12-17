@@ -18,7 +18,8 @@ const TARGET_ORIGIN = assertSafePreviewTarget(BASE_URL, {
   ),
   allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
 });
-const IS_REMOTE_VERCEL_PREVIEW = new URL(TARGET_ORIGIN).hostname.endsWith('.vercel.app');
+const TARGET_HOST = new URL(TARGET_ORIGIN).hostname;
+const IS_REMOTE_TARGET = !['127.0.0.1', 'localhost', '::1'].includes(TARGET_HOST);
 const REPORT_OUT = process.env.E2E_REPORT_OUT || '';
 
 // Complete union of original 16 requested widths + supplementary intermediate widths (20 total)
@@ -139,6 +140,7 @@ function attachStrictErrorListeners(page, store) {
       isBenignAbort &&
       (reqUrl.includes('/hero-sequence') ||
         reqUrl.includes('/hero-atlas/') ||
+        reqUrl.includes('/opt/hero/') ||
         /\.(mp4|webm)(\?|$)/i.test(reqUrl) ||
         req.resourceType() === 'media' ||
         req.resourceType() === 'image')
@@ -185,6 +187,7 @@ async function newAuthedContext(browser, extra = {}) {
   const context = await browser.newContext(extra);
   await authenticatePreviewContext(context, TARGET_ORIGIN, {
     allowCustomPreviewOrigin: Boolean(process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN),
+    inspectVercelDeployment: IS_REMOTE_TARGET,
   });
   return context;
 }
@@ -580,7 +583,9 @@ async function runHeroFailureAndLifecycleRecoverySuites(browser) {
     const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: true };
     attachStrictErrorListeners(page, errs);
 
-    await page.route('**/hero-atlas/**', (route) => route.fulfill({ status: 500, body: 'atlas unavailable' }));
+    const failAtlasRoute = (route) => route.fulfill({ status: 500, body: 'atlas unavailable' });
+    await page.route('**/hero-atlas/**', failAtlasRoute);
+    await page.route('**/opt/hero/*atlas*', failAtlasRoute);
 
     let failed120 = 0;
     await page.route('**/hero-sequence/frame-0120.webp', async (route) => {
@@ -680,13 +685,14 @@ async function runHeroFailureAndLifecycleRecoverySuites(browser) {
     const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
     attachStrictErrorListeners(page, errs);
 
-    await page.route('**/hero-atlas/**', (route) =>
+    const corruptAtlasRoute = (route) =>
       route.fulfill({
         status: 200,
         contentType: 'image/webp',
         body: Buffer.from('corrupt-non-webp-payload-12345'),
-      })
-    );
+      });
+    await page.route('**/hero-atlas/**', corruptAtlasRoute);
+    await page.route('**/opt/hero/*atlas*', corruptAtlasRoute);
     await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('section canvas', { timeout: 15000 });
     await waitForTelemetry(page);
@@ -1050,21 +1056,24 @@ async function main() {
     fs.mkdirSync(path.dirname(outAbs), { recursive: true });
     fs.writeFileSync(
       outAbs,
-      `${JSON.stringify(
-        {
-          targetOrigin: TARGET_ORIGIN,
-          passed: true,
-          durationSec,
-          viewportWidthsChecked: VIEWPORT_WIDTHS,
-          geometryScenariosChecked: GEOMETRY_SCENARIOS.map((g) => g.name),
-          routeTemplateCount: extractAppRouteTemplates().length,
-          productRoutesChecked: extractProductCatalogMeta().length,
-          browsersChecked: ['chromium', 'firefox', 'webkit'],
-          capturedAt: new Date().toISOString(),
-        },
-        null,
-        2
-      )}\n`,
+      redactSecrets(
+        `${JSON.stringify(
+          {
+            targetOrigin: TARGET_ORIGIN,
+            passed: true,
+            durationSec,
+            viewportWidthsChecked: VIEWPORT_WIDTHS,
+            geometryScenariosChecked: GEOMETRY_SCENARIOS.map((g) => g.name),
+            routeTemplateCount: extractAppRouteTemplates().length,
+            productRoutesChecked: extractProductCatalogMeta().length,
+            browsersChecked: ['chromium', 'firefox', 'webkit'],
+            capturedAt: new Date().toISOString(),
+          },
+          null,
+          2
+        )}\n`,
+        getEnvPreviewSecrets()
+      ),
       'utf8'
     );
   }

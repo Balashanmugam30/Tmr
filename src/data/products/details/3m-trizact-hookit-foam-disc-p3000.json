@@ -1,0 +1,68 @@
+{
+  "id": "3m-trizact-abrasives",
+  "slug": "3m-trizact-hookit-foam-disc-p3000",
+  "sku": "PN 02085",
+  "name": "3M™ Trizact™ Hookit™ Foam Disc P3000",
+  "brand": "3M™ Automotive",
+  "category": "ABRASIVES",
+  "shortDescription": "Industry-standard P3000 micro-abrasive foam disc for refining sand scratches and reducing compounding buff time by up to 70%.",
+  "fullDescription": "3M™ Trizact™ Hookit™ Foam Disc P3000 refines P1200-P1500 grade scratches to an ultra-fine finish, dramatically reducing compounding time, heat build-up, and risk of edge burn-through.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 02085"
+    },
+    {
+      "label": "Grit Grade",
+      "value": "P3000"
+    },
+    {
+      "label": "Diameter",
+      "value": "6 Inch / 152 mm"
+    },
+    {
+      "label": "Backing",
+      "value": "Foam Hookit™ System"
+    },
+    {
+      "label": "Origin",
+      "value": "3M USA"
+    }
+  ],
+  "applicationSteps": [
+    "Mist surface and disc with water.",
+    "Sand with DA polisher/sander at 50% speed with overlapping passes.",
+    "Squeegee surface to verify even matte finish.",
+    "Proceed to 3M Perfect-It EX Compounding."
+  ],
+  "image": "/images/products/3m/3m-trizact-abrasives.jpg",
+  "detailRoute": "/products/3m-trizact-hookit-foam-disc-p3000",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Trizact™ Hookit™ Foam Disc P3000 PN 02085 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Trizact™ Hookit™ Foam Disc P3000 (PN 02085) at TMR AI Car Care. The benchmark in paint scratch refinement.",
+  "seoH1": "3M™ TRIZACT™ HOOKIT™ FOAM DISC P3000 (PN 02085)",
+  "relatedProductIds": [
+    "3m-trizact-1500",
+    "3m-trizact-5000",
+    "3m-perfect-it-ex-rubbing-compound"
+  ],
+  "faqs": [
+    {
+      "q": "Why use Trizact 3000 before compounding?",
+      "a": "It refines aggressive sanding scratches into microscopic uniform scratches, allowing rubbing compound to polish clear coat in half the time with zero heat damage."
+    },
+    {
+      "q": "How long does a single Trizact 3000 disc last?",
+      "a": "Typically 2 to 3 vehicle panels when kept adequately damp with clean water."
+    },
+    {
+      "q": "Can it be used by hand?",
+      "a": "Yes, with 3M Hookit Hand Pad for intricate areas and door jambs."
+    },
+    {
+      "q": "Is water mandatory during sanding?",
+      "a": "Yes, damp sanding is essential to flush swarf and prevent disc clogging."
+    }
+  ]
+}

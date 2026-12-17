@@ -1,0 +1,1573 @@
+{
+  "schemaVersion": 1,
+  "label": "p2-local-verified",
+  "gitCommit": "f7b5aefc3a072189432e0aed7fe7b96b2d436d7a",
+  "deploymentId": "local-vite-preview",
+  "baseOrigin": "http://127.0.0.1:4173",
+  "capturedAt": "2026-12-17T11:51:19.402Z",
+  "desktopCold": [
+    {
+      "route": "/",
+      "elapsedMs": 2700,
+      "ttfbMs": 11,
+      "domContentLoadedMs": 282,
+      "loadMs": 283,
+      "fcpMs": 528,
+      "lcpMs": 1180,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 481,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 37,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 19,
+      "totalTransferKb": 4493.7,
+      "transferKbByType": {
+        "html": 2.8,
+        "css": 16.7,
+        "js": 173.6,
+        "font": 90.3,
+        "image": 4210.3,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 9,
+        "font": 3,
+        "image": 23,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "category": "image",
+          "kb": 309.3
+        },
+        {
+          "url": "/hero-sequence/frame-0005.webp",
+          "category": "image",
+          "kb": 255.5
+        },
+        {
+          "url": "/hero-sequence/frame-0003.webp",
+          "category": "image",
+          "kb": 255.2
+        },
+        {
+          "url": "/hero-sequence/frame-0004.webp",
+          "category": "image",
+          "kb": 252.2
+        },
+        {
+          "url": "/hero-sequence/frame-0002.webp",
+          "category": "image",
+          "kb": 251.3
+        },
+        {
+          "url": "/hero-sequence/frame-0007.webp",
+          "category": "image",
+          "kb": 245.8
+        }
+      ]
+    },
+    {
+      "route": "/services",
+      "elapsedMs": 2679,
+      "ttfbMs": 5,
+      "domContentLoadedMs": 229,
+      "loadMs": 229,
+      "fcpMs": 448,
+      "lcpMs": 836,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/services-hero-gloss/w1600.73e5b5a2.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 546,
+      "longTaskCount": 6,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 28,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 722.7,
+      "transferKbByType": {
+        "html": 8.8,
+        "css": 16.7,
+        "js": 152.6,
+        "font": 90.3,
+        "image": 454.2,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 8,
+        "font": 3,
+        "image": 15,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/services-hero-gloss/w1600.73e5b5a2.avif",
+          "category": "image",
+          "kb": 65.5
+        },
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w768.86175a43.avif",
+          "category": "image",
+          "kb": 64.1
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/images/services__feature__ppf-feature/w768.3eca12b5.avif",
+          "category": "image",
+          "kb": 57.4
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w768.913f3a21.avif",
+          "category": "image",
+          "kb": 50
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        }
+      ]
+    },
+    {
+      "route": "/services/car-wash-cleaning",
+      "elapsedMs": 2222,
+      "ttfbMs": 11,
+      "domContentLoadedMs": 267,
+      "loadMs": 268,
+      "fcpMs": 484,
+      "lcpMs": 804,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/services__car-wash__car-wash-stitch-01/w1448.f8e3b648.avif",
+      "cls": 0.0001,
+      "layoutShiftCount": 1,
+      "tbtMs": 167,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 4,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:normal",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal",
+        "Bricolage Grotesque:700 800:normal"
+      ],
+      "totalRequests": 20,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 904.7,
+      "transferKbByType": {
+        "html": 9,
+        "css": 17.4,
+        "js": 144.8,
+        "font": 165.6,
+        "image": 567.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 7,
+        "font": 4,
+        "image": 6,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w1448.5bdc2250.avif",
+          "category": "image",
+          "kb": 237.6
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w1448.f8e3b648.avif",
+          "category": "image",
+          "kb": 183.7
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w768.21276c27.avif",
+          "category": "image",
+          "kb": 77.3
+        },
+        {
+          "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+          "category": "font",
+          "kb": 76.3
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w768.5be7b00c.avif",
+          "category": "image",
+          "kb": 64.5
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        }
+      ]
+    },
+    {
+      "route": "/products",
+      "elapsedMs": 2535,
+      "ttfbMs": 7,
+      "domContentLoadedMs": 235,
+      "loadMs": 236,
+      "fcpMs": 452,
+      "lcpMs": 1068,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w320.c163d4de.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 388,
+      "longTaskCount": 6,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 23,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 368.7,
+      "transferKbByType": {
+        "html": 8.9,
+        "css": 16.7,
+        "js": 160.2,
+        "font": 90.3,
+        "image": 92.6,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 8,
+        "font": 3,
+        "image": 10,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        },
+        {
+          "url": "/opt/videos/products__products-paint-correction-practice/poster.f02e0eaf.avif",
+          "category": "image",
+          "kb": 22.9
+        }
+      ]
+    },
+    {
+      "route": "/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "elapsedMs": 2044,
+      "ttfbMs": 5,
+      "domContentLoadedMs": 195,
+      "loadMs": 196,
+      "fcpMs": 396,
+      "lcpMs": 664,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 102,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 2,
+      "fontsLoadedSample": [
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 20,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 313,
+      "transferKbByType": {
+        "html": 8.5,
+        "css": 16.7,
+        "js": 155.4,
+        "font": 68.4,
+        "image": 63.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 9,
+        "font": 2,
+        "image": 7,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w320.a57cec08.avif",
+          "category": "image",
+          "kb": 30.6
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        }
+      ]
+    },
+    {
+      "route": "/gallery",
+      "elapsedMs": 2184,
+      "ttfbMs": 5,
+      "domContentLoadedMs": 193,
+      "loadMs": 193,
+      "fcpMs": 396,
+      "lcpMs": 864,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.3dfd7c1d.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 240,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 15,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 336.9,
+      "transferKbByType": {
+        "html": 8.9,
+        "css": 16.7,
+        "js": 150.6,
+        "font": 90.3,
+        "image": 70.4,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 7,
+        "font": 3,
+        "image": 3,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.3dfd7c1d.avif",
+          "category": "image",
+          "kb": 65.5
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        }
+      ]
+    },
+    {
+      "route": "/about",
+      "elapsedMs": 2645,
+      "ttfbMs": 7,
+      "domContentLoadedMs": 249,
+      "loadMs": 250,
+      "fcpMs": 480,
+      "lcpMs": 1252,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/about__about-hero-static/w1600.de4f3b2c.avif",
+      "cls": 0.0004,
+      "layoutShiftCount": 1,
+      "tbtMs": 538,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 8,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal",
+        "Geist:400 700:normal",
+        "Plus Jakarta Sans:400 700:normal",
+        "Syncopate:700:normal",
+        "Bricolage Grotesque:700 800:normal"
+      ],
+      "totalRequests": 28,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 606.1,
+      "transferKbByType": {
+        "html": 9,
+        "css": 18.7,
+        "js": 146.6,
+        "font": 260.9,
+        "image": 171.1,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 3,
+        "js": 8,
+        "font": 8,
+        "image": 8,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+          "category": "font",
+          "kb": 76.3
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-facility-tiruppur/w750.52df9854.avif",
+          "category": "image",
+          "kb": 55
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w1600.de4f3b2c.avif",
+          "category": "image",
+          "kb": 45.5
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/opt/images/about__tmr-ai-car-care-about-cta-indian-detailing-studio/w1376.6e072981.avif",
+          "category": "image",
+          "kb": 42.4
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "elapsedMs": 2166,
+      "ttfbMs": 4,
+      "domContentLoadedMs": 203,
+      "loadMs": 204,
+      "fcpMs": 416,
+      "lcpMs": 752,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/contact__contact-hero-generated/w768.c89a44f6.avif",
+      "cls": 0,
+      "layoutShiftCount": 1,
+      "tbtMs": 216,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 4,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:normal",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal",
+        "Bricolage Grotesque:700 800:normal"
+      ],
+      "totalRequests": 17,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 402.6,
+      "transferKbByType": {
+        "html": 8.9,
+        "css": 17.4,
+        "js": 146.4,
+        "font": 165.6,
+        "image": 64.3,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 7,
+        "font": 4,
+        "image": 3,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+          "category": "font",
+          "kb": 76.3
+        },
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w768.c89a44f6.avif",
+          "category": "image",
+          "kb": 59.5
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "elapsedMs": 2011,
+      "ttfbMs": 6,
+      "domContentLoadedMs": 205,
+      "loadMs": 206,
+      "fcpMs": 408,
+      "lcpMs": 616,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 102,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 2,
+      "fontsLoadedSample": [
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 12,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 236,
+      "transferKbByType": {
+        "html": 8.4,
+        "css": 16.7,
+        "js": 137.7,
+        "font": 68.4,
+        "image": 4.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 6,
+        "font": 2,
+        "image": 2,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        },
+        {
+          "url": "/assets/index-D27pvZ2D.css",
+          "category": "css",
+          "kb": 16.7
+        }
+      ]
+    },
+    {
+      "route": "/terms",
+      "elapsedMs": 1995,
+      "ttfbMs": 7,
+      "domContentLoadedMs": 189,
+      "loadMs": 189,
+      "fcpMs": 384,
+      "lcpMs": 632,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 108,
+      "longTaskCount": 3,
+      "fontsLoadedCount": 2,
+      "fontsLoadedSample": [
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 12,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 235.8,
+      "transferKbByType": {
+        "html": 8.4,
+        "css": 16.7,
+        "js": 137.5,
+        "font": 68.4,
+        "image": 4.9,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 6,
+        "font": 2,
+        "image": 2,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        },
+        {
+          "url": "/assets/index-D27pvZ2D.css",
+          "category": "css",
+          "kb": 16.7
+        }
+      ]
+    }
+  ],
+  "mobileSlow4GCold": [
+    {
+      "route": "/",
+      "elapsedMs": 5365,
+      "ttfbMs": 5,
+      "domContentLoadedMs": 1939,
+      "loadMs": 1940,
+      "fcpMs": 2196,
+      "lcpMs": 3232,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/hero/poster-mobile-720.929d19a7.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 658,
+      "longTaskCount": 5,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 23,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 5,
+      "totalTransferKb": 655,
+      "transferKbByType": {
+        "html": 2.8,
+        "css": 16.7,
+        "js": 167.6,
+        "font": 90.3,
+        "image": 377.5,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 8,
+        "font": 3,
+        "image": 10,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/hero-sequence-mobile/frame-0003.webp",
+          "category": "image",
+          "kb": 78.9
+        },
+        {
+          "url": "/hero-sequence-mobile/frame-0002.webp",
+          "category": "image",
+          "kb": 78.5
+        },
+        {
+          "url": "/hero-sequence-mobile/frame-0004.webp",
+          "category": "image",
+          "kb": 78.5
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/hero/hero-bootstrap-atlas-16.95725636.webp",
+          "category": "image",
+          "kb": 47.2
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        }
+      ]
+    },
+    {
+      "route": "/services",
+      "elapsedMs": 8305,
+      "ttfbMs": 6,
+      "domContentLoadedMs": 2062,
+      "loadMs": 2064,
+      "fcpMs": 3196,
+      "lcpMs": 5596,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/services-hero-gloss/w1200.674112f7.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 2814,
+      "longTaskCount": 10,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 23,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 540.7,
+      "transferKbByType": {
+        "html": 8.8,
+        "css": 16.7,
+        "js": 146.6,
+        "font": 90.3,
+        "image": 278.2,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 7,
+        "font": 3,
+        "image": 11,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/services__feature__ceramic-feature/w768.86175a43.avif",
+          "category": "image",
+          "kb": 64.1
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/images/services__diagnostic__diagnostic-clean-finish/w768.913f3a21.avif",
+          "category": "image",
+          "kb": 50
+        },
+        {
+          "url": "/opt/images/services-hero-gloss/w1200.674112f7.avif",
+          "category": "image",
+          "kb": 48.2
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        }
+      ]
+    },
+    {
+      "route": "/services/car-wash-cleaning",
+      "elapsedMs": 7267,
+      "ttfbMs": 6,
+      "domContentLoadedMs": 2473,
+      "loadMs": 2476,
+      "fcpMs": 3492,
+      "lcpMs": 5144,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/services__car-wash__car-wash-stitch-01/w768.7482ea37.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 2214,
+      "longTaskCount": 5,
+      "fontsLoadedCount": 4,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:normal",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal",
+        "Bricolage Grotesque:700 800:normal"
+      ],
+      "totalRequests": 19,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 673.4,
+      "transferKbByType": {
+        "html": 9,
+        "css": 17.4,
+        "js": 138.8,
+        "font": 165.6,
+        "image": 342.7,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 6,
+        "font": 4,
+        "image": 6,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-05/w768.6034a99f.avif",
+          "category": "image",
+          "kb": 105
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-01/w768.7482ea37.avif",
+          "category": "image",
+          "kb": 87.5
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-06/w768.21276c27.avif",
+          "category": "image",
+          "kb": 77.3
+        },
+        {
+          "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+          "category": "font",
+          "kb": 76.3
+        },
+        {
+          "url": "/opt/images/services__car-wash__car-wash-stitch-03/w768.5be7b00c.avif",
+          "category": "image",
+          "kb": 64.5
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        }
+      ]
+    },
+    {
+      "route": "/products",
+      "elapsedMs": 8636,
+      "ttfbMs": 6,
+      "domContentLoadedMs": 2164,
+      "loadMs": 2165,
+      "fcpMs": 3040,
+      "lcpMs": 6392,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/products__3m__3m-perfect-it-ex-rubbing-compound/w640.ab699ebc.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 2988,
+      "longTaskCount": 12,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 20,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 406.1,
+      "transferKbByType": {
+        "html": 8.9,
+        "css": 16.7,
+        "js": 154.2,
+        "font": 90.3,
+        "image": 136,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 7,
+        "font": 3,
+        "image": 8,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/opt/images/products__3m__3m-trizact-abrasives/w640.0cdc933d.avif",
+          "category": "image",
+          "kb": 40.5
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        }
+      ]
+    },
+    {
+      "route": "/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "elapsedMs": 6876,
+      "ttfbMs": 7,
+      "domContentLoadedMs": 1876,
+      "loadMs": 1877,
+      "fcpMs": 3532,
+      "lcpMs": 4784,
+      "lcpTag": "H1",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 1924,
+      "longTaskCount": 5,
+      "fontsLoadedCount": 2,
+      "fontsLoadedSample": [
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 19,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 401.1,
+      "transferKbByType": {
+        "html": 8.5,
+        "css": 16.7,
+        "js": 149.5,
+        "font": 68.4,
+        "image": 158,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 8,
+        "font": 2,
+        "image": 7,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/products__3m__3m-perfect-it-1-step-finishing-material/w640.4019e109.avif",
+          "category": "image",
+          "kb": 100
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        }
+      ]
+    },
+    {
+      "route": "/gallery",
+      "elapsedMs": 5360,
+      "ttfbMs": 6,
+      "domContentLoadedMs": 2000,
+      "loadMs": 2001,
+      "fcpMs": 2268,
+      "lcpMs": 3328,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.3dfd7c1d.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 761,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 3,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 14,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 334.5,
+      "transferKbByType": {
+        "html": 8.9,
+        "css": 16.7,
+        "js": 144.6,
+        "font": 90.3,
+        "image": 74,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 6,
+        "font": 3,
+        "image": 3,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/gallery__studio__tmr-ai-car-care-facility-overview/w1024.3dfd7c1d.avif",
+          "category": "image",
+          "kb": 65.5
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        }
+      ]
+    },
+    {
+      "route": "/about",
+      "elapsedMs": 6656,
+      "ttfbMs": 4,
+      "domContentLoadedMs": 2130,
+      "loadMs": 2135,
+      "fcpMs": 3320,
+      "lcpMs": 4472,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/about__about-hero-static/w1200.605547d0.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 1962,
+      "longTaskCount": 6,
+      "fontsLoadedCount": 8,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:italic",
+        "Instrument Serif:400:normal",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal",
+        "Geist:400 700:normal",
+        "Plus Jakarta Sans:400 700:normal",
+        "Syncopate:700:normal",
+        "Bricolage Grotesque:700 800:normal"
+      ],
+      "totalRequests": 25,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 495.7,
+      "transferKbByType": {
+        "html": 9,
+        "css": 18.7,
+        "js": 140.6,
+        "font": 260.9,
+        "image": 66.6,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 3,
+        "js": 7,
+        "font": 8,
+        "image": 6,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+          "category": "font",
+          "kb": 76.3
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/opt/images/about__about-hero-static/w1200.605547d0.avif",
+          "category": "image",
+          "kb": 33.1
+        },
+        {
+          "url": "/opt/fonts/geist-normal-400-700.19f9c925.woff2",
+          "category": "font",
+          "kb": 29
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "elapsedMs": 5386,
+      "ttfbMs": 4,
+      "domContentLoadedMs": 2063,
+      "loadMs": 2068,
+      "fcpMs": 2712,
+      "lcpMs": 3328,
+      "lcpTag": "IMG",
+      "lcpUrl": "/opt/images/contact__contact-hero-generated/w1086.0834b01d.avif",
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 914,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 4,
+      "fontsLoadedSample": [
+        "Instrument Serif:400:normal",
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal",
+        "Bricolage Grotesque:700 800:normal"
+      ],
+      "totalRequests": 16,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 428.3,
+      "transferKbByType": {
+        "html": 8.9,
+        "css": 17.4,
+        "js": 140.4,
+        "font": 165.6,
+        "image": 96,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 2,
+        "js": 6,
+        "font": 4,
+        "image": 3,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/opt/images/contact__contact-hero-generated/w1086.0834b01d.avif",
+          "category": "image",
+          "kb": 87.6
+        },
+        {
+          "url": "/opt/fonts/bricolage-grotesque-normal-700-800.c85c2f55.woff2",
+          "category": "font",
+          "kb": 76.3
+        },
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        }
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "elapsedMs": 6581,
+      "ttfbMs": 6,
+      "domContentLoadedMs": 1794,
+      "loadMs": 1800,
+      "fcpMs": 2928,
+      "lcpMs": 4488,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 2081,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 2,
+      "fontsLoadedSample": [
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 11,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 233.6,
+      "transferKbByType": {
+        "html": 8.4,
+        "css": 16.7,
+        "js": 131.7,
+        "font": 68.4,
+        "image": 8.4,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 5,
+        "font": 2,
+        "image": 2,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        },
+        {
+          "url": "/assets/index-D27pvZ2D.css",
+          "category": "css",
+          "kb": 16.7
+        }
+      ]
+    },
+    {
+      "route": "/terms",
+      "elapsedMs": 5520,
+      "ttfbMs": 5,
+      "domContentLoadedMs": 1821,
+      "loadMs": 1833,
+      "fcpMs": 2980,
+      "lcpMs": 3388,
+      "lcpTag": "P",
+      "lcpUrl": null,
+      "cls": 0,
+      "layoutShiftCount": 0,
+      "tbtMs": 1416,
+      "longTaskCount": 4,
+      "fontsLoadedCount": 2,
+      "fontsLoadedSample": [
+        "Inter Tight:400 800:normal",
+        "Manrope:400 800:normal"
+      ],
+      "totalRequests": 11,
+      "failedCount": 0,
+      "externalRequests": 0,
+      "googleFontRequests": 0,
+      "heroAssetRequestsOnRoute": 0,
+      "totalTransferKb": 233.4,
+      "transferKbByType": {
+        "html": 8.4,
+        "css": 16.7,
+        "js": 131.5,
+        "font": 68.4,
+        "image": 8.4,
+        "video": 0,
+        "other": 0
+      },
+      "requestCountByType": {
+        "html": 1,
+        "css": 1,
+        "js": 5,
+        "font": 2,
+        "image": 2,
+        "video": 0,
+        "other": 0
+      },
+      "topAssets": [
+        {
+          "url": "/assets/react-vendor-XlCWxtd-.js",
+          "category": "js",
+          "kb": 59
+        },
+        {
+          "url": "/opt/fonts/inter-tight-normal-400-800.77fefe8c.woff2",
+          "category": "font",
+          "kb": 44.1
+        },
+        {
+          "url": "/assets/index-BQk-0AkA.js",
+          "category": "js",
+          "kb": 38.2
+        },
+        {
+          "url": "/assets/gsap-vendor-CzGW6FVa.js",
+          "category": "js",
+          "kb": 27.5
+        },
+        {
+          "url": "/opt/fonts/manrope-normal-400-800.8c2def02.woff2",
+          "category": "font",
+          "kb": 24.3
+        },
+        {
+          "url": "/assets/index-D27pvZ2D.css",
+          "category": "css",
+          "kb": 16.7
+        }
+      ]
+    }
+  ],
+  "navigation": {
+    "navShellCheck": true,
+    "persistentShell": {
+      "headerSameNode": true,
+      "footerSameNode": true
+    },
+    "homeToServicesMs": 650,
+    "servicesToProductsMs": 826,
+    "productsScrollBeforeDetail": 1604,
+    "detailScroll": 0,
+    "productsScrollAfterBack": 1604,
+    "backScrollRestoredWithin40Px": true
+  }
+}

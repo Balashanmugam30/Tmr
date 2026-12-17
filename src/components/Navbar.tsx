@@ -5,6 +5,7 @@ import { navigationItems } from '@/data/navigation';
 import { megaMenuData } from '@/data/megaMenu';
 import { Logo } from './Logo';
 import { MegaMenuPanel } from './MegaMenuPanel';
+import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 import { LiquidGlassSurface } from './LiquidGlassSurface';
 
 export const Navbar: React.FC = () => {
@@ -28,8 +29,11 @@ export const Navbar: React.FC = () => {
   }, [activeTab]);
 
   const updateDockRect = () => {
-    if (centerDockRef.current) {
-      setDockRect(centerDockRef.current.getBoundingClientRect());
+    const el = centerDockRef.current;
+    if (!el || !isVisibleRef.current) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      setDockRect(rect);
     }
   };
 
@@ -98,9 +102,11 @@ export const Navbar: React.FC = () => {
       }
     };
 
+    const dockMeasureRaf = window.requestAnimationFrame(updateDockRect);
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     return () => {
+      window.cancelAnimationFrame(dockMeasureRaf);
       if (scrollRafId !== null) window.cancelAnimationFrame(scrollRafId);
       if (resizeRafId !== null) window.cancelAnimationFrame(resizeRafId);
       window.removeEventListener('scroll', handleScroll);
@@ -161,21 +167,21 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Close menus cleanly on route change
+  // Close menus cleanly on route or hash change
   useEffect(() => {
     setActiveTab(null);
     if (drawerRef.current?.open) {
       drawerRef.current.close();
     }
     setIsMobileOpen(false);
-  }, [location.pathname, location.search]);
+  }, [location.pathname, location.search, location.hash]);
 
   const handleMouseEnterTab = (label: string) => {
     if (navTimeoutRef.current) {
       clearTimeout(navTimeoutRef.current);
       navTimeoutRef.current = null;
     }
-    updateDockRect();
+    if (!dockRect || dockRect.width === 0) updateDockRect();
     const key = label.trim().toUpperCase();
     setActiveTab(key);
   };
@@ -211,7 +217,7 @@ export const Navbar: React.FC = () => {
                 clearTimeout(navTimeoutRef.current);
                 navTimeoutRef.current = null;
               }
-              updateDockRect();
+              if (!dockRect || dockRect.width === 0) updateDockRect();
             }}
             onMouseLeave={handleMouseLeaveNav}
             className="pointer-events-auto hidden lg:block absolute left-1/2 -translate-x-1/2 top-0 z-[1100]"
@@ -233,6 +239,7 @@ export const Navbar: React.FC = () => {
                     >
                       <Link
                         to={item.href}
+                        {...getIntentPrefetchHandlers(item.href)}
                         className={`relative px-4 py-2 rounded-full transition-colors duration-200 flex items-center gap-1.5 ${
                           isActive
                             ? 'text-white font-extrabold shadow-sm'
@@ -259,7 +266,7 @@ export const Navbar: React.FC = () => {
 
           {/* ZONE 3: RIGHT CONTACT ACTION CAPSULE */}
           <div className="pointer-events-auto shrink-0 z-[1010] hidden lg:block">
-            <Link to="/contact" className="inline-flex">
+            <Link to="/contact" {...getIntentPrefetchHandlers('/contact')} className="inline-flex">
               <LiquidGlassSurface className="h-[62px] px-6 border border-white/20 hover:border-[#FF4B00]/60 transition-colors">
                 <div className="group inline-flex items-center justify-center gap-2 text-white font-manrope font-extrabold text-xs uppercase tracking-widest leading-none relative z-10 my-auto">
                   <span>CONTACT</span>
@@ -284,6 +291,7 @@ export const Navbar: React.FC = () => {
             }
           }}
           onMouseLeave={handleMouseLeaveNav}
+          onNavigate={() => setActiveTab(null)}
         />
       )}
 
@@ -345,6 +353,7 @@ export const Navbar: React.FC = () => {
                 <div key={item.label} className="border-b border-white/10 pb-3">
                   <Link
                     to={item.href}
+                    {...getIntentPrefetchHandlers(item.href)}
                     onClick={() => closeMobileMenu(false)}
                     className={`min-h-[44px] text-xl font-extrabold uppercase tracking-wider flex items-center justify-between ${
                       location.pathname === item.href ? 'text-[#FF4B00]' : 'text-white'
@@ -360,6 +369,7 @@ export const Navbar: React.FC = () => {
                         <Link
                           key={sIdx}
                           to={sub.href}
+                          {...getIntentPrefetchHandlers(sub.href)}
                           onClick={() => closeMobileMenu(false)}
                           className="min-h-[44px] flex items-center text-xs font-bold uppercase tracking-wider text-white/75 hover:text-[#FF4B00] transition-colors"
                         >
@@ -376,6 +386,7 @@ export const Navbar: React.FC = () => {
           <div className="pt-8 border-t border-white/15">
             <Link
               to="/contact"
+              {...getIntentPrefetchHandlers('/contact')}
               onClick={() => closeMobileMenu(false)}
               className="flex items-center justify-center gap-2 w-full min-h-[48px] bg-[#FF4B00] text-white font-manrope font-extrabold text-xs uppercase tracking-widest py-4 rounded-xl shadow-lg hover:bg-white hover:text-black transition-colors"
             >

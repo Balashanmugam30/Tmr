@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-hyper-wash-d110",
+  "slug": "meguiars-professional-hyper-wash-d110",
+  "sku": "MEG-DRTU11032",
+  "name": "Meguiar's Professional Hyper Wash D110",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Super-concentrated 400:1 high-foaming professional car wash shampoo for foam cannons and wash bays.",
+  "fullDescription": "Meguiar's Professional Hyper Wash D110 produces dense, rich, clinging foam with an exceptional 400:1 dilution ratio, safely lifting dirt without stripping wax or sealant coatings.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "D110 / DRTU11032"
+    },
+    {
+      "label": "Dilution Ratio",
+      "value": "400:1 Ultra Concentrate"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz RTU / 1 Gal Concentrate"
+    },
+    {
+      "label": "Foam Cannon Ready",
+      "value": "Yes, Dense Clinging Suds"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Dilute 1 pump per 5 gallons water or 2 oz in foam cannon.",
+    "Coat entire vehicle in thick foam blanket.",
+    "Allow 3 minutes dwell time.",
+    "Rinse clean with pressure washer."
+  ],
+  "image": "/images/products/meguiars/meguiars-hyper-wash-d110.jpg",
+  "detailRoute": "/products/meguiars-professional-hyper-wash-d110",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Professional Hyper Wash D110 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's Professional Hyper Wash D110 at TMR AI Car Care. 400:1 high-foaming pH neutral wash shampoo.",
+  "seoH1": "MEGUIAR'S PROFESSIONAL HYPER WASH D110",
+  "relatedProductIds": [
+    "meguiars-non-acid-wheel-cleaner-d143",
+    "meguiars-hyper-dressing-d170",
+    "meguiars-iron-decon-d1801"
+  ],
+  "faqs": [
+    {
+      "q": "What is the dilution ratio of Hyper Wash D110?",
+      "a": "An incredible 400:1, making it one of the most economical professional car wash soaps available."
+    },
+    {
+      "q": "Is Hyper Wash safe on ceramic coatings?",
+      "a": "Yes, it is 100% pH neutral and free of wax, leaving ceramic surfaces clean and hydrophobic."
+    },
+    {
+      "q": "Can it be used through automated pressure systems?",
+      "a": "Yes, fully compatible with commercial proportioners and foam cannons."
+    },
+    {
+      "q": "Is the formula biodegradable?",
+      "a": "Yes, environmentally friendly and body shop safe."
+    }
+  ]
+}

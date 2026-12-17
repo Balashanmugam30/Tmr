@@ -1,13 +1,15 @@
-import React, { useEffect, useState, useRef, createContext, useContext } from 'react';
-import { Outlet } from 'react-router-dom';
-import Lenis from 'lenis';
+import React, { Suspense, useEffect, useState, useRef, createContext, useContext } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import type Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { PageTransition } from '@/components/PageTransition';
 import { OfflineState } from '@/components/OfflineState';
-import { ScrollToHash } from '@/components/ScrollToHash';
+import { ScrollManager } from '@/components/ScrollManager';
+import { ChunkErrorBoundary } from '@/components/ChunkErrorBoundary';
+import { RouteFallback } from '@/components/RouteFallback';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { NavbarThemeProvider } from '@/context/NavbarThemeContext';
 
@@ -26,6 +28,7 @@ export const useLenis = () => useContext(LenisContext);
 
 export const RootLayout: React.FC = () => {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
+  const location = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -33,6 +36,8 @@ export const RootLayout: React.FC = () => {
     const coarseTouchQuery = window.matchMedia('(pointer: coarse)');
     let lenis: Lenis | null = null;
     let updateLenis: ((time: number) => void) | null = null;
+    let isMounting = false;
+    let disposed = false;
 
     const shouldUseLenis = (): boolean => {
       if (reducedMotionQuery.matches) return false;
@@ -54,29 +59,36 @@ export const RootLayout: React.FC = () => {
       setLenisInstance(null);
     };
 
-    const mountLenis = () => {
-      if (!shouldUseLenis() || lenis) return;
+    const mountLenis = async () => {
+      if (!shouldUseLenis() || lenis || isMounting) return;
+      isMounting = true;
+      try {
+        const { default: LenisCtor } = await import('lenis');
+        if (disposed || !shouldUseLenis() || lenis) return;
 
-      lenis = new Lenis({
-        duration: 1.1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        gestureOrientation: 'vertical',
-        smoothWheel: true,
-        wheelMultiplier: 1,
-      });
+        lenis = new LenisCtor({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1,
+        });
 
-      lenisRef.current = lenis;
-      setLenisInstance(lenis);
-      (window as unknown as Record<string, unknown>).__TMR_LENIS__ = lenis;
+        lenisRef.current = lenis;
+        setLenisInstance(lenis);
+        (window as unknown as Record<string, unknown>).__TMR_LENIS__ = lenis;
 
-      lenis.on('scroll', ScrollTrigger.update);
+        lenis.on('scroll', ScrollTrigger.update);
 
-      updateLenis = (time: number) => {
-        lenis?.raf(time * 1000);
-      };
+        updateLenis = (time: number) => {
+          lenis?.raf(time * 1000);
+        };
 
-      gsap.ticker.add(updateLenis);
+        gsap.ticker.add(updateLenis);
+      } finally {
+        isMounting = false;
+      }
     };
 
     const syncMode = () => {
@@ -103,6 +115,7 @@ export const RootLayout: React.FC = () => {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
+      disposed = true;
       reducedMotionQuery.removeEventListener('change', syncMode);
       coarseTouchQuery.removeEventListener('change', syncMode);
       window.removeEventListener('resize', syncMode);
@@ -118,14 +131,18 @@ export const RootLayout: React.FC = () => {
       }}
     >
       <NavbarThemeProvider>
-        <ScrollToHash />
+        <ScrollManager />
         <div className="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans selection:bg-tmr-orange selection:text-white">
           <Navbar />
           <OfflineState />
           <main className="flex-grow">
-            <PageTransition>
-              <Outlet />
-            </PageTransition>
+            <ChunkErrorBoundary routeKey={`${location.pathname}${location.search}`}>
+              <Suspense fallback={<RouteFallback />}>
+                <PageTransition>
+                  <Outlet />
+                </PageTransition>
+              </Suspense>
+            </ChunkErrorBoundary>
           </main>
           <Footer />
           <FloatingWhatsApp />

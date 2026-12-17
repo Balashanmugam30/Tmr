@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { chromium } from 'playwright';
 import {
+  assertAuthorizedVercelDeploymentMetadata,
   assertSafePreviewTarget,
   authenticatePreviewContext,
   getEnvPreviewSecrets,
+  inspectVercelDeploymentViaCli,
   redactSecrets,
 } from './lib/previewAuth.mjs';
 
@@ -21,38 +23,85 @@ function listenServer(handler, host) {
   });
 }
 
-test('assertSafePreviewTarget rejects production domains, subdomains, trailing FQDN dots, non-HTTPS remote hosts, and inline _vercel_share URLs', () => {
+test('assertSafePreviewTarget rejects production domains, aliases, unrelated Vercel projects, loopback without test opt-in, and inline _vercel_share URLs', () => {
+  for (const prodUrl of [
+    'https://tmraicarcare.com',
+    'https://tmraicarcare.com.',
+    'https://staging.tmraicarcare.com',
+    'https://www.tmraicarcare.com/',
+    'https://tmraicarcare.vercel.app',
+    'https://tmraicarcare-balashanmugam-ss-projects-171c4097.vercel.app',
+    'https://tmraicarcare-git-main-balashanmugam-ss-projects-171c4097.vercel.app',
+  ]) {
+    assert.throws(() => assertSafePreviewTarget(prodUrl, { allowCredentialedAuth: true }), `Should reject ${prodUrl}`);
+  }
+
+  for (const badHost of [
+    'http://tmraicarcare-abc123-balashanmugam-ss-projects-171c4097.vercel.app',
+    'https://other-project-abc.vercel.app',
+    'https://tmraicarcare-evil.vercel.app',
+    'https://example.com',
+    'http://127.0.0.1:4173',
+    'http://localhost:4173',
+  ]) {
+    assert.throws(() => assertSafePreviewTarget(badHost, { allowCredentialedAuth: true }), `Should reject ${badHost}`);
+  }
+
   assert.throws(() =>
-    assertSafePreviewTarget('https://tmraicarcare.com', { allowCredentialedAuth: true })
-  );
-  assert.throws(() =>
-    assertSafePreviewTarget('https://tmraicarcare.com.', { allowCredentialedAuth: true })
-  );
-  assert.throws(() =>
-    assertSafePreviewTarget('https://staging.tmraicarcare.com', { allowCredentialedAuth: true })
-  );
-  assert.throws(() =>
-    assertSafePreviewTarget('https://www.tmraicarcare.com/', { allowCredentialedAuth: true })
-  );
-  assert.throws(() =>
-    assertSafePreviewTarget('http://tmraicarcare-preview.vercel.app', { allowCredentialedAuth: true })
-  );
-  assert.throws(() =>
-    assertSafePreviewTarget('https://example.com', { allowCredentialedAuth: true })
-  );
-  assert.throws(() =>
-    assertSafePreviewTarget('https://tmraicarcare-abc.vercel.app/?_vercel_share=leakme', {
+    assertSafePreviewTarget('https://tmraicarcare-abc123-balashanmugam-ss-projects-171c4097.vercel.app/?_vercel_share=leakme', {
       allowCredentialedAuth: false,
     })
   );
 
   assert.equal(
-    assertSafePreviewTarget('https://tmraicarcare-abc.vercel.app/', { allowCredentialedAuth: true }),
-    'https://tmraicarcare-abc.vercel.app'
+    assertSafePreviewTarget('https://tmraicarcare-9y7kc4hx7-balashanmugam-ss-projects-171c4097.vercel.app/', {
+      allowCredentialedAuth: true,
+    }),
+    'https://tmraicarcare-9y7kc4hx7-balashanmugam-ss-projects-171c4097.vercel.app'
   );
   assert.equal(
-    assertSafePreviewTarget('http://127.0.0.1:4173', { allowCredentialedAuth: true }),
+    assertSafePreviewTarget('http://127.0.0.1:4173', {
+      allowCredentialedAuth: true,
+      allowSyntheticLoopbackTest: true,
+    }),
     'http://127.0.0.1:4173'
+  );
+});
+
+test('assertAuthorizedVercelDeploymentMetadata enforces TMR project identity and non-production target', () => {
+  const validPreview = 'https://tmraicarcare-go2sb2i6n-balashanmugam-ss-projects-171c4097.vercel.app';
+  assert.equal(
+    assertAuthorizedVercelDeploymentMetadata(validPreview, {
+      name: 'tmraicarcare',
+      target: 'preview',
+      url: validPreview,
+    }),
+    true
+  );
+
+  assert.throws(() =>
+    assertAuthorizedVercelDeploymentMetadata(validPreview, {
+      name: 'unrelated-project',
+      target: 'preview',
+      url: validPreview,
+    }),
+    /does not match/
+  );
+  assert.throws(() =>
+    assertAuthorizedVercelDeploymentMetadata(validPreview, {
+      name: 'tmraicarcare',
+      target: 'production',
+      url: validPreview,
+    }),
+    /production target/
+  );
+  assert.throws(() =>
+    assertAuthorizedVercelDeploymentMetadata(validPreview, {
+      name: 'tmraicarcare',
+      target: 'preview',
+      url: 'https://tmraicarcare-different-balashanmugam-ss-projects-171c4097.vercel.app',
+    }),
+    /absent from verified deployment metadata/
   );
 });
 
@@ -191,6 +240,7 @@ test('authenticatePreviewContext isolates bypass credentials from external resou
 
     const authInfo = await authenticatePreviewContext(context, previewOrigin, {
       bypassToken: SYNTHETIC_BYPASS_TOKEN,
+      allowSyntheticLoopbackTest: true,
       forceOriginScopedHeaderRoute: true,
     });
     assert.equal(authInfo.authorizedOrigin, previewOrigin);
@@ -264,6 +314,7 @@ test('authenticatePreviewContext rejects shareUrl origin mismatch and blocks 302
       () =>
         authenticatePreviewContext(context, previewOrigin, {
           shareUrl: 'https://other-preview.vercel.app/?_vercel_share=synthetic-share-secret',
+          allowSyntheticLoopbackTest: true,
         }),
       /must match authorized preview origin/
     );
@@ -271,6 +322,7 @@ test('authenticatePreviewContext rejects shareUrl origin mismatch and blocks 302
       () =>
         authenticatePreviewContext(context, previewOrigin, {
           shareUrl: `${previewOrigin}/?_vercel_share=synthetic-share-secret`,
+          allowSyntheticLoopbackTest: true,
         }),
       (err) => {
         assert.match(err.message, /Blocked cross-origin redirect/);
@@ -315,10 +367,29 @@ test('authenticatePreviewContext uses cookie-only session when _vercel_jwt is se
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext();
-    const authInfo = await authenticatePreviewContext(context, previewOrigin);
+    // Env credentials MUST always be rejected on loopback origins
+    await assert.rejects(
+      () => authenticatePreviewContext(context, previewOrigin, { allowSyntheticLoopbackTest: true }),
+      /real environment Vercel credentials/
+    );
+
+    const authInfo = await authenticatePreviewContext(context, previewOrigin, {
+      bypassToken: process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
+      allowSyntheticLoopbackTest: true,
+    });
     assert.equal(authInfo.mode, 'bypass-cookie');
     assert.equal(authInfo.cookieEstablished, true);
     assert.equal(authInfo.routeInstalled, false);
+
+    // Clear bypassToken option and verify env var alone still works on metadata-verified remote origin check rejection
+    await assert.rejects(
+      () =>
+        authenticatePreviewContext(
+          context,
+          'https://tmraicarcare-go2sb2i6n-balashanmugam-ss-projects-171c4097.vercel.app'
+        ),
+      /verified non-production deployment metadata/
+    );
 
     const page = await context.newPage();
     await page.goto(`${previewOrigin}/home`, { waitUntil: 'domcontentloaded' });
@@ -334,4 +405,37 @@ test('authenticatePreviewContext uses cookie-only session when _vercel_jwt is se
     else process.env.VERCEL_AUTOMATION_BYPASS_SECRET = prevSecret;
     if (prevBypass !== undefined) process.env.VERCEL_BYPASS_TOKEN = prevBypass;
   }
+});
+
+test('inspectVercelDeploymentViaCli validates hostnames and parses preview deployment metadata cleanly', async () => {
+  const sampleHost = 'tmraicarcare-go2sb2i6n-balashanmugam-ss-projects-171c4097.vercel.app';
+  const calls = [];
+  const meta = await inspectVercelDeploymentViaCli(`https://${sampleHost}`, async (cmd, args) => {
+    calls.push({ cmd, args });
+    return {
+      stdout: JSON.stringify({
+        id: 'dpl_test',
+        name: 'tmraicarcare',
+        url: sampleHost,
+        target: 'preview',
+        aliases: [],
+      }),
+    };
+  });
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].args, ['inspect', sampleHost, '--json']);
+  assert.equal(assertAuthorizedVercelDeploymentMetadata(`https://${sampleHost}`, meta), true);
+  await assert.rejects(
+    () => inspectVercelDeploymentViaCli('https://evil;rm -rf /', async () => ({ stdout: '{}' })),
+    /Invalid preview origin|malformed hostname/
+  );
+  await assert.rejects(
+    () => inspectVercelDeploymentViaCli('https://--token=abc', async () => ({ stdout: '{}' })),
+    /Invalid preview origin|malformed hostname/
+  );
+
+  const singleQuotedLog = "{'_vercel_jwt': 'secret-jwt-value', 'x-vercel-protection-bypass': 'tok-123'}";
+  const redactedSingle = redactSecrets(singleQuotedLog);
+  assert.equal(redactedSingle.includes('secret-jwt-value'), false);
+  assert.equal(redactedSingle.includes('tok-123'), false);
 });

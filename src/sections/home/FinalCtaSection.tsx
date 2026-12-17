@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
 import { companyData } from '@/data/company';
+import { getVideoManifestEntry, isConstrainedNetwork } from '@/utils/media';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -139,17 +140,32 @@ export const FinalCtaSection: React.FC = () => {
     >
       {/* 4K FULL BLEED CINEMATIC VIDEO BACKGROUND (STATIC VIEWPORT FIT) */}
       <div className="absolute inset-0 z-0 overflow-hidden w-full h-full pointer-events-none">
-        <video
-          ref={videoRef}
-          src={shouldLoadVideo ? '/videos/cta/cta-cinematic.mp4' : undefined}
-          width={1920}
-          height={1080}
-          muted
-          loop
-          playsInline
-          preload="none"
-          className="w-full h-full object-cover object-center scale-105"
-        />
+        {(() => {
+          const ctaVideo = getVideoManifestEntry('/videos/cta/cta-cinematic.mp4');
+          const prefersReduced =
+            typeof window !== 'undefined' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const allowStream = shouldLoadVideo && !prefersReduced && !isConstrainedNetwork();
+          const chosenSrc = ctaVideo
+            ? typeof window !== 'undefined' && window.innerWidth < 768
+              ? ctaVideo.mobile
+              : ctaVideo.desktop
+            : '/videos/cta/cta-cinematic.mp4';
+          return (
+            <video
+              ref={videoRef}
+              src={allowStream ? chosenSrc : undefined}
+              poster={ctaVideo?.posterWebp}
+              width={1920}
+              height={1080}
+              muted
+              loop
+              playsInline
+              preload="none"
+              className="w-full h-full object-cover object-center scale-105"
+            />
+          );
+        })()}
 
         {/* LIGHTENED READABILITY GRADIENT OVERLAYS (BRIGHTER, VIBRANT CINEMATIC VIDEO) */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/10 z-10 pointer-events-none" />

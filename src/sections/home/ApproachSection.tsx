@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
-import { useVideoViewportPlayback } from '@/hooks/useVideoViewportPlayback';
+import { LazyVideo } from '@/components/LazyVideo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,8 +13,6 @@ export const ApproachSection: React.FC = React.memo(() => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const textGroupRef = useRef<HTMLDivElement>(null);
   const grainRef = useRef<HTMLDivElement>(null);
-
-  useVideoViewportPlayback(videoRef, { rootMargin: '250px 0px', threshold: 0.05 });
 
   // GSAP Entrance Timelines
   useEffect(() => {
@@ -95,18 +93,12 @@ export const ApproachSection: React.FC = React.memo(() => {
         ref={videoWrapperRef}
         className="absolute top-0 right-0 w-full lg:w-1/2 h-full z-0 overflow-hidden bg-black rounded-none"
       >
-        {/* LOCAL H.264 MP4 CINEMATIC VIDEO (FULL-BLEED COVER CROP) */}
-        <video
+        {/* LOCAL H.264 MP4 CINEMATIC VIDEO (VIEWPORT-GATED OPTIMIZED STREAM) */}
+        <LazyVideo
           ref={videoRef}
           src="/videos/approach/approach-cinematic.mp4"
-          muted
-          loop
-          playsInline
-          preload="none"
           className="w-full h-full object-cover object-center transition-all duration-700 ease-out z-0 opacity-100"
-        >
-          Your browser does not support the video tag.
-        </video>
+        />
 
         {/* SUBTLE CINEMATIC GRADIENT OVERLAY ON VIDEO */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 pointer-events-none z-20" />

@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-m210-finishing-polish",
+  "slug": "meguiars-mirror-glaze-m210-ultra-finishing-polish",
+  "sku": "MEG-M21032",
+  "name": "Meguiar's Mirror Glaze M210 Ultra Pro Finishing Polish",
+  "brand": "Meguiar's",
+  "category": "POLISHING",
+  "shortDescription": "Next-generation professional finishing polish engineered to produce haze-free depth even on sensitive soft clear coats.",
+  "fullDescription": "Meguiar's Mirror Glaze M210 Ultra Pro Finishing Polish utilizes advanced sub-micron abrasives to permanently eliminate DA haze and compounding micro-marring, delivering unmatched optical clarity.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "M21032"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Abrasive Tech",
+      "value": "Sub-Micron Super Micro Abrasives"
+    },
+    {
+      "label": "Body Shop Safe",
+      "value": "100% Paint Shop Safe"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Shake bottle well.",
+    "Apply 3-4 pea-sized drops to yellow or black foam finishing pad.",
+    "Operate DA polisher at speed 3-4 with light pressure.",
+    "Wipe clean with a premium microfiber towel."
+  ],
+  "image": "/images/products/meguiars/meguiars-m210-finishing-polish.jpg",
+  "detailRoute": "/products/meguiars-mirror-glaze-m210-ultra-finishing-polish",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Mirror Glaze M210 Ultra Pro Finishing Polish | TMR AI Car Care",
+  "seoDescription": "Meguiar's M210 Ultra Pro Finishing Polish at TMR AI Car Care Tiruppur. Flawless reflection and haze-free clarity on soft paints.",
+  "seoH1": "MEGUIAR'S MIRROR GLAZE M210 ULTRA PRO FINISHING POLISH",
+  "relatedProductIds": [
+    "meguiars-m110-pro-speed-compound",
+    "meguiars-ultimate-polish",
+    "meguiars-hybrid-ceramic-wax"
+  ],
+  "faqs": [
+    {
+      "q": "What makes M210 different from previous finishing polishes?",
+      "a": "M210 is specifically tuned for modern sticky/soft clear coats, eliminating DA haze without oily fillers."
+    },
+    {
+      "q": "Can M210 be used on rotary polishers?",
+      "a": "Yes, M210 performs flawlessly on both rotary and dual-action random orbital machines."
+    },
+    {
+      "q": "Does it create dust during polishing?",
+      "a": "No, it features extreme low-dusting technology for rapid wipe-off."
+    },
+    {
+      "q": "Is it safe for ceramic coating prep?",
+      "a": "Yes, it wipes off cleanly with IPA or prep spray before coating application."
+    }
+  ]
+}

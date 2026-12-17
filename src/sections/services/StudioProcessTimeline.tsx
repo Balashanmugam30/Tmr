@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface PathStage {
   number: string;
@@ -197,9 +198,10 @@ export const StudioProcessTimeline: React.FC = () => {
                         : "opacity-0 scale-[1.015] z-0 pointer-events-none"
                     }`}
                   >
-                    <img
+                    <ResponsivePicture
                       src={stage.image}
                       alt={stage.altText}
+                      sizes="(max-width: 1024px) 92vw, 48vw"
                       loading="lazy"
                       decoding="async"
                       width={960}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 export interface ProductItem {
   id: string;
@@ -318,11 +319,14 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
                   </div>
 
                   <div className="relative w-full h-[65%] my-auto flex items-center justify-center">
-                    <img
+                    <ResponsivePicture
                       src={prod.image}
                       alt={prod.name}
+                      sizes="(max-width: 768px) 192px, 320px"
                       width={260}
                       height={260}
+                      loading={isActive || Math.abs(idx - activeIndex) <= 1 ? 'eager' : 'lazy'}
+                      fetchPriority={isActive ? 'high' : undefined}
                       className={`max-h-full w-auto object-contain transition-transform duration-500 ${
                         isActive
                           ? 'scale-105 drop-shadow-[0_15px_25px_rgba(0,0,0,0.9)]'

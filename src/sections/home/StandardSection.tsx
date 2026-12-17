@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/Container';
 import { SectionNumber } from '@/components/SectionNumber';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 export const StandardSection: React.FC = () => {
   return (
@@ -83,9 +84,10 @@ export const StandardSection: React.FC = () => {
           {/* Right Column (5 Cols): Inspection Image */}
           <div className="lg:col-span-5 flex items-center mt-8 lg:mt-0">
             <div className="relative w-full aspect-[3/4] overflow-hidden rounded-tmr shadow-2xl border border-tmr-concrete group">
-              <img
-                src="https://lh3.googleusercontent.com/aida/AP1WRLvaj89qN3bHgHU3YftHLoiYNRMYT-mgXeNJh9jDHwzdmj_D3rCflseXIQwLZAa8iIMBQGF3OtxlCK5e5iSHQ8vTvqUG7jccudrbCzlgoseyxZKr1kKZU1QzYlGsTmYb2BRHVsXPLg52swp8fHJ0vajjOGEvI5JzE-BOjHanaXb1owLHnr5iDIZU_75jh1EVzXTPiJuBZJ-VDYboanWzkEnQcWnfHmXrD_r7Xk02DdEbMgv0vmJFc8U6frk"
-                alt="Precision paint inspection with LED light"
+              <ResponsivePicture
+                src="/images/process/inspect.webp"
+                alt="Precision paint inspection inside the TMR AI Car Care studio"
+                sizes="(max-width: 1024px) 92vw, 40vw"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
