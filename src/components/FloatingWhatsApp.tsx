@@ -62,7 +62,7 @@ export const FloatingWhatsApp: React.FC = () => {
 
       <aside
         aria-label="Contact via WhatsApp"
-        className={`fixed z-40 print:hidden select-none transition-all duration-500 ease-out tmr-entrance bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-[calc(9.5rem+env(safe-area-inset-bottom,0px))] right-4 sm:right-6 ${
+        className={`tmr-wa-float fixed z-40 print:hidden select-none transition-all duration-500 ease-out tmr-entrance bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-[calc(9.5rem+env(safe-area-inset-bottom,0px))] right-4 sm:right-6 ${
           isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
         }`}
       >

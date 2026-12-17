@@ -63,7 +63,19 @@ interface RetryRecord {
   lastFailedAt: number;
 }
 
+interface DrawTelemetryEvent {
+  seq: number;
+  ts: number;
+  prevFrame: number;
+  frameIndex: number;
+  targetFrame: number;
+  source: 'cache' | 'atlas';
+  isExact: boolean;
+  kind: 'initial' | 'frame-advance' | 'quality-refinement';
+}
+
 const REQUEST_DEDUP_RETRY_WINDOW_MS = 15000;
+const MAX_DRAW_EVENT_LOG = 600;
 
 function getMediaDimensions(media: DecodedFrameMedia): { width: number; height: number } {
   if ('naturalWidth' in media) {
@@ -136,9 +148,11 @@ export const ScrollyHero: React.FC = () => {
   const cachedBytesRef = useRef(0);
   const atlasMediaRef = useRef<DecodedFrameMedia | null>(null);
   const atlasLoadedRef = useRef(false);
-  const atlasBootSettledRef = useRef(!profileRef.current.useMobileFrames);
+  const atlasBootSettledRef = useRef(false);
   const atlasAbortRef = useRef<AbortController | null>(null);
   const displayedIsAtlasRef = useRef(false);
+  const telemetryEnabledRef = useRef(false);
+  const drawEventsRef = useRef<DrawTelemetryEvent[]>([]);
 
   const inFlightRef = useRef<Map<number, ActiveRequestRecord>>(new Map());
   const queueMapRef = useRef<Map<number, QueuedFrameJob>>(new Map());
@@ -205,6 +219,9 @@ export const ScrollyHero: React.FC = () => {
     exactDrawCount: 0,
     fallbackDrawCount: 0,
     atlasDrawCount: 0,
+    indexChangeCount: 0,
+    refinementDrawCount: 0,
+    drawSeq: 0,
     lastFallbackFrame: -1,
     fallbackDistance: 0,
     lastDrawDelta: 0,
@@ -363,8 +380,38 @@ export const ScrollyHero: React.FC = () => {
 
       drawingFrameRef.current = -1;
       displayedFrameRef.current = frameIndex;
+      const drawTs = Number(performance.now().toFixed(2));
+      const kind: DrawTelemetryEvent['kind'] =
+        prevDisp < 0
+          ? 'initial'
+          : prevDisp === frameIndex
+            ? 'quality-refinement'
+            : 'frame-advance';
+      statsRef.current.drawSeq += 1;
+      if (kind === 'quality-refinement') {
+        statsRef.current.refinementDrawCount += 1;
+      } else {
+        statsRef.current.indexChangeCount += 1;
+      }
       statsRef.current.lastDrawDelta = prevDisp >= 0 ? frameIndex - prevDisp : 0;
-      statsRef.current.lastDrawTimestamp = Number(performance.now().toFixed(2));
+      statsRef.current.lastDrawTimestamp = drawTs;
+
+      if (telemetryEnabledRef.current) {
+        const log = drawEventsRef.current;
+        if (log.length >= MAX_DRAW_EVENT_LOG) {
+          log.shift();
+        }
+        log.push({
+          seq: statsRef.current.drawSeq,
+          ts: drawTs,
+          prevFrame: prevDisp,
+          frameIndex,
+          targetFrame: targetFrameRef.current,
+          source,
+          isExact: isExactMatch,
+          kind,
+        });
+      }
 
       if (isExactMatch) {
         statsRef.current.exactDrawCount += 1;
@@ -810,10 +857,10 @@ export const ScrollyHero: React.FC = () => {
       }
 
       if (
-        profile.useMobileFrames &&
         !atlasBootSettledRef.current &&
         nextJob.index > 0 &&
-        !(isSettledRef.current && nextJob.priority === JobPriority.TARGET)
+        nextJob.index !== targetFrameRef.current &&
+        !(nextJob.priority === JobPriority.TARGET && targetFrameRef.current > 0)
       ) {
         break;
       }
@@ -1237,6 +1284,9 @@ export const ScrollyHero: React.FC = () => {
         canvas.width = targetW;
         canvas.height = targetH;
         ctxRef.current = canvas.getContext('2d', { alpha: false });
+        // Treat viewport backing-store resize as a fresh initial paint rather than quality-refinement telemetry
+        displayedFrameRef.current = -1;
+        displayedIsAtlasRef.current = false;
 
         const selection = selectBestRenderSource({
           target: targetFrameRef.current,
@@ -1297,6 +1347,7 @@ export const ScrollyHero: React.FC = () => {
 
     const win = window as unknown as Record<string, unknown>;
     const telemetryExposed = shouldExposeTelemetry();
+    telemetryEnabledRef.current = telemetryExposed;
     if (telemetryExposed) {
       win.__TMR_HERO_TELEMETRY__ = () => {
         const keyframes = keyframePlanRef.current.sorted;
@@ -1327,6 +1378,7 @@ export const ScrollyHero: React.FC = () => {
           cachedMiB: Number((cachedBytesRef.current / (1024 * 1024)).toFixed(2)),
           maxCacheBytes: profileRef.current.maxCacheBytes,
           maxCacheMiB: Number((profileRef.current.maxCacheBytes / (1024 * 1024)).toFixed(2)),
+          atlasUrl: FALLBACK_ATLAS_URL,
           atlasLoaded: atlasLoadedRef.current,
           atlasBytes: atlasLoadedRef.current ? FALLBACK_ATLAS_BYTES_RGBA : 0,
           atlasDrawCount: statsRef.current.atlasDrawCount,
@@ -1355,6 +1407,10 @@ export const ScrollyHero: React.FC = () => {
           cacheHitCount: statsRef.current.cacheHitCount,
           exactDrawCount: statsRef.current.exactDrawCount,
           fallbackDrawCount: statsRef.current.fallbackDrawCount,
+          indexChangeCount: statsRef.current.indexChangeCount,
+          refinementDrawCount: statsRef.current.refinementDrawCount,
+          drawSeq: statsRef.current.drawSeq,
+          recentDrawEvents: drawEventsRef.current.slice(-MAX_DRAW_EVENT_LOG),
           fallbackFrame: statsRef.current.lastFallbackFrame,
           fallbackDistance: statsRef.current.fallbackDistance,
           drawDelta: statsRef.current.lastDrawDelta,
@@ -1392,6 +1448,8 @@ export const ScrollyHero: React.FC = () => {
       queueMapRef.current.clear();
       targetFrameRef.current = 0;
       activeStateRef.current = 0;
+      hasDrawnRef.current = false;
+      setHasDrawnCanvasFrame(false);
       setActiveStateIndex(0);
       return () => {
         isMountedRef.current = false;
@@ -1411,21 +1469,23 @@ export const ScrollyHero: React.FC = () => {
       const ctrl = new AbortController();
       activeAtlasController = ctrl;
       atlasAbortRef.current = ctrl;
-      atlasBootSettledRef.current = !profileRef.current.useMobileFrames;
+      atlasBootSettledRef.current = false;
 
       if (atlasGraceTimer !== null) {
         window.clearTimeout(atlasGraceTimer);
         atlasGraceTimer = null;
       }
-      if (!atlasBootSettledRef.current) {
-        atlasGraceTimer = window.setTimeout(() => {
+      const graceTimerId = window.setTimeout(() => {
+        if (atlasGraceTimer === graceTimerId) {
           atlasGraceTimer = null;
-          if (!atlasBootSettledRef.current) {
-            atlasBootSettledRef.current = true;
-            pumpQueueRef.current();
-          }
-        }, 2800);
-      }
+        }
+        if (activeAtlasController !== ctrl || ctrl.signal.aborted) return;
+        if (!atlasBootSettledRef.current) {
+          atlasBootSettledRef.current = true;
+          pumpQueueRef.current();
+        }
+      }, profileRef.current.useMobileFrames ? 2800 : 650);
+      atlasGraceTimer = graceTimerId;
 
       (async () => {
         try {
@@ -1470,11 +1530,11 @@ export const ScrollyHero: React.FC = () => {
         } catch {
           // Fallback smoothly to individual sparse keyframes if atlas fetch fails or is aborted
         } finally {
-          if (atlasGraceTimer !== null) {
-            window.clearTimeout(atlasGraceTimer);
+          if (atlasGraceTimer === graceTimerId) {
+            window.clearTimeout(graceTimerId);
             atlasGraceTimer = null;
           }
-          if (!atlasBootSettledRef.current) {
+          if (activeAtlasController === ctrl && !ctrl.signal.aborted && !atlasBootSettledRef.current) {
             atlasBootSettledRef.current = true;
             if (!isPageHiddenRef.current && isMountedRef.current) {
               pumpQueueRef.current();
@@ -1575,15 +1635,29 @@ export const ScrollyHero: React.FC = () => {
         });
       }
     };
+    const handleOnline = () => {
+      if (!isMountedRef.current || isPageHiddenRef.current) return;
+      retryMapRef.current.clear();
+      if (!atlasLoadedRef.current) {
+        loadFallbackAtlas();
+      }
+      scheduleAroundTarget(targetFrameRef.current, {
+        includeKeyframes: !atlasLoadedRef.current,
+        isSettling: true,
+        allowDenseRefinement: true,
+      });
+    };
     isPageHiddenRef.current = false;
     window.addEventListener('pagehide', handlePageHide);
     window.addEventListener('pageshow', handlePageShow);
+    window.addEventListener('online', handleOnline);
 
     return () => {
       isMountedRef.current = false;
       isPageHiddenRef.current = true;
       window.removeEventListener('pagehide', handlePageHide);
       window.removeEventListener('pageshow', handlePageShow);
+      window.removeEventListener('online', handleOnline);
       visObserver?.disconnect();
       abortAllPending();
       atlasAbortRef.current = null;
@@ -1594,6 +1668,10 @@ export const ScrollyHero: React.FC = () => {
       atlasLoadedRef.current = false;
       displayedFrameRef.current = -1;
       displayedIsAtlasRef.current = false;
+      hasDrawnRef.current = false;
+      setHasDrawnCanvasFrame(false);
+      telemetryEnabledRef.current = false;
+      drawEventsRef.current = [];
       if (telemetryExposed) {
         delete win.__TMR_HERO_TELEMETRY__;
       }
@@ -1653,7 +1731,7 @@ export const ScrollyHero: React.FC = () => {
       <div
         ref={stickyRef}
         className={`${
-          isReducedMotion ? 'relative min-h-[100svh]' : 'sticky top-0 left-0 h-[100svh] min-h-[100svh]'
+          isReducedMotion ? 'relative h-[100svh] min-h-[100svh]' : 'sticky top-0 left-0 h-[100svh] min-h-[100svh]'
         } w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]`}
       >
         {/* IMMEDIATE LCP BACKDROP */}
@@ -1685,7 +1763,7 @@ export const ScrollyHero: React.FC = () => {
         <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-tmr-black/75 via-tmr-black/20 to-tmr-black/35 pointer-events-none z-[1]" />
 
         {/* CINEMATIC SPATIAL EDITORIAL OVERLAY (SAFE MOBILE LOWER BAND / PRESERVED DESKTOP CORNERS) */}
-        <div className="relative z-10 w-full h-full pointer-events-none">
+        <div className="relative z-10 w-full flex-1 min-h-0 pointer-events-none">
 
           {/* STATE 01 — SURFACE */}
           <div
@@ -1693,16 +1771,16 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[0] = el;
             }}
             aria-hidden={effectiveStateIndex !== 0}
-            className={`absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl transition-all duration-500 ease-out ${
               effectiveStateIndex === 0
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
             }`}
           >
-            <h1 className="font-intertight font-extrabold text-[clamp(2rem,8.4vw,5.25rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">
+            <h1 className="hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5.25rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">
               THE ART OF CAR CARE.
             </h1>
-            <p className="font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">
+            <p className="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">
               Precision begins with the surface.
             </p>
             <div>
@@ -1727,16 +1805,16 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[1] = el;
             }}
             aria-hidden={effectiveStateIndex !== 1}
-            className={`absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[22vh] md:w-[84vw] md:max-w-lg transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[22vh] md:w-[84vw] md:max-w-lg transition-all duration-500 ease-out ${
               effectiveStateIndex === 1
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
             }`}
           >
-            <h2 className="font-intertight font-extrabold text-[clamp(1.75rem,7.2vw,4.5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-2 md:mb-3">
+            <h2 className="hero-overlay-title font-intertight font-extrabold text-[clamp(1.75rem,7.2vw,4.5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-2 md:mb-3">
               EVERY SURFACE MATTERS.
             </h2>
-            <p className="font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic leading-tight">
+            <p className="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic leading-tight">
               Paint. Reflection. Finish.
             </p>
           </div>
@@ -1747,16 +1825,16 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[2] = el;
             }}
             aria-hidden={effectiveStateIndex !== 2}
-            className={`absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:right-[8vw] md:top-[48vh] md:w-[84vw] md:max-w-md text-left transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:right-[8vw] md:top-[48vh] md:w-[84vw] md:max-w-md text-left transition-all duration-500 ease-out ${
               effectiveStateIndex === 2
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
             }`}
           >
-            <h2 className="font-intertight font-extrabold text-[clamp(1.75rem,7.2vw,4.5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-2 md:mb-3">
+            <h2 className="hero-overlay-title font-intertight font-extrabold text-[clamp(1.75rem,7.2vw,4.5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-2 md:mb-3">
               PRECISION IN MOTION.
             </h2>
-            <p className="font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic leading-tight">
+            <p className="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic leading-tight">
               Measured work. Controlled finish.
             </p>
           </div>
@@ -1767,16 +1845,16 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[3] = el;
             }}
             aria-hidden={effectiveStateIndex !== 3}
-            className={`absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:right-[8vw] md:top-[20vh] md:w-[84vw] md:max-w-md text-left transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:right-[8vw] md:top-[20vh] md:w-[84vw] md:max-w-md text-left transition-all duration-500 ease-out ${
               effectiveStateIndex === 3
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
             }`}
           >
-            <h2 className="font-intertight font-extrabold text-[clamp(1.75rem,7.2vw,4.5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-2 md:mb-3">
+            <h2 className="hero-overlay-title font-intertight font-extrabold text-[clamp(1.75rem,7.2vw,4.5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-2 md:mb-3">
               CRAFT, NOT COMMERCE.
             </h2>
-            <p className="font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic leading-tight">
+            <p className="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic leading-tight">
               Every pass is intentional.
             </p>
           </div>
@@ -1787,16 +1865,16 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[4] = el;
             }}
             aria-hidden={effectiveStateIndex !== 4}
-            className={`absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl transition-all duration-500 ease-out ${
               effectiveStateIndex === 4
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
             }`}
           >
-            <h2 className="font-intertight font-extrabold text-[clamp(2rem,8.4vw,5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">
+            <h2 className="hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">
               FINISHED WITH INTENT.
             </h2>
-            <p className="font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">
+            <p className="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">
               The final surface is the standard.
             </p>
             <div>

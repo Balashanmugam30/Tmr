@@ -2,7 +2,9 @@ export const TOTAL_FRAMES = 960;
 export const LAST_FRAME_INDEX = TOTAL_FRAMES - 1;
 export const MAX_RETRIES_PER_FRAME = 2;
 
-export const FALLBACK_ATLAS_URL = '/hero-atlas/hero-fallback-atlas-60.webp';
+export const FALLBACK_ATLAS_SHA256 =
+  '5b9b83594fb35a0f38d1548f4f0e29cb4db66252611d2e25502c993e49295457';
+export const FALLBACK_ATLAS_URL = '/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp';
 export const FALLBACK_ATLAS_COUNT = 60;
 export const FALLBACK_ATLAS_COLS = 6;
 export const FALLBACK_ATLAS_ROWS = 10;
@@ -573,6 +575,15 @@ export function updatePriorityQueue(params: {
   upsert(effectiveLead, JobPriority.TARGET, 'target');
   if (effectiveLead !== target) {
     upsert(target, JobPriority.RUNWAY, 'runway');
+  }
+
+  // On slow networks / mobile while settling an uncached target, prioritize target + 1 neighbor first
+  // so scarce HTTP concurrency isn't saturated with surrounding frames ahead of exact convergence.
+  const deferNeighborsForSlowTarget =
+    isSettling && (profile.isSlowNetwork || profile.useMobileFrames) && !cacheHas(target);
+  if (deferNeighborsForSlowTarget) {
+    upsert(target + direction, JobPriority.RUNWAY, 'runway');
+    return;
   }
 
   if (stride === 1) {

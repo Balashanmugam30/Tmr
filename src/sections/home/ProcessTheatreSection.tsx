@@ -104,12 +104,12 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
           backgroundColor: currentStage.bgColor,
         }}
       >
-        <Container className="h-full flex flex-col justify-center py-4 md:py-6 lg:py-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center flex-1 min-h-0 my-auto relative py-2 sm:py-4">
+        <Container className="h-full flex flex-col justify-center py-3 sm:py-4 md:py-6 lg:py-8 relative z-10">
+          <div className="pt-landscape-grid grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center flex-1 min-h-0 my-auto relative py-1 sm:py-4">
 
             {/* LEFT / EDITORIAL STAGE RAIL NAVIGATION */}
-            <div className="lg:col-span-5 relative z-10 space-y-4 sm:space-y-6">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block">
+            <div className="lg:col-span-5 relative z-10 space-y-2.5 sm:space-y-4 lg:space-y-6 min-w-0">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block pr-14 lg:pr-0">
                 {currentStage.subtitle}
               </span>
 
@@ -118,7 +118,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
               </p>
 
               {/* DESKTOP VERTICAL PROCESS RAIL NAVIGATION */}
-              <div className="hidden lg:block pt-2 sm:pt-4 border-l-2 border-black/20 space-y-3 sm:space-y-4 pl-4 sm:pl-6">
+              <div className="pt-desktop-rail hidden lg:block pt-2 sm:pt-4 border-l-2 border-black/20 space-y-3 sm:space-y-4 pl-4 sm:pl-6">
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (
@@ -155,7 +155,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
 
               {/* MOBILE & TABLET STEP PILL NAVIGATION */}
               <nav
-                className="flex lg:hidden flex-wrap sm:flex-nowrap items-center gap-2 pt-1 sm:overflow-x-auto no-scrollbar py-1"
+                className="pt-mobile-pills flex lg:hidden flex-nowrap items-center gap-2 pt-0.5 overflow-x-auto no-scrollbar py-1 max-w-full"
                 aria-label="Detailing process stages"
               >
                 {processStages.map((stage, idx) => {
@@ -181,13 +181,13 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
             </div>
 
             {/* RIGHT / RESPONSIVE ACTIVE DISPLAY TITLE & STAGE VISUAL */}
-            <div className="lg:col-span-7 relative w-full flex flex-col items-start lg:items-end justify-center">
-              <h2 className="font-intertight font-extrabold text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-[110px] uppercase text-[#111111] leading-[0.85] tracking-[-0.05em] mb-2 sm:mb-3 text-left lg:text-right w-full shrink-0">
+            <div className="lg:col-span-7 relative w-full min-w-0 flex flex-col items-start lg:items-end justify-center">
+              <h2 className="pt-landscape-title font-intertight font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-8xl xl:text-[110px] uppercase text-[#111111] leading-[0.85] tracking-[-0.05em] mb-2 sm:mb-3 text-left lg:text-right w-full shrink-0">
                 <span className="text-[#B83200]">0{activeStageIndex + 1}</span>{' '}
                 <span className="text-[#111111]">{currentStage.title}</span>
               </h2>
 
-              <div className="w-full aspect-[16/10] max-h-[28svh] sm:max-h-[34vh] lg:max-h-[42vh] relative overflow-hidden rounded-2xl border border-black/15 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-black shrink-0">
+              <div className="pt-landscape-media w-full aspect-[16/10] max-h-[26svh] sm:max-h-[34vh] lg:max-h-[42vh] relative overflow-hidden rounded-2xl border border-black/15 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-black shrink-0">
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (

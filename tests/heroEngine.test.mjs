@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -469,4 +470,151 @@ test('selectEvictionCandidate never evicts displayed/target/drawing and protects
     keyframeSet: plan.set,
   });
   assert.equal(onlyPinned, null);
+});
+
+test('versioned immutable fallback atlas URL matches SHA-256 of asset in public/', () => {
+  const shortHash = engine.FALLBACK_ATLAS_SHA256.slice(0, 8);
+  assert.ok(
+    engine.FALLBACK_ATLAS_URL.includes(`.${shortHash}.webp`),
+    `FALLBACK_ATLAS_URL (${engine.FALLBACK_ATLAS_URL}) must include short hash .${shortHash}.webp`
+  );
+  const diskPath = path.resolve(process.cwd(), 'public', engine.FALLBACK_ATLAS_URL.replace(/^\//, ''));
+  assert.equal(fs.existsSync(diskPath), true, `Expected versioned atlas file at ${diskPath}`);
+  const actualSha = crypto.createHash('sha256').update(fs.readFileSync(diskPath)).digest('hex');
+  assert.equal(actualSha, engine.FALLBACK_ATLAS_SHA256);
+});
+
+test('updatePriorityQueue supports velocity leadFrames and deferNeighborsForSlowTarget', () => {
+  const desktopProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
+  const plan = engine.buildKeyframePlan(desktopProfile.keyframeStride);
+  const queueMap = new Map();
+
+  // Fast moving forward with leadFrames > 0 queues effectiveLead as TARGET and target as RUNWAY
+  engine.updatePriorityQueue({
+    queueMap,
+    target: 300,
+    direction: 1,
+    stride: 1,
+    profile: desktopProfile,
+    keyframePlan: plan,
+    cacheHas: () => false,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: false,
+    isSettling: false,
+    allowDenseRefinement: false,
+    leadFrames: 6,
+  });
+  assert.equal(queueMap.get(306)?.role, 'target');
+  assert.equal(queueMap.get(306)?.priority, engine.JobPriority.TARGET);
+  assert.equal(queueMap.get(300)?.role, 'runway');
+  assert.equal(queueMap.get(300)?.priority, engine.JobPriority.RUNWAY);
+
+  // Slow network / mobile settling uncached target defers surrounding neighbors until target is cached
+  const slowProfile = withMockBrowserEnv(
+    { innerWidth: 390, devicePixelRatio: 2, matchMedia: () => ({ matches: true }) },
+    { connection: { effectiveType: '3g', saveData: false } },
+    () => engine.detectHeroProfile()
+  );
+  queueMap.clear();
+  engine.updatePriorityQueue({
+    queueMap,
+    target: 410,
+    direction: 1,
+    stride: 1,
+    profile: slowProfile,
+    keyframePlan: plan,
+    cacheHas: () => false,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: true,
+    isSettling: true,
+    allowDenseRefinement: true,
+  });
+  assert.deepEqual([...queueMap.keys()].sort((a, b) => a - b), [410, 411]);
+
+  // Once target is cached, full runway & reverse neighbors enqueue normally
+  queueMap.clear();
+  engine.updatePriorityQueue({
+    queueMap,
+    target: 410,
+    direction: 1,
+    stride: 1,
+    profile: slowProfile,
+    keyframePlan: plan,
+    cacheHas: (idx) => idx === 410,
+    inFlightHas: () => false,
+    canRetry: () => true,
+    isRetryExhausted: () => false,
+    includeKeyframes: false,
+    isSettling: true,
+    allowDenseRefinement: true,
+  });
+  assert.ok(queueMap.size > 2);
+});
+
+test('selectBestRenderSource handles missing atlas, reverse scrub arbitration, and no-op cache draws', () => {
+  // No atlas loaded and empty cache -> null
+  assert.equal(
+    engine.selectBestRenderSource({
+      target: 150,
+      displayed: -1,
+      displayedIsAtlas: false,
+      direction: 1,
+      isSettled: false,
+      cacheKeys: [],
+      atlasLoaded: false,
+    }),
+    null
+  );
+
+  // Reverse scrub (-1): atlas tile closer than distant cache wins
+  const reverseAtlas = engine.selectBestRenderSource({
+    target: 200,
+    displayed: 500,
+    displayedIsAtlas: false,
+    direction: -1,
+    isSettled: false,
+    cacheKeys: [450],
+    atlasLoaded: true,
+  });
+  assert.equal(reverseAtlas?.source, 'atlas');
+  assert.ok(reverseAtlas && reverseAtlas.frameIndex >= 200 && reverseAtlas.frameIndex <= 500);
+
+  // Unchanged cached display returns null (no redundant canvas draw)
+  assert.equal(
+    engine.selectBestRenderSource({
+      target: 250,
+      displayed: 245,
+      displayedIsAtlas: false,
+      direction: 1,
+      isSettled: false,
+      cacheKeys: [245],
+      atlasLoaded: false,
+    }),
+    null
+  );
+});
+
+test('selectRequestsToCancel uses 380ms settled protect window and cancels obsolete ahead frames', () => {
+  const profile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
+  const cancel = engine.selectRequestsToCancel({
+    inFlight: [
+      { index: 300, role: 'runway', state: 'FETCHING', startedAt: 500, responseReceivedAt: null, timeoutMs: 4000, isKeyframe: false },
+      { index: 290, role: 'runway', state: 'FETCHING', startedAt: 650, responseReceivedAt: null, timeoutMs: 4000, isKeyframe: false },
+    ],
+    target: 100,
+    displayed: 100,
+    direction: 1,
+    velocityFramesPerSec: 10,
+    ewmaLoadMs: 800,
+    isSettled: true,
+    hasUrgentQueued: true,
+    profile,
+    now: 950, // 300 age=450ms (>380ms settled protect, >aheadHorizon), 290 age=300ms (<380ms)
+    maxToCancel: 2,
+  });
+  assert.deepEqual(cancel, [300]);
 });
