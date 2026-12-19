@@ -1,0 +1,35 @@
+{
+  "origin": "https://tmraicarcare.com",
+  "capturedAt": "2026-12-19T12:44:36.524Z",
+  "httpAndSecurityPassed": true,
+  "a11yChecks": [
+    {
+      "route": "/",
+      "violations": 0
+    },
+    {
+      "route": "/services",
+      "violations": 0
+    },
+    {
+      "route": "/services/ceramic-coating",
+      "violations": 0
+    },
+    {
+      "route": "/products",
+      "violations": 0
+    },
+    {
+      "route": "/gallery",
+      "violations": 0
+    },
+    {
+      "route": "/about",
+      "violations": 0
+    },
+    {
+      "route": "/contact",
+      "violations": 0
+    }
+  ]
+}

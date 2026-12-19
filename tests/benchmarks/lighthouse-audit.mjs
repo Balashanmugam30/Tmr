@@ -170,23 +170,37 @@ function summarizeLhr(lhr, url) {
 }
 
 async function runSingleAudit(chromePort, authorizedOrigin, route, formFactor, previewCookies) {
-  await seedCookiesAndClearCache(chromePort, previewCookies);
-  const url = `${authorizedOrigin}${route}`;
-  const flags = {
-    port: chromePort,
-    output: 'json',
-    logLevel: 'error',
-    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-    disableStorageReset: previewCookies.length > 0,
-  };
-  const res =
-    formFactor === 'desktop'
-      ? await lighthouse(url, flags, desktopConfig)
-      : await lighthouse(url, flags);
-  if (!res?.lhr) {
-    throw new Error(`Empty Lighthouse LHR for ${url} (${formFactor})`);
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    await seedCookiesAndClearCache(chromePort, previewCookies);
+    const url = `${authorizedOrigin}${route}`;
+    const flags = {
+      port: chromePort,
+      output: 'json',
+      logLevel: 'error',
+      onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+      disableStorageReset: previewCookies.length > 0,
+    };
+    const res =
+      formFactor === 'desktop'
+        ? await lighthouse(url, flags, desktopConfig)
+        : await lighthouse(url, flags);
+    if (!res?.lhr) {
+      throw new Error(`Empty Lighthouse LHR for ${url} (${formFactor})`);
+    }
+    try {
+      return summarizeLhr(res.lhr, url);
+    } catch (err) {
+      if (attempt === 1 && /NO_FCP/i.test(String(err))) {
+        console.warn(`[Lighthouse] Retrying transient headless NO_FCP on ${factorLabel(formFactor)} ${route}...`);
+        continue;
+      }
+      throw err;
+    }
   }
-  return summarizeLhr(res.lhr, url);
+}
+
+function factorLabel(formFactor) {
+  return formFactor === 'desktop' ? 'desktop' : 'mobile';
 }
 
 async function main() {
