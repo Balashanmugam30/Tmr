@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 
 const require = createRequire(import.meta.url);
 const axeScriptPath = require.resolve('axe-core/axe.min.js');
+const axeSource = fs.readFileSync(axeScriptPath, 'utf8');
 const productsIndex = require('../src/data/productsIndex.json');
 
 const PROD_ORIGIN = 'https://tmraicarcare.com';
@@ -94,7 +95,7 @@ async function verifyLiveBrowserHealth() {
     for (const r of ['/', '/services', '/services/ceramic-coating', '/products', '/gallery', '/about', '/contact']) {
       await page.goto(`${PROD_ORIGIN}${r}`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(450);
-      await page.addScriptTag({ path: axeScriptPath });
+      await page.evaluate(axeSource);
       const axeOut = await page.evaluate(() =>
         window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })
       );

@@ -239,6 +239,34 @@ function tmrRouteHtmlPlugin(): Plugin {
 
       const assetsDir = path.join(outDir, 'assets');
       const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
+
+      // Ensure Vite's dynamic chunk __vitePreload skips CSS files that were already inlined into
+      // the active document's <style data-tmr-inline-css="..."> tags (prevents duplicate 112KB
+      // stylesheet fetches and cross-browser preload errors on deferred chunks like HomeBelowFold).
+      let patchedPreloadHelperCount = 0;
+      const preloadCheckRe =
+        /if\s*\(\s*document\.querySelector\(\s*`link\[href="\$\{([a-zA-Z_$][\w$]*)\}"\]\$\{([a-zA-Z_$][\w$]*)\}`\s*\)\s*\)\s*return;/g;
+      for (const jsFile of assetFiles) {
+        if (!jsFile.endsWith('.js')) continue;
+        const jsPath = path.join(assetsDir, jsFile);
+        const jsText = fs.readFileSync(jsPath, 'utf8');
+        if (!jsText.includes('Unable to preload CSS')) continue;
+        const nextJsText = jsText.replace(
+          preloadCheckRe,
+          (_m, hrefVar: string, relVar: string) =>
+            `if(document.querySelector(\`link[href="\${${hrefVar}}"]\${${relVar}}\`)||(${hrefVar}.endsWith(".css")&&document.querySelector(\`style[data-tmr-inline-css="\${${hrefVar}.split("/").pop()}"]\`)))return;`
+        );
+        if (nextJsText !== jsText) {
+          fs.writeFileSync(jsPath, nextJsText, 'utf8');
+          patchedPreloadHelperCount++;
+        }
+      }
+      if (patchedPreloadHelperCount === 0) {
+        throw new Error(
+          '[vite.config] Failed to patch Vite __vitePreload CSS check for inlined stylesheets.'
+        );
+      }
+
       const viteManifest = readJsonIfExists(path.join(outDir, '.vite/manifest.json')) as Record<
         string,
         { css?: string[] }

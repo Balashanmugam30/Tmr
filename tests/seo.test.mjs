@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { request as pwRequest } from 'playwright';
 import {
-  assertAuthorizedVercelDeploymentMetadata,
   assertSafePreviewTarget,
   getEnvPreviewSecrets,
-  inspectVercelDeploymentViaCli,
   isLoopbackHost,
   redactSecrets,
+  resolveOriginScopedPreviewCookies,
 } from './lib/previewAuth.mjs';
 
 const require = createRequire(import.meta.url);
@@ -162,12 +162,13 @@ function runStaticDistSeoChecks() {
 async function runLiveHttpSeoChecks(baseUrl) {
   const isProdAudit = process.env.PRODUCTION_AUDIT === '1';
   const bypassToken = process.env.VERCEL_BYPASS_TOKEN || process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
+  const shareUrl = process.env.VERCEL_SHARE_URL || '';
   if (isProdAudit) {
     const parsedProd = new URL(baseUrl);
     if (parsedProd.hostname !== 'tmraicarcare.com' && parsedProd.hostname !== 'www.tmraicarcare.com') {
       throw new Error(`PRODUCTION_AUDIT=1 requires tmraicarcare.com host, got ${parsedProd.hostname}`);
     }
-    if (bypassToken || process.env.VERCEL_SHARE_URL) {
+    if (bypassToken || shareUrl) {
       throw new Error('Preview bypass credentials MUST NOT be present during production audits.');
     }
   }
@@ -181,19 +182,25 @@ async function runLiveHttpSeoChecks(baseUrl) {
     }
   }
 
-  const usePreviewBypass = !isProdAudit && !isLoopback && Boolean(bypassToken);
+  const usePreviewAuth = !isProdAudit && !isLoopback && Boolean(bypassToken || shareUrl);
   const origin = isProdAudit
     ? baseUrl.replace(/\/+$/, '')
     : assertSafePreviewTarget(baseUrl, {
-        allowCredentialedAuth: usePreviewBypass,
+        allowCredentialedAuth: usePreviewAuth,
         allowCustomPreviewOrigin: process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN === '1',
       });
 
   const extraHeaders = {};
-  if (usePreviewBypass) {
-    const meta = await inspectVercelDeploymentViaCli(origin);
-    assertAuthorizedVercelDeploymentMetadata(origin, meta);
-    extraHeaders['x-vercel-protection-bypass'] = bypassToken;
+  if (usePreviewAuth) {
+    const { cookies } = await resolveOriginScopedPreviewCookies(pwRequest, origin, {
+      allowCustomPreviewOrigin: process.env.ALLOW_CUSTOM_PREVIEW_ORIGIN === '1',
+    });
+    if (cookies.length > 0) {
+      extraHeaders.Cookie = cookies.map((c) => `${c.name}=${c.value}`).join('; ');
+    }
+    if (bypassToken) {
+      extraHeaders['x-vercel-protection-bypass'] = bypassToken;
+    }
   }
 
   const fetchRoute = async (route, init = {}) => {

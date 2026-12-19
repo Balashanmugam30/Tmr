@@ -193,7 +193,7 @@ async function getWithTransientRetry(requestCtx, url, reqOptions, maxAttempts = 
     } catch (err) {
       lastErr = err;
       const msg = String(err?.message || err);
-      const isTransient = /ECONNRESET|ETIMEDOUT|ECONNABORTED|EPIPE|EAI_AGAIN|socket hang up/i.test(msg);
+      const isTransient = /ECONNRESET|ETIMEDOUT|ECONNABORTED|EPIPE|EAI_AGAIN|socket hang up|Timeout\s+\d+ms\s+exceeded/i.test(msg);
       if (!isTransient || attempt === maxAttempts) throw err;
       await new Promise((r) => setTimeout(r, 150 * attempt));
     }
@@ -206,6 +206,7 @@ async function bootstrapOriginChecked(requestCtx, requestUrl, authorizedOrigin, 
     ...(headers ? { headers } : {}),
     maxRedirects: 0,
     failOnStatusCode: false,
+    timeout: 15000,
   };
   const resp = await getWithTransientRetry(requestCtx, requestUrl, fetchOpts);
   const status = resp.status();

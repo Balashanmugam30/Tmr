@@ -72,6 +72,9 @@ export const ScrollManager: React.FC = () => {
   const entryKey = getHistoryEntryKey(location);
   const currentKeyRef = useRef(entryKey);
   currentKeyRef.current = entryKey;
+  const settledKeyRef = useRef(entryKey);
+  const isApplyingRef = useRef(false);
+  const restorePendingRef = useRef(false);
   const prevPathRef = useRef<string | null>(null);
 
   const safeDecodeHash = (hashStr: string): string | null => {
@@ -88,14 +91,15 @@ export const ScrollManager: React.FC = () => {
     }
 
     let rafSave = 0;
-    const isApplyingRef = { current: false };
     const saveNow = () => {
       rafSave = 0;
-      if (isApplyingRef.current) return;
+      if (isApplyingRef.current || restorePendingRef.current) return;
+      if (currentKeyRef.current !== settledKeyRef.current) return;
       persistScrollPosition(currentKeyRef.current, Math.round(window.scrollY));
     };
     const onScroll = () => {
-      if (isApplyingRef.current) return;
+      if (isApplyingRef.current || restorePendingRef.current) return;
+      if (currentKeyRef.current !== settledKeyRef.current) return;
       if (!rafSave) {
         rafSave = window.requestAnimationFrame(saveNow);
       }
@@ -109,6 +113,7 @@ export const ScrollManager: React.FC = () => {
       if (el) {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (lenisRef.current && !reduced) {
+          (lenisRef.current as unknown as { resize?: () => void }).resize?.();
           lenisRef.current.scrollTo(el, { force: true });
         } else {
           el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -118,7 +123,9 @@ export const ScrollManager: React.FC = () => {
     window.addEventListener('hashchange', onHashChange);
     return () => {
       if (rafSave) window.cancelAnimationFrame(rafSave);
-      persistScrollPosition(currentKeyRef.current, Math.round(window.scrollY));
+      if (!isApplyingRef.current && !restorePendingRef.current && currentKeyRef.current === settledKeyRef.current) {
+        persistScrollPosition(currentKeyRef.current, Math.round(window.scrollY));
+      }
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('hashchange', onHashChange);
     };
@@ -145,27 +152,42 @@ export const ScrollManager: React.FC = () => {
     let restorePending = false;
 
     const applyScrollImmediate = (y: number) => {
+      isApplyingRef.current = true;
       restorePending = false;
+      restorePendingRef.current = false;
+      settledKeyRef.current = entryKey;
       window.scrollTo({ top: y, behavior: 'auto' });
       if (lenisRef.current) {
+        (lenisRef.current as unknown as { resize?: () => void }).resize?.();
         lenisRef.current.scrollTo(y, { immediate: true, force: true });
       }
       persistScrollPosition(entryKey, Math.round(y));
+      window.requestAnimationFrame(() => {
+        isApplyingRef.current = false;
+      });
     };
 
     const scrollToElement = (el: HTMLElement) => {
+      isApplyingRef.current = true;
       restorePending = false;
+      restorePendingRef.current = false;
+      settledKeyRef.current = entryKey;
       const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
       if (lenisRef.current && !prefersReduced) {
+        (lenisRef.current as unknown as { resize?: () => void }).resize?.();
         lenisRef.current.scrollTo(el, { force: true });
       } else {
         el.scrollIntoView({ behavior, block: 'start' });
       }
+      window.requestAnimationFrame(() => {
+        isApplyingRef.current = false;
+      });
     };
 
     const cleanupObservers = () => {
       cancelled = true;
       restorePending = false;
+      restorePendingRef.current = false;
       if (observer) {
         observer.disconnect();
         observer = null;
@@ -210,6 +232,7 @@ export const ScrollManager: React.FC = () => {
       const savedY = readSavedScrollPosition(entryKey);
       if (savedY !== null && savedY > 0) {
         restorePending = true;
+        restorePendingRef.current = true;
         const tryRestore = () => {
           if (cancelled || !restorePending) return true;
           const maxReachable = document.documentElement.scrollHeight - window.innerHeight;
@@ -244,6 +267,7 @@ export const ScrollManager: React.FC = () => {
     // On a fresh full-document navigation/reload (not browser back/forward), clear stale saved
     // scroll state and counteract any pre-hydration browser scroll restoration without forced work at y=0.
     const isSamePathSearchChange = prevPath === location.pathname && Boolean(location.search);
+    settledKeyRef.current = entryKey;
     if (isInitialMount) {
       if (navEntry?.type === 'reload' && window.scrollY !== 0) {
         applyScrollImmediate(0);

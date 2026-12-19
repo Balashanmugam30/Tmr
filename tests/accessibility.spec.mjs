@@ -13,6 +13,7 @@ import {
 
 const require = createRequire(import.meta.url);
 const axeScriptPath = require.resolve('axe-core/axe.min.js');
+const axeSource = fs.readFileSync(axeScriptPath, 'utf8');
 
 const BASE_URL = (process.env.BASE_URL || 'http://127.0.0.1:4177').replace(/\/$/, '');
 const IS_PROD_AUDIT = process.env.PRODUCTION_AUDIT === '1';
@@ -64,7 +65,8 @@ const ROUTES = [
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function runAxeOnPage(page, label) {
-  await page.addScriptTag({ path: axeScriptPath });
+  // Evaluate via CDP Runtime.evaluate so strict script-src CSP stays active on preview/production
+  await page.evaluate(axeSource);
   const results = await page.evaluate(async (tags) => {
     // Wait for animations/fonts briefly before audit
     if (document.fonts?.ready) {
