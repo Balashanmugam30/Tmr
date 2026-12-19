@@ -1,0 +1,68 @@
+{
+  "id": "3m-compounding-pad",
+  "slug": "3m-perfect-it-foam-compounding-pad",
+  "sku": "PN 05706",
+  "name": "3M™ Perfect-It™ Foam Compounding Pad",
+  "brand": "3M™ Automotive",
+  "category": "TOOLS",
+  "shortDescription": "White waffle-face foam compounding pad engineered for aggressive defect removal and cooler running temperature.",
+  "fullDescription": "3M™ Perfect-It™ Foam Compounding Pad (PN 05706) features a convolute waffle face that holds liquid compound efficiently, prevents pad chatter, and reduces surface friction heat on clear coats.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 05706"
+    },
+    {
+      "label": "Diameter",
+      "value": "8 Inch / 203 mm"
+    },
+    {
+      "label": "Attachment",
+      "value": "Hookit™ Quick Connect"
+    },
+    {
+      "label": "Surface Face",
+      "value": "Convoluted Waffle Foam"
+    },
+    {
+      "label": "Origin",
+      "value": "3M USA"
+    }
+  ],
+  "applicationSteps": [
+    "Center pad onto 3M Quick Connect or backing plate.",
+    "Dispense 3M Rubbing Compound evenly into waffle pockets.",
+    "Maintain flat pad contact across vehicle panel.",
+    "Clean pad face with spur or compressed air between panels."
+  ],
+  "image": "/images/products/3m/3m-compounding-pad.jpg",
+  "detailRoute": "/products/3m-perfect-it-foam-compounding-pad",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ Foam Compounding Pad PN 05706 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Perfect-It™ Foam Compounding Pad (PN 05706) at TMR AI Car Care Tiruppur. Premium 8-inch waffle foam compounding pad.",
+  "seoH1": "3M™ PERFECT-IT™ FOAM COMPOUNDING PAD (PN 05706)",
+  "relatedProductIds": [
+    "3m-perfect-it-ex-rubbing-compound",
+    "3m-polishing-pad-05707",
+    "3m-ultrafine-polishing-pad-05708"
+  ],
+  "faqs": [
+    {
+      "q": "Why is the waffle face design advantageous?",
+      "a": "The convoluted foam design allows air circulation to cool the paint surface and pockets the compound to prevent sling."
+    },
+    {
+      "q": "How do you clean the 3M 05706 pad?",
+      "a": "Rinse under warm running water with mild detergent or use a pad washer, then spin dry on rotary polisher."
+    },
+    {
+      "q": "What machines is this pad compatible with?",
+      "a": "Standard rotary polishers with 3M Hookit or Quick Connect backing plates."
+    },
+    {
+      "q": "How many vehicles can one pad polish?",
+      "a": "With proper cleaning and care, each pad typically lasts 15 to 25 full vehicle compounding stages."
+    }
+  ]
+}

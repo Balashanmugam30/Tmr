@@ -1,14 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { companyData } from '@/data/company';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const FloatingWhatsApp: React.FC = () => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsMounted(true), 50);
-    return () => clearTimeout(timer);
-  }, []);
 
   const whatsappUrl = `https://wa.me/${companyData.contact.whatsapp}?text=${encodeURIComponent(
     'Hello TMR AI Car Care, I would like to book an appointment or enquire about your detailing services.'
@@ -62,9 +56,7 @@ export const FloatingWhatsApp: React.FC = () => {
 
       <aside
         aria-label="Contact via WhatsApp"
-        className={`fixed z-40 print:hidden select-none transition-all duration-500 ease-out tmr-entrance bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-[calc(9.5rem+env(safe-area-inset-bottom,0px))] right-4 sm:right-6 ${
-          isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}
+        className="tmr-wa-float fixed z-40 print:hidden select-none tmr-entrance bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-[calc(9.5rem+env(safe-area-inset-bottom,0px))] right-4 sm:right-6 opacity-100"
       >
         <div className="relative flex items-center justify-center group animate-tmr-liquid-float sm:right-1">
           {/* Ambient TMR Flame Orange Pulse Ring (compositor-only opacity + transform) */}

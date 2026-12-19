@@ -1,0 +1,1868 @@
+{
+  "schemaVersion": 1,
+  "tool": "google-lighthouse-node-api",
+  "label": "prod-baseline-lighthouse",
+  "gitCommit": "ea3da97c4090b30df73587542c78d6c20066560a",
+  "deploymentId": "dpl_45udTmD49jASCFVMd79wSvjraFJq",
+  "baseOrigin": "https://tmraicarcare.com",
+  "capturedAt": "2026-12-17T14:25:58.464Z",
+  "methodology": {
+    "cachePolicy": "Cold HTTP cache per run via CDP Network.clearBrowserCache; origin-scoped _vercel_jwt cookie preserved only when auditing protected non-production Vercel previews via disableStorageReset=true.",
+    "desktopConfig": "lighthouse/core/config/desktop-config.js (1350x940 broadband emulation)",
+    "mobileConfig": "lighthouse default config (Moto G Power 412x823 + Slow 4G Lantern throttling)"
+  },
+  "results": {
+    "desktop": {
+      "/": {
+        "runs": [
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 92,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1085,
+              "lcpMs": 1085,
+              "tbtMs": 80,
+              "cls": 0.0019,
+              "speedIndexMs": 1970,
+              "ttiMs": 1542,
+              "totalByteWeight": 14977278,
+              "networkRequestsCount": 85
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": []
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 99,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 606,
+              "lcpMs": 606,
+              "tbtMs": 83,
+              "cls": 0.0019,
+              "speedIndexMs": 1057,
+              "ttiMs": 816,
+              "totalByteWeight": 14804120,
+              "networkRequestsCount": 85
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 320 ms",
+                "savings": {
+                  "FCP": 300,
+                  "LCP": 300
+                }
+              }
+            ]
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 100,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 597,
+              "lcpMs": 597,
+              "tbtMs": 45,
+              "cls": 0.0019,
+              "speedIndexMs": 843,
+              "ttiMs": 749,
+              "totalByteWeight": 14804328,
+              "networkRequestsCount": 85
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 280 ms",
+                "savings": {
+                  "FCP": 300,
+                  "LCP": 300
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 99,
+            "min": 92,
+            "max": 100,
+            "runs": [
+              92,
+              99,
+              100
+            ]
+          },
+          "accessibilityScore": {
+            "median": 96,
+            "min": 96,
+            "max": 96,
+            "runs": [
+              96,
+              96,
+              96
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 606,
+            "min": 597,
+            "max": 1085,
+            "runs": [
+              1085,
+              606,
+              597
+            ]
+          },
+          "fcpMs": {
+            "median": 606,
+            "min": 597,
+            "max": 1085,
+            "runs": [
+              1085,
+              606,
+              597
+            ]
+          },
+          "tbtMs": {
+            "median": 80,
+            "min": 45,
+            "max": 83,
+            "runs": [
+              80,
+              83,
+              45
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1057,
+            "min": 843,
+            "max": 1970,
+            "runs": [
+              1970,
+              1057,
+              843
+            ]
+          },
+          "totalByteWeight": {
+            "median": 14804328,
+            "min": 14804120,
+            "max": 14977278,
+            "runs": [
+              14977278,
+              14804120,
+              14804328
+            ]
+          }
+        }
+      },
+      "/services": {
+        "runs": [
+          {
+            "url": "/services",
+            "statusCode": 200,
+            "scores": {
+              "performance": 85,
+              "accessibility": 95,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 731,
+              "lcpMs": 2436,
+              "tbtMs": 70,
+              "cls": 0.0045,
+              "speedIndexMs": 1281,
+              "ttiMs": 2464,
+              "totalByteWeight": 13576023,
+              "networkRequestsCount": 27
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 4,864 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 600
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 9,359 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 1300
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 330 ms",
+                "savings": {
+                  "FCP": 350,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 85,
+            "min": 85,
+            "max": 85,
+            "runs": [
+              85
+            ]
+          },
+          "accessibilityScore": {
+            "median": 95,
+            "min": 95,
+            "max": 95,
+            "runs": [
+              95
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 2436,
+            "min": 2436,
+            "max": 2436,
+            "runs": [
+              2436
+            ]
+          },
+          "fcpMs": {
+            "median": 731,
+            "min": 731,
+            "max": 731,
+            "runs": [
+              731
+            ]
+          },
+          "tbtMs": {
+            "median": 70,
+            "min": 70,
+            "max": 70,
+            "runs": [
+              70
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1281,
+            "min": 1281,
+            "max": 1281,
+            "runs": [
+              1281
+            ]
+          },
+          "totalByteWeight": {
+            "median": 13576023,
+            "min": 13576023,
+            "max": 13576023,
+            "runs": [
+              13576023
+            ]
+          }
+        }
+      },
+      "/products": {
+        "runs": [
+          {
+            "url": "/products",
+            "statusCode": 200,
+            "scores": {
+              "performance": 99,
+              "accessibility": 95,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 627,
+              "lcpMs": 900,
+              "tbtMs": 27,
+              "cls": 0.0182,
+              "speedIndexMs": 1055,
+              "ttiMs": 1016,
+              "totalByteWeight": 12481566,
+              "networkRequestsCount": 82
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 330 ms",
+                "savings": {
+                  "FCP": 350,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 99,
+            "min": 99,
+            "max": 99,
+            "runs": [
+              99
+            ]
+          },
+          "accessibilityScore": {
+            "median": 95,
+            "min": 95,
+            "max": 95,
+            "runs": [
+              95
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 900,
+            "min": 900,
+            "max": 900,
+            "runs": [
+              900
+            ]
+          },
+          "fcpMs": {
+            "median": 627,
+            "min": 627,
+            "max": 627,
+            "runs": [
+              627
+            ]
+          },
+          "tbtMs": {
+            "median": 27,
+            "min": 27,
+            "max": 27,
+            "runs": [
+              27
+            ]
+          },
+          "cls": {
+            "median": 0.02,
+            "min": 0.02,
+            "max": 0.02,
+            "runs": [
+              0.02
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1055,
+            "min": 1055,
+            "max": 1055,
+            "runs": [
+              1055
+            ]
+          },
+          "totalByteWeight": {
+            "median": 12481566,
+            "min": 12481566,
+            "max": 12481566,
+            "runs": [
+              12481566
+            ]
+          }
+        }
+      },
+      "/gallery": {
+        "runs": [
+          {
+            "url": "/gallery",
+            "statusCode": 200,
+            "scores": {
+              "performance": 97,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 725,
+              "lcpMs": 1131,
+              "tbtMs": 15,
+              "cls": 0.0022,
+              "speedIndexMs": 1136,
+              "ttiMs": 1157,
+              "totalByteWeight": 19478285,
+              "networkRequestsCount": 48
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 7,400 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 100
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 15,700 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 100
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 330 ms",
+                "savings": {
+                  "FCP": 350,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 97,
+            "min": 97,
+            "max": 97,
+            "runs": [
+              97
+            ]
+          },
+          "accessibilityScore": {
+            "median": 96,
+            "min": 96,
+            "max": 96,
+            "runs": [
+              96
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 1131,
+            "min": 1131,
+            "max": 1131,
+            "runs": [
+              1131
+            ]
+          },
+          "fcpMs": {
+            "median": 725,
+            "min": 725,
+            "max": 725,
+            "runs": [
+              725
+            ]
+          },
+          "tbtMs": {
+            "median": 15,
+            "min": 15,
+            "max": 15,
+            "runs": [
+              15
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1136,
+            "min": 1136,
+            "max": 1136,
+            "runs": [
+              1136
+            ]
+          },
+          "totalByteWeight": {
+            "median": 19478285,
+            "min": 19478285,
+            "max": 19478285,
+            "runs": [
+              19478285
+            ]
+          }
+        }
+      },
+      "/about": {
+        "runs": [
+          {
+            "url": "/about",
+            "statusCode": 200,
+            "scores": {
+              "performance": 86,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 686,
+              "lcpMs": 2519,
+              "tbtMs": 48,
+              "cls": 0.0023,
+              "speedIndexMs": 1092,
+              "ttiMs": 2571,
+              "totalByteWeight": 6754906,
+              "networkRequestsCount": 30
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 2,354 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 550
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 2,591 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 1200
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 320 ms",
+                "savings": {
+                  "FCP": 300,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 86,
+            "min": 86,
+            "max": 86,
+            "runs": [
+              86
+            ]
+          },
+          "accessibilityScore": {
+            "median": 96,
+            "min": 96,
+            "max": 96,
+            "runs": [
+              96
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 2519,
+            "min": 2519,
+            "max": 2519,
+            "runs": [
+              2519
+            ]
+          },
+          "fcpMs": {
+            "median": 686,
+            "min": 686,
+            "max": 686,
+            "runs": [
+              686
+            ]
+          },
+          "tbtMs": {
+            "median": 48,
+            "min": 48,
+            "max": 48,
+            "runs": [
+              48
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1092,
+            "min": 1092,
+            "max": 1092,
+            "runs": [
+              1092
+            ]
+          },
+          "totalByteWeight": {
+            "median": 6754906,
+            "min": 6754906,
+            "max": 6754906,
+            "runs": [
+              6754906
+            ]
+          }
+        }
+      },
+      "/contact": {
+        "runs": [
+          {
+            "url": "/contact",
+            "statusCode": 200,
+            "scores": {
+              "performance": 86,
+              "accessibility": 97,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 600,
+              "lcpMs": 2442,
+              "tbtMs": 57,
+              "cls": 0.0072,
+              "speedIndexMs": 1170,
+              "ttiMs": 2474,
+              "totalByteWeight": 3194972,
+              "networkRequestsCount": 37
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 833 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 600
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 1,965 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 1450
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 310 ms",
+                "savings": {
+                  "FCP": 300,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 86,
+            "min": 86,
+            "max": 86,
+            "runs": [
+              86
+            ]
+          },
+          "accessibilityScore": {
+            "median": 97,
+            "min": 97,
+            "max": 97,
+            "runs": [
+              97
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 2442,
+            "min": 2442,
+            "max": 2442,
+            "runs": [
+              2442
+            ]
+          },
+          "fcpMs": {
+            "median": 600,
+            "min": 600,
+            "max": 600,
+            "runs": [
+              600
+            ]
+          },
+          "tbtMs": {
+            "median": 57,
+            "min": 57,
+            "max": 57,
+            "runs": [
+              57
+            ]
+          },
+          "cls": {
+            "median": 0.01,
+            "min": 0.01,
+            "max": 0.01,
+            "runs": [
+              0.01
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1170,
+            "min": 1170,
+            "max": 1170,
+            "runs": [
+              1170
+            ]
+          },
+          "totalByteWeight": {
+            "median": 3194972,
+            "min": 3194972,
+            "max": 3194972,
+            "runs": [
+              3194972
+            ]
+          }
+        }
+      }
+    },
+    "mobile": {
+      "/": {
+        "runs": [
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 89,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1702,
+              "lcpMs": 1702,
+              "tbtMs": 413,
+              "cls": 0.0058,
+              "speedIndexMs": 1792,
+              "ttiMs": 2358,
+              "totalByteWeight": 5247204,
+              "networkRequestsCount": 60
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "10.7 s",
+                "savings": {
+                  "TBT": 400
+                }
+              },
+              {
+                "id": "bootup-time",
+                "title": "Reduce JavaScript execution time",
+                "score": 0,
+                "displayValue": "5.3 s",
+                "savings": {
+                  "TBT": 200
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 870 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 850
+                }
+              }
+            ]
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 79,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1706,
+              "lcpMs": 1706,
+              "tbtMs": 841,
+              "cls": 0.0058,
+              "speedIndexMs": 2314,
+              "ttiMs": 2777,
+              "totalByteWeight": 5247263,
+              "networkRequestsCount": 60
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "11.7 s",
+                "savings": {
+                  "TBT": 850
+                }
+              },
+              {
+                "id": "bootup-time",
+                "title": "Reduce JavaScript execution time",
+                "score": 0,
+                "displayValue": "6.0 s",
+                "savings": {
+                  "TBT": 300
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 860 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 850
+                }
+              }
+            ]
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 87,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1696,
+              "lcpMs": 1696,
+              "tbtMs": 456,
+              "cls": 0.0058,
+              "speedIndexMs": 1982,
+              "ttiMs": 2363,
+              "totalByteWeight": 5247012,
+              "networkRequestsCount": 60
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "5.4 s",
+                "savings": {
+                  "TBT": 450
+                }
+              },
+              {
+                "id": "bootup-time",
+                "title": "Reduce JavaScript execution time",
+                "score": 0,
+                "displayValue": "1.6 s",
+                "savings": {
+                  "TBT": 200
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 850 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 850
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 87,
+            "min": 79,
+            "max": 89,
+            "runs": [
+              89,
+              79,
+              87
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 1702,
+            "min": 1696,
+            "max": 1706,
+            "runs": [
+              1702,
+              1706,
+              1696
+            ]
+          },
+          "fcpMs": {
+            "median": 1702,
+            "min": 1696,
+            "max": 1706,
+            "runs": [
+              1702,
+              1706,
+              1696
+            ]
+          },
+          "tbtMs": {
+            "median": 456,
+            "min": 413,
+            "max": 841,
+            "runs": [
+              413,
+              841,
+              456
+            ]
+          },
+          "cls": {
+            "median": 0.01,
+            "min": 0.01,
+            "max": 0.01,
+            "runs": [
+              0.01,
+              0.01,
+              0.01
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1982,
+            "min": 1792,
+            "max": 2314,
+            "runs": [
+              1792,
+              2314,
+              1982
+            ]
+          },
+          "totalByteWeight": {
+            "median": 5247204,
+            "min": 5247012,
+            "max": 5247263,
+            "runs": [
+              5247204,
+              5247263,
+              5247012
+            ]
+          }
+        }
+      },
+      "/services": {
+        "runs": [
+          {
+            "url": "/services",
+            "statusCode": 200,
+            "scores": {
+              "performance": 60,
+              "accessibility": 95,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1777,
+              "lcpMs": 11854,
+              "tbtMs": 455,
+              "cls": 0,
+              "speedIndexMs": 4409,
+              "ttiMs": 11944,
+              "totalByteWeight": 12716059,
+              "networkRequestsCount": 27
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "4.3 s",
+                "savings": {
+                  "TBT": 450
+                }
+              },
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 4,864 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 3750
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 7,319 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 9000
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 860 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 60,
+            "min": 60,
+            "max": 60,
+            "runs": [
+              60
+            ]
+          },
+          "accessibilityScore": {
+            "median": 95,
+            "min": 95,
+            "max": 95,
+            "runs": [
+              95
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 11854,
+            "min": 11854,
+            "max": 11854,
+            "runs": [
+              11854
+            ]
+          },
+          "fcpMs": {
+            "median": 1777,
+            "min": 1777,
+            "max": 1777,
+            "runs": [
+              1777
+            ]
+          },
+          "tbtMs": {
+            "median": 455,
+            "min": 455,
+            "max": 455,
+            "runs": [
+              455
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 4409,
+            "min": 4409,
+            "max": 4409,
+            "runs": [
+              4409
+            ]
+          },
+          "totalByteWeight": {
+            "median": 12716059,
+            "min": 12716059,
+            "max": 12716059,
+            "runs": [
+              12716059
+            ]
+          }
+        }
+      },
+      "/products": {
+        "runs": [
+          {
+            "url": "/products",
+            "statusCode": 200,
+            "scores": {
+              "performance": 80,
+              "accessibility": 95,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1707,
+              "lcpMs": 3072,
+              "tbtMs": 527,
+              "cls": 0.007,
+              "speedIndexMs": 2083,
+              "ttiMs": 3418,
+              "totalByteWeight": 12530974,
+              "networkRequestsCount": 84
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "7.1 s",
+                "savings": {
+                  "TBT": 550
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 860 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 80,
+            "min": 80,
+            "max": 80,
+            "runs": [
+              80
+            ]
+          },
+          "accessibilityScore": {
+            "median": 95,
+            "min": 95,
+            "max": 95,
+            "runs": [
+              95
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 3072,
+            "min": 3072,
+            "max": 3072,
+            "runs": [
+              3072
+            ]
+          },
+          "fcpMs": {
+            "median": 1707,
+            "min": 1707,
+            "max": 1707,
+            "runs": [
+              1707
+            ]
+          },
+          "tbtMs": {
+            "median": 527,
+            "min": 527,
+            "max": 527,
+            "runs": [
+              527
+            ]
+          },
+          "cls": {
+            "median": 0.01,
+            "min": 0.01,
+            "max": 0.01,
+            "runs": [
+              0.01
+            ]
+          },
+          "speedIndexMs": {
+            "median": 2083,
+            "min": 2083,
+            "max": 2083,
+            "runs": [
+              2083
+            ]
+          },
+          "totalByteWeight": {
+            "median": 12530974,
+            "min": 12530974,
+            "max": 12530974,
+            "runs": [
+              12530974
+            ]
+          }
+        }
+      },
+      "/gallery": {
+        "runs": [
+          {
+            "url": "/gallery",
+            "statusCode": 200,
+            "scores": {
+              "performance": 85,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1784,
+              "lcpMs": 3277,
+              "tbtMs": 295,
+              "cls": 0.0002,
+              "speedIndexMs": 1958,
+              "ttiMs": 3801,
+              "totalByteWeight": 19127099,
+              "networkRequestsCount": 48
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "4.7 s",
+                "savings": {
+                  "TBT": 300
+                }
+              },
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 7,400 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 600
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 7,872 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 1050
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 880 ms",
+                "savings": {
+                  "FCP": 900,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 85,
+            "min": 85,
+            "max": 85,
+            "runs": [
+              85
+            ]
+          },
+          "accessibilityScore": {
+            "median": 96,
+            "min": 96,
+            "max": 96,
+            "runs": [
+              96
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 3277,
+            "min": 3277,
+            "max": 3277,
+            "runs": [
+              3277
+            ]
+          },
+          "fcpMs": {
+            "median": 1784,
+            "min": 1784,
+            "max": 1784,
+            "runs": [
+              1784
+            ]
+          },
+          "tbtMs": {
+            "median": 295,
+            "min": 295,
+            "max": 295,
+            "runs": [
+              295
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1958,
+            "min": 1958,
+            "max": 1958,
+            "runs": [
+              1958
+            ]
+          },
+          "totalByteWeight": {
+            "median": 19127099,
+            "min": 19127099,
+            "max": 19127099,
+            "runs": [
+              19127099
+            ]
+          }
+        }
+      },
+      "/about": {
+        "runs": [
+          {
+            "url": "/about",
+            "statusCode": 200,
+            "scores": {
+              "performance": 65,
+              "accessibility": 96,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1742,
+              "lcpMs": 12466,
+              "tbtMs": 393,
+              "cls": 0.0001,
+              "speedIndexMs": 1896,
+              "ttiMs": 12700,
+              "totalByteWeight": 6390707,
+              "networkRequestsCount": 30
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "3.2 s",
+                "savings": {
+                  "TBT": 400
+                }
+              },
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 2,354 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 3450
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 2,791 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 8250
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 870 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 65,
+            "min": 65,
+            "max": 65,
+            "runs": [
+              65
+            ]
+          },
+          "accessibilityScore": {
+            "median": 96,
+            "min": 96,
+            "max": 96,
+            "runs": [
+              96
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 12466,
+            "min": 12466,
+            "max": 12466,
+            "runs": [
+              12466
+            ]
+          },
+          "fcpMs": {
+            "median": 1742,
+            "min": 1742,
+            "max": 1742,
+            "runs": [
+              1742
+            ]
+          },
+          "tbtMs": {
+            "median": 393,
+            "min": 393,
+            "max": 393,
+            "runs": [
+              393
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1896,
+            "min": 1896,
+            "max": 1896,
+            "runs": [
+              1896
+            ]
+          },
+          "totalByteWeight": {
+            "median": 6390707,
+            "min": 6390707,
+            "max": 6390707,
+            "runs": [
+              6390707
+            ]
+          }
+        }
+      },
+      "/contact": {
+        "runs": [
+          {
+            "url": "/contact",
+            "statusCode": 200,
+            "scores": {
+              "performance": 55,
+              "accessibility": 97,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1871,
+              "lcpMs": 12954,
+              "tbtMs": 364,
+              "cls": 0,
+              "speedIndexMs": 29488,
+              "ttiMs": 13089,
+              "totalByteWeight": 2864372,
+              "networkRequestsCount": 36
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "2.9 s",
+                "savings": {
+                  "TBT": 350
+                }
+              },
+              {
+                "id": "cache-insight",
+                "title": "Use efficient cache lifetimes",
+                "score": 0,
+                "displayValue": "Est savings of 844 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 3850
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 2,036 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 9650
+                }
+              },
+              {
+                "id": "render-blocking-insight",
+                "title": "Render-blocking requests",
+                "score": 0,
+                "displayValue": "Est savings of 870 ms",
+                "savings": {
+                  "FCP": 850,
+                  "LCP": 0
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 55,
+            "min": 55,
+            "max": 55,
+            "runs": [
+              55
+            ]
+          },
+          "accessibilityScore": {
+            "median": 97,
+            "min": 97,
+            "max": 97,
+            "runs": [
+              97
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 12954,
+            "min": 12954,
+            "max": 12954,
+            "runs": [
+              12954
+            ]
+          },
+          "fcpMs": {
+            "median": 1871,
+            "min": 1871,
+            "max": 1871,
+            "runs": [
+              1871
+            ]
+          },
+          "tbtMs": {
+            "median": 364,
+            "min": 364,
+            "max": 364,
+            "runs": [
+              364
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 29488,
+            "min": 29488,
+            "max": 29488,
+            "runs": [
+              29488
+            ]
+          },
+          "totalByteWeight": {
+            "median": 2864372,
+            "min": 2864372,
+            "max": 2864372,
+            "runs": [
+              2864372
+            ]
+          }
+        }
+      }
+    }
+  }
+}

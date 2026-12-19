@@ -1,0 +1,67 @@
+{
+  "id": "meguiars-m105-ultra-cut-compound",
+  "slug": "meguiars-mirror-glaze-m105-ultra-cut-compound",
+  "sku": "MEG-M10532",
+  "name": "Meguiar's Mirror Glaze M105 Ultra-Cut Compound",
+  "brand": "Meguiar's",
+  "category": "POLISHING",
+  "shortDescription": "Super micro-abrasive compound renowned for rapid scratch removal and high-gloss clear coat leveling.",
+  "fullDescription": "Meguiar's Mirror Glaze M105 Ultra-Cut Compound utilizes exclusive Super Micro-Abrasive Technology (SMAT) to cut quickly without scouring paint, making it a legendary choice for detailers worldwide.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "M10532"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Technology",
+      "value": "Super Micro Abrasive (SMAT)"
+    },
+    {
+      "label": "Application",
+      "value": "Rotary & DA Polisher"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Apply compound to wool or hard foam cutting pad.",
+    "Work at 1500-2000 RPM on rotary or speed 5 on DA.",
+    "Clean residue immediately with microfiber towel."
+  ],
+  "image": "/images/products/meguiars/meguiars-m105-ultra-cut-compound.jpg",
+  "detailRoute": "/products/meguiars-mirror-glaze-m105-ultra-cut-compound",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Mirror Glaze M105 Ultra-Cut Compound | TMR AI Car Care",
+  "seoDescription": "Meguiar's M105 Ultra-Cut Compound at TMR AI Car Care. Legendary SMAT compounding power for fast paint leveling.",
+  "seoH1": "MEGUIAR'S MIRROR GLAZE M105 ULTRA-CUT COMPOUND",
+  "relatedProductIds": [
+    "meguiars-m205-ultra-finishing-polish",
+    "meguiars-m110-pro-speed-compound",
+    "meguiars-ultimate-compound"
+  ],
+  "faqs": [
+    {
+      "q": "What is SMAT technology in M105?",
+      "a": "Super Micro Abrasives maintain their cutting size throughout the cycle, giving consistent cut from start to finish."
+    },
+    {
+      "q": "What is the best follow-up polish for M105?",
+      "a": "Meguiar's M205 Ultra Finishing Polish or M210 Ultra Pro Finishing Polish."
+    },
+    {
+      "q": "Can M105 be used by hand?",
+      "a": "Yes, for isolated scratch removal around door handles and emblems."
+    },
+    {
+      "q": "Is it safe on scratch-resistant ceramic clear coats?",
+      "a": "Yes, it cuts hard German and ceramic clear coats efficiently."
+    }
+  ]
+}

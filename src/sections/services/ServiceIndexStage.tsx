@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { getVideoManifestEntry, isConstrainedNetwork } from '@/utils/media';
+import { LazyVideo } from '@/components/LazyVideo';
 
 interface ServiceVideoItem {
   id: string;
@@ -25,7 +27,15 @@ export const ServiceIndexStage: React.FC = () => {
   const isTransitioningRef = useRef<boolean>(false);
   const activeIndexRef = useRef<number>(0);
   const prevIndexRef = useRef<number>(0);
-  const [loadedIndices, setLoadedIndices] = useState<Set<number>>(() => new Set([0]));
+  const [loadedIndices, setLoadedIndices] = useState<Set<number>>(() => new Set());
+  const [hasDesktopFrame, setHasDesktopFrame] = useState<boolean>(false);
+  const [desktopReady, setDesktopReady] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+  const wakeRenderRef = useRef<() => void>(() => {});
+  const loadedIndicesRef = useRef<Set<number>>(loadedIndices);
+  loadedIndicesRef.current = loadedIndices;
+  const hasReportedDesktopFrameRef = useRef<boolean>(false);
 
   const servicesList: ServiceVideoItem[] = [
     {
@@ -95,37 +105,48 @@ export const ServiceIndexStage: React.FC = () => {
     setActiveIndex(index);
     progressRef.current = 0.0;
     isTransitioningRef.current = true;
+    wakeRenderRef.current();
   };
 
-  // Play active video & pause all inactive videos whenever activeIndex changes
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mqDesktop = window.matchMedia('(min-width: 1024px)');
+    const syncDesktop = () => setDesktopReady(mqDesktop.matches);
+    syncDesktop();
+    mqDesktop.addEventListener('change', syncDesktop);
+    return () => mqDesktop.removeEventListener('change', syncDesktop);
+  }, []);
+
+  // Play active desktop WebGL video ONLY when desktop viewport, loaded, visible, and motion allowed
   useEffect(() => {
     activeIndexRef.current = activeIndex;
     prevIndexRef.current = prevIndex;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = desktopReady && !isConstrainedNetwork();
     videoRefs.current.forEach((video, idx) => {
       if (!video) return;
 
-      if (idx === activeIndex) {
+      if (isDesktop && idx === activeIndex && loadedIndices.has(idx) && !isReduced && !document.hidden) {
         const playPromise = video.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Autoplay safety fallback
-          });
+          playPromise.catch(() => {});
         }
-      } else if (idx !== prevIndex) {
+      } else if (!isDesktop || idx !== prevIndex || !isTransitioningRef.current || isReduced || document.hidden) {
         video.pause();
       }
     });
-  }, [activeIndex, prevIndex]);
+  }, [activeIndex, prevIndex, loadedIndices, desktopReady]);
 
-  // WebGL Directional Liquid Displacement Shader Engine (single initialization + clean disposal)
+  // WebGL Directional Liquid Displacement Shader Engine (desktop >=1024px only + single initialization)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !desktopReady || isConstrainedNetwork()) return;
 
     const gl = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
     if (!gl) return;
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isReducedMotion = mqReduced.matches;
 
     // VERTEX SHADER
     const vsSource = `
@@ -283,13 +304,30 @@ export const ServiceIndexStage: React.FC = () => {
 
     let isVisible = false;
     let isRunning = false;
+    let stageW = canvas.parentElement?.clientWidth || 720;
+    let stageH = canvas.parentElement?.clientHeight || 800;
+    let lastUploadedPrevIdx = -1;
+    let lastCurrPauseUploaded = false;
+
+    const ro =
+      canvas.parentElement && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const box = entries[0]?.contentRect;
+            if (box) {
+              stageW = box.width;
+              stageH = box.height;
+            }
+          })
+        : null;
+    if (ro && canvas.parentElement) {
+      ro.observe(canvas.parentElement);
+    }
 
     const render = (time: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.hidden || window.innerWidth < 1024 || isReducedMotion) {
         isRunning = false;
         return;
       }
-      isRunning = true;
 
       const dt = (time - lastTime) / 1000.0;
       lastTime = time;
@@ -298,16 +336,19 @@ export const ServiceIndexStage: React.FC = () => {
         progressRef.current = Math.min(1.0, progressRef.current + dt * 1.25); // ~800ms duration
         if (progressRef.current >= 1.0) {
           isTransitioningRef.current = false;
+          const finishedPrev = videoRefs.current[prevIndexRef.current];
+          if (finishedPrev && prevIndexRef.current !== activeIndexRef.current) {
+            finishedPrev.pause();
+          }
         }
       } else {
         progressRef.current = 1.0;
       }
 
-      const parent = canvas.parentElement;
-      if (parent) {
-        const width = parent.clientWidth;
-        const height = parent.clientHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (stageW > 0 && stageH > 0) {
+        const width = stageW;
+        const height = stageH;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const displayWidth = Math.floor(width * dpr);
         const displayHeight = Math.floor(height * dpr);
 
@@ -320,8 +361,10 @@ export const ServiceIndexStage: React.FC = () => {
         const containerAspect = width / (height || 1);
         
         // Active video dimensions & dynamic aspect ratio calculation
-        const currVid = videoRefs.current[activeIndexRef.current];
-        const prevVid = videoRefs.current[prevIndexRef.current];
+        const currIdx = activeIndexRef.current;
+        const prevIdx = prevIndexRef.current;
+        const currVid = videoRefs.current[currIdx];
+        const prevVid = videoRefs.current[prevIdx];
         const videoAspect = (currVid && currVid.videoWidth && currVid.videoHeight)
           ? currVid.videoWidth / currVid.videoHeight
           : (16.0 / 9.0);
@@ -334,63 +377,135 @@ export const ServiceIndexStage: React.FC = () => {
         gl.uniform1f(containerAspectLoc, containerAspect);
         gl.uniform1f(videoAspectLoc, videoAspect);
 
-        // Bind outgoing video texture with UNPACK_FLIP_Y_WEBGL = true
-        if (prevVid && prevVid.readyState >= 2) {
+        // Bind outgoing video texture ONLY during active liquid transition (never re-upload idle prev frames)
+        if (isTransitioningRef.current && prevVid && prevVid.readyState >= 2) {
           gl.activeTexture(gl.TEXTURE0);
           gl.bindTexture(gl.TEXTURE_2D, texPrev);
-          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-          try {
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, prevVid);
-          } catch (e) {
-            // Texture upload fallback
+          if (lastUploadedPrevIdx !== prevIdx || !prevVid.paused) {
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            try {
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, prevVid);
+              lastUploadedPrevIdx = prevIdx;
+            } catch {
+              // Texture upload fallback
+            }
           }
           gl.uniform1i(texPrevLoc, 0);
+        } else {
+          lastUploadedPrevIdx = -1;
         }
 
-        // Bind incoming video texture with UNPACK_FLIP_Y_WEBGL = true
+        // Bind incoming video texture only when advancing or transitioning
         if (currVid && currVid.readyState >= 2) {
           gl.activeTexture(gl.TEXTURE1);
           gl.bindTexture(gl.TEXTURE_2D, texCurr);
-          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-          try {
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, currVid);
-          } catch (e) {
-            // Texture upload fallback
+          if (!currVid.paused || isTransitioningRef.current || !lastCurrPauseUploaded) {
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            try {
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, currVid);
+              lastCurrPauseUploaded = currVid.paused;
+              if (!hasReportedDesktopFrameRef.current) {
+                hasReportedDesktopFrameRef.current = true;
+                setHasDesktopFrame(true);
+              }
+            } catch {
+              // Texture upload fallback
+            }
           }
           gl.uniform1i(texCurrLoc, 1);
+          gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+          gl.enableVertexAttribArray(positionLoc);
+          gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, texCoordBuffer);
+          gl.enableVertexAttribArray(texCoordLoc);
+          gl.vertexAttribPointer(texCoordLoc, 2, gl.FLOAT, false, 0, 0);
+
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
 
-        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-        gl.enableVertexAttribArray(positionLoc);
-        gl.vertexAttribPointer(positionLoc, 2, gl.FLOAT, false, 0, 0);
-
-        gl.bindBuffer(gl.ARRAY_BUFFER, texCoordBuffer);
-        gl.enableVertexAttribArray(texCoordLoc);
-        gl.vertexAttribPointer(texCoordLoc, 2, gl.FLOAT, false, 0, 0);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        if (!isTransitioningRef.current && currVid && currVid.paused && hasReportedDesktopFrameRef.current) {
+          isRunning = false;
+          return;
+        }
       }
 
+      isRunning = true;
       animFrameRef.current = requestAnimationFrame(render);
+    };
+
+    wakeRenderRef.current = () => {
+      if (isVisible && !document.hidden && !isReducedMotion && !isRunning) {
+        isRunning = true;
+        lastTime = performance.now();
+        animFrameRef.current = requestAnimationFrame(render);
+      }
+    };
+
+    const resumeActiveDesktopVideo = () => {
+      if (isReducedMotion || document.hidden || window.innerWidth < 1024) return;
+      const activeVideo = videoRefs.current[activeIndexRef.current];
+      if (activeVideo && loadedIndicesRef.current.has(activeIndexRef.current) && activeVideo.paused) {
+        activeVideo.play().catch(() => {});
+      }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !isRunning) {
-            animFrameRef.current = requestAnimationFrame(render);
+          if (isVisible && !document.hidden && window.innerWidth >= 1024 && !isReducedMotion) {
+            if (!isConstrainedNetwork()) {
+              setLoadedIndices((prev) => {
+                if (prev.has(activeIndexRef.current)) return prev;
+                const next = new Set(prev);
+                next.add(activeIndexRef.current);
+                return next;
+              });
+            }
+            resumeActiveDesktopVideo();
+            wakeRenderRef.current();
+          } else if (!isVisible) {
+            isRunning = false;
+            if (animFrameRef.current) {
+              cancelAnimationFrame(animFrameRef.current);
+              animFrameRef.current = null;
+            }
+            videoRefs.current.forEach((v) => v?.pause());
           }
         });
       },
-      { threshold: 0.01 }
+      { threshold: 0.01, rootMargin: '60px 0px' }
     );
 
+    const handleVisibilityOrResize = () => {
+      isReducedMotion = mqReduced.matches;
+      if (document.hidden || window.innerWidth < 1024 || isReducedMotion) {
+        isRunning = false;
+        if (animFrameRef.current) {
+          cancelAnimationFrame(animFrameRef.current);
+          animFrameRef.current = null;
+        }
+        videoRefs.current.forEach((v) => v?.pause());
+      } else if (isVisible) {
+        resumeActiveDesktopVideo();
+        wakeRenderRef.current();
+      }
+    };
+
     observer.observe(canvas);
+    document.addEventListener('visibilitychange', handleVisibilityOrResize);
+    mqReduced.addEventListener('change', handleVisibilityOrResize);
+    window.addEventListener('resize', handleVisibilityOrResize, { passive: true });
 
     return () => {
+      wakeRenderRef.current = () => {};
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
       observer.disconnect();
+      ro?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityOrResize);
+      mqReduced.removeEventListener('change', handleVisibilityOrResize);
+      window.removeEventListener('resize', handleVisibilityOrResize);
       gl.deleteTexture(texPrev);
       gl.deleteTexture(texCurr);
       gl.deleteBuffer(positionBuffer);
@@ -399,7 +514,7 @@ export const ServiceIndexStage: React.FC = () => {
       gl.deleteShader(fragShader);
       gl.deleteProgram(program);
     };
-  }, []);
+  }, [desktopReady]);
 
   return (
     <section
@@ -434,30 +549,35 @@ export const ServiceIndexStage: React.FC = () => {
                   <div
                     key={item.id}
                     onMouseEnter={() => handleServiceHover(idx)}
-                    className={`group border-b border-[#D8D8D5] pb-6 sm:pb-8 cursor-pointer transition-all duration-300 ${
+                    className={`group border-b border-[#D8D8D5] pb-6 sm:pb-8 transition-all duration-300 ${
                       isActive ? 'pl-2 sm:pl-4' : 'hover:pl-2'
                     }`}
                   >
-                    {/* Row Header */}
-                    <div className="flex items-baseline gap-4">
+                    {/* Row Header (accessible toggle trigger on click/keyboard) */}
+                    <button
+                      type="button"
+                      onClick={() => handleServiceHover(idx)}
+                      aria-expanded={isActive}
+                      className="w-full text-left flex items-baseline gap-4 min-h-[44px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4B00]"
+                    >
                       <span
                         className={`font-editorial text-3xl sm:text-4xl italic font-normal transition-colors duration-300 ${
-                          isActive ? 'text-[#FF4B00]' : 'text-[#858585] group-hover:text-[#111111]'
+                          isActive ? 'text-[#B83200]' : 'text-[#54534F] group-hover:text-[#111111]'
                         }`}
                       >
                         {item.indexNumber}
                       </span>
 
-                      <h3
+                      <span
                         className={`font-intertight font-extrabold tracking-tight uppercase leading-none transition-all duration-300 ${
                           isActive
                             ? 'text-3xl sm:text-4xl md:text-5xl text-[#111111] translate-x-1'
-                            : 'text-xl sm:text-2xl text-[#858585] group-hover:text-[#111111]'
+                            : 'text-xl sm:text-2xl text-[#54534F] group-hover:text-[#111111]'
                         }`}
                       >
                         {item.title}
-                      </h3>
-                    </div>
+                      </span>
+                    </button>
 
                     {/* Active Service Content (Revealed ONLY when active) */}
                     <div
@@ -465,15 +585,15 @@ export const ServiceIndexStage: React.FC = () => {
                         isActive ? 'max-h-40 opacity-100 pt-4' : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <p className="text-sm sm:text-base text-[#858585] font-normal leading-relaxed max-w-md">
+                      <p className="text-sm sm:text-base text-[#54534F] font-normal leading-relaxed max-w-md">
                         {item.shortDesc}
                       </p>
 
                       <div className="pt-4">
                         <Link
                           to={`/services/${item.slug}`}
-                          className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#FF4B00] hover:text-[#111111] transition-colors"
-                          aria-label={`Explore ${item.title} service page`}
+                          className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#B83200] hover:text-[#111111] transition-colors min-h-[44px] py-2"
+                          aria-label={`EXPLORE SERVICE — ${item.title}`}
                         >
                           <span>EXPLORE SERVICE</span>
                           <span className="text-base group-hover:translate-x-1 transition-transform">↗</span>
@@ -485,12 +605,11 @@ export const ServiceIndexStage: React.FC = () => {
                     {isActive && (
                       <div className="lg:hidden pt-4">
                         <div className="aspect-[16/9] w-full overflow-hidden relative border border-[#D8D8D5] bg-[#050505]">
-                          <video
+                          <LazyVideo
                             src={item.videoSrc}
-                            muted
-                            loop
-                            playsInline
-                            autoPlay
+                            width={640}
+                            height={360}
+                            posterAlt={item.title}
                             className="w-full h-full object-cover block"
                           />
                         </div>
@@ -509,25 +628,56 @@ export const ServiceIndexStage: React.FC = () => {
               
               {/* Hidden Video Elements (Source for WebGL Textures) */}
               <div className="absolute inset-0 opacity-0 pointer-events-none overflow-hidden">
-                {servicesList.map((item, idx) => (
-                  <video
-                    key={item.id}
-                    ref={(el) => (videoRefs.current[idx] = el)}
-                    src={loadedIndices.has(idx) ? item.videoSrc : undefined}
-                    preload={idx === 0 || loadedIndices.has(idx) ? 'metadata' : 'none'}
-                    muted
-                    loop
-                    playsInline
-                    className="w-full h-full object-cover block"
-                  />
-                ))}
-              </div>
+                {servicesList.map((item, idx) => {
+                  const vidMeta = getVideoManifestEntry(item.videoSrc);
+                  const streamUrl = vidMeta?.desktop || item.videoSrc;
+                  return (
+                      <video
+                        key={item.id}
+                        ref={(el) => (videoRefs.current[idx] = el)}
+                        src={loadedIndices.has(idx) && !isConstrainedNetwork() ? streamUrl : undefined}
+                        poster={vidMeta?.posterAvif || vidMeta?.posterWebp}
+                        onLoadedData={() => {
+                          if (idx === activeIndexRef.current) wakeRenderRef.current();
+                        }}
+                        preload={loadedIndices.has(idx) ? 'metadata' : 'none'}
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-full object-cover block"
+                      />
+                    );
+                  })}
+                </div>
 
-              {/* WebGL Directional Liquid Displacement Canvas (Upright, Unstretched, 100% Fitted) */}
-              <canvas
-                ref={canvasRef}
-                className="w-full h-full object-cover block absolute inset-0 z-10 pointer-events-none"
-              />
+                {/* Optimized Poster Backdrop when Canvas is Waiting or Under Constrained Network / Reduced Motion */}
+                {(!hasDesktopFrame || isConstrainedNetwork()) && (() => {
+                  const activeVidMeta = getVideoManifestEntry(servicesList[activeIndex]?.videoSrc);
+                  return activeVidMeta?.posterAvif ? (
+                    <picture className="contents pointer-events-none">
+                      <source type="image/avif" srcSet={activeVidMeta.posterAvif} />
+                      <source type="image/webp" srcSet={activeVidMeta.posterWebp} />
+                      <img
+                        src={activeVidMeta.posterWebp}
+                        alt={servicesList[activeIndex]?.title || 'TMR Service Preview'}
+                        width={activeVidMeta.posterWidth}
+                        height={activeVidMeta.posterHeight}
+                        decoding="async"
+                        className="w-full h-full object-cover block absolute inset-0 z-0 pointer-events-none"
+                      />
+                    </picture>
+                  ) : null;
+                })()}
+
+                {/* WebGL Directional Liquid Displacement Canvas (Upright, Unstretched, 100% Fitted) */}
+                {!isConstrainedNetwork() && (
+                  <canvas
+                    ref={canvasRef}
+                    className={`w-full h-full object-cover block absolute inset-0 z-10 pointer-events-none transition-opacity duration-300 ${
+                      hasDesktopFrame ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                )}
 
             </div>
           </div>

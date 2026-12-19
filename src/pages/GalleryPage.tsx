@@ -1,10 +1,17 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { X, Maximize2, Phone, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { ReactCompareSlider, ReactCompareSliderImage, ReactCompareSliderHandle } from 'react-compare-slider';
 import { companyData } from '@/data/company';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { getOptimizedImageUrl, registerMediaManifest } from '@/utils/media';
+import galleryMediaManifest from '@/data/galleryMediaManifest.json';
+import { applyRouteSeo } from '@/utils/seo';
+import { SITE_URL, toAbsoluteUrl } from '@/utils/seoSchemas';
+
+registerMediaManifest(galleryMediaManifest);
 
 // --- PHOTO CARD INTERFACE ---
 interface PhotoItem {
@@ -25,8 +32,8 @@ const AuthenticPhotoCard = React.memo<{
   photo: PhotoItem;
   index: number;
   photoCategory: string;
-  onClick: () => void;
-}>(({ photo, index, photoCategory, onClick }) => {
+  onSelectIndex: (index: number) => void;
+}>(({ photo, index, photoCategory, onSelectIndex }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -110,37 +117,32 @@ const AuthenticPhotoCard = React.memo<{
   return (
     <div
       ref={cardRef}
-      className="break-inside-avoid mb-6 w-full"
+      className="break-inside-avoid mb-6 w-full [content-visibility:auto] [contain-intrinsic-size:auto_340px]"
     >
-      <div
-        onClick={onClick}
-        tabIndex={0}
-        role="button"
+      <button
+        type="button"
+        onClick={() => onSelectIndex(index)}
         aria-label={`View full image: ${photo.title}`}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick();
-          }
-        }}
-        className="w-full relative block overflow-hidden rounded-xl border border-white/10 hover:border-[#FF4B00]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] bg-[#0d0d0d] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#FF4B00] transition-colors duration-300"
+        className="w-full relative block overflow-hidden rounded-xl border border-white/10 hover:border-[#FF4B00]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] bg-[#0d0d0d] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#FF4B00] transition-colors duration-300 text-left"
       >
         {/* Layout container reserving exact aspect ratio space to prevent CLS */}
         <div className={`w-full ${photo.aspectRatio} relative overflow-hidden bg-[#0d0d0d]`}>
           {/* Center-out curtain reveal container */}
           <div
             ref={revealRef}
-            className="w-full h-full relative overflow-hidden will-change-[clip-path,transform,opacity]"
+            className="w-full h-full relative overflow-hidden"
             style={{
               clipPath: 'inset(0 49.5% 0 49.5%)',
               opacity: 0.75,
               transform: 'scale(0.985)',
             }}
           >
-            <img
+            <ResponsivePicture
               ref={imgRef}
               src={photo.src}
               alt={photo.alt}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
               style={{ objectPosition: photo.objectPosition }}
@@ -159,12 +161,12 @@ const AuthenticPhotoCard = React.memo<{
             </div>
           </div>
           <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-            <h3 className="font-manrope font-extrabold text-xs sm:text-sm text-white tracking-tight drop-shadow-md">
+            <span className="block font-manrope font-extrabold text-xs sm:text-sm text-white tracking-tight drop-shadow-md">
               {photo.title}
-            </h3>
+            </span>
           </div>
         </div>
-      </div>
+      </button>
     </div>
   );
 });
@@ -214,30 +216,33 @@ export const GalleryPage: React.FC = () => {
     }
   }, [location.search, location.hash, searchParams]);
 
-  // Hero Section Parallax state
-  const [heroParallax, setHeroParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const heroPictureRef = useRef<HTMLImageElement>(null);
+  const parallaxRafRef = useRef<number>(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
-  // Lock body scroll when lightbox is open
+  // Track OS reduced-motion preference dynamically
+  const [isReducedMotion, setIsReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+  );
+
   useEffect(() => {
-    if (activeLightboxIndex !== null) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => {
+      setIsReducedMotion(mq.matches);
+      if (mq.matches && heroPictureRef.current) {
+        heroPictureRef.current.style.transform = 'none';
+      }
     };
-  }, [activeLightboxIndex]);
+    syncMotion();
+    mq.addEventListener('change', syncMotion);
+    return () => mq.removeEventListener('change', syncMotion);
+  }, []);
 
   // DOM Refs
   const transSectionRef = useRef<HTMLElement>(null);
   const processSectionRef = useRef<HTMLElement>(null);
   const processLineRef = useRef<HTMLDivElement>(null);
-
-  const isReducedMotion = typeof window !== 'undefined'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false;
 
   // HERO DEDICATED AUTHENTIC VISUAL (1 unique establishing photograph)
   const heroVisual = {
@@ -588,130 +593,60 @@ export const GalleryPage: React.FC = () => {
     alt: 'TMR AI Car Care detailing studio facade and vehicle delivery bay in Tiruppur',
   };
 
-  // Hero Section Parallax MouseMove Handler (Restricted to max +/- 12px for subtleness)
+  // Hero Section Parallax MouseMove Handler (direct GPU transform without React re-renders)
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 24;
-    setHeroParallax({ x, y });
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return;
+    const section = e.currentTarget;
+    const imgEl = heroPictureRef.current;
+    if (!imgEl) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (parallaxRafRef.current) return;
+    parallaxRafRef.current = window.requestAnimationFrame(() => {
+      parallaxRafRef.current = 0;
+      const rect = section.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((clientX - rect.left) / rect.width - 0.5) * 24;
+      const y = ((clientY - rect.top) / rect.height - 0.5) * 24;
+      imgEl.style.transform = `translate3d(${x * 0.4}px, ${y * 0.4}px, 0)`;
+    });
   };
 
   const handleHeroMouseLeave = () => {
-    setHeroParallax({ x: 0, y: 0 });
+    if (parallaxRafRef.current) {
+      window.cancelAnimationFrame(parallaxRafRef.current);
+      parallaxRafRef.current = 0;
+    }
+    if (heroPictureRef.current) {
+      heroPictureRef.current.style.transform = isReducedMotion ? 'none' : 'translate3d(0px, 0px, 0)';
+    }
   };
+
+  const handleSelectPhotoIndex = useCallback((idx: number) => {
+    setActiveLightboxIndex(idx);
+  }, []);
 
   // SEO Metadata Injection: Document Title, Meta Tags, Canonical Link & JSON-LD ImageGallery Schema
   useEffect(() => {
-    document.title = "Car Detailing Gallery Tiruppur | Ceramic Coating, PPF & Real Studio Photos | TMR AI Car Care";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Explore authentic photographs of TMR AI Car Care studio in Tiruppur. Real workshop bays, ceramic coating, precision surface refinement, wash ramps, 3M products & detailing team.'
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/gallery');
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', 'Car Detailing Gallery Tiruppur | Real Studio & Detailing Archive | TMR AI Car Care');
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute('content', 'Visual portfolio of authentic car detailing, ceramic coating, paint protection film (PPF), wash bays, and workshop team at TMR AI Car Care in Tiruppur.');
-
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute('content', 'https://tmraicarcare.com/gallery');
-
-    let ogImage = document.querySelector('meta[property="og:image"]');
-    if (!ogImage) {
-      ogImage = document.createElement('meta');
-      ogImage.setAttribute('property', 'og:image');
-      document.head.appendChild(ogImage);
-    }
-    ogImage.setAttribute('content', 'https://tmraicarcare.com/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg');
-
-    let schemaScript = document.getElementById('gallery-schema-script');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = 'gallery-schema-script';
-      schemaScript.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(schemaScript);
-    }
-
-    const jsonLdData = {
-      "@context": "https://schema.org",
-      "@graph": [
+    applyRouteSeo({
+      path: '/gallery',
+      extraSchemas: [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://tmraicarcare.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Gallery",
-              "item": "https://tmraicarcare.com/gallery"
-            }
-          ]
-        },
-        {
-          "@type": "ImageGallery",
-          "@id": "https://tmraicarcare.com/gallery/#imagegallery",
-          "name": "TMR AI Car Care Tiruppur Authentic Studio & Workshop Gallery",
-          "description": "Visual archive of authentic photographs from TMR AI Car Care facility, workshop bays, detailing technicians, and customer showroom in Tiruppur, Tamil Nadu.",
-          "url": "https://tmraicarcare.com/gallery",
-          "publisher": {
-            "@type": "AutoRepair",
-            "name": "TMR AI Car Care",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": companyData.address.street,
-              "addressLocality": companyData.address.city,
-              "addressRegion": companyData.address.state,
-              "postalCode": companyData.address.pincode,
-              "addressCountry": "IN"
-            },
-            "telephone": companyData.contact.phone
+          '@type': 'ImageGallery',
+          '@id': `${SITE_URL}/gallery/#imagegallery`,
+          name: 'TMR AI Car Care Tiruppur Authentic Studio & Workshop Gallery',
+          description:
+            'Visual archive of authentic photographs from TMR AI Car Care facility, workshop bays, detailing technicians, and customer showroom in Tiruppur, Tamil Nadu.',
+          url: `${SITE_URL}/gallery`,
+          publisher: {
+            '@id': `${SITE_URL}/#organization`,
           },
-          "image": [
-            heroVisual.src,
-            ...realStudioPhotos.map((p) => p.src)
-          ]
-        }
-      ]
-    };
-
-    schemaScript.textContent = JSON.stringify(jsonLdData);
+          image: [toAbsoluteUrl(heroVisual.src), ...realStudioPhotos.map((p) => toAbsoluteUrl(p.src))],
+        },
+      ],
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Section 03 Process IntersectionObserver for Connecting Line
@@ -736,6 +671,7 @@ export const GalleryPage: React.FC = () => {
           { threshold: 0.3 }
         );
         observer.observe(procSec);
+        return () => observer.disconnect();
       }
     }
   }, []);
@@ -762,14 +698,12 @@ export const GalleryPage: React.FC = () => {
     });
   };
 
-  // Keyboard accessibility and body scroll lock for Lightbox
+  // Keyboard accessibility and CSS class scroll lock for Lightbox
   useEffect(() => {
     if (activeLightboxIndex !== null) {
       document.body.classList.add('lightbox-open');
-      document.body.style.overflow = 'hidden';
     } else {
       document.body.classList.remove('lightbox-open');
-      document.body.style.overflow = '';
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -787,7 +721,6 @@ export const GalleryPage: React.FC = () => {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.classList.remove('lightbox-open');
-      document.body.style.overflow = '';
     };
   }, [activeLightboxIndex, filteredPhotos.length]);
 
@@ -804,16 +737,16 @@ export const GalleryPage: React.FC = () => {
       >
         {/* Layer 1: Dedicated Authentic Establishing Photograph — Bright & Recognizable */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
+          <ResponsivePicture
+            ref={heroPictureRef}
             src={heroVisual.src}
             alt={heroVisual.alt}
+            sizes="100vw"
             loading="eager"
-            {...{ fetchpriority: 'high' }}
+            fetchPriority="high"
             className="w-full h-full object-cover will-change-transform scale-105 brightness-105 contrast-105"
             style={{
-              transform: isReducedMotion
-                ? 'none'
-                : `translate3d(${heroParallax.x * 0.4}px, ${heroParallax.y * 0.4}px, 0)`,
+              transform: isReducedMotion ? 'none' : 'translate3d(0px, 0px, 0)',
               transition: 'transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
               objectPosition: 'center 40%',
             }}
@@ -909,8 +842,8 @@ export const GalleryPage: React.FC = () => {
                   onClick={() => setPhotoCategory(tab.val as any)}
                   className={`text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-lg border transition-all duration-300 min-h-[44px] inline-flex items-center ${
                     photoCategory === tab.val
-                      ? 'bg-[#FF4B00] border-[#FF4B00] text-white shadow-[0_0_20px_rgba(255,75,0,0.4)]'
-                      : 'bg-white/5 border-white/10 text-white/70 hover:text-white hover:border-white/30'
+                      ? 'bg-[#C43400] border-[#C43400] text-white shadow-[0_0_20px_rgba(196,52,0,0.4)]'
+                      : 'bg-white/5 border-white/10 text-white/75 hover:text-white hover:border-white/30'
                   }`}
                 >
                   {tab.label}
@@ -927,7 +860,7 @@ export const GalleryPage: React.FC = () => {
                 photo={photo}
                 index={index}
                 photoCategory={photoCategory}
-                onClick={() => setActiveLightboxIndex(index)}
+                onSelectIndex={handleSelectPhotoIndex}
               />
             ))}
           </div>
@@ -970,14 +903,14 @@ export const GalleryPage: React.FC = () => {
                 className="group flex flex-col space-y-4 p-6 sm:p-8 rounded-xl border border-transparent hover:border-[#D8D8D5] hover:bg-white/60 transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#FF4B00]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#111111]/30 group-hover:text-[#FF4B00] group-focus:text-[#FF4B00] transition-colors duration-300">
+                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#54534F] group-hover:text-[#B83200] group-focus:text-[#B83200] transition-colors duration-300">
                     01
                   </span>
-                  <span className="text-[10px] font-extrabold text-[#FF4B00] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-extrabold text-[#B83200] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                     STAGE ONE
                   </span>
                 </div>
-                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#FF4B00] transition-colors">
+                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#B83200] transition-colors">
                   DECONTAMINATION
                 </h3>
                 <p className="font-manrope text-xs sm:text-sm text-[#5f5e5e] leading-relaxed">
@@ -992,14 +925,14 @@ export const GalleryPage: React.FC = () => {
                 className="group flex flex-col space-y-4 p-6 sm:p-8 rounded-xl border border-transparent hover:border-[#D8D8D5] hover:bg-white/60 transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#FF4B00] scroll-mt-24"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#111111]/30 group-hover:text-[#FF4B00] group-focus:text-[#FF4B00] transition-colors duration-300">
+                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#54534F] group-hover:text-[#B83200] group-focus:text-[#B83200] transition-colors duration-300">
                     02
                   </span>
-                  <span className="text-[10px] font-extrabold text-[#FF4B00] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-extrabold text-[#B83200] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                     STAGE TWO
                   </span>
                 </div>
-                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#FF4B00] transition-colors">
+                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#B83200] transition-colors">
                   CORRECTION
                 </h3>
                 <p className="font-manrope text-xs sm:text-sm text-[#5f5e5e] leading-relaxed">
@@ -1014,14 +947,14 @@ export const GalleryPage: React.FC = () => {
                 className="group flex flex-col space-y-4 p-6 sm:p-8 rounded-xl border border-transparent hover:border-[#D8D8D5] hover:bg-white/60 transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#FF4B00] scroll-mt-24"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#111111]/30 group-hover:text-[#FF4B00] group-focus:text-[#FF4B00] transition-colors duration-300">
+                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#54534F] group-hover:text-[#B83200] group-focus:text-[#B83200] transition-colors duration-300">
                     03
                   </span>
-                  <span className="text-[10px] font-extrabold text-[#FF4B00] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-extrabold text-[#B83200] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                     STAGE THREE
                   </span>
                 </div>
-                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#FF4B00] transition-colors">
+                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#B83200] transition-colors">
                   PROTECTION
                 </h3>
                 <p className="font-manrope text-xs sm:text-sm text-[#5f5e5e] leading-relaxed">
@@ -1058,8 +991,10 @@ export const GalleryPage: React.FC = () => {
               itemOne={
                 <div className="relative w-full h-full">
                   <ReactCompareSliderImage
-                    src={transformationVisuals.before.src}
+                    src={getOptimizedImageUrl(transformationVisuals.before.src, 1200)}
                     alt={transformationVisuals.before.alt}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-10 px-3 sm:px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white/90 uppercase pointer-events-none shadow-lg">
@@ -1070,8 +1005,10 @@ export const GalleryPage: React.FC = () => {
               itemTwo={
                 <div className="relative w-full h-full">
                   <ReactCompareSliderImage
-                    src={transformationVisuals.after.src}
+                    src={getOptimizedImageUrl(transformationVisuals.after.src, 1200)}
                     alt={transformationVisuals.after.alt}
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                   <div className="absolute top-4 sm:top-6 right-4 sm:right-6 z-10 px-3 sm:px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-[#FF4B00] uppercase pointer-events-none shadow-lg">
@@ -1110,9 +1047,11 @@ export const GalleryPage: React.FC = () => {
       <section className="relative w-full min-h-[75vh] md:min-h-[85vh] flex flex-col justify-end bg-[#050505] text-white overflow-hidden py-20 sm:py-32 font-intertight border-t border-white/10">
         {/* Layer 1: Dedicated Authentic Indian Detailing Bay Photograph */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
+          <ResponsivePicture
             src={finalCtaVisual.src}
             alt={finalCtaVisual.alt}
+            sizes="100vw"
+            loading="lazy"
             className="w-full h-full object-cover object-center scale-[1.02] transition-transform duration-[10000ms] ease-out hover:scale-105"
           />
         </div>
@@ -1126,7 +1065,7 @@ export const GalleryPage: React.FC = () => {
           <div className="max-w-2xl space-y-6">
             {/* Small Premium Status Bubble */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white/90 uppercase shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-[#FF4B00] animate-pulse shadow-[0_0_8px_#FF4B00]" />
+              <span className="w-2 h-2 rounded-full bg-[#FF4B00] motion-safe:animate-pulse shadow-[0_0_8px_#FF4B00]" />
               <span>BOOK YOUR VEHICLE SERVICE</span>
             </div>
 
@@ -1142,8 +1081,8 @@ export const GalleryPage: React.FC = () => {
               {/* Primary: Book Inspection */}
               <a
                 href={`tel:${companyData.contact.phone.replace(/\s+/g, '')}`}
-                aria-label={`Call TMR AI Car Care at ${companyData.contact.phoneFormatted} to book an inspection`}
-                className="group relative inline-flex items-center gap-3.5 px-6 sm:px-7 py-3.5 min-h-[56px] sm:min-h-[60px] rounded-2xl bg-gradient-to-r from-[#FF4B00] via-[#FF5500] to-[#E04200] text-white border border-[#FF7A3D]/70 shadow-[0_12px_32px_rgba(255,75,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[0_18px_44px_rgba(255,75,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_8px_20px_rgba(255,75,0,0.3)] transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-[#FF4B00] focus:ring-offset-2 focus:ring-offset-black cursor-pointer"
+                aria-label={`BOOK AN INSPECTION — call TMR AI Car Care at ${companyData.contact.phoneFormatted}`}
+                className="group relative inline-flex items-center gap-3.5 px-6 sm:px-7 py-3.5 min-h-[56px] sm:min-h-[60px] rounded-2xl bg-gradient-to-r from-[#C43400] via-[#B83200] to-[#A62B00] text-white border border-[#FF7A3D]/70 shadow-[0_12px_32px_rgba(196,52,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[0_18px_44px_rgba(196,52,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-[#FF4B00] focus:ring-offset-2 focus:ring-offset-black cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-xl bg-black/20 border border-white/20 flex items-center justify-center text-white shrink-0 group-hover:scale-105 group-hover:rotate-6 transition-all duration-200">
                   <Phone className="w-4 h-4 text-white" />
@@ -1161,7 +1100,7 @@ export const GalleryPage: React.FC = () => {
                 href={`https://wa.me/${companyData.contact.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent("Hello TMR AI Car Care, I saw your studio gallery and would like to book a car detailing consultation.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with TMR AI Car Care on WhatsApp for consultation"
+                aria-label="CHAT ON WHATSAPP — Chat with TMR AI Car Care on WhatsApp for consultation"
                 className="group relative inline-flex items-center gap-3.5 px-6 sm:px-7 py-3.5 min-h-[56px] sm:min-h-[60px] rounded-2xl bg-gradient-to-b from-[#1c1c1c]/90 to-[#0e0e0e]/95 backdrop-blur-md text-white border border-white/15 hover:border-white/35 shadow-[0_10px_30px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.7)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-black cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 border border-[#25D366]/25 flex items-center justify-center text-[#25D366] shrink-0 group-hover:bg-[#25D366]/20 group-hover:border-[#25D366]/40 transition-all duration-200 shadow-sm">
@@ -1185,6 +1124,7 @@ export const GalleryPage: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
+          data-lenis-prevent
           aria-label="Image viewer"
           onClick={() => setActiveLightboxIndex(null)}
           onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
@@ -1199,7 +1139,7 @@ export const GalleryPage: React.FC = () => {
               setTouchStartX(null);
             }
           }}
-          className="fixed inset-0 z-[99999] bg-[#070707] bg-[radial-gradient(ellipse_at_center,_rgba(25,25,25,0.7)_0%,_rgba(7,7,7,0.98)_100%)] flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
+          className="fixed inset-0 z-[99999] bg-[#070707] bg-[radial-gradient(ellipse_at_center,_rgba(25,25,25,0.7)_0%,_rgba(7,7,7,0.98)_100%)] overscroll-contain flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
         >
           {/* Top Bar: Counter on Left, Clean Title in Center, Close on Right */}
           <div
@@ -1216,9 +1156,10 @@ export const GalleryPage: React.FC = () => {
               </h3>
             </div>
             <button
+              type="button"
               onClick={() => setActiveLightboxIndex(null)}
               aria-label="Close fullscreen view"
-              className="p-2.5 rounded-full bg-white/10 hover:bg-[#FF4B00] text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF4B00]"
+              className="min-w-[44px] min-h-[44px] p-2.5 rounded-full bg-white/10 hover:bg-[#FF4B00] text-white inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF4B00]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1231,28 +1172,31 @@ export const GalleryPage: React.FC = () => {
           >
             {/* Previous Button */}
             <button
+              type="button"
               onClick={handlePrev}
               aria-label="Previous photograph"
-              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-all duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 mr-2 sm:mr-4"
+              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 mr-2 sm:mr-4"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
 
             {/* Centered Image (object-contain — full visual preserved, clean subtle shadow) */}
             <div className="flex-1 flex items-center justify-center h-full max-h-[70vh] sm:max-h-[74vh] px-1 sm:px-6">
-              <img
+              <ResponsivePicture
                 key={currentLightboxPhoto.id}
                 src={currentLightboxPhoto.src}
                 alt={currentLightboxPhoto.alt}
+                sizes="85vw"
                 className="max-h-[68vh] sm:max-h-[72vh] max-w-[85vw] object-contain rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] border border-white/15 animate-in fade-in zoom-in-95 duration-200"
               />
             </div>
 
             {/* Next Button */}
             <button
+              type="button"
               onClick={handleNext}
               aria-label="Next photograph"
-              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-all duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 ml-2 sm:ml-4"
+              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 ml-2 sm:ml-4"
             >
               <ChevronRight className="w-6 h-6" />
             </button>

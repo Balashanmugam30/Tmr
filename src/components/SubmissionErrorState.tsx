@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { companyData } from '@/data/company';
 
 interface SubmissionErrorStateProps {
@@ -10,12 +10,20 @@ export const SubmissionErrorState: React.FC<SubmissionErrorStateProps> = ({
   errorMessage = "Please check your contact details and try again.",
   onRetry,
 }) => {
+  const alertRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    alertRef.current?.focus({ preventScroll: true });
+  }, []);
+
   return (
     <div
-      role="region"
+      ref={alertRef}
+      tabIndex={-1}
+      role="alert"
       aria-live="assertive"
       aria-label="Submission Notice"
-      className="w-full bg-[#121212] border border-[#FF4B00]/40 rounded-2xl p-8 sm:p-12 text-white space-y-6 animate-fade-in transition-all duration-300"
+      className="w-full bg-[#121212] border border-[#FF4B00]/40 rounded-2xl p-8 sm:p-12 text-white space-y-6 animate-fade-in transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#FF4B00]"
     >
       {/* MUTED ORANGE WARNING MARK */}
       <div className="w-12 h-12 rounded-full bg-[#FF4B00]/10 border border-[#FF4B00]/30 flex items-center justify-center text-[#FF4B00] font-black text-xl mb-2">
@@ -31,7 +39,7 @@ export const SubmissionErrorState: React.FC<SubmissionErrorStateProps> = ({
         </h3>
       </div>
 
-      <p className="font-manrope text-sm sm:text-base text-[#D8D8D5]/80 leading-relaxed max-w-lg font-normal">
+      <p className="font-manrope text-sm sm:text-base text-[#D8D8D5]/90 leading-relaxed max-w-lg font-normal">
         Something went wrong while preparing your enquiry. {errorMessage}
       </p>
 
@@ -52,7 +60,7 @@ export const SubmissionErrorState: React.FC<SubmissionErrorStateProps> = ({
           href={`https://wa.me/${companyData.contact.whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#A0A09C] border-b-2 border-white/20 pb-1 hover:text-white hover:border-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#B3B3AD] border-b-2 border-white/20 pb-1 hover:text-white hover:border-white transition-colors"
         >
           <span>WHATSAPP TMR</span>
           <span className="text-sm">→</span>
@@ -60,7 +68,7 @@ export const SubmissionErrorState: React.FC<SubmissionErrorStateProps> = ({
 
         <a
           href={`tel:${companyData.contact.phone}`}
-          className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#A0A09C] border-b-2 border-white/20 pb-1 hover:text-white hover:border-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#B3B3AD] border-b-2 border-white/20 pb-1 hover:text-white hover:border-white transition-colors"
         >
           <span>CALL STUDIO</span>
           <span className="text-sm">→</span>

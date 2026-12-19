@@ -1,0 +1,75 @@
+{
+  "id": "3m-specialty-adhesive-remover-38987",
+  "slug": "3m-specialty-adhesive-remover-38987",
+  "sku": "PN 38987",
+  "name": "3M™ Specialty Adhesive Remover",
+  "brand": "3M™ Automotive",
+  "category": "CLEANING",
+  "shortDescription": "Industrial-grade aerosol solvent designed to quickly dissolve tough adhesive residue, PPF glue, road tar, tree sap, and silicone oils.",
+  "fullDescription": "3M™ Specialty Adhesive Remover PN 38987 is a solvent blend developed for automotive body shops and detailing professionals. It penetrates and dissolves reactive adhesive residues from vinyl wraps, emblem removals, paint protection films (PPF), bumper stickers, road tar, and stubborn tree sap. It evaporates cleanly without leaving oily films when wiped down.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "15 fl oz / 443 mL Aerosol"
+    },
+    {
+      "label": "Active Base",
+      "value": "High-solvency specialized hydrocarbon blend"
+    },
+    {
+      "label": "Paint Safety",
+      "value": "Safe on fully cured automotive OEM clear coats"
+    },
+    {
+      "label": "Penetration Time",
+      "value": "30 to 60 seconds rapid softening"
+    },
+    {
+      "label": "Primary Target",
+      "value": "PPF adhesives, emblem tape, road tar, silicone"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Target Spray",
+      "description": "Spray directly onto the adhesive residue or saturated cotton towel."
+    },
+    {
+      "step": 2,
+      "title": "Dwell Period",
+      "description": "Allow solvent to dwell for 30–60 seconds to penetrate and soften glue."
+    },
+    {
+      "step": 3,
+      "title": "Gently Lift",
+      "description": "Gently wipe away softened residue with a microfiber towel or plastic razor."
+    },
+    {
+      "step": 4,
+      "title": "Final Clean",
+      "description": "Wipe surface dry with clean cloth and rinse with water or detailer spray."
+    }
+  ],
+  "image": "/images/products/3m/3m-specialty-adhesive-remover-38987.jpg",
+  "detailRoute": "/products/3m-specialty-adhesive-remover-38987",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/928224J/3m-specialty-adhesive-remover-38987-15-fl-oz-can-6-per-case.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Specialty Adhesive Remover PN 38987 | TMR AI Car Care",
+  "seoDescription": "Quickly dissolve PPF glue, emblem tape, and stubborn road tar with professional 3M™ Specialty Adhesive Remover PN 38987 at TMR AI Car Care.",
+  "seoH1": "3M™ Specialty Adhesive Remover PN 38987",
+  "faqs": [
+    {
+      "q": "Will this harm factory automotive paint?",
+      "a": "No, it is formulated to be completely safe on cured automotive OEM clear coats, glass, and chrome when used as directed."
+    },
+    {
+      "q": "Can it be used to remove window tint glue?",
+      "a": "Yes, it dissolves window film and PPF adhesive residues rapidly without scratching glass."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-scotchgard-ppf-pro",
+    "3m-automotive-attachment-tape-06382"
+  ]
+}

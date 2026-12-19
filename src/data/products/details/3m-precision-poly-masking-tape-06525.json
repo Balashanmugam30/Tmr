@@ -1,0 +1,75 @@
+{
+  "id": "3m-precision-poly-masking-tape-06525",
+  "slug": "3m-precision-poly-masking-tape-06525",
+  "sku": "PN 06525",
+  "name": "3M™ Precision Poly Masking Tape",
+  "brand": "3M™ Automotive",
+  "category": "TOOLS",
+  "shortDescription": "Ultra-thin polymer film masking tape for ultra-sharp paint lines, trim separation, and solvent barrier protection during detailing.",
+  "fullDescription": "3M™ Precision Poly Masking Tape PN 06525 features an ultra-thin, smooth polymeric film backing with a specialized acrylic adhesive. Engineered for multi-stage paint correction and precision masking, it prevents compound penetration behind rubber gaskets, window seals, and emblem badges. It removes cleanly in one piece with zero adhesive transfer or edge bleed.",
+  "specs": [
+    {
+      "label": "Width & Length",
+      "value": "24 mm x 50 m"
+    },
+    {
+      "label": "Backing Material",
+      "value": "Ultra-thin polymeric film backing"
+    },
+    {
+      "label": "Adhesive Type",
+      "value": "High-performance clean-removal acrylic"
+    },
+    {
+      "label": "Thermal Rating",
+      "value": "Withstands up to 121°C / 250°F"
+    },
+    {
+      "label": "Solvent Resistance",
+      "value": "Impervious to water, compound slurries, and solvents"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Surface Cleaning",
+      "description": "Ensure rubber seals, trim, and body gaps are clean and dry."
+    },
+    {
+      "step": 2,
+      "title": "Application",
+      "description": "Align tape precisely along the edge and press down with smooth thumb pressure."
+    },
+    {
+      "step": 3,
+      "title": "Machine Work",
+      "description": "Proceed with machine compounding and polishing over adjacent panels."
+    },
+    {
+      "step": 4,
+      "title": "Clean Removal",
+      "description": "Pull tape back smoothly at a 45-degree angle for a flawless release."
+    }
+  ],
+  "image": "/images/products/3m/3m-precision-poly-masking-tape-06525.jpg",
+  "detailRoute": "/products/3m-precision-poly-masking-tape-06525",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/1315758J/3m-precision-poly-masking-tape-06525.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Precision Poly Masking Tape PN 06525 | TMR AI Car Care",
+  "seoDescription": "Protect rubber trim and create razor-sharp edges with 3M™ Precision Poly Masking Tape PN 06525 at TMR AI Car Care.",
+  "seoH1": "3M™ Precision Poly Masking Tape PN 06525",
+  "faqs": [
+    {
+      "q": "Does this tape lift or tear when rotary pads make contact?",
+      "a": "No, the durable polymer film backing resists tearing and pad friction far better than standard paper masking tapes."
+    },
+    {
+      "q": "Is it safe on freshly painted panels?",
+      "a": "Yes, its acrylic adhesive releases cleanly without pulling clear coat."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-masking-tape",
+    "3m-yellow-masking-tape-06654"
+  ]
+}

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
 import { companyData } from '@/data/company';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,10 +65,11 @@ export const ShowroomSection: React.FC = () => {
       style={{ backgroundColor: '#070809' }}
     >
       {/* 1. REAL STOREFRONT PHOTOGRAPHY AS FULL-BLEED BACKGROUND */}
-      <img
+      <ResponsivePicture
         ref={imageRef}
         src="/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg"
         alt="TMR AI Car Care studio facility overview in Arulpuram, Tiruppur"
+        sizes="100vw"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-1000 ease-out pointer-events-none"
@@ -107,7 +109,7 @@ export const ShowroomSection: React.FC = () => {
               href={companyData.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Get Google Maps driving directions to TMR AI Car Care studio in Tiruppur"
+              aria-label="GET DIRECTIONS — Google Maps driving directions to TMR AI Car Care studio in Tiruppur"
               className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
             >
               <span className="inline-flex items-center gap-2">

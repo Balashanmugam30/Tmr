@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
+import { LazyVideo } from '@/components/LazyVideo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,55 +13,6 @@ export const ApproachSection: React.FC = React.memo(() => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const textGroupRef = useRef<HTMLDivElement>(null);
   const grainRef = useRef<HTMLDivElement>(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState<boolean>(false);
-
-  // Programmatic Video Playback & Viewport Intersection Observer with pre-activation
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Force muted & playsInline for browser autoplay compliance
-    video.muted = true;
-    video.playsInline = true;
-
-    const handlePlaying = () => {
-      setIsVideoPlaying(true);
-    };
-
-    video.addEventListener('playing', handlePlaying);
-
-    const playVideo = async () => {
-      try {
-        video.muted = true;
-        await video.play();
-      } catch (err) {
-        // Autoplay may be restricted until user interaction
-      }
-    };
-
-    // IntersectionObserver to load and play video when approaching viewport, pause when far
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            playVideo();
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: '250px' }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      video.removeEventListener('playing', handlePlaying);
-      observer.disconnect();
-    };
-  }, []);
 
   // GSAP Entrance Timelines
   useEffect(() => {
@@ -134,25 +86,19 @@ export const ApproachSection: React.FC = React.memo(() => {
     <section
       ref={sectionRef}
       id="approach"
-      className="w-full bg-[#050505] text-white overflow-hidden relative z-20 border-b border-white/10 selection:bg-[#FF4B00] selection:text-white min-h-screen flex flex-col justify-between"
+      className="w-full bg-[#050505] text-white overflow-hidden relative z-20 border-b border-white/10 selection:bg-[#FF4B00] selection:text-white min-h-[100svh] flex flex-col justify-between"
     >
       {/* RIGHT HALF (50% VIEWPORT WIDTH, 100% HEIGHT): FULL-BLEED CINEMATIC VIDEO PANEL */}
       <div
         ref={videoWrapperRef}
         className="absolute top-0 right-0 w-full lg:w-1/2 h-full z-0 overflow-hidden bg-black rounded-none"
       >
-        {/* LOCAL H.264 MP4 CINEMATIC VIDEO (FULL-BLEED COVER CROP) */}
-        <video
+        {/* LOCAL H.264 MP4 CINEMATIC VIDEO (VIEWPORT-GATED OPTIMIZED STREAM) */}
+        <LazyVideo
           ref={videoRef}
           src="/videos/approach/approach-cinematic.mp4"
-          muted
-          loop
-          playsInline
-          preload="none"
           className="w-full h-full object-cover object-center transition-all duration-700 ease-out z-0 opacity-100"
-        >
-          Your browser does not support the video tag.
-        </video>
+        />
 
         {/* SUBTLE CINEMATIC GRADIENT OVERLAY ON VIDEO */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 pointer-events-none z-20" />
@@ -165,7 +111,7 @@ export const ApproachSection: React.FC = React.memo(() => {
       />
 
       {/* CONTENT LAYER OVER 50/50 SPLIT SCREEN */}
-      <div className="relative z-20 w-full min-h-screen flex flex-col justify-center py-12 md:py-16">
+      <div className="relative z-20 w-full min-h-[100svh] flex flex-col justify-center py-12 md:py-16">
         
         {/* MAIN EDITORIAL CONTENT: LEFT 50% VIEWPORT CONTAINING RESTRAINED LOWER-LEFT EDITORIAL COPY */}
         <div className="w-full max-w-[1720px] mx-auto px-6 md:px-12 my-auto">
@@ -185,7 +131,7 @@ export const ApproachSection: React.FC = React.memo(() => {
               <div className="approach-text-item pt-2">
                 <Link
                   to="/services"
-                  aria-label="Discover the TMR AI car care detailing method and process"
+                  aria-label="DISCOVER THE TMR METHOD — car care detailing method and process"
                   className="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">

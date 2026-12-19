@@ -1,0 +1,80 @@
+{
+  "id": "3m-headlight-lens-restoration-kit-39008",
+  "slug": "3m-headlight-lens-restoration-kit-39008",
+  "sku": "PN 39008",
+  "name": "3M™ Headlight Lens Restoration System",
+  "brand": "3M™ Automotive",
+  "category": "CLEANING",
+  "shortDescription": "Complete mechanical multi-stage restoration system engineered to eliminate severe cloudiness, yellowing, and oxidation from polycarbonate automotive headlight lenses.",
+  "fullDescription": "3M™ Headlight Lens Restoration System PN 39008 is an advanced mechanical restoration kit designed for professional automotive detailers and enthusiasts. Utilizing genuine 3M abrasive discs and abrasive compounding technology, this multi-step process restores cloudy, sun-damaged, and yellowed plastic lenses to optical clarity. The system eliminates deep surface defects, enhances nighttime beam throw, and prepares the lens for UV protective sealing.",
+  "specs": [
+    {
+      "label": "Process Type",
+      "value": "Multi-stage mechanical sanding & compounding"
+    },
+    {
+      "label": "System Contents",
+      "value": "P500/P800 discs, P3000 Trizact disc, compound, pad, drill arbor"
+    },
+    {
+      "label": "Recommended RPM",
+      "value": "1200 - 1600 RPM with standard rotary/drill"
+    },
+    {
+      "label": "Surface Compatibility",
+      "value": "Polycarbonate, acrylic, and composite headlights"
+    },
+    {
+      "label": "Optical Result",
+      "value": "Crystal-clear optical transparency & beam restoration"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Masking & Surface Prep",
+      "description": "Clean lens thoroughly and apply 3M Performance Masking Tape generously around painted body panels."
+    },
+    {
+      "step": 2,
+      "title": "Coarse & Medium Sanding",
+      "description": "Attach P500 disc followed by P800 disc to eliminate heavy oxidation and yellowed UV clear coat."
+    },
+    {
+      "step": 3,
+      "title": "Trizact P3000 Refining",
+      "description": "Dampen the Trizact P3000 foam disc with water and refine sanding scratch patterns until uniform."
+    },
+    {
+      "step": 4,
+      "title": "Compounding & Finishing",
+      "description": "Apply 3M Rubbing Compound with the included orange foam pad for high-gloss crystal clarity."
+    }
+  ],
+  "image": "/images/products/3m/3m-headlight-lens-restoration-kit-39008.jpg",
+  "detailRoute": "/products/3m-headlight-lens-restoration-kit-39008",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/592397J/3m-headlight-lens-restoration-system-39008.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Headlight Lens Restoration System PN 39008 | TMR AI Car Care",
+  "seoDescription": "Restore yellowed and hazy polycarbonate headlights to optical clarity with the genuine 3M™ Headlight Lens Restoration System PN 39008 at TMR AI Car Care.",
+  "seoH1": "3M™ Headlight Lens Restoration System PN 39008",
+  "faqs": [
+    {
+      "q": "How long does headlight restoration take with 3M PN 39008?",
+      "a": "A standard pair of headlights typically takes 30 to 45 minutes to restore completely through all sanding and compounding stages."
+    },
+    {
+      "q": "Can this kit be used on taillights and motorcycle windscreens?",
+      "a": "Yes, it is fully safe and effective on all smooth polycarbonate, acrylic, and rigid automotive plastics."
+    },
+    {
+      "q": "Do I need a UV sealant after completing the process?",
+      "a": "Yes, applying a dedicated UV protective ceramic coating or clear coat after restoration prevents future UV oxidation."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-plastic-cleaner-39017",
+    "3m-plastic-polish-39010",
+    "3m-masking-tape"
+  ]
+}

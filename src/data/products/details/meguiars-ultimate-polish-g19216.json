@@ -1,0 +1,67 @@
+{
+  "id": "meguiars-ultimate-polish",
+  "slug": "meguiars-ultimate-polish-g19216",
+  "sku": "MEG-G19216",
+  "name": "Meguiar's Ultimate Polish",
+  "brand": "Meguiar's",
+  "category": "POLISHING",
+  "shortDescription": "Glaze-infused pre-wax polish that maximizes gloss, depth of color, and reflectivity on dark finishes.",
+  "fullDescription": "Meguiar's Ultimate Polish (G19216) uses rich polishing oils to nourish automotive clear coats, eliminating fine swirls and producing deep wet reflections prior to waxing.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G19216"
+    },
+    {
+      "label": "Volume",
+      "value": "15.2 oz / 450 ml"
+    },
+    {
+      "label": "Function",
+      "value": "Pre-Wax Glaze & Gloss Enhancer"
+    },
+    {
+      "label": "Application",
+      "value": "Hand or DA Machine"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Apply 3-4 drops to foam polishing pad.",
+    "Work gently in cross-hatch passes.",
+    "Wipe off immediately while still wet with microfiber."
+  ],
+  "image": "/images/products/meguiars/meguiars-ultimate-polish.jpg",
+  "detailRoute": "/products/meguiars-ultimate-polish-g19216",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Ultimate Polish G19216 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's Ultimate Polish (G19216) at TMR AI Car Care. Rich polishing oils for maximum wet-look gloss on dark paint.",
+  "seoH1": "MEGUIAR'S ULTIMATE POLISH (G19216)",
+  "relatedProductIds": [
+    "meguiars-ultimate-compound",
+    "meguiars-hybrid-ceramic-wax",
+    "meguiars-ultimate-quik-wax"
+  ],
+  "faqs": [
+    {
+      "q": "Should Ultimate Polish be allowed to dry to a haze?",
+      "a": "No, wipe it off immediately while wet for effortless removal."
+    },
+    {
+      "q": "What is the difference between Ultimate Compound and Ultimate Polish?",
+      "a": "Ultimate Compound removes deeper scratches and defects; Ultimate Polish enriches optical depth, gloss, and color reflections."
+    },
+    {
+      "q": "Is this a wax?",
+      "a": "No, it is a pure polish. Follow with Meguiar's Ultimate Liquid Wax or Hybrid Ceramic Wax for protection."
+    },
+    {
+      "q": "Does it work well on white cars?",
+      "a": "Yes, it creates a crisp, mirror-like reflection on all paint colors."
+    }
+  ]
+}

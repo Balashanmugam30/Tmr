@@ -1,0 +1,67 @@
+{
+  "id": "wurth-cockpit-spray",
+  "slug": "wurth-cockpit-cleaning-and-care-spray",
+  "sku": "Art. 08902221",
+  "name": "Würth Cockpit Cleaning & Care Spray",
+  "brand": "Würth",
+  "category": "CLEANING",
+  "shortDescription": "Interior dashboard and trim care spray that cleans, conditions, and leaves an anti-static satin finish.",
+  "fullDescription": "Würth Cockpit Cleaning & Care Spray (Art. 08902221) cleans vehicle interior plastics, door cards, and dashboards in a single step. It leaves a silk-matte finish with anti-static protection against dust settling.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0890 2221"
+    },
+    {
+      "label": "Volume",
+      "value": "400 ml Aerosol"
+    },
+    {
+      "label": "Fragrance",
+      "value": "Fresh Citrus Scent"
+    },
+    {
+      "label": "Properties",
+      "value": "Silicone-Free Anti-Static Finish"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Spray directly onto microfiber cloth.",
+    "Wipe evenly across dashboard, door trims, and console.",
+    "Allow to dry to an OEM satin luster."
+  ],
+  "image": "/images/products/wurth/wurth-cockpit-spray.jpg",
+  "detailRoute": "/products/wurth-cockpit-cleaning-and-care-spray",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Cockpit Cleaning & Care Spray Art. 08902221 | TMR AI Car Care",
+  "seoDescription": "Würth Cockpit Care Spray (Art. 08902221) at TMR AI Car Care. Anti-static dashboard and plastic interior detailer.",
+  "seoH1": "WÜRTH COCKPIT CLEANING & CARE SPRAY (ART. 08902221)",
+  "relatedProductIds": [
+    "wurth-active-glass-cleaner",
+    "wurth-rubber-care-spray",
+    "wurth-leather-care-lotion"
+  ],
+  "faqs": [
+    {
+      "q": "Does Würth Cockpit Spray produce a sticky or reflective glare?",
+      "a": "No, it dries to a refined silk-matte OEM finish with zero glare on the windshield."
+    },
+    {
+      "q": "What is the anti-static effect?",
+      "a": "It neutralizes electrical charges on plastic surfaces to repel airborne dust and lint."
+    },
+    {
+      "q": "Can it be sprayed onto glass?",
+      "a": "Avoid spraying on glass; if overspray occurs, wipe clean with Würth Active Glass Cleaner."
+    },
+    {
+      "q": "Is it safe on rubber door seals?",
+      "a": "Yes, but for dedicated rubber seal protection, Würth Rubber Care Spray is recommended."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-ultimate-compound",
+  "slug": "meguiars-ultimate-compound-g17216",
+  "sku": "MEG-G17216",
+  "name": "Meguiar's Ultimate Compound",
+  "brand": "Meguiar's",
+  "category": "POLISHING",
+  "shortDescription": "Consumer-grade heavy defect remover that safely restores color and clarity to neglected and abused automotive finishes.",
+  "fullDescription": "Meguiar's Ultimate Compound (G17216) cuts fast to remove oxidation, scratches, water spots, and blemishes without scratching or scouring the clear coat.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G17216"
+    },
+    {
+      "label": "Volume",
+      "value": "15.2 oz / 450 ml"
+    },
+    {
+      "label": "Clear Coat Safe",
+      "value": "100% Non-Abrasive Scour Safe"
+    },
+    {
+      "label": "Application",
+      "value": "Hand or Dual-Action Polisher"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Wash and dry vehicle.",
+    "Apply small amount to foam applicator or polishing pad.",
+    "Work with overlapping circular motions.",
+    "Wipe clean before product dries."
+  ],
+  "image": "/images/products/meguiars/meguiars-ultimate-compound.jpg",
+  "detailRoute": "/products/meguiars-ultimate-compound-g17216",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Ultimate Compound G17216 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's Ultimate Compound (G17216) at TMR AI Car Care. Remove scratches and oxidation safely by hand or machine.",
+  "seoH1": "MEGUIAR'S ULTIMATE COMPOUND (G17216)",
+  "relatedProductIds": [
+    "meguiars-ultimate-polish",
+    "meguiars-ultimate-quik-wax",
+    "meguiars-gold-class-car-wash"
+  ],
+  "faqs": [
+    {
+      "q": "Is Meguiar's Ultimate Compound safe for clear coats?",
+      "a": "Yes, its micro-abrasive formula is specifically engineered to be safe on all clear coats and glossy single-stage paints."
+    },
+    {
+      "q": "Can it be applied by hand?",
+      "a": "Yes, it works exceptionally well with a foam hand applicator pad for localized scratch removal."
+    },
+    {
+      "q": "Should I wax the car after using Ultimate Compound?",
+      "a": "Yes, compounding removes old wax, so follow with Ultimate Polish and Ultimate Wax for protection."
+    },
+    {
+      "q": "Does it remove clear coat failure / peeling?",
+      "a": "No, clear coat failure is structural delamination and requires repainting."
+    }
+  ]
+}

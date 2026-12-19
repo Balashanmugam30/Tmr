@@ -1,0 +1,75 @@
+{
+  "id": "3m-plastic-cleaner-39017",
+  "slug": "3m-plastic-cleaner-39017",
+  "sku": "PN 39017",
+  "name": "3M™ Plastic Cleaner",
+  "brand": "3M™ Automotive",
+  "category": "CLEANING",
+  "shortDescription": "Precision liquid cleaner formulated to safely remove fine scratches, stains, and light hazing from clear automotive interior and exterior plastics.",
+  "fullDescription": "3M™ Plastic Cleaner PN 39017 provides controlled micro-abrasive cleaning action specifically formulated for clear and transparent plastics. It effectively lifts road film, chemical stains, yellowing, and minor scratches without etching delicate surfaces. Ideal for maintaining instrument cluster lenses, gauge faces, motorcycle visors, convertible rear windows, and vehicle lighting assemblies.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "8 fl oz / 236 mL"
+    },
+    {
+      "label": "Formulation",
+      "value": "Micro-cleaning mineral suspension"
+    },
+    {
+      "label": "Application Method",
+      "value": "Hand microfiber or dual-action machine"
+    },
+    {
+      "label": "Substrates",
+      "value": "Clear plastics, acrylic, polycarbonate, rigid PVC"
+    },
+    {
+      "label": "Primary Function",
+      "value": "Removes light scratches, haze, and oxidation"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Dust Removal",
+      "description": "Ensure the plastic surface is cool and free of abrasive dust or grit."
+    },
+    {
+      "step": 2,
+      "title": "Dispense",
+      "description": "Apply a dime-sized amount onto a clean 3M Microfiber Detailing Cloth."
+    },
+    {
+      "step": 3,
+      "title": "Work Surface",
+      "description": "Rub the surface using moderate circular pressure until defects diminish."
+    },
+    {
+      "step": 4,
+      "title": "Wipe Clean",
+      "description": "Buff away residue with a dry section of the microfiber cloth."
+    }
+  ],
+  "image": "/images/products/3m/3m-plastic-cleaner-39017.jpg",
+  "detailRoute": "/products/3m-plastic-cleaner-39017",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/928220J/3m-plastic-cleaner-39017-8-fl-oz-6-per-case.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Plastic Cleaner PN 39017 | TMR AI Car Care",
+  "seoDescription": "Remove fine scratches and haze from instrument clusters and clear automotive plastics with 3M™ Plastic Cleaner PN 39017 at TMR AI Car Care.",
+  "seoH1": "3M™ Plastic Cleaner PN 39017",
+  "faqs": [
+    {
+      "q": "Can 3M Plastic Cleaner be used on navigation touchscreens?",
+      "a": "It is designed for untreated clear rigid plastics. It should not be used on anti-reflective coated LCD touchscreens."
+    },
+    {
+      "q": "Should I follow with 3M Plastic Polish?",
+      "a": "Yes, using 3M Plastic Polish PN 39010 immediately afterwards creates an ultra-glossy, optically transparent finish."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-plastic-polish-39010",
+    "3m-headlight-lens-restoration-kit-39008"
+  ]
+}

@@ -5,12 +5,14 @@ import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import { MegaMenuConfig } from '@/data/megaMenu';
 import { LiquidGlassSurface } from './LiquidGlassSurface';
+import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 
 interface MegaMenuPanelProps {
   config: MegaMenuConfig;
   dockRect: DOMRect | null;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  onNavigate?: () => void;
 }
 
 export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
@@ -18,18 +20,22 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
   dockRect,
   onMouseEnter,
   onMouseLeave,
+  onNavigate,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // GSAP Shell Dimension Morphing & Content Crossfade Animation
+  // GSAP Shell Dimension Morphing & Content Crossfade Animation (respecting reduced motion)
   useEffect(() => {
     if (!panelRef.current || !contentRef.current) return;
 
-    // Calculate dynamic responsive target width
     const viewportMaxWidth = Math.min(config.targetWidth, window.innerWidth - 32);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      panelRef.current.style.width = `${viewportMaxWidth}px`;
+      return;
+    }
 
-    // Shell Geometry Morphing
     gsap.to(panelRef.current, {
       width: `${viewportMaxWidth}px`,
       duration: 0.32,
@@ -111,6 +117,8 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
             {config.cta && (
               <Link
                 to={config.cta.href}
+                onClick={onNavigate}
+                {...getIntentPrefetchHandlers(config.cta.href)}
                 className="stagger-item shrink-0 text-xs font-extrabold text-white hover:text-[#FF4B00] flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 hover:bg-white hover:text-black transition-all uppercase tracking-wider self-start mt-0.5"
               >
                 <span>{config.cta.label}</span>
@@ -147,6 +155,8 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                     <Link
                       key={itemIdx}
                       to={item.href}
+                      onClick={onNavigate}
+                      {...getIntentPrefetchHandlers(item.href)}
                       className="stagger-item block p-2.5 rounded-2xl hover:bg-white/10 transition-all group"
                     >
                       <span className="text-xs font-black uppercase text-white group-hover:text-[#FF4B00] flex items-center justify-between transition-colors">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 import { Phone, MapPin, Clock, Instagram, Facebook, ArrowUpRight, ArrowUp } from 'lucide-react';
 import { companyData } from '@/data/company';
 import { navigationItems } from '@/data/navigation';
@@ -60,7 +61,7 @@ export const Footer: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#FF4B00]" />
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/45">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/75">
                   CALL / WHATSAPP
                 </div>
                 <a
@@ -78,7 +79,7 @@ export const Footer: React.FC = () => {
                 <MapPin className="w-4 h-4 text-[#FF4B00]" />
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/45">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/75">
                   LOCATION
                 </div>
                 <div className="font-extrabold text-sm sm:text-base text-[#F5F4EF]">
@@ -93,7 +94,7 @@ export const Footer: React.FC = () => {
                 <Clock className="w-4 h-4 text-[#FF4B00]" />
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/45">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/75">
                   WORKING HOURS
                 </div>
                 <div className="font-extrabold text-xs sm:text-sm text-[#F5F4EF]">
@@ -119,7 +120,7 @@ export const Footer: React.FC = () => {
               <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF4B00]">
                 PRECISION AUTOMOTIVE CARE
               </div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-wider">
+              <div className="text-xs font-bold text-white/75 uppercase tracking-wider">
                 TIRUPPUR, TAMIL NADU
               </div>
             </div>
@@ -130,14 +131,15 @@ export const Footer: React.FC = () => {
 
           {/* COLUMN 2 — NAVIGATION (2 Cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
               NAVIGATION
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-xs font-extrabold uppercase tracking-wider">
               {navigationItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     to={item.href}
+                    {...getIntentPrefetchHandlers(item.href)}
                     className="group inline-flex items-center gap-1.5 text-[#F5F4EF]/85 hover:text-[#FF4B00] hover:translate-x-1 transition-all duration-300"
                   >
                     <span>{item.label}</span>
@@ -150,14 +152,15 @@ export const Footer: React.FC = () => {
 
           {/* COLUMN 3 — SERVICES (4 Cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
               SERVICES
-            </h3>
+            </h2>
             <ul className="space-y-2 text-xs">
               {servicesData.map((service) => (
                 <li key={service.id}>
                     <Link
                     to={`/services/${service.slug}`}
+                    {...getIntentPrefetchHandlers(`/services/${service.slug}`)}
                     className="group flex items-center justify-between py-2 sm:py-1 border-b border-white/10 hover:border-[#FF4B00] transition-colors"
                   >
                     <div className="flex items-center gap-2">
@@ -178,9 +181,9 @@ export const Footer: React.FC = () => {
           {/* COLUMN 4 — CONTACT + CONNECT (3 Cols) */}
           <div className="lg:col-span-3 space-y-5">
             <div>
-              <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
+              <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
                 CONTACT
-              </h3>
+              </h2>
               <div className="space-y-2 text-xs text-[#F5F4EF]/80 font-medium leading-relaxed">
                 <p>{companyData.address.fullText}</p>
                 <div className="space-y-1 font-bold text-white pt-1">
@@ -199,9 +202,9 @@ export const Footer: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
+              <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
                 CONNECT
-              </h3>
+              </h2>
               <div className="flex flex-wrap gap-2.5">
                 {socialItems.map((social) => {
                   const Icon = social.icon;
@@ -211,7 +214,7 @@ export const Footer: React.FC = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group w-11 h-11 sm:w-10 sm:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F5F4EF]/80 hover:text-[#FF4B00] hover:bg-[#FF4B00]/10 hover:border-[#FF4B00]/40 transition-all duration-300"
+                      className="group w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F5F4EF]/80 hover:text-[#FF4B00] hover:bg-[#FF4B00]/10 hover:border-[#FF4B00]/40 transition-all duration-300"
                       aria-label={social.name}
                       title={social.name}
                     >
@@ -237,17 +240,25 @@ export const Footer: React.FC = () => {
           <p>© {new Date().getFullYear()} TMR AI CAR CARE. ALL RIGHTS RESERVED.</p>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors py-1">
+            <Link
+              to="/privacy-policy"
+              {...getIntentPrefetchHandlers('/privacy-policy')}
+              className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center"
+            >
               PRIVACY POLICY
             </Link>
-            <Link to="/terms" className="hover:text-white transition-colors py-1">
+            <Link
+              to="/terms"
+              {...getIntentPrefetchHandlers('/terms')}
+              className="hover:text-white transition-colors py-2 min-h-[44px] inline-flex items-center"
+            >
               TERMS & CONDITIONS
             </Link>
             <span className="hidden sm:inline-block">TIRUPPUR, TAMIL NADU</span>
             <button
               onClick={scrollToTop}
               type="button"
-              className="flex items-center gap-1.5 text-[#FF4B00] hover:text-white transition-colors uppercase font-extrabold py-1"
+              className="flex items-center gap-1.5 text-[#FF4B00] hover:text-white transition-colors uppercase font-extrabold py-2 min-h-[44px]"
               aria-label="Back to top"
             >
               <span>BACK TO TOP</span>

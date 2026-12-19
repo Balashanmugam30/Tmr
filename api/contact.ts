@@ -1,21 +1,30 @@
 // Vercel Serverless Function: POST /api/contact
-// Direct Consultation Enquiry System for TMR AI Car Care
+// Hardened Direct Consultation Enquiry System for TMR AI Car Care
 
-interface EnquiryPayload {
-  name: string;
-  phone: string;
-  vehicle: string;
-  service: string;
-  message?: string;
-  honeypot?: string;
+export interface EnquiryPayload {
+  name?: unknown;
+  phone?: unknown;
+  vehicle?: unknown;
+  service?: unknown;
+  message?: unknown;
+  honeypot?: unknown;
 }
 
-// In-memory rate limiting store (per serverless instance)
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const MAX_REQUESTS_PER_WINDOW = 5;
+export const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+export const MAX_REQUESTS_PER_WINDOW = 5;
+export const MAX_BODY_BYTES = 16 * 1024; // 16 KB
+export const UPSTREAM_TIMEOUT_MS = 8000; // 8s per dispatch attempt
 
-function escapeHtml(value: string): string {
+export const ALLOWED_SERVICES = [
+  'Car Wash & Cleaning',
+  'Detailing & Paint Care',
+  'Ceramic Coating',
+  'PPF & Paint Protection',
+  'Sun-Control Films',
+  'Car Accessories',
+] as const;
+
+export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -24,65 +33,174 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function sanitizeHeaderValue(value: string): string {
-  return value.replace(/[\r\n]+/g, ' ').trim();
+export function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\x00-\x1F\x7F\u0085\u2028\u2029]+/g, ' ').trim();
 }
 
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  // Prune expired entries when map grows to bound memory on long-lived warm lambdas.
-  if (rateLimitMap.size > 500) {
-    for (const [key, entry] of rateLimitMap.entries()) {
-      if (now > entry.resetAt) rateLimitMap.delete(key);
+export function sanitizeIdempotencyKey(rawHeader: unknown): string | undefined {
+  if (typeof rawHeader !== 'string') return undefined;
+  const trimmed = rawHeader.trim();
+  if (!trimmed || trimmed.length < 8 || trimmed.length > 256) return undefined;
+  // Allow printable ASCII non-whitespace tokens only
+  if (!/^[\x21-\x7E]{8,256}$/.test(trimmed)) return undefined;
+  return trimmed;
+}
+
+function toWellFormedString(value: string): string {
+  const anyVal = value as string & { toWellFormed?: () => string };
+  if (typeof anyVal.toWellFormed === 'function') {
+    return anyVal.toWellFormed();
+  }
+  return value.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+}
+
+export function extractClientIp(req: any): string {
+  const headers = req?.headers || {};
+  const xReal = typeof headers['x-real-ip'] === 'string' ? headers['x-real-ip'].trim() : '';
+  if (xReal) return xReal;
+  const xVercel =
+    typeof headers['x-vercel-forwarded-for'] === 'string'
+      ? headers['x-vercel-forwarded-for'].split(',')[0]?.trim() || ''
+      : '';
+  if (xVercel) return xVercel;
+  const xff =
+    typeof headers['x-forwarded-for'] === 'string'
+      ? headers['x-forwarded-for'].split(',')[0]?.trim() || ''
+      : '';
+  if (xff) return xff;
+  return req?.socket?.remoteAddress || '127.0.0.1';
+}
+
+export function checkRateLimitInStore(
+  store: Map<string, { count: number; resetAt: number }>,
+  ip: string,
+  now: number
+): { allowed: boolean; retryAfterSeconds: number } {
+  if (store.size > 500) {
+    for (const [key, entry] of store.entries()) {
+      if (now > entry.resetAt) store.delete(key);
     }
   }
 
-  const record = rateLimitMap.get(ip);
-
+  const record = store.get(ip);
   if (!record || now > record.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return true;
+    store.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return { allowed: true, retryAfterSeconds: 0 };
   }
 
   if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    return false;
+    const retryAfterSeconds = Math.max(1, Math.ceil((record.resetAt - now) / 1000));
+    return { allowed: false, retryAfterSeconds };
   }
 
   record.count += 1;
-  return true;
+  return { allowed: true, retryAfterSeconds: 0 };
 }
 
-export default async function handler(req: any, res: any) {
-  // 1. Method verification
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Method Not Allowed' });
-  }
+export interface ContactHandlerDeps {
+  fetchImpl?: typeof fetch;
+  nowImpl?: () => number;
+  rateLimitStore?: Map<string, { count: number; resetAt: number }>;
+  timeoutMs?: number;
+  retryDelayMs?: number;
+  env?: Record<string, string | undefined>;
+}
 
-  // 2. Rate limiting check by IP
-  const clientIp =
-    (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
-    req.socket?.remoteAddress ||
-    '127.0.0.1';
+const defaultRateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
-  if (!checkRateLimit(clientIp)) {
-    return res.status(429).json({ error: 'Too many requests. Please wait a moment and try again.' });
-  }
+function setNoStoreHeaders(res: any): void {
+  res.setHeader?.('Cache-Control', 'no-store');
+  res.setHeader?.('X-Content-Type-Options', 'nosniff');
+}
 
-  try {
-    // 3. Parse and normalize body
-    const body: EnquiryPayload =
-      typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+export function createContactHandler(deps: ContactHandlerDeps = {}) {
+  const fetchImpl = deps.fetchImpl ?? fetch;
+  const nowImpl = deps.nowImpl ?? Date.now;
+  const rateLimitStore = deps.rateLimitStore ?? defaultRateLimitStore;
+  const timeoutMs = deps.timeoutMs ?? UPSTREAM_TIMEOUT_MS;
+  const retryDelayMs = deps.retryDelayMs ?? 300;
+  const env = deps.env ?? process.env;
+
+  return async function handler(req: any, res: any) {
+    setNoStoreHeaders(res);
+
+    // 1. Method verification
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      return res.status(405).json({ error: 'Method Not Allowed' });
+    }
+
+    // 2. Enforce JSON Content-Type
+    const rawContentType = req.headers?.['content-type'];
+    const contentType = Array.isArray(rawContentType)
+      ? rawContentType[0]
+      : typeof rawContentType === 'string'
+        ? rawContentType
+        : '';
+    if (!/^application\/json(?:\s*;|$)/i.test(contentType.trim())) {
+      return res.status(415).json({ error: 'Content-Type must be application/json.' });
+    }
+
+    // 3. Bound request payload size BEFORE parsing
+    const rawContentLen = req.headers?.['content-length'];
+    if (rawContentLen !== undefined) {
+      const parsedLen = Number(Array.isArray(rawContentLen) ? rawContentLen[0] : rawContentLen);
+      if (Number.isFinite(parsedLen) && parsedLen > MAX_BODY_BYTES) {
+        return res.status(413).json({ error: 'Request payload exceeds maximum allowed size.' });
+      }
+    }
+    if (typeof req.body === 'string' && Buffer.byteLength(req.body, 'utf8') > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: 'Request payload exceeds maximum allowed size.' });
+    }
+    if (Buffer.isBuffer(req.body) && req.body.byteLength > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: 'Request payload exceeds maximum allowed size.' });
+    }
+
+    // 4. Rate limiting check by IP
+    const clientIp = extractClientIp(req);
+    const rateStatus = checkRateLimitInStore(rateLimitStore, clientIp, nowImpl());
+    if (!rateStatus.allowed) {
+      res.setHeader('Retry-After', String(rateStatus.retryAfterSeconds));
+      return res
+        .status(429)
+        .json({ error: 'Too many requests. Please wait a moment and try again.' });
+    }
+
+    // 5. Parse and validate JSON object body safely (malformed JSON -> 400, never 500)
+    let parsedRaw: unknown;
+    try {
+      if (typeof req.body === 'string') {
+        parsedRaw = req.body.trim() ? JSON.parse(req.body) : {};
+      } else if (Buffer.isBuffer(req.body)) {
+        const text = req.body.toString('utf8');
+        parsedRaw = text.trim() ? JSON.parse(text) : {};
+      } else {
+        parsedRaw = req.body ?? {};
+      }
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON request body.' });
+    }
+
+    if (!parsedRaw || typeof parsedRaw !== 'object' || Array.isArray(parsedRaw)) {
+      return res.status(400).json({ error: 'Invalid enquiry payload.' });
+    }
+
+    const body = parsedRaw as EnquiryPayload;
+    if (Buffer.byteLength(JSON.stringify(body), 'utf8') > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: 'Request payload exceeds maximum allowed size.' });
+    }
 
     const { name, phone, vehicle, service, message, honeypot } = body;
 
-    // 4. Anti-spam honeypot check
-    // If the invisible honeypot field is filled, silently reject the bot payload
-    if (honeypot && honeypot.trim().length > 0) {
+    // 6. Type-safe anti-spam honeypot check
+    if (honeypot !== undefined && typeof honeypot !== 'string') {
+      return res.status(400).json({ error: 'Invalid enquiry payload.' });
+    }
+    if (typeof honeypot === 'string' && honeypot.trim().length > 0) {
       return res.status(200).json({ success: true });
     }
 
-    // 5. Server-side validation
+    // 7. Server-side validation
     const trimmedName = typeof name === 'string' ? name.trim() : '';
     const trimmedPhone = typeof phone === 'string' ? phone.trim() : '';
     const trimmedVehicle = typeof vehicle === 'string' ? vehicle.trim() : '';
@@ -93,48 +211,44 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'Please provide a valid name (2-100 characters).' });
     }
 
-    // Phone validation: min 7, max 25 chars, contains digits
     const phoneDigits = trimmedPhone.replace(/\D/g, '');
     if (!trimmedPhone || phoneDigits.length < 7 || trimmedPhone.length > 25) {
       return res.status(400).json({ error: 'Please provide a valid phone or WhatsApp number.' });
     }
 
     if (!trimmedVehicle || trimmedVehicle.length < 2 || trimmedVehicle.length > 100) {
-      return res.status(400).json({ error: 'Please provide a valid vehicle make & model (2-100 characters).' });
+      return res
+        .status(400)
+        .json({ error: 'Please provide a valid vehicle make & model (2-100 characters).' });
     }
 
-    const allowedServices = [
-      'Car Wash & Cleaning',
-      'Detailing & Paint Care',
-      'Ceramic Coating',
-      'PPF & Paint Protection',
-      'Sun-Control Films',
-      'Car Accessories',
-    ];
-
-    if (!trimmedService || !allowedServices.includes(trimmedService)) {
+    if (
+      !trimmedService ||
+      !ALLOWED_SERVICES.includes(trimmedService as (typeof ALLOWED_SERVICES)[number])
+    ) {
       return res.status(400).json({ error: 'Please select a valid service interest.' });
     }
 
     if (trimmedMessage.length > 2000) {
-      return res.status(400).json({ error: 'Message exceeds maximum length of 2000 characters.' });
+      return res
+        .status(400)
+        .json({ error: 'Message exceeds maximum length of 2000 characters.' });
     }
 
-    // 6. Resend API Key check
-    const apiKey = process.env.RESEND_API_KEY;
+    // 8. Resend API Key check
+    const apiKey = env.RESEND_API_KEY;
     if (!apiKey) {
       console.error('[TMR Contact API] RESEND_API_KEY environment variable is not configured.');
       return res.status(500).json({ error: 'Enquiry service temporarily unavailable.' });
     }
 
-    // 7. Format Timestamp in IST (Asia/Kolkata)
+    // 9. Format Timestamp in IST (Asia/Kolkata)
     const timestamp = new Intl.DateTimeFormat('en-IN', {
       dateStyle: 'full',
       timeStyle: 'medium',
       timeZone: 'Asia/Kolkata',
-    }).format(new Date());
+    }).format(new Date(nowImpl()));
 
-    // 8. Construct Email Payload for Resend
     const textContent = `TMR AI CAR CARE
 DIRECT CONSULTATION ENQUIRY
 
@@ -215,7 +329,7 @@ https://tmraicarcare.com`;
     </table>
 
     <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center;">
-      <a href="https://wa.me/${phoneDigits}?text=Hello%20${encodeURIComponent(trimmedName)},%20thank%20you%20for%20contacting%20TMR%20AI%20Car%20Care!"
+      <a href="https://wa.me/${phoneDigits}?text=Hello%20${encodeURIComponent(toWellFormedString(trimmedName))},%20thank%20you%20for%20contacting%20TMR%20AI%20Car%20Care!"
          style="display: inline-block; background-color: #25D366; color: #ffffff; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; padding: 12px 24px; border-radius: 6px; text-decoration: none;">
         Reply to Customer on WhatsApp →
       </a>
@@ -224,35 +338,82 @@ https://tmraicarcare.com`;
 </body>
 </html>`;
 
-    // 9. Dispatch via Resend REST API
-    const fromSender = process.env.RESEND_FROM_EMAIL || 'TMR AI Car Care <enquiry@tmraicarcare.com>';
+    const fromSender = env.RESEND_FROM_EMAIL || 'TMR AI Car Care <enquiry@tmraicarcare.com>';
+    const idempotencyKey = sanitizeIdempotencyKey(
+      req.headers?.['idempotency-key'] ?? req.headers?.['x-idempotency-key']
+    );
 
-    const resendResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: fromSender,
-        to: ['3m.chandramohankandhavelu@gmail.com'],
-        subject: `New TMR AI Car Care Enquiry — ${sanitizeHeaderValue(trimmedName)}`,
-        text: textContent,
-        html: htmlContent,
-      }),
+    const resendHeaders: Record<string, string> = {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    };
+    if (idempotencyKey) {
+      resendHeaders['Idempotency-Key'] = idempotencyKey;
+    }
+
+    const resendBody = JSON.stringify({
+      from: fromSender,
+      to: ['3m.chandramohankandhavelu@gmail.com'],
+      subject: `New TMR AI Car Care Enquiry — ${sanitizeHeaderValue(trimmedName)}`,
+      text: textContent,
+      html: htmlContent,
     });
 
-    if (!resendResponse.ok) {
-      const errorData = await resendResponse.json().catch(() => ({}));
-      console.error('[TMR Contact API] Resend dispatch failed:', resendResponse.status, errorData?.message || 'Unknown error');
-      return res.status(502).json({
-        error: 'Failed to deliver enquiry notification right now. Please try contacting us via WhatsApp directly.'
+    // 10. Dispatch via Resend REST API with 8s timeout + single transient retry on 5xx / network failure
+    let lastStatus: number | null = null;
+    let timedOut = false;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const resendResponse = await fetchImpl('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: resendHeaders,
+          body: resendBody,
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
+
+        if (resendResponse.ok) {
+          return res.status(200).json({ success: true });
+        }
+
+        lastStatus = resendResponse.status;
+        if (lastStatus >= 500 && attempt === 0) {
+          if (retryDelayMs > 0) {
+            await new Promise((r) => setTimeout(r, retryDelayMs));
+          }
+          continue;
+        }
+        break;
+      } catch (err: any) {
+        clearTimeout(timer);
+        if (err?.name === 'AbortError') {
+          timedOut = true;
+          break;
+        }
+        if (attempt === 0) {
+          if (retryDelayMs > 0) {
+            await new Promise((r) => setTimeout(r, retryDelayMs));
+          }
+          continue;
+        }
+      }
+    }
+
+    if (timedOut) {
+      console.error('[TMR Contact API] Upstream Resend dispatch timed out.');
+      return res.status(504).json({
+        error: 'The enquiry dispatch timed out. Please try again or contact us on WhatsApp directly.',
       });
     }
 
-    return res.status(200).json({ success: true });
-  } catch (err: any) {
-    console.error('[TMR Contact API] Internal handler error:', err?.message || err);
-    return res.status(500).json({ error: 'An unexpected error occurred while processing your enquiry.' });
-  }
+    console.error('[TMR Contact API] Resend dispatch failed with status:', lastStatus ?? 'network');
+    return res.status(502).json({
+      error: 'Failed to deliver enquiry notification right now. Please try contacting us via WhatsApp directly.',
+    });
+  };
 }
+
+export default createContactHandler();

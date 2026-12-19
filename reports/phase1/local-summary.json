@@ -1,0 +1,5775 @@
+{
+  "schemaVersion": 2,
+  "label": "local-optimized",
+  "gitCommit": "c64149c6734089f52b7de770f069aabfd9ec7326",
+  "deploymentId": "local-vite-preview",
+  "baseOrigin": "http://127.0.0.1:4173",
+  "capturedAt": "2026-12-17T05:58:00.135Z",
+  "environment": {
+    "browser": "Chromium 151.0.7922.34",
+    "os": "win32 10.0.26300 (x64)",
+    "node": "v22.20.0"
+  },
+  "metricDefinitions": {
+    "browserRafFps": "Compositor requestAnimationFrame ticks per second during active scroll + settle (NOT cinematic frame cadence).",
+    "uniqueDisplayedFrames": "Distinct source frame indices rendered during an action (initial + frame-advance events; excludes refinement draws of the same index).",
+    "uniqueFrameRatePerSec": "Unique source frame indices rendered divided by active scroll/catch-up duration in seconds.",
+    "indexAdvanceRatePerSec": "Displayed frame-index advance events per active second.",
+    "qualityRefinementCount": "Canvas draws replacing atlas/coarse fallback with an exact high-res frame at the SAME frame index.",
+    "holdP50_P95_P99_MaxMs": "Duration a displayed frame remained unchanged ONLY while displayedFrame !== targetFrame; intentional pauses and initial settle before input are excluded.",
+    "highResConvergeHoldMaxMs": "Maximum duration awaiting exact high-resolution convergence (displayedFrame !== targetFrame OR displayedIsAtlas === true), excluding intentional pauses.",
+    "estimatedDecodedRgbaBytes": "Software estimate sum(width * height * 4) of decoded cache entries (NOT measured hardware GPU VRAM).",
+    "lcpMs": "Chrome PerformanceObserver largest-contentful-paint finalized before scroll probes via pointer interaction."
+  },
+  "knownLimitations": [
+    "Lab synthetic emulation only (no CrUX / RUM field INP or field Core Web Vitals claimed).",
+    "No physical Android device attached over ADB in this Windows environment; mobile timings reflect Chromium mobile + CDP CPU/network throttling.",
+    "CDP Slow-4G emulation applies raw latency=150ms without Chrome DevTools Lighthouse (~3.75x RTT) multiplier; TTFB and loadDuration differ cleanly by that multiplier."
+  ],
+  "aggregates": {
+    "desktopCold": {
+      "lcpMs": {
+        "p50": 676,
+        "p95": 992,
+        "max": 992,
+        "runs": [
+          676,
+          992,
+          628
+        ]
+      },
+      "ttfbMs": {
+        "p50": 5,
+        "p95": 6,
+        "max": 6,
+        "runs": [
+          5,
+          5,
+          6
+        ]
+      },
+      "fastForward": {
+        "browserRafFps": {
+          "p50": 60,
+          "p95": 60,
+          "max": 60,
+          "runs": [
+            60,
+            60,
+            60
+          ]
+        },
+        "uniqueDisplayedFrames": {
+          "p50": 83,
+          "p95": 92,
+          "max": 92,
+          "runs": [
+            92,
+            83,
+            80
+          ]
+        },
+        "uniqueFrameRatePerSec": {
+          "p50": 45.27,
+          "p95": 45.88,
+          "max": 45.88,
+          "runs": [
+            45.88,
+            45.27,
+            44.77
+          ]
+        },
+        "indexAdvanceRatePerSec": {
+          "p50": 45.27,
+          "p95": 45.88,
+          "max": 45.88,
+          "runs": [
+            45.88,
+            45.27,
+            44.77
+          ]
+        },
+        "qualityRefinementCount": {
+          "p50": 4,
+          "p95": 5,
+          "max": 5,
+          "runs": [
+            5,
+            2,
+            4
+          ]
+        },
+        "holdP50Ms": {
+          "p50": 17.6,
+          "p95": 17.8,
+          "max": 17.8,
+          "runs": [
+            17.6,
+            17.5,
+            17.8
+          ]
+        },
+        "holdP95Ms": {
+          "p50": 35.3,
+          "p95": 36.1,
+          "max": 36.1,
+          "runs": [
+            36.1,
+            34.5,
+            35.3
+          ]
+        },
+        "holdP99Ms": {
+          "p50": 50.2,
+          "p95": 50.6,
+          "max": 50.6,
+          "runs": [
+            50.2,
+            50.6,
+            48.8
+          ]
+        },
+        "holdMaxMs": {
+          "p50": 50.2,
+          "p95": 50.6,
+          "max": 50.6,
+          "runs": [
+            50.2,
+            50.6,
+            48.8
+          ]
+        },
+        "highResConvergeHoldMaxMs": {
+          "p50": 50.2,
+          "p95": 50.6,
+          "max": 50.6,
+          "runs": [
+            50.2,
+            50.6,
+            48.8
+          ]
+        },
+        "exactHighResDrawPct": {
+          "p50": 23.8,
+          "p95": 25.8,
+          "max": 25.8,
+          "runs": [
+            25.8,
+            21.2,
+            23.8
+          ]
+        },
+        "atlasFallbackDrawPct": {
+          "p50": 42.9,
+          "p95": 48.2,
+          "max": 48.2,
+          "runs": [
+            40.2,
+            48.2,
+            42.9
+          ]
+        },
+        "maxDisplayedJump": {
+          "p50": 32,
+          "p95": 38,
+          "max": 38,
+          "runs": [
+            32,
+            32,
+            38
+          ]
+        },
+        "allConverged": true
+      },
+      "fastReverse": {
+        "browserRafFps": {
+          "p50": 60,
+          "p95": 60,
+          "max": 60,
+          "runs": [
+            60,
+            60,
+            60
+          ]
+        },
+        "uniqueDisplayedFrames": {
+          "p50": 92,
+          "p95": 104,
+          "max": 104,
+          "runs": [
+            104,
+            92,
+            81
+          ]
+        },
+        "uniqueFrameRatePerSec": {
+          "p50": 45.21,
+          "p95": 48.51,
+          "max": 48.51,
+          "runs": [
+            48.51,
+            45.21,
+            41.38
+          ]
+        },
+        "holdP95Ms": {
+          "p50": 48.3,
+          "p95": 49.7,
+          "max": 49.7,
+          "runs": [
+            34.7,
+            48.3,
+            49.7
+          ]
+        },
+        "holdMaxMs": {
+          "p50": 49.4,
+          "p95": 51.1,
+          "max": 51.1,
+          "runs": [
+            39.6,
+            49.4,
+            51.1
+          ]
+        },
+        "allConverged": true
+      }
+    },
+    "mobileSlow4G": {
+      "lcpMs": {
+        "p50": 2424,
+        "p95": 2472,
+        "max": 2472,
+        "runs": [
+          2424,
+          2472,
+          2416
+        ]
+      },
+      "ttfbMs": {
+        "p50": 4,
+        "p95": 5,
+        "max": 5,
+        "runs": [
+          5,
+          4,
+          2
+        ]
+      },
+      "fastForward": {
+        "browserRafFps": {
+          "p50": 60,
+          "p95": 60.1,
+          "max": 60.1,
+          "runs": [
+            60,
+            60,
+            60.1
+          ]
+        },
+        "uniqueDisplayedFrames": {
+          "p50": 4,
+          "p95": 6,
+          "max": 6,
+          "runs": [
+            4,
+            4,
+            6
+          ]
+        },
+        "uniqueFrameRatePerSec": {
+          "p50": 1.61,
+          "p95": 4.45,
+          "max": 4.45,
+          "runs": [
+            1.51,
+            1.61,
+            4.45
+          ]
+        },
+        "indexAdvanceRatePerSec": {
+          "p50": 1.61,
+          "p95": 4.45,
+          "max": 4.45,
+          "runs": [
+            1.51,
+            1.61,
+            4.45
+          ]
+        },
+        "qualityRefinementCount": {
+          "p50": 2,
+          "p95": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "holdP50Ms": {
+          "p50": 915.1,
+          "p95": 947.2,
+          "max": 947.2,
+          "runs": [
+            947.2,
+            915.1,
+            171
+          ]
+        },
+        "holdP95Ms": {
+          "p50": 1418.3,
+          "p95": 1582.8,
+          "max": 1582.8,
+          "runs": [
+            1582.8,
+            1418.3,
+            840.1
+          ]
+        },
+        "holdP99Ms": {
+          "p50": 1418.3,
+          "p95": 1582.8,
+          "max": 1582.8,
+          "runs": [
+            1582.8,
+            1418.3,
+            840.1
+          ]
+        },
+        "holdMaxMs": {
+          "p50": 1418.3,
+          "p95": 1582.8,
+          "max": 1582.8,
+          "runs": [
+            1582.8,
+            1418.3,
+            840.1
+          ]
+        },
+        "highResConvergeHoldMaxMs": {
+          "p50": 2299.9,
+          "p95": 4110.2,
+          "max": 4110.2,
+          "runs": [
+            2299.9,
+            2281,
+            4110.2
+          ]
+        },
+        "exactHighResDrawPct": {
+          "p50": 33.3,
+          "p95": 33.3,
+          "max": 33.3,
+          "runs": [
+            33.3,
+            33.3,
+            25
+          ]
+        },
+        "atlasFallbackDrawPct": {
+          "p50": 16.7,
+          "p95": 37.5,
+          "max": 37.5,
+          "runs": [
+            16.7,
+            16.7,
+            37.5
+          ]
+        },
+        "maxDisplayedJump": {
+          "p50": 834,
+          "p95": 834,
+          "max": 834,
+          "runs": [
+            834,
+            834,
+            720
+          ]
+        },
+        "allConverged": true
+      },
+      "fastReverse": {
+        "browserRafFps": {
+          "p50": 60.1,
+          "p95": 60.1,
+          "max": 60.1,
+          "runs": [
+            60.1,
+            60.1,
+            60.1
+          ]
+        },
+        "uniqueDisplayedFrames": {
+          "p50": 18,
+          "p95": 18,
+          "max": 18,
+          "runs": [
+            18,
+            18,
+            18
+          ]
+        },
+        "uniqueFrameRatePerSec": {
+          "p50": 20.68,
+          "p95": 21.36,
+          "max": 21.36,
+          "runs": [
+            20.05,
+            20.68,
+            21.36
+          ]
+        },
+        "holdP95Ms": {
+          "p50": 81.5,
+          "p95": 85.1,
+          "max": 85.1,
+          "runs": [
+            79.8,
+            81.5,
+            85.1
+          ]
+        },
+        "holdMaxMs": {
+          "p50": 81.5,
+          "p95": 85.1,
+          "max": 85.1,
+          "runs": [
+            79.8,
+            81.5,
+            85.1
+          ]
+        },
+        "allConverged": true
+      }
+    }
+  },
+  "runs": {
+    "desktopCold": [
+      {
+        "runName": "desktop-cold-1",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 1,
+        "cpuThrottling": 1,
+        "networkProfile": {
+          "name": "unthrottled-host",
+          "downloadBps": null,
+          "latencyMs": 0
+        },
+        "cacheConfig": "cold (Network.setCacheDisabled: true)",
+        "atlasHeaderCache": "no-cache",
+        "loadMetrics": {
+          "lcpMs": 676,
+          "lcpTag": "H1",
+          "lcpUrl": null,
+          "ttfbMs": 5,
+          "loadDelayMs": null,
+          "loadDurationMs": null,
+          "renderDelayMs": 592,
+          "lcpResourceTransferBytes": null,
+          "cls": 0.0017,
+          "longTaskCount": 1,
+          "longTaskMaxMs": 188
+        },
+        "scenarios": {
+          "fastForward": {
+            "scenario": "fast-forward",
+            "inputDurationMs": 1503.3,
+            "settleDurationMs": 1183,
+            "settled": true,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 2005.3,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 92,
+            "uniqueFrameRatePerSec": 45.88,
+            "indexAdvanceEvents": 92,
+            "indexAdvanceRatePerSec": 45.88,
+            "qualityRefinementCount": 5,
+            "canvasTotalDraws": 97,
+            "canvasDrawRatePerSec": 36.36,
+            "targetUniqueCount": 121,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 60.34,
+            "exactHighResDrawPct": 25.8,
+            "atlasFallbackDrawPct": 40.2,
+            "nearestCacheFallbackPct": 34,
+            "holdP50Ms": 17.6,
+            "holdP95Ms": 36.1,
+            "holdP99Ms": 50.2,
+            "holdMaxMs": 50.2,
+            "highResConvergeHoldP95Ms": 36.1,
+            "highResConvergeHoldMaxMs": 50.2,
+            "maxDisplayedJump": 32,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 248832000,
+              "estimatedDecodedRgbaMiB": 237.3,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 338,
+            "fetchCompleted": 338,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 152.6,
+                "target": 52,
+                "displayed": 44,
+                "isAtlas": false
+              },
+              {
+                "tMs": 276.8,
+                "target": 121,
+                "displayed": 108,
+                "isAtlas": false
+              },
+              {
+                "tMs": 411.7,
+                "target": 192,
+                "displayed": 179,
+                "isAtlas": true
+              },
+              {
+                "tMs": 543.4,
+                "target": 278,
+                "displayed": 276,
+                "isAtlas": true
+              },
+              {
+                "tMs": 677.7,
+                "target": 366,
+                "displayed": 352,
+                "isAtlas": false
+              },
+              {
+                "tMs": 810.9,
+                "target": 445,
+                "displayed": 424,
+                "isAtlas": false
+              },
+              {
+                "tMs": 944.8,
+                "target": 520,
+                "displayed": 512,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1076.5,
+                "target": 601,
+                "displayed": 585,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1209.8,
+                "target": 678,
+                "displayed": 668,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1343.9,
+                "target": 762,
+                "displayed": 748,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1478.5,
+                "target": 852,
+                "displayed": 832,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1611,
+                "target": 913,
+                "displayed": 896,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1744.4,
+                "target": 939,
+                "displayed": 936,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1878.2,
+                "target": 951,
+                "displayed": 950,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2010.1,
+                "target": 955,
+                "displayed": 955,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2143.8,
+                "target": 958,
+                "displayed": 957,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2277.3,
+                "target": 958,
+                "displayed": 958,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2411.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2542.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2677,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          },
+          "fastReverse": {
+            "scenario": "fast-reverse",
+            "inputDurationMs": 1682,
+            "settleDurationMs": 1148,
+            "settled": true,
+            "finalConverged": true,
+            "startDisplayedFrame": 959,
+            "activeMovementMs": 2144,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 104,
+            "uniqueFrameRatePerSec": 48.51,
+            "indexAdvanceEvents": 104,
+            "indexAdvanceRatePerSec": 48.51,
+            "qualityRefinementCount": 6,
+            "canvasTotalDraws": 110,
+            "canvasDrawRatePerSec": 39.05,
+            "targetUniqueCount": 129,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 60.17,
+            "exactHighResDrawPct": 27.3,
+            "atlasFallbackDrawPct": 30.9,
+            "nearestCacheFallbackPct": 41.8,
+            "holdP50Ms": 17.3,
+            "holdP95Ms": 34.7,
+            "holdP99Ms": 36.8,
+            "holdMaxMs": 39.6,
+            "highResConvergeHoldP95Ms": 34.4,
+            "highResConvergeHoldMaxMs": 39.6,
+            "maxDisplayedJump": 28,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 0,
+            "finalDisplayedFrame": 0,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 248832000,
+              "estimatedDecodedRgbaMiB": 237.3,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 677,
+            "fetchCompleted": 677,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 15.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 148.6,
+                "target": 914,
+                "displayed": 926,
+                "isAtlas": true
+              },
+              {
+                "tMs": 292.2,
+                "target": 845,
+                "displayed": 860,
+                "isAtlas": false
+              },
+              {
+                "tMs": 416.5,
+                "target": 776,
+                "displayed": 796,
+                "isAtlas": true
+              },
+              {
+                "tMs": 549.8,
+                "target": 704,
+                "displayed": 715,
+                "isAtlas": true
+              },
+              {
+                "tMs": 684,
+                "target": 626,
+                "displayed": 648,
+                "isAtlas": false
+              },
+              {
+                "tMs": 816,
+                "target": 551,
+                "displayed": 560,
+                "isAtlas": false
+              },
+              {
+                "tMs": 949.8,
+                "target": 470,
+                "displayed": 484,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1083.3,
+                "target": 396,
+                "displayed": 406,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1216.5,
+                "target": 327,
+                "displayed": 341,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1350.5,
+                "target": 252,
+                "displayed": 272,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1483.9,
+                "target": 181,
+                "displayed": 192,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1615.8,
+                "target": 114,
+                "displayed": 114,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1749.8,
+                "target": 49,
+                "displayed": 56,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1883.2,
+                "target": 21,
+                "displayed": 24,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2016.8,
+                "target": 9,
+                "displayed": 10,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2150.1,
+                "target": 4,
+                "displayed": 4,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2282.1,
+                "target": 2,
+                "displayed": 2,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2416.2,
+                "target": 1,
+                "displayed": 1,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2549.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2682,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2815.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2832.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "runName": "desktop-cold-2",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 1,
+        "cpuThrottling": 1,
+        "networkProfile": {
+          "name": "unthrottled-host",
+          "downloadBps": null,
+          "latencyMs": 0
+        },
+        "cacheConfig": "cold (Network.setCacheDisabled: true)",
+        "atlasHeaderCache": "no-cache",
+        "loadMetrics": {
+          "lcpMs": 992,
+          "lcpTag": "H1",
+          "lcpUrl": null,
+          "ttfbMs": 5,
+          "loadDelayMs": null,
+          "loadDurationMs": null,
+          "renderDelayMs": 985,
+          "lcpResourceTransferBytes": null,
+          "cls": 0.0017,
+          "longTaskCount": 1,
+          "longTaskMaxMs": 161
+        },
+        "scenarios": {
+          "fastForward": {
+            "scenario": "fast-forward",
+            "inputDurationMs": 1329.3,
+            "settleDurationMs": 1144,
+            "settled": true,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 1833.6,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 83,
+            "uniqueFrameRatePerSec": 45.27,
+            "indexAdvanceEvents": 83,
+            "indexAdvanceRatePerSec": 45.27,
+            "qualityRefinementCount": 2,
+            "canvasTotalDraws": 85,
+            "canvasDrawRatePerSec": 34.46,
+            "targetUniqueCount": 111,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 60.54,
+            "exactHighResDrawPct": 21.2,
+            "atlasFallbackDrawPct": 48.2,
+            "nearestCacheFallbackPct": 30.6,
+            "holdP50Ms": 17.5,
+            "holdP95Ms": 34.5,
+            "holdP99Ms": 50.6,
+            "holdMaxMs": 50.6,
+            "highResConvergeHoldP95Ms": 34.5,
+            "highResConvergeHoldMaxMs": 50.6,
+            "maxDisplayedJump": 32,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 248832000,
+              "estimatedDecodedRgbaMiB": 237.3,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 291,
+            "fetchCompleted": 291,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 0.6,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 119.3,
+                "target": 35,
+                "displayed": 34,
+                "isAtlas": false
+              },
+              {
+                "tMs": 235.3,
+                "target": 100,
+                "displayed": 84,
+                "isAtlas": false
+              },
+              {
+                "tMs": 351,
+                "target": 177,
+                "displayed": 164,
+                "isAtlas": false
+              },
+              {
+                "tMs": 467.2,
+                "target": 261,
+                "displayed": 244,
+                "isAtlas": true
+              },
+              {
+                "tMs": 583.9,
+                "target": 340,
+                "displayed": 325,
+                "isAtlas": true
+              },
+              {
+                "tMs": 701.7,
+                "target": 424,
+                "displayed": 408,
+                "isAtlas": false
+              },
+              {
+                "tMs": 819.6,
+                "target": 509,
+                "displayed": 488,
+                "isAtlas": true
+              },
+              {
+                "tMs": 935.1,
+                "target": 591,
+                "displayed": 572,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1051.3,
+                "target": 674,
+                "displayed": 656,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1168.6,
+                "target": 754,
+                "displayed": 736,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1284.3,
+                "target": 832,
+                "displayed": 813,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1403.2,
+                "target": 899,
+                "displayed": 878,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1517.9,
+                "target": 930,
+                "displayed": 926,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1634.8,
+                "target": 945,
+                "displayed": 944,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1750.7,
+                "target": 952,
+                "displayed": 952,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1867.8,
+                "target": 956,
+                "displayed": 956,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1984.1,
+                "target": 958,
+                "displayed": 957,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2100.9,
+                "target": 958,
+                "displayed": 958,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2217.5,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2333.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2449.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2467.2,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          },
+          "fastReverse": {
+            "scenario": "fast-reverse",
+            "inputDurationMs": 1569.9,
+            "settleDurationMs": 1186,
+            "settled": true,
+            "finalConverged": true,
+            "startDisplayedFrame": 959,
+            "activeMovementMs": 2035.1,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 92,
+            "uniqueFrameRatePerSec": 45.21,
+            "indexAdvanceEvents": 92,
+            "indexAdvanceRatePerSec": 45.21,
+            "qualityRefinementCount": 5,
+            "canvasTotalDraws": 97,
+            "canvasDrawRatePerSec": 35.27,
+            "targetUniqueCount": 122,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 59.95,
+            "exactHighResDrawPct": 22.7,
+            "atlasFallbackDrawPct": 34,
+            "nearestCacheFallbackPct": 43.3,
+            "holdP50Ms": 17.7,
+            "holdP95Ms": 48.3,
+            "holdP99Ms": 49.4,
+            "holdMaxMs": 49.4,
+            "highResConvergeHoldP95Ms": 37.2,
+            "highResConvergeHoldMaxMs": 49.4,
+            "maxDisplayedJump": 32,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 0,
+            "finalDisplayedFrame": 0,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 248832000,
+              "estimatedDecodedRgbaMiB": 237.3,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 613,
+            "fetchCompleted": 613,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 4.1,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 138.6,
+                "target": 921,
+                "displayed": 926,
+                "isAtlas": true
+              },
+              {
+                "tMs": 270.8,
+                "target": 860,
+                "displayed": 878,
+                "isAtlas": true
+              },
+              {
+                "tMs": 408.1,
+                "target": 775,
+                "displayed": 792,
+                "isAtlas": false
+              },
+              {
+                "tMs": 537.5,
+                "target": 689,
+                "displayed": 699,
+                "isAtlas": true
+              },
+              {
+                "tMs": 673,
+                "target": 599,
+                "displayed": 618,
+                "isAtlas": true
+              },
+              {
+                "tMs": 813.8,
+                "target": 509,
+                "displayed": 528,
+                "isAtlas": false
+              },
+              {
+                "tMs": 939,
+                "target": 431,
+                "displayed": 448,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1071.1,
+                "target": 353,
+                "displayed": 374,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1204.8,
+                "target": 282,
+                "displayed": 293,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1339.1,
+                "target": 204,
+                "displayed": 216,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1471.3,
+                "target": 130,
+                "displayed": 146,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1604.6,
+                "target": 62,
+                "displayed": 76,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1740.1,
+                "target": 26,
+                "displayed": 30,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1870.4,
+                "target": 11,
+                "displayed": 14,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2005.5,
+                "target": 5,
+                "displayed": 5,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2138.2,
+                "target": 2,
+                "displayed": 2,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2270.4,
+                "target": 1,
+                "displayed": 1,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2403.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2537.6,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2669.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2754.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "runName": "desktop-cold-3",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 1,
+        "cpuThrottling": 1,
+        "networkProfile": {
+          "name": "unthrottled-host",
+          "downloadBps": null,
+          "latencyMs": 0
+        },
+        "cacheConfig": "cold (Network.setCacheDisabled: true)",
+        "atlasHeaderCache": "no-cache",
+        "loadMetrics": {
+          "lcpMs": 628,
+          "lcpTag": "H1",
+          "lcpUrl": null,
+          "ttfbMs": 6,
+          "loadDelayMs": null,
+          "loadDurationMs": null,
+          "renderDelayMs": 620,
+          "lcpResourceTransferBytes": null,
+          "cls": 0.0019,
+          "longTaskCount": 1,
+          "longTaskMaxMs": 170
+        },
+        "scenarios": {
+          "fastForward": {
+            "scenario": "fast-forward",
+            "inputDurationMs": 1268.2,
+            "settleDurationMs": 1201,
+            "settled": true,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 1787.1,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 80,
+            "uniqueFrameRatePerSec": 44.77,
+            "indexAdvanceEvents": 80,
+            "indexAdvanceRatePerSec": 44.77,
+            "qualityRefinementCount": 4,
+            "canvasTotalDraws": 84,
+            "canvasDrawRatePerSec": 34.29,
+            "targetUniqueCount": 108,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 60.43,
+            "exactHighResDrawPct": 23.8,
+            "atlasFallbackDrawPct": 42.9,
+            "nearestCacheFallbackPct": 33.3,
+            "holdP50Ms": 17.8,
+            "holdP95Ms": 35.3,
+            "holdP99Ms": 48.8,
+            "holdMaxMs": 48.8,
+            "highResConvergeHoldP95Ms": 35.3,
+            "highResConvergeHoldMaxMs": 48.8,
+            "maxDisplayedJump": 38,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 248832000,
+              "estimatedDecodedRgbaMiB": 237.3,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 297,
+            "fetchCompleted": 297,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 6.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 128.5,
+                "target": 44,
+                "displayed": 33,
+                "isAtlas": true
+              },
+              {
+                "tMs": 240.8,
+                "target": 105,
+                "displayed": 84,
+                "isAtlas": false
+              },
+              {
+                "tMs": 356.7,
+                "target": 176,
+                "displayed": 164,
+                "isAtlas": false
+              },
+              {
+                "tMs": 473.7,
+                "target": 257,
+                "displayed": 244,
+                "isAtlas": true
+              },
+              {
+                "tMs": 590.5,
+                "target": 344,
+                "displayed": 325,
+                "isAtlas": true
+              },
+              {
+                "tMs": 707.8,
+                "target": 434,
+                "displayed": 408,
+                "isAtlas": false
+              },
+              {
+                "tMs": 825.1,
+                "target": 520,
+                "displayed": 504,
+                "isAtlas": false
+              },
+              {
+                "tMs": 942.1,
+                "target": 610,
+                "displayed": 585,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1058.8,
+                "target": 699,
+                "displayed": 699,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1174.6,
+                "target": 789,
+                "displayed": 764,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1291.5,
+                "target": 872,
+                "displayed": 861,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1407.6,
+                "target": 917,
+                "displayed": 912,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1524.5,
+                "target": 939,
+                "displayed": 936,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1640,
+                "target": 949,
+                "displayed": 948,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1756.8,
+                "target": 954,
+                "displayed": 954,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1874,
+                "target": 957,
+                "displayed": 957,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1991.1,
+                "target": 958,
+                "displayed": 958,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2106.2,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2223.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2339.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2456.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          },
+          "fastReverse": {
+            "scenario": "fast-reverse",
+            "inputDurationMs": 1462.2,
+            "settleDurationMs": 1184,
+            "settled": true,
+            "finalConverged": true,
+            "startDisplayedFrame": 959,
+            "activeMovementMs": 1957.4,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 81,
+            "uniqueFrameRatePerSec": 41.38,
+            "indexAdvanceEvents": 81,
+            "indexAdvanceRatePerSec": 41.38,
+            "qualityRefinementCount": 6,
+            "canvasTotalDraws": 87,
+            "canvasDrawRatePerSec": 33.03,
+            "targetUniqueCount": 118,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 60.28,
+            "exactHighResDrawPct": 25.3,
+            "atlasFallbackDrawPct": 46,
+            "nearestCacheFallbackPct": 28.7,
+            "holdP50Ms": 18.7,
+            "holdP95Ms": 49.7,
+            "holdP99Ms": 51.1,
+            "holdMaxMs": 51.1,
+            "highResConvergeHoldP95Ms": 49.7,
+            "highResConvergeHoldMaxMs": 51.1,
+            "maxDisplayedJump": 33,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 0,
+            "finalDisplayedFrame": 0,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 248832000,
+              "estimatedDecodedRgbaMiB": 237.3,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 605,
+            "fetchCompleted": 605,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 13.7,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 131.3,
+                "target": 921,
+                "displayed": 926,
+                "isAtlas": true
+              },
+              {
+                "tMs": 248.4,
+                "target": 867,
+                "displayed": 878,
+                "isAtlas": true
+              },
+              {
+                "tMs": 368.5,
+                "target": 799,
+                "displayed": 813,
+                "isAtlas": true
+              },
+              {
+                "tMs": 482.4,
+                "target": 730,
+                "displayed": 731,
+                "isAtlas": true
+              },
+              {
+                "tMs": 600,
+                "target": 661,
+                "displayed": 672,
+                "isAtlas": false
+              },
+              {
+                "tMs": 715.1,
+                "target": 584,
+                "displayed": 585,
+                "isAtlas": true
+              },
+              {
+                "tMs": 830.9,
+                "target": 510,
+                "displayed": 520,
+                "isAtlas": true
+              },
+              {
+                "tMs": 952.2,
+                "target": 425,
+                "displayed": 439,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1065.3,
+                "target": 353,
+                "displayed": 374,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1181.8,
+                "target": 278,
+                "displayed": 284,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1299.6,
+                "target": 201,
+                "displayed": 228,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1418.1,
+                "target": 120,
+                "displayed": 136,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1532.9,
+                "target": 58,
+                "displayed": 65,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1651.2,
+                "target": 27,
+                "displayed": 30,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1765.3,
+                "target": 13,
+                "displayed": 16,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1881.4,
+                "target": 6,
+                "displayed": 7,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1997.8,
+                "target": 3,
+                "displayed": 3,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2114.6,
+                "target": 1,
+                "displayed": 2,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2231,
+                "target": 1,
+                "displayed": 1,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2347.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2464.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2581.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2647.6,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "desktopWarm": {
+      "runName": "desktop-warm",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "cpuThrottling": 1,
+      "networkProfile": {
+        "name": "unthrottled-host",
+        "downloadBps": null,
+        "latencyMs": 0
+      },
+      "cacheConfig": "warm",
+      "atlasHeaderCache": "no-cache",
+      "loadMetrics": {
+        "lcpMs": 196,
+        "lcpTag": "H1",
+        "lcpUrl": null,
+        "ttfbMs": 4,
+        "loadDelayMs": null,
+        "loadDurationMs": null,
+        "renderDelayMs": 191,
+        "lcpResourceTransferBytes": null,
+        "cls": 0,
+        "longTaskCount": 1,
+        "longTaskMaxMs": 72
+      },
+      "scenarios": {
+        "fastForward": {
+          "scenario": "fast-forward",
+          "inputDurationMs": 1483.3,
+          "settleDurationMs": 1154,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 0,
+          "activeMovementMs": 2005,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 86,
+          "uniqueFrameRatePerSec": 42.89,
+          "indexAdvanceEvents": 86,
+          "indexAdvanceRatePerSec": 42.89,
+          "qualityRefinementCount": 4,
+          "canvasTotalDraws": 90,
+          "canvasDrawRatePerSec": 34.18,
+          "targetUniqueCount": 121,
+          "targetFramesSpan": 959,
+          "targetRatePerSec": 60.35,
+          "exactHighResDrawPct": 28.9,
+          "atlasFallbackDrawPct": 41.1,
+          "nearestCacheFallbackPct": 30,
+          "holdP50Ms": 18,
+          "holdP95Ms": 36.8,
+          "holdP99Ms": 51.2,
+          "holdMaxMs": 51.2,
+          "highResConvergeHoldP95Ms": 36.8,
+          "highResConvergeHoldMaxMs": 51.2,
+          "maxDisplayedJump": 32,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 959,
+          "finalDisplayedFrame": 959,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 338,
+          "fetchCompleted": 338,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 6.2,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 130.9,
+              "target": 45,
+              "displayed": 33,
+              "isAtlas": true
+            },
+            {
+              "tMs": 243.1,
+              "target": 106,
+              "displayed": 88,
+              "isAtlas": false
+            },
+            {
+              "tMs": 357.1,
+              "target": 171,
+              "displayed": 160,
+              "isAtlas": false
+            },
+            {
+              "tMs": 473.5,
+              "target": 243,
+              "displayed": 228,
+              "isAtlas": true
+            },
+            {
+              "tMs": 591.5,
+              "target": 317,
+              "displayed": 293,
+              "isAtlas": true
+            },
+            {
+              "tMs": 707.4,
+              "target": 384,
+              "displayed": 372,
+              "isAtlas": false
+            },
+            {
+              "tMs": 823.8,
+              "target": 455,
+              "displayed": 439,
+              "isAtlas": true
+            },
+            {
+              "tMs": 941.3,
+              "target": 527,
+              "displayed": 520,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1057.9,
+              "target": 600,
+              "displayed": 588,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1173.4,
+              "target": 666,
+              "displayed": 666,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1289.8,
+              "target": 738,
+              "displayed": 716,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1406.4,
+              "target": 816,
+              "displayed": 796,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1523.8,
+              "target": 888,
+              "displayed": 878,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1641.7,
+              "target": 925,
+              "displayed": 912,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1758.7,
+              "target": 943,
+              "displayed": 943,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1873.5,
+              "target": 951,
+              "displayed": 950,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1990.2,
+              "target": 955,
+              "displayed": 955,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2106.6,
+              "target": 957,
+              "displayed": 957,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2223.2,
+              "target": 958,
+              "displayed": 958,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2339.1,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2455.6,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2572.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2639.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            }
+          ]
+        },
+        "fastReverse": {
+          "scenario": "fast-reverse",
+          "inputDurationMs": 1574.2,
+          "settleDurationMs": 1146,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 959,
+          "activeMovementMs": 2056.2,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 87,
+          "uniqueFrameRatePerSec": 42.31,
+          "indexAdvanceEvents": 87,
+          "indexAdvanceRatePerSec": 42.31,
+          "qualityRefinementCount": 12,
+          "canvasTotalDraws": 99,
+          "canvasDrawRatePerSec": 36.68,
+          "targetUniqueCount": 123,
+          "targetFramesSpan": 959,
+          "targetRatePerSec": 59.82,
+          "exactHighResDrawPct": 25.3,
+          "atlasFallbackDrawPct": 32.3,
+          "nearestCacheFallbackPct": 42.4,
+          "holdP50Ms": 18.6,
+          "holdP95Ms": 36.5,
+          "holdP99Ms": 50.5,
+          "holdMaxMs": 50.5,
+          "highResConvergeHoldP95Ms": 36.5,
+          "highResConvergeHoldMaxMs": 50.5,
+          "maxDisplayedJump": 32,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 0,
+          "finalDisplayedFrame": 0,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 673,
+          "fetchCompleted": 673,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 12.1,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 146.9,
+              "target": 914,
+              "displayed": 926,
+              "isAtlas": true
+            },
+            {
+              "tMs": 286,
+              "target": 841,
+              "displayed": 860,
+              "isAtlas": false
+            },
+            {
+              "tMs": 415.4,
+              "target": 759,
+              "displayed": 764,
+              "isAtlas": true
+            },
+            {
+              "tMs": 545.8,
+              "target": 677,
+              "displayed": 696,
+              "isAtlas": false
+            },
+            {
+              "tMs": 681,
+              "target": 603,
+              "displayed": 612,
+              "isAtlas": false
+            },
+            {
+              "tMs": 813.1,
+              "target": 523,
+              "displayed": 536,
+              "isAtlas": true
+            },
+            {
+              "tMs": 947.3,
+              "target": 445,
+              "displayed": 455,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1080.9,
+              "target": 363,
+              "displayed": 374,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1214.2,
+              "target": 286,
+              "displayed": 296,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1346.8,
+              "target": 204,
+              "displayed": 226,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1480.2,
+              "target": 131,
+              "displayed": 146,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1614.6,
+              "target": 61,
+              "displayed": 72,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1747.1,
+              "target": 26,
+              "displayed": 30,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1880.3,
+              "target": 11,
+              "displayed": 11,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2014,
+              "target": 5,
+              "displayed": 5,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2147.1,
+              "target": 2,
+              "displayed": 2,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2279.5,
+              "target": 1,
+              "displayed": 1,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2412.9,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2546,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2678.4,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2711.3,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            }
+          ]
+        },
+        "slowForward": {
+          "scenario": "slow-forward",
+          "inputDurationMs": 2500.8,
+          "settleDurationMs": 1022,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 0,
+          "activeMovementMs": 2772.4,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 156,
+          "uniqueFrameRatePerSec": 56.27,
+          "indexAdvanceEvents": 156,
+          "indexAdvanceRatePerSec": 56.27,
+          "qualityRefinementCount": 20,
+          "canvasTotalDraws": 176,
+          "canvasDrawRatePerSec": 50.07,
+          "targetUniqueCount": 167,
+          "targetFramesSpan": 433,
+          "targetRatePerSec": 60.24,
+          "exactHighResDrawPct": 76.7,
+          "atlasFallbackDrawPct": 0,
+          "nearestCacheFallbackPct": 23.3,
+          "holdP50Ms": 16.9,
+          "holdP95Ms": 33.8,
+          "holdP99Ms": 36.5,
+          "holdMaxMs": 38,
+          "highResConvergeHoldP95Ms": 33.8,
+          "highResConvergeHoldMaxMs": 38,
+          "maxDisplayedJump": 9,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 433,
+          "finalDisplayedFrame": 433,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 1220,
+          "fetchCompleted": 1220,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 15.1,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 181.5,
+              "target": 19,
+              "displayed": 18,
+              "isAtlas": false
+            },
+            {
+              "tMs": 349.7,
+              "target": 43,
+              "displayed": 41,
+              "isAtlas": false
+            },
+            {
+              "tMs": 516.2,
+              "target": 71,
+              "displayed": 70,
+              "isAtlas": false
+            },
+            {
+              "tMs": 681.8,
+              "target": 100,
+              "displayed": 98,
+              "isAtlas": false
+            },
+            {
+              "tMs": 848.7,
+              "target": 129,
+              "displayed": 127,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1017.7,
+              "target": 161,
+              "displayed": 156,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1181.5,
+              "target": 187,
+              "displayed": 186,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1350.1,
+              "target": 216,
+              "displayed": 214,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1516.9,
+              "target": 243,
+              "displayed": 242,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1683.8,
+              "target": 273,
+              "displayed": 270,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1848.3,
+              "target": 301,
+              "displayed": 298,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2015.8,
+              "target": 328,
+              "displayed": 326,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2181.4,
+              "target": 356,
+              "displayed": 354,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2350.3,
+              "target": 385,
+              "displayed": 382,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2521.5,
+              "target": 415,
+              "displayed": 412,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2681.4,
+              "target": 426,
+              "displayed": 426,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2848.2,
+              "target": 430,
+              "displayed": 430,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3015.7,
+              "target": 432,
+              "displayed": 432,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3180.8,
+              "target": 432,
+              "displayed": 432,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3350,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3518.9,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3530.3,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            }
+          ]
+        },
+        "stopAndResume": {
+          "scenario": "stop-and-resume",
+          "inputDurationMs": 1661,
+          "settleDurationMs": 1196,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 433,
+          "activeMovementMs": 1380.3,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 83,
+          "uniqueFrameRatePerSec": 60.13,
+          "indexAdvanceEvents": 83,
+          "indexAdvanceRatePerSec": 60.13,
+          "qualityRefinementCount": 31,
+          "canvasTotalDraws": 114,
+          "canvasDrawRatePerSec": 39.77,
+          "targetUniqueCount": 106,
+          "targetFramesSpan": 346,
+          "targetRatePerSec": 76.79,
+          "exactHighResDrawPct": 71.1,
+          "atlasFallbackDrawPct": 7,
+          "nearestCacheFallbackPct": 21.9,
+          "holdP50Ms": 18.3,
+          "holdP95Ms": 34.4,
+          "holdP99Ms": 48.3,
+          "holdMaxMs": 48.3,
+          "highResConvergeHoldP95Ms": 34.4,
+          "highResConvergeHoldMaxMs": 48.3,
+          "maxDisplayedJump": 16,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 779,
+          "finalDisplayedFrame": 779,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 1582,
+          "fetchCompleted": 1582,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 8.6,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            },
+            {
+              "tMs": 143.2,
+              "target": 453,
+              "displayed": 449,
+              "isAtlas": false
+            },
+            {
+              "tMs": 276.4,
+              "target": 486,
+              "displayed": 482,
+              "isAtlas": false
+            },
+            {
+              "tMs": 410.3,
+              "target": 529,
+              "displayed": 522,
+              "isAtlas": false
+            },
+            {
+              "tMs": 543.4,
+              "target": 570,
+              "displayed": 569,
+              "isAtlas": true
+            },
+            {
+              "tMs": 677.9,
+              "target": 590,
+              "displayed": 588,
+              "isAtlas": false
+            },
+            {
+              "tMs": 809.5,
+              "target": 599,
+              "displayed": 598,
+              "isAtlas": false
+            },
+            {
+              "tMs": 944,
+              "target": 603,
+              "displayed": 603,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1075.6,
+              "target": 604,
+              "displayed": 604,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1210.5,
+              "target": 608,
+              "displayed": 605,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1343,
+              "target": 633,
+              "displayed": 630,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1476.7,
+              "target": 671,
+              "displayed": 666,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1610.8,
+              "target": 711,
+              "displayed": 704,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1743.7,
+              "target": 750,
+              "displayed": 744,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1876.5,
+              "target": 766,
+              "displayed": 765,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2009.6,
+              "target": 773,
+              "displayed": 773,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2142.6,
+              "target": 776,
+              "displayed": 776,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2283.1,
+              "target": 778,
+              "displayed": 778,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2409.7,
+              "target": 778,
+              "displayed": 778,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2542.9,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2676.1,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2809.6,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2875.2,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            }
+          ]
+        },
+        "burstsAndReversal": {
+          "scenario": "bursts-and-reversal",
+          "inputDurationMs": 1508.5,
+          "settleDurationMs": 1116,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 779,
+          "activeMovementMs": 1397.1,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 50,
+          "uniqueFrameRatePerSec": 35.79,
+          "indexAdvanceEvents": 69,
+          "indexAdvanceRatePerSec": 49.39,
+          "qualityRefinementCount": 13,
+          "canvasTotalDraws": 82,
+          "canvasDrawRatePerSec": 31.14,
+          "targetUniqueCount": 71,
+          "targetFramesSpan": 180,
+          "targetRatePerSec": 50.82,
+          "exactHighResDrawPct": 39,
+          "atlasFallbackDrawPct": 15.9,
+          "nearestCacheFallbackPct": 45.1,
+          "holdP50Ms": 17,
+          "holdP95Ms": 34.3,
+          "holdP99Ms": 50.7,
+          "holdMaxMs": 50.7,
+          "highResConvergeHoldP95Ms": 34.3,
+          "highResConvergeHoldMaxMs": 50.7,
+          "maxDisplayedJump": 22,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 959,
+          "finalDisplayedFrame": 959,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 1844,
+          "fetchCompleted": 1844,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 8.6,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 126.5,
+              "target": 801,
+              "displayed": 794,
+              "isAtlas": false
+            },
+            {
+              "tMs": 243.4,
+              "target": 849,
+              "displayed": 840,
+              "isAtlas": false
+            },
+            {
+              "tMs": 359.7,
+              "target": 914,
+              "displayed": 896,
+              "isAtlas": false
+            },
+            {
+              "tMs": 477.9,
+              "target": 956,
+              "displayed": 944,
+              "isAtlas": false
+            },
+            {
+              "tMs": 595.5,
+              "target": 958,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 710.2,
+              "target": 924,
+              "displayed": 932,
+              "isAtlas": false
+            },
+            {
+              "tMs": 826.7,
+              "target": 879,
+              "displayed": 888,
+              "isAtlas": false
+            },
+            {
+              "tMs": 943.3,
+              "target": 826,
+              "displayed": 832,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1059.2,
+              "target": 810,
+              "displayed": 808,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1176.8,
+              "target": 831,
+              "displayed": 825,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1293,
+              "target": 873,
+              "displayed": 872,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1409.3,
+              "target": 926,
+              "displayed": 926,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1526.2,
+              "target": 959,
+              "displayed": 956,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1643.6,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1766.4,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1876.1,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1993.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2109.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2227.1,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2342.6,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2460.5,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2575.5,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2641.7,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            }
+          ]
+        }
+      }
+    },
+    "desktopExtended": {
+      "runName": "desktop-cold-extended",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "cpuThrottling": 1,
+      "networkProfile": {
+        "name": "unthrottled-host",
+        "downloadBps": null,
+        "latencyMs": 0
+      },
+      "cacheConfig": "cold (Network.setCacheDisabled: true)",
+      "atlasHeaderCache": "no-cache",
+      "loadMetrics": {
+        "lcpMs": 812,
+        "lcpTag": "H1",
+        "lcpUrl": null,
+        "ttfbMs": 5,
+        "loadDelayMs": null,
+        "loadDurationMs": null,
+        "renderDelayMs": 806,
+        "lcpResourceTransferBytes": null,
+        "cls": 0.0017,
+        "longTaskCount": 1,
+        "longTaskMaxMs": 166
+      },
+      "scenarios": {
+        "fastForward": {
+          "scenario": "fast-forward",
+          "inputDurationMs": 1273.2,
+          "settleDurationMs": 1159,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 0,
+          "activeMovementMs": 1781.6,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 85,
+          "uniqueFrameRatePerSec": 47.71,
+          "indexAdvanceEvents": 85,
+          "indexAdvanceRatePerSec": 47.71,
+          "qualityRefinementCount": 6,
+          "canvasTotalDraws": 91,
+          "canvasDrawRatePerSec": 37.64,
+          "targetUniqueCount": 108,
+          "targetFramesSpan": 959,
+          "targetRatePerSec": 60.62,
+          "exactHighResDrawPct": 25.3,
+          "atlasFallbackDrawPct": 47.3,
+          "nearestCacheFallbackPct": 27.5,
+          "holdP50Ms": 17.2,
+          "holdP95Ms": 34.4,
+          "holdP99Ms": 50.5,
+          "holdMaxMs": 50.5,
+          "highResConvergeHoldP95Ms": 34.4,
+          "highResConvergeHoldMaxMs": 50.5,
+          "maxDisplayedJump": 33,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 959,
+          "finalDisplayedFrame": 959,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 298,
+          "fetchCompleted": 298,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 12.3,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 135.5,
+              "target": 40,
+              "displayed": 24,
+              "isAtlas": false
+            },
+            {
+              "tMs": 246.6,
+              "target": 101,
+              "displayed": 88,
+              "isAtlas": false
+            },
+            {
+              "tMs": 363.3,
+              "target": 177,
+              "displayed": 164,
+              "isAtlas": false
+            },
+            {
+              "tMs": 479.4,
+              "target": 266,
+              "displayed": 248,
+              "isAtlas": false
+            },
+            {
+              "tMs": 596.1,
+              "target": 356,
+              "displayed": 341,
+              "isAtlas": true
+            },
+            {
+              "tMs": 714,
+              "target": 448,
+              "displayed": 423,
+              "isAtlas": true
+            },
+            {
+              "tMs": 831.3,
+              "target": 539,
+              "displayed": 520,
+              "isAtlas": true
+            },
+            {
+              "tMs": 946.5,
+              "target": 626,
+              "displayed": 601,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1064.2,
+              "target": 707,
+              "displayed": 683,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1179.9,
+              "target": 793,
+              "displayed": 780,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1297.5,
+              "target": 874,
+              "displayed": 861,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1412.8,
+              "target": 918,
+              "displayed": 911,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1530.6,
+              "target": 940,
+              "displayed": 936,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1647.4,
+              "target": 950,
+              "displayed": 949,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1762.9,
+              "target": 955,
+              "displayed": 954,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1880,
+              "target": 957,
+              "displayed": 957,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1995.8,
+              "target": 958,
+              "displayed": 958,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2112.7,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2229.7,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2346.5,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2430,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            }
+          ]
+        },
+        "fastReverse": {
+          "scenario": "fast-reverse",
+          "inputDurationMs": 1491.4,
+          "settleDurationMs": 1150,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 959,
+          "activeMovementMs": 1975,
+          "browserRafFps": 59.6,
+          "uniqueDisplayedFrames": 97,
+          "uniqueFrameRatePerSec": 49.11,
+          "indexAdvanceEvents": 97,
+          "indexAdvanceRatePerSec": 49.11,
+          "qualityRefinementCount": 6,
+          "canvasTotalDraws": 103,
+          "canvasDrawRatePerSec": 39.11,
+          "targetUniqueCount": 118,
+          "targetFramesSpan": 959,
+          "targetRatePerSec": 59.75,
+          "exactHighResDrawPct": 26.2,
+          "atlasFallbackDrawPct": 34,
+          "nearestCacheFallbackPct": 39.8,
+          "holdP50Ms": 17.1,
+          "holdP95Ms": 35.4,
+          "holdP99Ms": 51,
+          "holdMaxMs": 51,
+          "highResConvergeHoldP95Ms": 35.4,
+          "highResConvergeHoldMaxMs": 51,
+          "maxDisplayedJump": 33,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 0,
+          "finalDisplayedFrame": 0,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 606,
+          "fetchCompleted": 606,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 7.2,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 125.9,
+              "target": 928,
+              "displayed": 938,
+              "isAtlas": false
+            },
+            {
+              "tMs": 241.9,
+              "target": 875,
+              "displayed": 878,
+              "isAtlas": true
+            },
+            {
+              "tMs": 363.5,
+              "target": 806,
+              "displayed": 824,
+              "isAtlas": false
+            },
+            {
+              "tMs": 475.5,
+              "target": 735,
+              "displayed": 748,
+              "isAtlas": true
+            },
+            {
+              "tMs": 596.5,
+              "target": 661,
+              "displayed": 672,
+              "isAtlas": false
+            },
+            {
+              "tMs": 709.6,
+              "target": 584,
+              "displayed": 600,
+              "isAtlas": false
+            },
+            {
+              "tMs": 827.7,
+              "target": 511,
+              "displayed": 520,
+              "isAtlas": true
+            },
+            {
+              "tMs": 942.5,
+              "target": 437,
+              "displayed": 439,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1060.3,
+              "target": 360,
+              "displayed": 372,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1175.4,
+              "target": 291,
+              "displayed": 308,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1292.8,
+              "target": 211,
+              "displayed": 211,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1417.3,
+              "target": 134,
+              "displayed": 146,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1526.6,
+              "target": 69,
+              "displayed": 81,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1642.5,
+              "target": 33,
+              "displayed": 40,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1760.4,
+              "target": 16,
+              "displayed": 18,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1894.1,
+              "target": 7,
+              "displayed": 8,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2010,
+              "target": 3,
+              "displayed": 4,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2125.7,
+              "target": 1,
+              "displayed": 2,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2241.2,
+              "target": 1,
+              "displayed": 1,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2357.8,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2474.7,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2591.5,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2640.5,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            }
+          ]
+        },
+        "slowForward": {
+          "scenario": "slow-forward",
+          "inputDurationMs": 2359.7,
+          "settleDurationMs": 1028,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 0,
+          "activeMovementMs": 2599.5,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 137,
+          "uniqueFrameRatePerSec": 52.7,
+          "indexAdvanceEvents": 137,
+          "indexAdvanceRatePerSec": 52.7,
+          "qualityRefinementCount": 18,
+          "canvasTotalDraws": 155,
+          "canvasDrawRatePerSec": 45.81,
+          "targetUniqueCount": 157,
+          "targetFramesSpan": 433,
+          "targetRatePerSec": 60.4,
+          "exactHighResDrawPct": 72.3,
+          "atlasFallbackDrawPct": 2.6,
+          "nearestCacheFallbackPct": 25.2,
+          "holdP50Ms": 17,
+          "holdP95Ms": 33.7,
+          "holdP99Ms": 37,
+          "holdMaxMs": 49.5,
+          "highResConvergeHoldP95Ms": 33.7,
+          "highResConvergeHoldMaxMs": 49.5,
+          "maxDisplayedJump": 11,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 433,
+          "finalDisplayedFrame": 433,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 1105,
+          "fetchCompleted": 1105,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 8.8,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 174.8,
+              "target": 18,
+              "displayed": 16,
+              "isAtlas": false
+            },
+            {
+              "tMs": 342.5,
+              "target": 47,
+              "displayed": 42,
+              "isAtlas": false
+            },
+            {
+              "tMs": 510.6,
+              "target": 76,
+              "displayed": 71,
+              "isAtlas": false
+            },
+            {
+              "tMs": 676.7,
+              "target": 105,
+              "displayed": 100,
+              "isAtlas": false
+            },
+            {
+              "tMs": 842.5,
+              "target": 136,
+              "displayed": 131,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1009.9,
+              "target": 168,
+              "displayed": 164,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1175.6,
+              "target": 198,
+              "displayed": 194,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1343.9,
+              "target": 229,
+              "displayed": 226,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1508.8,
+              "target": 259,
+              "displayed": 258,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1674.9,
+              "target": 290,
+              "displayed": 286,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1842.5,
+              "target": 321,
+              "displayed": 320,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2009.2,
+              "target": 351,
+              "displayed": 346,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2175.2,
+              "target": 382,
+              "displayed": 378,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2341.8,
+              "target": 411,
+              "displayed": 406,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2509.6,
+              "target": 425,
+              "displayed": 424,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2675.8,
+              "target": 430,
+              "displayed": 430,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2842.2,
+              "target": 432,
+              "displayed": 432,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3008.3,
+              "target": 432,
+              "displayed": 432,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3175.4,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3343.2,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3392.1,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            }
+          ]
+        },
+        "stopAndResume": {
+          "scenario": "stop-and-resume",
+          "inputDurationMs": 1688.5,
+          "settleDurationMs": 1155,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 433,
+          "activeMovementMs": 1391.8,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 78,
+          "uniqueFrameRatePerSec": 56.04,
+          "indexAdvanceEvents": 78,
+          "indexAdvanceRatePerSec": 56.04,
+          "qualityRefinementCount": 29,
+          "canvasTotalDraws": 107,
+          "canvasDrawRatePerSec": 37.57,
+          "targetUniqueCount": 106,
+          "targetFramesSpan": 346,
+          "targetRatePerSec": 76.16,
+          "exactHighResDrawPct": 65.4,
+          "atlasFallbackDrawPct": 5.6,
+          "nearestCacheFallbackPct": 29,
+          "holdP50Ms": 21.4,
+          "holdP95Ms": 35.9,
+          "holdP99Ms": 51.1,
+          "holdMaxMs": 51.1,
+          "highResConvergeHoldP95Ms": 35.9,
+          "highResConvergeHoldMaxMs": 51.1,
+          "maxDisplayedJump": 15,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 779,
+          "finalDisplayedFrame": 779,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 1464,
+          "fetchCompleted": 1464,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 5.6,
+              "target": 433,
+              "displayed": 433,
+              "isAtlas": false
+            },
+            {
+              "tMs": 138.4,
+              "target": 450,
+              "displayed": 450,
+              "isAtlas": false
+            },
+            {
+              "tMs": 270.5,
+              "target": 482,
+              "displayed": 474,
+              "isAtlas": false
+            },
+            {
+              "tMs": 403.9,
+              "target": 524,
+              "displayed": 512,
+              "isAtlas": false
+            },
+            {
+              "tMs": 537.9,
+              "target": 566,
+              "displayed": 554,
+              "isAtlas": false
+            },
+            {
+              "tMs": 671.1,
+              "target": 588,
+              "displayed": 586,
+              "isAtlas": false
+            },
+            {
+              "tMs": 804.4,
+              "target": 598,
+              "displayed": 598,
+              "isAtlas": false
+            },
+            {
+              "tMs": 938,
+              "target": 603,
+              "displayed": 602,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1070.1,
+              "target": 604,
+              "displayed": 604,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1204.9,
+              "target": 605,
+              "displayed": 605,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1339.5,
+              "target": 627,
+              "displayed": 622,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1470.9,
+              "target": 659,
+              "displayed": 658,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1604.8,
+              "target": 702,
+              "displayed": 686,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1737.2,
+              "target": 743,
+              "displayed": 736,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1870.5,
+              "target": 763,
+              "displayed": 762,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2004.6,
+              "target": 772,
+              "displayed": 772,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2138.9,
+              "target": 776,
+              "displayed": 776,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2271.1,
+              "target": 778,
+              "displayed": 777,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2403.2,
+              "target": 778,
+              "displayed": 778,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2538.8,
+              "target": 779,
+              "displayed": 778,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2669.7,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2803.7,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2853.8,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            }
+          ]
+        },
+        "burstsAndReversal": {
+          "scenario": "bursts-and-reversal",
+          "inputDurationMs": 1525.9,
+          "settleDurationMs": 1160,
+          "settled": true,
+          "finalConverged": true,
+          "startDisplayedFrame": 779,
+          "activeMovementMs": 1399.9,
+          "browserRafFps": 60.2,
+          "uniqueDisplayedFrames": 43,
+          "uniqueFrameRatePerSec": 30.72,
+          "indexAdvanceEvents": 55,
+          "indexAdvanceRatePerSec": 39.29,
+          "qualityRefinementCount": 13,
+          "canvasTotalDraws": 68,
+          "canvasDrawRatePerSec": 25.25,
+          "targetUniqueCount": 74,
+          "targetFramesSpan": 180,
+          "targetRatePerSec": 52.86,
+          "exactHighResDrawPct": 36.8,
+          "atlasFallbackDrawPct": 23.5,
+          "nearestCacheFallbackPct": 39.7,
+          "holdP50Ms": 25.1,
+          "holdP95Ms": 36.4,
+          "holdP99Ms": 51.2,
+          "holdMaxMs": 51.2,
+          "highResConvergeHoldP95Ms": 36.4,
+          "highResConvergeHoldMaxMs": 51.2,
+          "maxDisplayedJump": 20,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 959,
+          "finalDisplayedFrame": 959,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 30,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 248832000,
+            "estimatedDecodedRgbaMiB": 237.3,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 1713,
+          "fetchCompleted": 1713,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 7.1,
+              "target": 779,
+              "displayed": 779,
+              "isAtlas": false
+            },
+            {
+              "tMs": 135.5,
+              "target": 807,
+              "displayed": 803,
+              "isAtlas": false
+            },
+            {
+              "tMs": 269.5,
+              "target": 869,
+              "displayed": 848,
+              "isAtlas": false
+            },
+            {
+              "tMs": 402.7,
+              "target": 936,
+              "displayed": 928,
+              "isAtlas": false
+            },
+            {
+              "tMs": 538.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 670.3,
+              "target": 939,
+              "displayed": 942,
+              "isAtlas": false
+            },
+            {
+              "tMs": 801.3,
+              "target": 891,
+              "displayed": 904,
+              "isAtlas": false
+            },
+            {
+              "tMs": 935.6,
+              "target": 834,
+              "displayed": 840,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1068.1,
+              "target": 807,
+              "displayed": 808,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1200.8,
+              "target": 833,
+              "displayed": 829,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1334.3,
+              "target": 887,
+              "displayed": 878,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1467.5,
+              "target": 944,
+              "displayed": 936,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1605.2,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1734.7,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1875.5,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2001,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2134.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2267.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2401.8,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2533.5,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2667.5,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2700.2,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            }
+          ]
+        }
+      }
+    },
+    "mobileSlow4G": [
+      {
+        "runName": "mobile-slow4g-4x-1",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "cpuThrottling": 4,
+        "networkProfile": {
+          "name": "CDP-Slow-4G (1.6Mbps/150ms)",
+          "downloadBps": 209715.2,
+          "latencyMs": 150
+        },
+        "cacheConfig": "cold (Network.setCacheDisabled: true)",
+        "atlasHeaderCache": "no-cache",
+        "loadMetrics": {
+          "lcpMs": 2424,
+          "lcpTag": "IMG",
+          "lcpUrl": "/hero-sequence-mobile/frame-0001.webp",
+          "ttfbMs": 5,
+          "loadDelayMs": 202,
+          "loadDurationMs": 1409,
+          "renderDelayMs": 806,
+          "lcpResourceTransferBytes": 79968,
+          "cls": 0.0016,
+          "longTaskCount": 4,
+          "longTaskMaxMs": 753
+        },
+        "scenarios": {
+          "fastForward": {
+            "scenario": "fast-forward",
+            "inputDurationMs": 1433.3,
+            "settleDurationMs": 4554,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 2648.8,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 4,
+            "uniqueFrameRatePerSec": 1.51,
+            "indexAdvanceEvents": 4,
+            "indexAdvanceRatePerSec": 1.51,
+            "qualityRefinementCount": 2,
+            "canvasTotalDraws": 6,
+            "canvasDrawRatePerSec": 1,
+            "targetUniqueCount": 19,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 7.17,
+            "exactHighResDrawPct": 33.3,
+            "atlasFallbackDrawPct": 16.7,
+            "nearestCacheFallbackPct": 50,
+            "holdP50Ms": 947.2,
+            "holdP95Ms": 1582.8,
+            "holdP99Ms": 1582.8,
+            "holdMaxMs": 1582.8,
+            "highResConvergeHoldP95Ms": 2299.9,
+            "highResConvergeHoldMaxMs": 2299.9,
+            "maxDisplayedJump": 834,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 8,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 16588800,
+              "estimatedDecodedRgbaMiB": 15.82,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 12,
+            "fetchCompleted": 8,
+            "abortedCount": 1,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 2.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 302.4,
+                "target": 215,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 598.7,
+                "target": 430,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 899.9,
+                "target": 644,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1199.7,
+                "target": 806,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1499.3,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1799.5,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2101.1,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2399.3,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2699.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3002.1,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3304.2,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3600.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3899.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4199.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4501.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4799.1,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 5099.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5399.2,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5700.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5984.1,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          },
+          "fastReverse": {
+            "scenario": "fast-reverse",
+            "inputDurationMs": 1135.1,
+            "settleDurationMs": 4522,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 959,
+            "activeMovementMs": 897.6,
+            "browserRafFps": 60.1,
+            "uniqueDisplayedFrames": 18,
+            "uniqueFrameRatePerSec": 20.05,
+            "indexAdvanceEvents": 18,
+            "indexAdvanceRatePerSec": 20.05,
+            "qualityRefinementCount": 5,
+            "canvasTotalDraws": 23,
+            "canvasDrawRatePerSec": 4.09,
+            "targetUniqueCount": 18,
+            "targetFramesSpan": 913,
+            "targetRatePerSec": 20.05,
+            "exactHighResDrawPct": 43.5,
+            "atlasFallbackDrawPct": 56.5,
+            "nearestCacheFallbackPct": 0,
+            "holdP50Ms": 60.3,
+            "holdP95Ms": 79.8,
+            "holdP99Ms": 79.8,
+            "holdMaxMs": 79.8,
+            "highResConvergeHoldP95Ms": 79.8,
+            "highResConvergeHoldMaxMs": 79.8,
+            "maxDisplayedJump": 66,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 0,
+            "finalDisplayedFrame": 0,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 12,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 24883200,
+              "estimatedDecodedRgbaMiB": 23.73,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 16,
+            "fetchCompleted": 12,
+            "abortedCount": 1,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 17.8,
+                "target": 913,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 280.5,
+                "target": 698,
+                "displayed": 698,
+                "isAtlas": false
+              },
+              {
+                "tMs": 546.7,
+                "target": 483,
+                "displayed": 488,
+                "isAtlas": true
+              },
+              {
+                "tMs": 812,
+                "target": 269,
+                "displayed": 276,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1082,
+                "target": 0,
+                "displayed": 54,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1348.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1612.8,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1878.3,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2148.3,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2413,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2682.8,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2947.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3214.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3479,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3745.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4012.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4278.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4545.8,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4813,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5078.3,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5345.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5611.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5646,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              }
+            ]
+          },
+          "slowForward": {
+            "scenario": "slow-forward",
+            "inputDurationMs": 2116.4,
+            "settleDurationMs": 4514,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 4212,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 16,
+            "uniqueFrameRatePerSec": 3.8,
+            "indexAdvanceEvents": 16,
+            "indexAdvanceRatePerSec": 3.8,
+            "qualityRefinementCount": 2,
+            "canvasTotalDraws": 18,
+            "canvasDrawRatePerSec": 2.72,
+            "targetUniqueCount": 16,
+            "targetFramesSpan": 434,
+            "targetRatePerSec": 3.8,
+            "exactHighResDrawPct": 16.7,
+            "atlasFallbackDrawPct": 77.8,
+            "nearestCacheFallbackPct": 5.6,
+            "holdP50Ms": 135.9,
+            "holdP95Ms": 2357.2,
+            "holdP99Ms": 2357.2,
+            "holdMaxMs": 2357.2,
+            "highResConvergeHoldP95Ms": 2357.2,
+            "highResConvergeHoldMaxMs": 2357.2,
+            "maxDisplayedJump": 38,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 434,
+            "finalDisplayedFrame": 434,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 20,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 41472000,
+              "estimatedDecodedRgbaMiB": 39.55,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 28,
+            "fetchCompleted": 20,
+            "abortedCount": 5,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 4.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 323.1,
+                "target": 87,
+                "displayed": 81,
+                "isAtlas": true
+              },
+              {
+                "tMs": 638.7,
+                "target": 145,
+                "displayed": 130,
+                "isAtlas": true
+              },
+              {
+                "tMs": 954.9,
+                "target": 202,
+                "displayed": 195,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1270.3,
+                "target": 260,
+                "displayed": 260,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1588,
+                "target": 347,
+                "displayed": 341,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1908.3,
+                "target": 405,
+                "displayed": 390,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2221.1,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2538.9,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2854.7,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3170.8,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3489.1,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3802.8,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4122.1,
+                "target": 434,
+                "displayed": 423,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4436.9,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4753.8,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5069.6,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5387.4,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5704.2,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 6023,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 6340.7,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 6621.7,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              }
+            ]
+          },
+          "stopAndResume": {
+            "scenario": "stop-and-resume",
+            "inputDurationMs": 1476.4,
+            "settleDurationMs": 4519,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 434,
+            "activeMovementMs": 3133.6,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 13,
+            "uniqueFrameRatePerSec": 4.15,
+            "indexAdvanceEvents": 13,
+            "indexAdvanceRatePerSec": 4.15,
+            "qualityRefinementCount": 3,
+            "canvasTotalDraws": 16,
+            "canvasDrawRatePerSec": 2.67,
+            "targetUniqueCount": 13,
+            "targetFramesSpan": 347,
+            "targetRatePerSec": 4.15,
+            "exactHighResDrawPct": 25,
+            "atlasFallbackDrawPct": 75,
+            "nearestCacheFallbackPct": 0,
+            "holdP50Ms": 66.4,
+            "holdP95Ms": 2414.5,
+            "holdP99Ms": 2414.5,
+            "holdMaxMs": 2414.5,
+            "highResConvergeHoldP95Ms": 2414.5,
+            "highResConvergeHoldMaxMs": 2414.5,
+            "maxDisplayedJump": 33,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 781,
+            "finalDisplayedFrame": 781,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 26,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 53913600,
+              "estimatedDecodedRgbaMiB": 51.42,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 36,
+            "fetchCompleted": 26,
+            "abortedCount": 7,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 9.9,
+                "target": 434,
+                "displayed": 434,
+                "isAtlas": false
+              },
+              {
+                "tMs": 312.1,
+                "target": 578,
+                "displayed": 569,
+                "isAtlas": true
+              },
+              {
+                "tMs": 606.5,
+                "target": 607,
+                "displayed": 601,
+                "isAtlas": true
+              },
+              {
+                "tMs": 908.6,
+                "target": 607,
+                "displayed": 601,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1207.4,
+                "target": 665,
+                "displayed": 650,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1506.8,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1808.3,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2106.5,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2408.3,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2707.9,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3009.9,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3306.9,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3606.6,
+                "target": 781,
+                "displayed": 780,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3912.8,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4207.6,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4508,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4806.1,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5107.5,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5406.3,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5706.8,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5991.8,
+                "target": 781,
+                "displayed": 781,
+                "isAtlas": false
+              }
+            ]
+          },
+          "burstsAndReversal": {
+            "scenario": "bursts-and-reversal",
+            "inputDurationMs": 1110.6,
+            "settleDurationMs": 4552,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 781,
+            "activeMovementMs": 639.4,
+            "browserRafFps": 60.1,
+            "uniqueDisplayedFrames": 10,
+            "uniqueFrameRatePerSec": 15.64,
+            "indexAdvanceEvents": 15,
+            "indexAdvanceRatePerSec": 23.46,
+            "qualityRefinementCount": 7,
+            "canvasTotalDraws": 22,
+            "canvasDrawRatePerSec": 3.9,
+            "targetUniqueCount": 6,
+            "targetFramesSpan": 178,
+            "targetRatePerSec": 9.38,
+            "exactHighResDrawPct": 45.5,
+            "atlasFallbackDrawPct": 40.9,
+            "nearestCacheFallbackPct": 13.6,
+            "holdP50Ms": 48,
+            "holdP95Ms": 77.5,
+            "holdP99Ms": 77.5,
+            "holdMaxMs": 77.5,
+            "highResConvergeHoldP95Ms": 77.5,
+            "highResConvergeHoldMaxMs": 77.5,
+            "maxDisplayedJump": 49,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 30,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 62208000,
+              "estimatedDecodedRgbaMiB": 59.33,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 40,
+            "fetchCompleted": 30,
+            "abortedCount": 7,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 14.9,
+                "target": 824,
+                "displayed": 781,
+                "isAtlas": false
+              },
+              {
+                "tMs": 292.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 575,
+                "target": 824,
+                "displayed": 829,
+                "isAtlas": true
+              },
+              {
+                "tMs": 861.2,
+                "target": 911,
+                "displayed": 861,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1141.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1424.7,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1710.1,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1991.5,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2277.1,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2559.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2845.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3126.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3408.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3691.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3974.7,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4257.5,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4541.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4824.7,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5109.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5391.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5659.5,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "runName": "mobile-slow4g-4x-2",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "cpuThrottling": 4,
+        "networkProfile": {
+          "name": "CDP-Slow-4G (1.6Mbps/150ms)",
+          "downloadBps": 209715.2,
+          "latencyMs": 150
+        },
+        "cacheConfig": "cold (Network.setCacheDisabled: true)",
+        "atlasHeaderCache": "no-cache",
+        "loadMetrics": {
+          "lcpMs": 2472,
+          "lcpTag": "IMG",
+          "lcpUrl": "/hero-sequence-mobile/frame-0001.webp",
+          "ttfbMs": 4,
+          "loadDelayMs": 189,
+          "loadDurationMs": 1405,
+          "renderDelayMs": 872,
+          "lcpResourceTransferBytes": 79968,
+          "cls": 0.0016,
+          "longTaskCount": 4,
+          "longTaskMaxMs": 799
+        },
+        "scenarios": {
+          "fastForward": {
+            "scenario": "fast-forward",
+            "inputDurationMs": 1424,
+            "settleDurationMs": 4519,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 2483.7,
+            "browserRafFps": 60,
+            "uniqueDisplayedFrames": 4,
+            "uniqueFrameRatePerSec": 1.61,
+            "indexAdvanceEvents": 4,
+            "indexAdvanceRatePerSec": 1.61,
+            "qualityRefinementCount": 2,
+            "canvasTotalDraws": 6,
+            "canvasDrawRatePerSec": 1.01,
+            "targetUniqueCount": 19,
+            "targetFramesSpan": 959,
+            "targetRatePerSec": 7.65,
+            "exactHighResDrawPct": 33.3,
+            "atlasFallbackDrawPct": 16.7,
+            "nearestCacheFallbackPct": 50,
+            "holdP50Ms": 915.1,
+            "holdP95Ms": 1418.3,
+            "holdP99Ms": 1418.3,
+            "holdMaxMs": 1418.3,
+            "highResConvergeHoldP95Ms": 2281,
+            "highResConvergeHoldMaxMs": 2281,
+            "maxDisplayedJump": 834,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 8,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 16588800,
+              "estimatedDecodedRgbaMiB": 15.82,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 12,
+            "fetchCompleted": 8,
+            "abortedCount": 1,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 1.8,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 283.7,
+                "target": 215,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 573.1,
+                "target": 430,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 851.6,
+                "target": 591,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1138.3,
+                "target": 806,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1417.1,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1700.6,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1983.7,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2268.9,
+                "target": 959,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2550.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2833.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3118.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3400.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3685.2,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3967.7,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4251.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4534.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4820.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5100.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5384.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5667.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5933.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          },
+          "fastReverse": {
+            "scenario": "fast-reverse",
+            "inputDurationMs": 1112.9,
+            "settleDurationMs": 4562,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 959,
+            "activeMovementMs": 870.4,
+            "browserRafFps": 60.1,
+            "uniqueDisplayedFrames": 18,
+            "uniqueFrameRatePerSec": 20.68,
+            "indexAdvanceEvents": 18,
+            "indexAdvanceRatePerSec": 20.68,
+            "qualityRefinementCount": 5,
+            "canvasTotalDraws": 23,
+            "canvasDrawRatePerSec": 4.06,
+            "targetUniqueCount": 18,
+            "targetFramesSpan": 913,
+            "targetRatePerSec": 20.68,
+            "exactHighResDrawPct": 43.5,
+            "atlasFallbackDrawPct": 56.5,
+            "nearestCacheFallbackPct": 0,
+            "holdP50Ms": 53.3,
+            "holdP95Ms": 81.5,
+            "holdP99Ms": 81.5,
+            "holdMaxMs": 81.5,
+            "highResConvergeHoldP95Ms": 81.5,
+            "highResConvergeHoldMaxMs": 81.5,
+            "maxDisplayedJump": 66,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 0,
+            "finalDisplayedFrame": 0,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 12,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 24883200,
+              "estimatedDecodedRgbaMiB": 23.73,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 16,
+            "fetchCompleted": 12,
+            "abortedCount": 1,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 13,
+                "target": 913,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 295,
+                "target": 698,
+                "displayed": 698,
+                "isAtlas": false
+              },
+              {
+                "tMs": 582.3,
+                "target": 430,
+                "displayed": 488,
+                "isAtlas": true
+              },
+              {
+                "tMs": 859.5,
+                "target": 215,
+                "displayed": 228,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1143.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1427.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1707,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1992.5,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2274.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2557.4,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2842.6,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3123.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3407.5,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3690.4,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3974.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4259,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4540.8,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4823.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5107.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5392.8,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5673.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "runName": "mobile-slow4g-4x-3",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "cpuThrottling": 4,
+        "networkProfile": {
+          "name": "CDP-Slow-4G (1.6Mbps/150ms)",
+          "downloadBps": 209715.2,
+          "latencyMs": 150
+        },
+        "cacheConfig": "cold (Network.setCacheDisabled: true)",
+        "atlasHeaderCache": "no-cache",
+        "loadMetrics": {
+          "lcpMs": 2416,
+          "lcpTag": "IMG",
+          "lcpUrl": "/hero-sequence-mobile/frame-0001.webp",
+          "ttfbMs": 2,
+          "loadDelayMs": 194,
+          "loadDurationMs": 1405,
+          "renderDelayMs": 812,
+          "lcpResourceTransferBytes": 79968,
+          "cls": 0.0016,
+          "longTaskCount": 3,
+          "longTaskMaxMs": 753
+        },
+        "scenarios": {
+          "fastForward": {
+            "scenario": "fast-forward",
+            "inputDurationMs": 1416.7,
+            "settleDurationMs": 4531,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 0,
+            "activeMovementMs": 1347.9,
+            "browserRafFps": 60.1,
+            "uniqueDisplayedFrames": 6,
+            "uniqueFrameRatePerSec": 4.45,
+            "indexAdvanceEvents": 6,
+            "indexAdvanceRatePerSec": 4.45,
+            "qualityRefinementCount": 2,
+            "canvasTotalDraws": 8,
+            "canvasDrawRatePerSec": 1.35,
+            "targetUniqueCount": 18,
+            "targetFramesSpan": 905,
+            "targetRatePerSec": 13.35,
+            "exactHighResDrawPct": 25,
+            "atlasFallbackDrawPct": 37.5,
+            "nearestCacheFallbackPct": 37.5,
+            "holdP50Ms": 171,
+            "holdP95Ms": 840.1,
+            "holdP99Ms": 840.1,
+            "holdMaxMs": 840.1,
+            "highResConvergeHoldP95Ms": 4110.2,
+            "highResConvergeHoldMaxMs": 4110.2,
+            "maxDisplayedJump": 720,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 959,
+            "finalDisplayedFrame": 959,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 9,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 18662400,
+              "estimatedDecodedRgbaMiB": 17.8,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 12,
+            "fetchCompleted": 9,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 20.7,
+                "target": 54,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 294.4,
+                "target": 215,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 586.4,
+                "target": 430,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 860.8,
+                "target": 591,
+                "displayed": 54,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1155.7,
+                "target": 806,
+                "displayed": 125,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1426.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1716.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1994.8,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2278,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2560.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 2844.6,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3127.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3412,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3693.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 3977.7,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4260.5,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4544.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 4826.9,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 5111.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 5394.2,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": true
+              },
+              {
+                "tMs": 5677.4,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5944.3,
+                "target": 959,
+                "displayed": 959,
+                "isAtlas": false
+              }
+            ]
+          },
+          "fastReverse": {
+            "scenario": "fast-reverse",
+            "inputDurationMs": 1108.7,
+            "settleDurationMs": 4525,
+            "settled": false,
+            "finalConverged": true,
+            "startDisplayedFrame": 959,
+            "activeMovementMs": 842.6,
+            "browserRafFps": 60.1,
+            "uniqueDisplayedFrames": 18,
+            "uniqueFrameRatePerSec": 21.36,
+            "indexAdvanceEvents": 18,
+            "indexAdvanceRatePerSec": 21.36,
+            "qualityRefinementCount": 5,
+            "canvasTotalDraws": 23,
+            "canvasDrawRatePerSec": 4.1,
+            "targetUniqueCount": 18,
+            "targetFramesSpan": 913,
+            "targetRatePerSec": 21.36,
+            "exactHighResDrawPct": 47.8,
+            "atlasFallbackDrawPct": 52.2,
+            "nearestCacheFallbackPct": 0,
+            "holdP50Ms": 53,
+            "holdP95Ms": 85.1,
+            "holdP99Ms": 85.1,
+            "holdMaxMs": 85.1,
+            "highResConvergeHoldP95Ms": 85.1,
+            "highResConvergeHoldMaxMs": 85.1,
+            "maxDisplayedJump": 65,
+            "dirInversions": 0,
+            "directionalCorrectness": true,
+            "finalTargetFrame": 0,
+            "finalDisplayedFrame": 0,
+            "finalExactCacheHit": true,
+            "finalDisplayedIsAtlas": false,
+            "cacheOccupancy": {
+              "entries": 13,
+              "capacity": 40,
+              "estimatedDecodedRgbaBytes": 26956800,
+              "estimatedDecodedRgbaMiB": 25.71,
+              "atlasBytesRgba": 8847360
+            },
+            "atlasLoaded": true,
+            "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+            "fetchStarted": 16,
+            "fetchCompleted": 13,
+            "abortedCount": 0,
+            "retryCount": 0,
+            "displayedFrameTraceSample": [
+              {
+                "tMs": 20.4,
+                "target": 913,
+                "displayed": 959,
+                "isAtlas": false
+              },
+              {
+                "tMs": 275.8,
+                "target": 698,
+                "displayed": 698,
+                "isAtlas": false
+              },
+              {
+                "tMs": 542.9,
+                "target": 483,
+                "displayed": 488,
+                "isAtlas": true
+              },
+              {
+                "tMs": 817.1,
+                "target": 215,
+                "displayed": 276,
+                "isAtlas": true
+              },
+              {
+                "tMs": 1078,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1344.5,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1608.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 1876.6,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2143.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2409.4,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2676.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 2948.4,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3210.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3476.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 3743,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4011.2,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4276.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4543.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 4808.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5076.7,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5342.9,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5611.1,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              },
+              {
+                "tMs": 5627.4,
+                "target": 0,
+                "displayed": 0,
+                "isAtlas": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "mobileMidTier": {
+      "runName": "mobile-midtier",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "cpuThrottling": 4,
+      "networkProfile": {
+        "name": "CDP-MidTier (4.5Mbps/70ms)",
+        "downloadBps": 589824,
+        "latencyMs": 70
+      },
+      "cacheConfig": "cold (Network.setCacheDisabled: true)",
+      "atlasHeaderCache": "no-cache",
+      "loadMetrics": {
+        "lcpMs": 1536,
+        "lcpTag": "IMG",
+        "lcpUrl": "/hero-sequence-mobile/frame-0001.webp",
+        "ttfbMs": 2,
+        "loadDelayMs": 124,
+        "loadDurationMs": 551,
+        "renderDelayMs": 858,
+        "lcpResourceTransferBytes": 79968,
+        "cls": 0.0016,
+        "longTaskCount": 4,
+        "longTaskMaxMs": 729
+      },
+      "scenarios": {
+        "fastForward": {
+          "scenario": "fast-forward",
+          "inputDurationMs": 1112.5,
+          "settleDurationMs": 4512,
+          "settled": false,
+          "finalConverged": true,
+          "startDisplayedFrame": 0,
+          "activeMovementMs": 1072,
+          "browserRafFps": 60,
+          "uniqueDisplayedFrames": 18,
+          "uniqueFrameRatePerSec": 16.79,
+          "indexAdvanceEvents": 18,
+          "indexAdvanceRatePerSec": 16.79,
+          "qualityRefinementCount": 7,
+          "canvasTotalDraws": 25,
+          "canvasDrawRatePerSec": 4.45,
+          "targetUniqueCount": 19,
+          "targetFramesSpan": 959,
+          "targetRatePerSec": 17.72,
+          "exactHighResDrawPct": 28,
+          "atlasFallbackDrawPct": 72,
+          "nearestCacheFallbackPct": 0,
+          "holdP50Ms": 58.9,
+          "holdP95Ms": 93.6,
+          "holdP99Ms": 93.6,
+          "holdMaxMs": 93.6,
+          "highResConvergeHoldP95Ms": 1461.5,
+          "highResConvergeHoldMaxMs": 1461.5,
+          "maxDisplayedJump": 65,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 959,
+          "finalDisplayedFrame": 959,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 24,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 49766400,
+            "estimatedDecodedRgbaMiB": 47.46,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 25,
+          "fetchCompleted": 24,
+          "abortedCount": 0,
+          "retryCount": 0,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 4.1,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 274.4,
+              "target": 269,
+              "displayed": 211,
+              "isAtlas": true
+            },
+            {
+              "tMs": 536.2,
+              "target": 483,
+              "displayed": 471,
+              "isAtlas": true
+            },
+            {
+              "tMs": 804.1,
+              "target": 698,
+              "displayed": 683,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1076.1,
+              "target": 959,
+              "displayed": 910,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1340.2,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1602.2,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1871.6,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": true
+            },
+            {
+              "tMs": 2137,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": true
+            },
+            {
+              "tMs": 2402.8,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": true
+            },
+            {
+              "tMs": 2669.8,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2938.2,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3203.6,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3469.9,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3736,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4003,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4269.9,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4537,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4805.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5068.8,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5336.9,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5605.3,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5623.8,
+              "target": 959,
+              "displayed": 959,
+              "isAtlas": false
+            }
+          ]
+        },
+        "fastReverse": {
+          "scenario": "fast-reverse",
+          "inputDurationMs": 1153.1,
+          "settleDurationMs": 4506,
+          "settled": false,
+          "finalConverged": true,
+          "startDisplayedFrame": 959,
+          "activeMovementMs": 835.8,
+          "browserRafFps": 60.1,
+          "uniqueDisplayedFrames": 18,
+          "uniqueFrameRatePerSec": 21.54,
+          "indexAdvanceEvents": 18,
+          "indexAdvanceRatePerSec": 21.54,
+          "qualityRefinementCount": 1,
+          "canvasTotalDraws": 19,
+          "canvasDrawRatePerSec": 3.37,
+          "targetUniqueCount": 18,
+          "targetFramesSpan": 913,
+          "targetRatePerSec": 21.54,
+          "exactHighResDrawPct": 42.1,
+          "atlasFallbackDrawPct": 57.9,
+          "nearestCacheFallbackPct": 0,
+          "holdP50Ms": 51.1,
+          "holdP95Ms": 88.7,
+          "holdP99Ms": 88.7,
+          "holdMaxMs": 88.7,
+          "highResConvergeHoldP95Ms": 88.7,
+          "highResConvergeHoldMaxMs": 88.7,
+          "maxDisplayedJump": 65,
+          "dirInversions": 0,
+          "directionalCorrectness": true,
+          "finalTargetFrame": 0,
+          "finalDisplayedFrame": 0,
+          "finalExactCacheHit": true,
+          "finalDisplayedIsAtlas": false,
+          "cacheOccupancy": {
+            "entries": 25,
+            "capacity": 40,
+            "estimatedDecodedRgbaBytes": 51840000,
+            "estimatedDecodedRgbaMiB": 49.44,
+            "atlasBytesRgba": 8847360
+          },
+          "atlasLoaded": true,
+          "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+          "fetchStarted": 31,
+          "fetchCompleted": 25,
+          "abortedCount": 0,
+          "retryCount": 3,
+          "displayedFrameTraceSample": [
+            {
+              "tMs": 18.6,
+              "target": 913,
+              "displayed": 959,
+              "isAtlas": false
+            },
+            {
+              "tMs": 291.1,
+              "target": 698,
+              "displayed": 698,
+              "isAtlas": false
+            },
+            {
+              "tMs": 574.2,
+              "target": 483,
+              "displayed": 488,
+              "isAtlas": true
+            },
+            {
+              "tMs": 860.8,
+              "target": 215,
+              "displayed": 228,
+              "isAtlas": true
+            },
+            {
+              "tMs": 1142.3,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1425.3,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1716.2,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 1992.6,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2274.7,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2557.8,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 2844.3,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3124.4,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3412.3,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3690.6,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 3974.7,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4257.8,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4543.5,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 4829.2,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5108.5,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5391.9,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            },
+            {
+              "tMs": 5658.1,
+              "target": 0,
+              "displayed": 0,
+              "isAtlas": false
+            }
+          ]
+        }
+      }
+    },
+    "mobileReducedMotion": {
+      "runName": "mobile-reduced-motion",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "cpuThrottling": 1,
+      "networkProfile": {
+        "name": "unthrottled-host",
+        "downloadBps": null,
+        "latencyMs": 0
+      },
+      "cacheConfig": "cold (Network.setCacheDisabled: true)",
+      "atlasHeaderCache": null,
+      "loadMetrics": {
+        "lcpMs": 424,
+        "lcpTag": "IMG",
+        "lcpUrl": "/hero-sequence-mobile/frame-0001.webp",
+        "ttfbMs": 2,
+        "loadDelayMs": 6,
+        "loadDurationMs": 6,
+        "renderDelayMs": 408,
+        "lcpResourceTransferBytes": 79968,
+        "cls": 0,
+        "longTaskCount": 1,
+        "longTaskMaxMs": 106
+      },
+      "scenarios": {
+        "reducedMotionStaticCheck": {
+          "reducedMotionEnabled": true,
+          "fetchStarted": 0,
+          "canvasTotalDraws": 0,
+          "atlasLoaded": false,
+          "scrollYAfterSwipe": 600,
+          "heroImgReady": true,
+          "h1InView": true,
+          "ctaInView": true,
+          "allStaticChecksPassed": true
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getOptimizedImageUrl } from '@/utils/media';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface PpfInteractiveSurfaceProps {
   imageSrc: string;
   isHovered?: boolean;
   pointerPos?: { x: number; y: number };
   velocity?: number;
+}
+
+function isInitialPpfWebglEnabled(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const nav = navigator as Navigator & {
+    deviceMemory?: number;
+    hardwareConcurrency?: number;
+    connection?: { saveData?: boolean };
+  };
+  if (nav.connection?.saveData) return false;
+  if (
+    window.innerWidth < 768 &&
+    ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
+      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2))
+  ) {
+    return false;
+  }
+  return true;
 }
 
 export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
@@ -14,7 +35,8 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
   velocity,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [webglSupported, setWebglSupported] = useState<boolean>(true);
+  const posterImgRef = useRef<HTMLImageElement | null>(null);
+  const [webglSupported, setWebglSupported] = useState<boolean>(isInitialPpfWebglEnabled);
 
   // Shader refs for 60fps performance without React re-renders
   const mouseRef = useRef<{ x: number; y: number }>({ x: 0.5, y: 0.5 });
@@ -31,17 +53,44 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const gl = canvas.getContext('webgl') || (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null);
-    if (!gl) {
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      hardwareConcurrency?: number;
+      connection?: { saveData?: boolean };
+    };
+    const isLowPowerDevice =
+      Boolean(nav.connection?.saveData) ||
+      (window.innerWidth < 768 &&
+        ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
+          (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2)));
+
+    if (isLowPowerDevice) {
       setWebglSupported(false);
       return;
     }
 
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isReducedMotion) {
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mqReduced.matches) {
       setWebglSupported(false);
       return;
     }
+
+    const container = canvas.parentElement;
+    let isDisposedOrLost = false;
+    let isVisible = false;
+    let isRunning = false;
+    let animationFrameId = 0;
+    let cleanupWebGl: (() => void) | null = null;
+    let wakeWebGl: (() => void) | null = null;
+
+    const initWebGl = () => {
+      if (cleanupWebGl || isDisposedOrLost) return;
+
+      const gl = canvas.getContext('webgl') || (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null);
+      if (!gl) {
+        setWebglSupported(false);
+        return;
+      }
 
     // VERTEX SHADER
     const vsSource = `
@@ -119,16 +168,26 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     const vertShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
     const fragShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
     if (!vertShader || !fragShader) {
+      if (vertShader) gl.deleteShader(vertShader);
+      if (fragShader) gl.deleteShader(fragShader);
       setWebglSupported(false);
       return;
     }
 
     const program = gl.createProgram();
-    if (!program) return;
+    if (!program) {
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      setWebglSupported(false);
+      return;
+    }
     gl.attachShader(program, vertShader);
     gl.attachShader(program, fragShader);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteShader(vertShader);
+      gl.deleteShader(fragShader);
+      gl.deleteProgram(program);
       setWebglSupported(false);
       return;
     }
@@ -174,24 +233,34 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     );
 
     const texture = gl.createTexture();
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.src = imageSrc;
+    let imageRequested = false;
     let imageLoaded = false;
+    let fallbackImg: HTMLImageElement | null = null;
 
     // Direct pointer event listeners on the container to prevent React rerenders
     let lastTime = 0;
     let lastPos = { x: 0.5, y: 0.5 };
-    const container = canvas.parentElement;
-
-    let animationFrameId = 0;
     let hoverValue = 0;
     let currentMouse = { x: 0.5, y: 0.5 };
-    let isVisible = false;
-    let isRunning = false;
+    let stageW = container?.clientWidth || window.innerWidth;
+    let stageH = container?.clientHeight || window.innerHeight;
+
+    const ro =
+      container && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const box = entries[0]?.contentRect;
+            if (box) {
+              stageW = box.width;
+              stageH = box.height;
+            }
+          })
+        : null;
+    if (ro && container) {
+      ro.observe(container);
+    }
 
     const wakeLoop = () => {
-      if (isVisible && !isRunning) {
+      if (!isDisposedOrLost && isVisible && !isRunning && !mqReduced.matches && !document.hidden) {
         isRunning = true;
         animationFrameId = requestAnimationFrame(render);
       }
@@ -231,15 +300,16 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     }
 
     const render = (time: number) => {
-      if (!isVisible) {
+      if (isDisposedOrLost || !isVisible || document.hidden || mqReduced.matches) {
         isRunning = false;
         return;
       }
 
-      if (canvas.parentElement) {
-        const width = canvas.parentElement.clientWidth;
-        const height = canvas.parentElement.clientHeight;
-        if (canvas.width !== width || canvas.height !== height) {
+      if (stageW > 0 && stageH > 0) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const width = Math.round(stageW * dpr);
+        const height = Math.round(stageH * dpr);
+        if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
           canvas.width = width;
           canvas.height = height;
           gl.viewport(0, 0, width, height);
@@ -290,10 +360,11 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       animationFrameId = requestAnimationFrame(render);
     };
 
-    image.onload = () => {
+    const uploadTexture = (sourceEl: HTMLImageElement) => {
+      if (isDisposedOrLost || sourceEl.naturalWidth === 0) return;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceEl);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -302,29 +373,92 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       wakeLoop();
     };
 
-    // IntersectionObserver to pause rendering when offscreen
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible) {
-            wakeLoop();
+    const primaryImg = posterImgRef.current;
+    const onPrimaryLoad = () => {
+      if (primaryImg) uploadTexture(primaryImg);
+    };
+    const onPrimaryError = () => {
+      fallbackImg = new Image();
+      fallbackImg.crossOrigin = 'anonymous';
+      fallbackImg.onload = () => {
+        if (fallbackImg) uploadTexture(fallbackImg);
+      };
+      fallbackImg.src = getOptimizedImageUrl(imageSrc, 1200);
+    };
+
+    const startTextureLoadIfNeeded = () => {
+      if (imageRequested) return;
+      imageRequested = true;
+      if (primaryImg) {
+        if (primaryImg.complete) {
+          if (primaryImg.naturalWidth > 0) {
+            uploadTexture(primaryImg);
+          } else {
+            onPrimaryError();
           }
-        });
-      },
-      { threshold: 0.01 }
-    );
+        } else {
+          primaryImg.addEventListener('load', onPrimaryLoad, { once: true });
+          primaryImg.addEventListener('error', onPrimaryError, { once: true });
+        }
+      } else {
+        onPrimaryError();
+      }
+    };
 
-    observer.observe(canvas);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      observer.disconnect();
+    const detachListeners = () => {
+      document.removeEventListener('visibilitychange', onVisibilityOrMotion);
+      mqReduced.removeEventListener('change', onVisibilityOrMotion);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       if (container) {
         container.removeEventListener('pointermove', handlePointerMove);
         container.removeEventListener('pointerenter', handlePointerEnter);
         container.removeEventListener('pointerleave', handlePointerLeave);
       }
+    };
+
+    const onVisibilityOrMotion = () => {
+      if (mqReduced.matches) {
+        isDisposedOrLost = true;
+        isVisible = false;
+        isRunning = false;
+        cancelAnimationFrame(animationFrameId);
+        detachListeners();
+        setWebglSupported(false);
+        return;
+      }
+      if (!document.hidden && isVisible) {
+        wakeLoop();
+      }
+    };
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      isDisposedOrLost = true;
+      isRunning = false;
+      cancelAnimationFrame(animationFrameId);
+      detachListeners();
+      setWebglSupported(false);
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityOrMotion);
+    mqReduced.addEventListener('change', onVisibilityOrMotion);
+    canvas.addEventListener('webglcontextlost', onContextLost);
+
+    wakeWebGl = () => {
+      startTextureLoadIfNeeded();
+      wakeLoop();
+    };
+
+    cleanupWebGl = () => {
+      ro?.disconnect();
+      if (primaryImg) {
+        primaryImg.removeEventListener('load', onPrimaryLoad);
+        primaryImg.removeEventListener('error', onPrimaryError);
+      }
+      if (fallbackImg) {
+        fallbackImg.onload = null;
+      }
+      detachListeners();
       gl.deleteTexture(texture);
       gl.deleteBuffer(positionBuffer);
       gl.deleteBuffer(texCoordBuffer);
@@ -332,23 +466,58 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       gl.deleteShader(fragShader);
       gl.deleteProgram(program);
     };
+
+    wakeWebGl();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible) {
+            if (!cleanupWebGl) {
+              initWebGl();
+            } else {
+              wakeWebGl?.();
+            }
+          }
+        });
+      },
+      { rootMargin: '550px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(canvas);
+
+    return () => {
+      isDisposedOrLost = true;
+      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      cleanupWebGl?.();
+    };
   }, [imageSrc]);
 
   if (!webglSupported) {
     return (
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center opacity-60"
-        style={{ backgroundImage: `url(${imageSrc})` }}
+      <ResponsivePicture
+        src={imageSrc}
+        alt=""
+        aria-hidden="true"
+        sizes="(max-width: 768px) 95vw, 55vw"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"
       />
     );
   }
 
   return (
     <>
-      <img
+      <ResponsivePicture
+        ref={posterImgRef}
         src={imageSrc}
         alt=""
         aria-hidden="true"
+        sizes="(max-width: 768px) 95vw, 55vw"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"

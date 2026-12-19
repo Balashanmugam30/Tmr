@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { companyData } from '@/data/company';
-import { productsData } from '@/data/products';
+import { productsIndex, prefetchProductDetail } from '@/utils/productLoader';
 import { ProductHeroCarousel, ProductItem } from '@/components/ProductHeroCarousel';
 import { EmptySearchState } from '@/components/EmptySearchState';
 import { ExternalProductSalesSection } from '@/sections/products/ExternalProductSalesSection';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { LazyVideo } from '@/components/LazyVideo';
+import productMediaManifest from '@/data/productMediaManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
+
+registerMediaManifest(productMediaManifest);
 
 export const ProductsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -15,13 +22,20 @@ export const ProductsPage: React.FC = () => {
   const [pinnedFaqs, setPinnedFaqs] = useState<Set<number>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('ALL');
-  const [inspectPos, setInspectPos] = useState<{ x: number; y: number; active: boolean }>({
-    x: 50,
-    y: 50,
-    active: false,
-  });
+
+  const inspectStageRef = useRef<HTMLDivElement>(null);
+  const inspectImgRef = useRef<HTMLImageElement>(null);
+  const inspectBadgeRef = useRef<HTMLDivElement>(null);
+  const inspectRafRef = useRef<number>(0);
 
   const runwayScrollRef = useRef<HTMLDivElement>(null);
+  const runwayMetricsRef = useRef<{ cardStep: number; tailWidth: number; mainWidth: number }>({
+    cardStep: 404,
+    tailWidth: 2424,
+    mainWidth: 25452,
+  });
+  const scrollAccumRef = useRef<number>(0);
+  const runwayVideoRef = useRef<HTMLVideoElement>(null);
   const isTrainHoveredRef = useRef<boolean>(false);
   const isMouseDownRef = useRef<boolean>(false);
   const startXRef = useRef<number>(0);
@@ -42,6 +56,7 @@ export const ProductsPage: React.FC = () => {
       'TOOLS',
       'ACCESSORIES',
     ];
+    let scrollTimer: ReturnType<typeof setTimeout> | null = null;
     const categoryParam = searchParams.get('category');
     if (categoryParam) {
       const upperCategory = categoryParam.trim().toUpperCase();
@@ -54,30 +69,108 @@ export const ProductsPage: React.FC = () => {
       // Smooth scroll to Section 07 Product Collection (#product-catalogue)
       const catalogueEl = document.getElementById('product-catalogue');
       if (catalogueEl) {
-        setTimeout(() => {
+        scrollTimer = setTimeout(() => {
           catalogueEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 150);
       }
     }
+    return () => {
+      if (scrollTimer) clearTimeout(scrollTimer);
+    };
   }, [location.search, searchParams]);
 
-  // Continuous linear auto-drift loop (only active when marquee is onscreen & motion allowed)
+  // Measure runway geometry outside rAF & scroll handlers via ResizeObserver
+  const filteredProducts = productsIndex.filter((product) => {
+    const filter = selectedCategoryFilter.toUpperCase();
+    const matchesCategory =
+      filter === 'ALL' ||
+      product.category.toUpperCase() === filter ||
+      (filter === '3M' && product.brand.toUpperCase().includes('3M')) ||
+      (filter === "MEGUIAR'S" && product.brand.toUpperCase().includes('MEGUIAR')) ||
+      (filter === 'WÜRTH' && product.brand.toUpperCase().includes('WÜRTH'));
+    const matchesSearch =
+      searchQuery.trim() === '' ||
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.sku.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  // Compact edge-clone window (up to 6 edge clones each side instead of 3x full list)
+  const edgeCloneCount = Math.min(filteredProducts.length, 6);
+  const infiniteProducts =
+    filteredProducts.length > 0
+      ? [
+          ...filteredProducts.slice(-edgeCloneCount),
+          ...filteredProducts,
+          ...filteredProducts.slice(0, edgeCloneCount),
+        ]
+      : [];
+
+  const runwayCount = infiniteProducts.length;
+  const mainProductCount = filteredProducts.length;
+
   useEffect(() => {
     const el = runwayScrollRef.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+    if (!el || mainProductCount === 0 || runwayCount === 0) return;
+
+    const measure = () => {
+      const firstCard = el.querySelector('a');
+      const gap = 24;
+      const cardStep = firstCard
+        ? (el.scrollWidth + gap) / runwayCount
+        : 404;
+      runwayMetricsRef.current = {
+        cardStep,
+        tailWidth: edgeCloneCount * cardStep,
+        mainWidth: mainProductCount * cardStep,
+      };
+    };
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => measure())
+        : null;
+    ro?.observe(el);
+
+    let innerTimerId: number | null = null;
+    const timer = window.setTimeout(() => {
+      measure();
+      const { tailWidth, mainWidth } = runwayMetricsRef.current;
+      if (tailWidth > 0 && mainWidth > el.clientWidth) {
+        isInitializingRef.current = true;
+        el.scrollLeft = tailWidth;
+        innerTimerId = window.setTimeout(() => {
+          isInitializingRef.current = false;
+        }, 50);
+      }
+    }, 60);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (innerTimerId !== null) window.clearTimeout(innerTimerId);
+      ro?.disconnect();
+    };
+  }, [selectedCategoryFilter, searchQuery, edgeCloneCount, mainProductCount, runwayCount]);
+
+  // Continuous linear auto-drift loop (zero layout reads per frame; subpixel accumulated)
+  useEffect(() => {
+    const el = runwayScrollRef.current;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!el || mainProductCount === 0) return;
 
     let animationFrameId = 0;
     let lastTime = performance.now();
 
     const animateTrain = (currentTime: number) => {
-      if (!isTrainVisibleRef.current) {
+      if (!isTrainVisibleRef.current || document.hidden || mq.matches) {
         animationFrameId = 0;
         return;
       }
 
-      const deltaTime = (currentTime - lastTime) / 1000;
+      const deltaTime = Math.min(0.1, (currentTime - lastTime) / 1000);
       lastTime = currentTime;
 
       if (
@@ -88,70 +181,77 @@ export const ProductsPage: React.FC = () => {
       ) {
         const node = runwayScrollRef.current;
         const speed = 25;
-        node.scrollLeft += speed * deltaTime;
-
-        const singleSetWidth = node.scrollWidth / 3;
-        if (singleSetWidth > 0 && node.scrollLeft >= singleSetWidth * 2) {
-          node.scrollLeft -= singleSetWidth;
+        scrollAccumRef.current += speed * deltaTime;
+        const stepPx = Math.floor(scrollAccumRef.current);
+        if (stepPx >= 1) {
+          scrollAccumRef.current -= stepPx;
+          node.scrollLeft += stepPx;
+          const { tailWidth, mainWidth } = runwayMetricsRef.current;
+          if (mainWidth > node.clientWidth && node.scrollLeft >= tailWidth + mainWidth) {
+            node.scrollLeft -= mainWidth;
+          }
         }
       }
 
       animationFrameId = requestAnimationFrame(animateTrain);
     };
 
+    const startLoopIfActive = () => {
+      if (isTrainVisibleRef.current && !document.hidden && !mq.matches && animationFrameId === 0) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(animateTrain);
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((e) => e.isIntersecting);
         isTrainVisibleRef.current = visible;
-        if (visible && animationFrameId === 0) {
-          lastTime = performance.now();
-          animationFrameId = requestAnimationFrame(animateTrain);
-        }
+        startLoopIfActive();
       },
       { threshold: 0.01 }
     );
 
     observer.observe(el);
+    document.addEventListener('visibilitychange', startLoopIfActive);
+    mq.addEventListener('change', startLoopIfActive);
     return () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', startLoopIfActive);
+      mq.removeEventListener('change', startLoopIfActive);
       if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [mainProductCount]);
 
-  // Infinite reset boundary handler
+  // Infinite reset boundary handler using cached geometry
   const handleRunwayScrollEvent = () => {
     if (!runwayScrollRef.current || isInitializingRef.current) return;
     const el = runwayScrollRef.current;
-    const singleSetWidth = el.scrollWidth / 3;
-    if (singleSetWidth > 0) {
-      if (el.scrollLeft >= singleSetWidth * 2) {
-        el.scrollLeft -= singleSetWidth;
+    const { tailWidth, mainWidth } = runwayMetricsRef.current;
+    if (mainWidth > el.clientWidth) {
+      if (el.scrollLeft >= tailWidth + mainWidth) {
+        el.scrollLeft -= mainWidth;
       } else if (el.scrollLeft <= 10) {
-        el.scrollLeft += singleSetWidth;
+        el.scrollLeft += mainWidth;
       }
     }
   };
 
-  // Direct pixel step by 1 card width + gap (NO scrollBy smooth behavior)
+  // Direct pixel step by 1 card width + gap using cached geometry
   const scrollRunway = (direction: 'left' | 'right') => {
     if (!runwayScrollRef.current) return;
     const el = runwayScrollRef.current;
-    const firstCard = el.querySelector('a');
-    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 380;
-    const gap = 24; // 24px gap between cards
-    const step = cardWidth + gap;
+    const { cardStep, tailWidth, mainWidth } = runwayMetricsRef.current;
 
     if (direction === 'right') {
-      el.scrollLeft += step;
-      const singleSetWidth = el.scrollWidth / 3;
-      if (singleSetWidth > 0 && el.scrollLeft >= singleSetWidth * 2) {
-        el.scrollLeft -= singleSetWidth;
+      el.scrollLeft += cardStep;
+      if (mainWidth > el.clientWidth && el.scrollLeft >= tailWidth + mainWidth) {
+        el.scrollLeft -= mainWidth;
       }
     } else {
-      el.scrollLeft -= step;
-      const singleSetWidth = el.scrollWidth / 3;
-      if (singleSetWidth > 0 && el.scrollLeft <= 10) {
-        el.scrollLeft += singleSetWidth;
+      el.scrollLeft -= cardStep;
+      if (mainWidth > el.clientWidth && el.scrollLeft <= 10) {
+        el.scrollLeft += mainWidth;
       }
     }
   };
@@ -172,14 +272,14 @@ export const ProductsPage: React.FC = () => {
     const el = runwayScrollRef.current;
     el.scrollLeft = startScrollLeftRef.current - delta;
 
-    const singleSetWidth = el.scrollWidth / 3;
-    if (singleSetWidth > 0) {
-      if (el.scrollLeft >= singleSetWidth * 2) {
-        el.scrollLeft -= singleSetWidth;
+    const { tailWidth, mainWidth } = runwayMetricsRef.current;
+    if (mainWidth > 0) {
+      if (el.scrollLeft >= tailWidth + mainWidth) {
+        el.scrollLeft -= mainWidth;
         startXRef.current = e.clientX;
         startScrollLeftRef.current = el.scrollLeft;
       } else if (el.scrollLeft <= 10) {
-        el.scrollLeft += singleSetWidth;
+        el.scrollLeft += mainWidth;
         startXRef.current = e.clientX;
         startScrollLeftRef.current = el.scrollLeft;
       }
@@ -196,136 +296,44 @@ export const ProductsPage: React.FC = () => {
     isTrainHoveredRef.current = false;
   };
 
-  const filteredProducts = productsData.filter((product) => {
-    const filter = selectedCategoryFilter.toUpperCase();
-    const matchesCategory =
-      filter === 'ALL' ||
-      product.category.toUpperCase() === filter ||
-      (filter === '3M' && product.brand.toUpperCase().includes('3M')) ||
-      (filter === "MEGUIAR'S" && product.brand.toUpperCase().includes('MEGUIAR')) ||
-      (filter === 'WÜRTH' && product.brand.toUpperCase().includes('WÜRTH'));
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.sku.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
-
-  // Render-time 3-sequence clone array for seamless infinite product train
-  const infiniteProducts = filteredProducts.length > 0
-    ? [...filteredProducts, ...filteredProducts, ...filteredProducts]
-    : [];
-
-  // Initialize scroll position at middle clone Set B (singleSetWidth) on filter/search change
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!runwayScrollRef.current) return;
-      const el = runwayScrollRef.current;
-      const singleSetWidth = Math.round(el.scrollWidth / 3);
-      if (singleSetWidth > 0) {
-        isInitializingRef.current = true;
-        el.scrollLeft = singleSetWidth;
-        setTimeout(() => {
-          isInitializingRef.current = false;
-        }, 50);
-      }
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [selectedCategoryFilter, searchQuery]);
-
   const handleMouseMoveInspect = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setInspectPos({ x, y, active: true });
+    const stageEl = inspectStageRef.current;
+    if (!stageEl) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (inspectRafRef.current) return;
+    inspectRafRef.current = window.requestAnimationFrame(() => {
+      inspectRafRef.current = 0;
+      const rect = stageEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((clientX - rect.left) / rect.width) * 100;
+      const y = ((clientY - rect.top) / rect.height) * 100;
+      if (inspectImgRef.current) {
+        inspectImgRef.current.style.transformOrigin = `${x}% ${y}%`;
+        inspectImgRef.current.style.transform = 'scale(1.18)';
+      }
+      if (inspectBadgeRef.current) {
+        inspectBadgeRef.current.style.opacity = '1';
+        inspectBadgeRef.current.style.left = `calc(${x}% - 40px)`;
+        inspectBadgeRef.current.style.top = `calc(${y}% - 45px)`;
+      }
+    });
   };
 
   const handleMouseLeaveInspect = () => {
-    setInspectPos((prev) => ({ ...prev, active: false }));
+    if (inspectRafRef.current) {
+      window.cancelAnimationFrame(inspectRafRef.current);
+      inspectRafRef.current = 0;
+    }
+    if (inspectImgRef.current) {
+      inspectImgRef.current.style.transform = 'scale(1)';
+    }
+    if (inspectBadgeRef.current) {
+      inspectBadgeRef.current.style.opacity = '0';
+    }
   };
 
-  useEffect(() => {
-    document.title = "3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care";
-
-    // Meta Description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute(
-      'content',
-      'Explore 3M car care and professional detailing products in Tiruppur at TMR AI Car Care. High-performance compounds, abrasives, polishes, and surface protection.'
-    );
-
-    // Canonical Link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', 'https://tmraicarcare.com/products');
-
-    // OpenGraph Title & Description
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', '3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care');
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute(
-      'content',
-      'Explore 3M car care and professional detailing products in Tiruppur at TMR AI Car Care. High-performance compounds, abrasives, polishes, and surface protection.'
-    );
-
-    // ItemList JSON-LD Schema
-    let schemaScript = document.getElementById('products-jsonld');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = 'products-jsonld';
-      schemaScript.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(schemaScript);
-    }
-    const jsonLdData = {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "3M Car Care & Professional Detailing Products in Tiruppur",
-      "description": "Curated professional 3M automotive detailing compounds, abrasives, polishes, and surface protection products at TMR AI Car Care Tiruppur.",
-      "url": "https://tmraicarcare.com/products",
-      "itemListElement": productsData.map((prod, index) => ({
-        "@type": "ListItem",
-        "position": index + 1,
-        "item": {
-          "@type": "Product",
-          "name": prod.name,
-          "sku": prod.sku,
-          "brand": {
-            "@type": "Brand",
-            "name": prod.brand
-          },
-          "description": prod.shortDescription,
-          "image": `https://tmraicarcare.com${prod.image}`,
-          "url": `https://tmraicarcare.com${prod.detailRoute}`
-        }
-      }))
-    };
-    schemaScript.textContent = JSON.stringify(jsonLdData);
-
-    window.scrollTo(0, 0);
-  }, []);
+  useRouteSeo({ path: '/products', productsList: productsIndex });
 
   const heroProducts: ProductItem[] = [
     {
@@ -482,7 +490,7 @@ export const ProductsPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row justify-center gap-4 items-stretch sm:items-center mb-8 w-full sm:w-auto">
             <a
               href="#product-catalogue"
-              className="px-5 sm:px-8 py-3.5 sm:py-4 bg-[#FF4B00] text-white rounded-full font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors inline-flex items-center justify-center gap-2 shadow-xl min-h-[44px]"
+              className="px-5 sm:px-8 py-3.5 sm:py-4 bg-[#C43400] text-white rounded-full font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors inline-flex items-center justify-center gap-2 shadow-xl min-h-[44px]"
             >
               <span>EXPLORE PRODUCTS COLLECTION</span>
               <span className="text-base">→</span>
@@ -512,7 +520,7 @@ export const ProductsPage: React.FC = () => {
               <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Paint Correction &amp; Polishing
               </h2>
-              <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
+              <p className="font-manrope text-xs sm:text-sm text-[#B3B3AD] max-w-xs leading-relaxed">
                 Remove P1200+ sand scratches, micro-marring, and swirl marks with 3M &amp; Meguiar's compounds.
               </p>
             </div>
@@ -522,7 +530,7 @@ export const ProductsPage: React.FC = () => {
               <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Surface Protection &amp; Ceramic
               </h2>
-              <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
+              <p className="font-manrope text-xs sm:text-sm text-[#B3B3AD] max-w-xs leading-relaxed">
                 Long-lasting hydrophobic barriers, quartz coatings, and self-healing TPU protection films.
               </p>
             </div>
@@ -532,7 +540,7 @@ export const ProductsPage: React.FC = () => {
               <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Maintenance &amp; Wash Solutions
               </h2>
-              <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
+              <p className="font-manrope text-xs sm:text-sm text-[#B3B3AD] max-w-xs leading-relaxed">
                 pH-neutral snow foams, quick waxes, and microfiber maintenance tools for lasting studio shine.
               </p>
             </div>
@@ -544,7 +552,7 @@ export const ProductsPage: React.FC = () => {
       <section className="w-full py-20 sm:py-32 bg-[#111111] text-[#F5F4EF] border-t border-white/10">
         <div className="max-w-[1360px] mx-auto px-5 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-7 flex flex-col">
+            <div className="md:col-span-7 min-w-0 flex flex-col">
               <div className="mb-8" />
 
               <div className="flex flex-col">
@@ -559,12 +567,12 @@ export const ProductsPage: React.FC = () => {
                         isActive ? "bg-white/5" : "hover:bg-white/5"
                       }`}
                     >
-                      <span className={`font-bold text-sm ${isActive ? "text-[#FF4B00]" : "text-white/40"}`}>
+                      <span className={`font-bold text-sm ${isActive ? "text-[#FF4B00]" : "text-white/75"}`}>
                         0{idx + 1}
                       </span>
                       <h2
                         className={`font-manrope font-extrabold text-4xl sm:text-6xl uppercase tracking-tighter leading-none ${
-                          isActive ? "text-[#FF4B00]" : "text-white/40 group-hover:text-white transition-colors"
+                          isActive ? "text-[#FF4B00]" : "text-white/75 group-hover:text-white transition-colors"
                         }`}
                       >
                         {world.title}
@@ -576,11 +584,13 @@ export const ProductsPage: React.FC = () => {
             </div>
 
             {/* Right Stage Preview */}
-            <div className="hidden md:flex col-span-5 flex-col justify-between pt-16">
+            <div className="hidden md:flex md:col-span-5 flex-col justify-between pt-16">
               <div className="relative w-full aspect-[4/5] bg-white/5 border border-white/10 flex items-center justify-center group overflow-hidden">
-                <img
+                <ResponsivePicture
                   src={categoryWorlds[activeCategoryWorld].image}
                   alt={categoryWorlds[activeCategoryWorld].alt}
+                  sizes="(max-width: 1024px) 90vw, 42vw"
+                  loading="lazy"
                   className="w-full h-full object-cover opacity-90 transition-all duration-500"
                 />
                 <div className="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/90 to-transparent">
@@ -609,19 +619,21 @@ export const ProductsPage: React.FC = () => {
       <section data-navbar-theme="light" className="relative w-full bg-[#F5F4EF] border-b border-[#D8D8D5] overflow-hidden" id="featured-product">
         <div className="w-full grid grid-cols-1 md:grid-cols-12 min-h-[550px] md:min-h-[650px] items-stretch">
           {/* Left 50%: TRUE FULL-BLEED MEDIA - NO GAP, NO MARGIN, NO BORDER, NO CONTAINED CARD */}
-          <div className="col-span-12 md:col-span-6 relative bg-[#141414] overflow-hidden min-h-[350px] md:min-h-full flex items-center justify-center">
-            <img
+          <div className="md:col-span-6 relative bg-[#141414] overflow-hidden min-h-[350px] md:min-h-full flex items-center justify-center">
+            <ResponsivePicture
               src="/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg"
               alt="3M™ Perfect-It™ EX AC Rubbing Compound"
+              sizes="(max-width: 768px) 95vw, 50vw"
+              loading="lazy"
               className="w-full h-full object-contain p-6 md:p-12 drop-shadow-2xl transition-transform duration-700 hover:scale-[1.03]"
             />
           </div>
 
           {/* Right 50%: EDITORIAL CONTENT */}
-          <div className="col-span-12 md:col-span-6 flex flex-col justify-center p-8 sm:p-12 md:p-16 lg:p-24 bg-[#F5F4EF]">
+          <div className="md:col-span-6 min-w-0 flex flex-col justify-center p-8 sm:p-12 md:p-16 lg:p-24 bg-[#F5F4EF]">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none mb-6">
-              ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">object.</span><br />
-              ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">purpose.</span>
+              ONE <span className="font-editorial italic font-normal text-[#B83200] lowercase">object.</span><br />
+              ONE <span className="font-editorial italic font-normal text-[#B83200] lowercase">purpose.</span>
             </h2>
 
             <div className="space-y-4 mb-8">
@@ -656,12 +668,10 @@ export const ProductsPage: React.FC = () => {
       {/* SECTION 04 — PRODUCT IN PRACTICE (FULL-WIDTH CINEMATIC VIDEO - EDGE TO EDGE) */}
       <section className="relative w-full min-h-[75vh] bg-black text-white overflow-hidden flex items-center justify-center" id="product-runway">
         {/* Full-bleed edge-to-edge local MP4 video */}
-        <video
+        <LazyVideo
+          ref={runwayVideoRef}
           src="/videos/products/products-paint-correction-practice.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
+          posterAlt="3M Perfect-It EX AC rubbing compound in action"
           className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
         />
 
@@ -682,7 +692,7 @@ export const ProductsPage: React.FC = () => {
           <div className="pt-4">
             <Link
               to="/products/3m-perfect-it-ex-ac-rubbing-compound"
-              className="inline-block px-10 py-4 bg-[#FF4B00] text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors shadow-2xl"
+              className="inline-block px-10 py-4 bg-[#C43400] text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors shadow-2xl"
             >
               VIEW PRODUCT DETAILS →
             </Link>
@@ -697,24 +707,28 @@ export const ProductsPage: React.FC = () => {
           <div className="mb-12 text-center">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none">
               THE OBJECT,<br />
-              <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">closer.</span>
+              <span className="font-editorial italic font-normal text-[#B83200] lowercase">closer.</span>
             </h2>
           </div>
 
           {/* Central Specimen Stage with Callouts & Cursor Magnification */}
           <div className="relative max-w-4xl mx-auto mb-16">
             <div
+              ref={inspectStageRef}
               onMouseMove={handleMouseMoveInspect}
               onMouseLeave={handleMouseLeaveInspect}
               className="relative aspect-square md:aspect-[16/10] bg-white border border-[#D8D8D5] flex items-center justify-center p-8 overflow-hidden cursor-crosshair group shadow-sm rounded-lg"
             >
-              <img
+              <ResponsivePicture
+                ref={inspectImgRef}
                 src="/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg"
                 alt="3M™ Perfect-It™ EX AC Rubbing Compound technical specimen view"
+                sizes="(max-width: 768px) 85vw, 520px"
+                loading="lazy"
                 className="w-3/5 h-3/5 object-contain transition-transform duration-300 ease-out"
                 style={{
-                  transform: inspectPos.active ? 'scale(1.18)' : 'scale(1)',
-                  transformOrigin: `${inspectPos.x}% ${inspectPos.y}%`,
+                  transform: 'scale(1)',
+                  transformOrigin: '50% 50%',
                 }}
               />
 
@@ -733,18 +747,18 @@ export const ProductsPage: React.FC = () => {
               </div>
 
               {/* Floating Technical Inspection Badge following cursor */}
-              {inspectPos.active && (
-                <div
-                  className="absolute pointer-events-none z-20 px-3 py-1.5 bg-[#111111] text-white rounded-md text-[10px] font-bold uppercase tracking-widest shadow-xl flex items-center gap-2 transition-opacity duration-200"
-                  style={{
-                    left: `calc(${inspectPos.x}% - 40px)`,
-                    top: `calc(${inspectPos.y}% - 45px)`,
-                  }}
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] animate-ping" />
-                  <span>PN: 36060 | P1200+ REFINEMENT</span>
-                </div>
-              )}
+              <div
+                ref={inspectBadgeRef}
+                className="absolute pointer-events-none z-20 px-3 py-1.5 bg-[#111111] text-white rounded-md text-[10px] font-bold uppercase tracking-widest shadow-xl flex items-center gap-2 transition-opacity duration-200"
+                style={{
+                  opacity: 0,
+                  left: '50%',
+                  top: '50%',
+                }}
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] motion-safe:animate-ping" />
+                <span>PN: 36060 | P1200+ REFINEMENT</span>
+              </div>
             </div>
           </div>
 
@@ -756,27 +770,27 @@ export const ProductsPage: React.FC = () => {
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-6 pb-8 border-b border-[#D8D8D5] mb-8">
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Product Name</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Product Name</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] leading-tight block">3M™ Perfect-It™ EX AC</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Part Number</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Part Number</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">PN 36060</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Category</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Category</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">Compounds &amp; Polishes</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Application</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Application</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">Paint Correction</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Scratch Grade</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Scratch Grade</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">P1200 or Finer</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Surface Finish</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Surface Finish</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">High-Gloss Refinement</span>
               </div>
             </div>
@@ -797,16 +811,16 @@ export const ProductsPage: React.FC = () => {
       <section className="relative w-full bg-gradient-to-b from-[#F5F4EF] via-[#141414] to-[#050505] text-white py-20 sm:py-32 overflow-hidden" id="product-catalogue">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16 pb-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start md:items-end mb-8">
-            <div className="col-span-12 md:col-span-5 lg:col-span-4">
+            <div className="md:col-span-5 lg:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-[#111111] leading-none mb-2">
-                THE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">products.</span>
+                THE <span className="font-editorial italic font-normal text-[#B83200] lowercase">products.</span>
               </h2>
               <p className="font-manrope text-xs sm:text-sm text-[#333333] font-semibold uppercase tracking-widest">
                 Curated automotive-care products &amp; professional detailing supplies
               </p>
             </div>
 
-            <div className="col-span-12 md:col-span-7 lg:col-span-8 flex flex-col gap-5 items-start md:items-end">
+            <div className="md:col-span-7 lg:col-span-8 min-w-0 flex flex-col gap-5 items-start md:items-end">
               {/* FIND A PRODUCT Search Input */}
               <div className="relative w-full md:w-80">
                 <input
@@ -819,8 +833,10 @@ export const ProductsPage: React.FC = () => {
                 />
                 {searchQuery && (
                   <button
+                    type="button"
+                    aria-label="Clear product search"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-2.5 text-xs text-[#222222] hover:text-[#FF4B00]"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-xs text-[#222222] hover:text-[#FF4B00]"
                   >
                     ✕
                   </button>
@@ -835,7 +851,7 @@ export const ProductsPage: React.FC = () => {
                     onClick={() => setSelectedCategoryFilter(filter)}
                     className={`px-3.5 sm:px-4 py-2 rounded-full font-manrope font-bold text-xs uppercase tracking-widest transition-all min-h-[44px] inline-flex items-center ${
                       selectedCategoryFilter === filter
-                        ? "bg-[#FF4B00] text-white shadow-lg"
+                        ? "bg-[#C43400] text-white shadow-lg"
                         : "bg-white/10 text-[#333333] hover:bg-black/10 hover:text-black"
                     }`}
                   >
@@ -851,16 +867,18 @@ export const ProductsPage: React.FC = () => {
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16 pb-4 flex justify-end items-center">
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => scrollRunway('left')}
               aria-label="Scroll products left"
-              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
             >
               ←
             </button>
             <button
+              type="button"
               onClick={() => scrollRunway('right')}
               aria-label="Scroll products right"
-              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#FF4B00] hover:border-[#FF4B00] transition-colors cursor-pointer"
             >
               →
             </button>
@@ -886,12 +904,15 @@ export const ProductsPage: React.FC = () => {
                 <Link
                   key={`${product.id}-train-${idx}`}
                   to={product.detailRoute}
+                  onMouseEnter={() => prefetchProductDetail(product.slug)}
+                  onFocus={() => prefetchProductDetail(product.slug)}
                   className="min-w-[82vw] sm:min-w-[340px] md:min-w-[380px] lg:min-w-[400px] max-w-[400px] flex-shrink-0 group flex flex-col bg-[#0F0F0F] border border-white/10 rounded-xl overflow-hidden hover:border-[#FF4B00]/60 transition-all duration-300 shadow-xl justify-between"
                 >
                   <div className="relative aspect-[4/3] bg-[#141414] overflow-hidden flex items-center justify-center p-6">
-                    <img
+                    <ResponsivePicture
                       src={product.image}
                       alt={`${product.name} ${product.sku}`}
+                      sizes="(max-width: 640px) 82vw, 380px"
                       loading="lazy"
                       decoding="async"
                       width={360}
@@ -905,7 +926,7 @@ export const ProductsPage: React.FC = () => {
 
                   <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
                     <div>
-                      <span className="font-bold text-[10px] text-white/40 uppercase tracking-widest block mb-1">
+                      <span className="font-bold text-[10px] text-white/75 uppercase tracking-widest block mb-1">
                         {product.brand}
                       </span>
                       <h3 className="font-manrope font-extrabold text-lg uppercase text-white group-hover:text-[#FF4B00] transition-colors leading-tight mb-2">
@@ -946,7 +967,7 @@ export const ProductsPage: React.FC = () => {
       <section className="w-full py-20 sm:py-32 bg-[#050505] text-[#F5F4EF] border-t border-white/10">
         <div className="max-w-[1360px] mx-auto px-5 md:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-5">
+            <div className="md:col-span-5 min-w-0">
               <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl uppercase tracking-tighter text-white leading-none mb-6">
                 QUESTIONS &amp;<br />
                 <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">answers.</span>
@@ -956,7 +977,7 @@ export const ProductsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="col-span-12 md:col-span-7 flex flex-col divide-y divide-white/10">
+            <div className="md:col-span-7 min-w-0 flex flex-col divide-y divide-white/10">
               {faqs.map((faq, idx) => {
                 const isOpen = pinnedFaqs.has(idx) || hoveredFaq === idx;
                 return (
@@ -1024,7 +1045,7 @@ export const ProductsPage: React.FC = () => {
               href={`https://wa.me/${companyData.contact.whatsapp}?text=Booking%20Product%20Detailing%20Service`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#FF4B00] text-white px-8 py-4 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors rounded"
+              className="bg-[#C43400] text-white px-8 py-4 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors rounded"
             >
               WHATSAPP TMR
             </a>

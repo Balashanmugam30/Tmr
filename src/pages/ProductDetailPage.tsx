@@ -2,15 +2,61 @@ import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import { companyData } from '@/data/company';
-import { productsData, Product } from '@/data/products';
+import type { Product } from '@/data/products';
+import {
+  productsIndex,
+  getCachedProductDetail,
+  loadProductDetail,
+  prefetchProductDetail,
+} from '@/utils/productLoader';
 import { EXTERNAL_STORE_URL } from '@/sections/products/ExternalProductSalesSection';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import productMediaManifest from '@/data/productMediaManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import { applyRouteSeo } from '@/utils/seo';
+
+registerMediaManifest(productMediaManifest);
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const summary = productsIndex.find((p) => p.slug === slug);
+  const [loadedDetail, setLoadedDetail] = useState<Product | null>(() => getCachedProductDetail(slug) ?? null);
 
-  const product: Product | undefined = productsData.find((p) => p.slug === slug);
+  useEffect(() => {
+    const cached = getCachedProductDetail(slug);
+    if (cached) {
+      setLoadedDetail(cached);
+      return;
+    }
+    setLoadedDetail(null);
+    let active = true;
+    loadProductDetail(slug)
+      .then((d) => {
+        if (active && d) setLoadedDetail(d);
+      })
+      .catch(() => {
+        // Fallback cleanly to summary specs if per-product detail chunk fetch fails
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const product: Product | undefined =
+    loadedDetail && loadedDetail.slug === slug
+      ? loadedDetail
+      : summary
+        ? {
+            ...summary,
+            fullDescription: summary.shortDescription,
+            specs: [],
+            applicationSteps: [],
+            faqs: [],
+            relatedProductIds: [],
+          }
+        : undefined;
 
   const titleText = product
     ? product.seoTitle || `${product.name} (${product.sku}) | TMR AI Car Care Tiruppur`
@@ -20,103 +66,20 @@ export const ProductDetailPage: React.FC = () => {
     : '';
 
   useEffect(() => {
-    if (!product) return;
-    // Page Title Target
-    document.title = titleText;
-
-    // Meta Description Target
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
+    if (!product) {
+      applyRouteSeo({ path: '/404' });
+      return;
     }
-    metaDesc.setAttribute('content', descText);
-
-    // Canonical Link Target
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', `https://tmraicarcare.com/products/${product.slug}`);
-
-    // OpenGraph Title & Description Target
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', titleText);
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute('content', descText);
-
-    // Product JSON-LD Schema (P0 Requirement)
-    let productSchema = document.getElementById('product-detail-schema');
-    if (!productSchema) {
-      productSchema = document.createElement('script');
-      productSchema.id = 'product-detail-schema';
-      productSchema.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(productSchema);
-    }
-    const productLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.name,
-      sku: product.sku,
-      brand: {
-        '@type': 'Brand',
-        name: product.brand,
+    applyRouteSeo({
+      path: `/products/${product.slug}`,
+      product,
+      metaOverrides: {
+        title: titleText,
+        description: descText,
+        ogTitle: titleText,
+        ogDescription: descText,
       },
-      description: product.shortDescription,
-      image: `https://tmraicarcare.com${product.image}`,
-      url: `https://tmraicarcare.com/products/${product.slug}`,
-    };
-    productSchema.textContent = JSON.stringify(productLd);
-
-    // BreadcrumbList JSON-LD Schema (P0 Requirement)
-    let breadcrumbSchema = document.getElementById('breadcrumb-schema');
-    if (!breadcrumbSchema) {
-      breadcrumbSchema = document.createElement('script');
-      breadcrumbSchema.id = 'breadcrumb-schema';
-      breadcrumbSchema.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(breadcrumbSchema);
-    }
-    const breadcrumbLd = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://tmraicarcare.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Products',
-          item: 'https://tmraicarcare.com/products',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: product.name,
-          item: `https://tmraicarcare.com/products/${product.slug}`,
-        },
-      ],
-    };
-    breadcrumbSchema.textContent = JSON.stringify(breadcrumbLd);
-
-    window.scrollTo(0, 0);
+    });
   }, [slug, product, titleText, descText]);
 
   if (!product) {
@@ -162,10 +125,10 @@ export const ProductDetailPage: React.FC = () => {
   // Related products mapping
   const relatedProducts = (() => {
     if (product.relatedProductIds && product.relatedProductIds.length > 0) {
-      const matched = productsData.filter((p) => product.relatedProductIds?.includes(p.id));
+      const matched = productsIndex.filter((p) => product.relatedProductIds?.includes(p.id));
       if (matched.length > 0) return matched.slice(0, 3);
     }
-    return productsData.filter((p) => p.id !== product.id).slice(0, 3);
+    return productsIndex.filter((p) => p.id !== product.id).slice(0, 3);
   })();
 
   // Application spec finder for quick facts
@@ -185,7 +148,7 @@ export const ProductDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
             
             {/* Left Content Column */}
-            <div className="col-span-12 md:col-span-6 flex flex-col z-10">
+            <div className="md:col-span-6 min-w-0 flex flex-col z-10">
               
               {/* Category & Family Badge */}
               <span className="text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest mb-2">
@@ -231,12 +194,14 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* Right Product Image Column */}
-            <div className="col-span-12 md:col-span-6 relative mt-4 md:mt-0">
+            <div className="md:col-span-6 min-w-0 relative mt-4 md:mt-0">
               <div className="relative w-full aspect-[4/3] bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center p-8 shadow-2xl">
                 <div className="absolute inset-0 bg-radial from-[#FF4B00]/10 via-transparent to-black/80 pointer-events-none" />
-                <img
+                <ResponsivePicture
                   src={product.image}
                   alt={`${product.name} ${product.sku}`}
+                  sizes="(max-width: 768px) 90vw, 45vw"
+                  fetchPriority="high"
                   className="w-4/5 h-4/5 object-contain relative z-10 group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
                     e.currentTarget.style.opacity = '0.7';
@@ -301,7 +266,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="w-full py-16 sm:py-24 border-b border-white/10 bg-gradient-to-b from-[#1C1B19] to-[#20201E]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-4">
+            <div className="md:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00] mb-2">
                 WHAT IT DOES.
               </h2>
@@ -310,7 +275,7 @@ export const ProductDetailPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="col-span-12 md:col-span-8">
+            <div className="md:col-span-8 min-w-0">
               <p className="font-manrope text-base sm:text-lg text-[#D8D8D5]/90 leading-relaxed max-w-3xl">
                 {product.fullDescription}
               </p>
@@ -334,11 +299,11 @@ export const ProductDetailPage: React.FC = () => {
 
             <div className="divide-y divide-white/10 border-t border-b border-white/10 max-w-4xl">
               {product.specs.map((spec, idx) => (
-                <div key={idx} className="py-4 flex justify-between items-center text-xs sm:text-sm">
-                  <span className="font-bold uppercase tracking-widest text-[#888888]">
+                <div key={idx} className="py-4 flex justify-between items-center gap-4 text-xs sm:text-sm">
+                  <span className="font-bold uppercase tracking-widest text-[#888888] shrink-0">
                     {spec.label}
                   </span>
-                  <span className="font-bold text-white text-right">
+                  <span className="font-bold text-white text-right break-words min-w-0">
                     {spec.value}
                   </span>
                 </div>
@@ -352,7 +317,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="w-full py-16 sm:py-24 border-b border-white/10 bg-gradient-to-b from-[#171716] to-[#101010]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="col-span-12 md:col-span-8 space-y-4">
+            <div className="md:col-span-8 min-w-0 space-y-4">
               <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00]">
                 WORKFLOW INTEGRATION.
               </h2>
@@ -365,7 +330,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="pt-2">
                 <Link
                   to={serviceTarget.route}
-                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-white border-b-2 border-[#FF4B00] pb-1 hover:text-[#FF4B00] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-white border-b-2 border-[#FF4B00] pb-1 hover:text-[#FF4B00] transition-colors py-2 min-h-[44px]"
                 >
                   <span>EXPLORE {serviceTarget.name.toUpperCase()} SERVICE</span>
                   <span className="text-sm">→</span>
@@ -394,13 +359,17 @@ export const ProductDetailPage: React.FC = () => {
                 <Link
                   key={relProd.id}
                   to={relProd.detailRoute}
+                  onMouseEnter={() => prefetchProductDetail(relProd.slug)}
+                  onFocus={() => prefetchProductDetail(relProd.slug)}
                   className="group block bg-[#141414] border border-white/10 hover:border-[#FF4B00]/60 transition-all p-6 rounded-lg flex flex-col justify-between"
                 >
                   <div>
                     <div className="aspect-[4/3] bg-[#1A1A1A] mb-4 relative overflow-hidden flex items-center justify-center p-4 rounded border border-white/5">
-                      <img
+                      <ResponsivePicture
                         src={relProd.image}
                         alt={relProd.name}
+                        sizes="(max-width: 640px) 85vw, 320px"
+                        loading="lazy"
                         className="w-3/4 h-3/4 object-contain group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
@@ -442,8 +411,8 @@ export const ProductDetailPage: React.FC = () => {
               href={EXTERNAL_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Shop automotive care products — opens external store"
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#FF4B00] text-white font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-all rounded shrink-0 shadow group cursor-pointer w-full sm:w-auto min-h-[44px]"
+              aria-label="SHOP PRODUCTS — opens external automotive care store"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#C43400] text-white font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-all rounded shrink-0 shadow group cursor-pointer w-full sm:w-auto min-h-[44px]"
             >
               <span>SHOP PRODUCTS</span>
               <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -456,7 +425,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="w-full py-16 sm:py-24 border-b border-white/10 bg-gradient-to-b from-[#181816] via-[#141412] to-[#0E0E0D]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-4">
+            <div className="md:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00] mb-1">
                 KNOWLEDGE BASE.
               </h2>
@@ -465,7 +434,7 @@ export const ProductDetailPage: React.FC = () => {
               </h3>
             </div>
 
-            <div className="col-span-12 md:col-span-8 flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
+            <div className="md:col-span-8 min-w-0 flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
               {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (

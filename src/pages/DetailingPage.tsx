@@ -1,34 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
+import mediaCoreManifest from '@/data/mediaCoreManifest.json';
+import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
+import '@/styles/fonts-bricolage.css';
+
+registerMediaManifest(mediaCoreManifest);
 
 export const DetailingPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  useEffect(() => {
-    document.title = "Professional Car Detailing & Paint Care in Tiruppur | TMR AI Car Care";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Professional car detailing, machine paint correction, swirl mark removal, and paint restoration studio in Tiruppur at TMR AI Car Care.'
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/services/detailing-paint-care');
-
-    window.scrollTo(0, 0);
-  }, []);
 
   const faqs = [
     {
@@ -37,7 +19,7 @@ export const DetailingPage: React.FC = () => {
       a: (
         <>
           A full detail includes safe multi-stage exterior washing, paint decontamination, multi-stage machine polishing, interior vacuuming and conditioning, glass clarification, and trim restoration. Explore our{' '}
-          <Link to="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/car-wash-cleaning" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             car wash &amp; cleaning services
           </Link>{' '}
           for maintenance care.
@@ -69,11 +51,11 @@ export const DetailingPage: React.FC = () => {
       a: (
         <>
           While not mandatory, applying a protective layer after correction locks in the glossy finish. Paint correction perfects the surface, while{' '}
-          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
           </Link>{' '}
           or{' '}
-          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             PPF
           </Link>{' '}
           protects it against environmental contamination and UV degradation.
@@ -89,19 +71,25 @@ export const DetailingPage: React.FC = () => {
     },
   ];
 
-  // FAQPage JSON-LD Structured Data
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.plainAnswer,
+  const extraSchemas = useMemo(
+    () => [
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.plainAnswer,
+          },
+        })),
       },
-    })),
-  };
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  useRouteSeo({ path: '/services/detailing-paint-care', extraSchemas });
 
   const toggleFaq = (idx: number) => {
     setOpenFaq(openFaq === idx ? null : idx);
@@ -119,7 +107,7 @@ export const DetailingPage: React.FC = () => {
           <div className="col-span-1 md:col-span-12">
             <h1 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-3xl sm:text-5xl lg:text-[88px] text-[#0A0A0A] uppercase tracking-tight leading-[0.96] mb-6">
               REVEAL THE <br />
-              <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-4 inline-block transform -rotate-1">
+              <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#B83200] lowercase pr-4 inline-block transform -rotate-1">
                 finish.
               </span>
             </h1>
@@ -139,19 +127,19 @@ export const DetailingPage: React.FC = () => {
                 href={`https://wa.me/${companyData.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer py-2 min-h-[44px]"
+                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#B83200] transition-colors group cursor-pointer py-2 min-h-[44px]"
               >
                 <span>WHATSAPP TMR</span>
-                <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                <span className="text-base text-[#B83200] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
               </a>
               <a
                 href={`https://wa.me/${companyData.contact.whatsapp}?text=Enquiry%20regarding%20Detailing%20%26%20Paint%20Care`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer py-2 min-h-[44px]"
+                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#B83200] transition-colors group cursor-pointer py-2 min-h-[44px]"
               >
                 <span>ENQUIRE NOW</span>
-                <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                <span className="text-base text-[#B83200] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
               </a>
             </div>
           </div>
@@ -159,9 +147,11 @@ export const DetailingPage: React.FC = () => {
 
         {/* Dedicated Hero Image 1 of 2 — Clean Photography Only */}
         <div className="mt-12 sm:mt-16 w-full h-[360px] sm:h-[520px] md:h-[640px] relative overflow-hidden rounded-2xl border border-[#D8D8D5] shadow-2xl bg-[#0A0A0A] group">
-          <img
+          <ResponsivePicture
             src="/images/services/detailing/detail-paint-hero.jpg"
             alt="Professional machine paint correction on a dark vehicle at a detailing studio in Tiruppur"
+            sizes="(max-width: 768px) 95vw, 90vw"
+            fetchPriority="high"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
         </div>
@@ -182,7 +172,7 @@ export const DetailingPage: React.FC = () => {
             {/* 3 Open Editorial Principles — NO Cards, NO Tabs */}
             <div className="pt-6 space-y-6 border-t border-[#D8D8D5]">
               <div className="space-y-1">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   01 — SURFACE
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -194,7 +184,7 @@ export const DetailingPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-4 border-t border-[#D8D8D5]">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   02 — PAINT
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -206,7 +196,7 @@ export const DetailingPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-4 border-t border-[#D8D8D5]">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   03 — TRIM
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -221,9 +211,11 @@ export const DetailingPage: React.FC = () => {
 
           {/* Dedicated Supporting Image 2 of 2 — Clean Inspection Photography Only */}
           <div className="lg:col-span-7 h-[380px] sm:h-[500px] bg-[#0A0A0A] overflow-hidden rounded-2xl border border-[#D8D8D5] shadow-xl relative group">
-            <img
+            <ResponsivePicture
               src="/images/services/detailing/detail-paint-inspection.jpg"
               alt="Paint surface inspection under detailing lights before machine polishing"
+              sizes="(max-width: 1024px) 92vw, 55vw"
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             />
           </div>
@@ -246,7 +238,7 @@ export const DetailingPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">01 — PREPARE</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">01 — PREPARE</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               SURFACE DECONTAMINATION
             </h3>
@@ -256,7 +248,7 @@ export const DetailingPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">02 — CORRECT</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">02 — CORRECT</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               MACHINE POLISHING
             </h3>
@@ -266,7 +258,7 @@ export const DetailingPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">03 — REFINE</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">03 — REFINE</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               GLOSS &amp; CLARITY
             </h3>
@@ -294,8 +286,8 @@ export const DetailingPage: React.FC = () => {
           
           <div className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group hover:bg-white/40 px-3 transition-colors duration-300">
             <div className="md:col-span-4 flex items-center gap-4">
-              <span className="font-mono text-xs font-bold text-[#FF4B00]">01</span>
-              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+              <span className="font-mono text-xs font-bold text-[#B83200]">01</span>
+              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                 EXTERIOR PAINT
               </h3>
             </div>
@@ -308,8 +300,8 @@ export const DetailingPage: React.FC = () => {
 
           <div className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group hover:bg-white/40 px-3 transition-colors duration-300">
             <div className="md:col-span-4 flex items-center gap-4">
-              <span className="font-mono text-xs font-bold text-[#FF4B00]">02</span>
-              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+              <span className="font-mono text-xs font-bold text-[#B83200]">02</span>
+              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                 INTERIOR
               </h3>
             </div>
@@ -322,8 +314,8 @@ export const DetailingPage: React.FC = () => {
 
           <div className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group hover:bg-white/40 px-3 transition-colors duration-300">
             <div className="md:col-span-4 flex items-center gap-4">
-              <span className="font-mono text-xs font-bold text-[#FF4B00]">03</span>
-              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+              <span className="font-mono text-xs font-bold text-[#B83200]">03</span>
+              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                 GLASS
               </h3>
             </div>
@@ -336,8 +328,8 @@ export const DetailingPage: React.FC = () => {
 
           <div className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group hover:bg-white/40 px-3 transition-colors duration-300">
             <div className="md:col-span-4 flex items-center gap-4">
-              <span className="font-mono text-xs font-bold text-[#FF4B00]">04</span>
-              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+              <span className="font-mono text-xs font-bold text-[#B83200]">04</span>
+              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                 TRIM
               </h3>
             </div>
@@ -350,8 +342,8 @@ export const DetailingPage: React.FC = () => {
 
           <div className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group hover:bg-white/40 px-3 transition-colors duration-300">
             <div className="md:col-span-4 flex items-center gap-4">
-              <span className="font-mono text-xs font-bold text-[#FF4B00]">05</span>
-              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+              <span className="font-mono text-xs font-bold text-[#B83200]">05</span>
+              <h3 className="font-manrope font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                 WHEELS
               </h3>
             </div>
@@ -368,7 +360,7 @@ export const DetailingPage: React.FC = () => {
       {/* 05. RELATED PROTECTION — PROTECT THE FINISH */}
       <section className="py-20 sm:py-28 px-6 md:px-16 max-w-[1400px] mx-auto border-b border-[#D8D8D5]">
         <div className="max-w-2xl space-y-4 mb-10">
-          <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+          <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
             POST-CORRECTION CARE
           </span>
           <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl uppercase tracking-tight text-[#0A0A0A]">
@@ -383,30 +375,24 @@ export const DetailingPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8 pt-4 border-t border-[#D8D8D5]">
           <Link
             to="/services/ceramic-coating"
-            className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer"
+            className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#B83200] transition-colors group cursor-pointer"
           >
             <span>CERAMIC COATING</span>
-            <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+            <span className="text-base text-[#B83200] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
           </Link>
 
           <Link
             to="/services/ppf-paint-protection"
-            className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer"
+            className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#B83200] transition-colors group cursor-pointer"
           >
             <span>PPF &amp; PAINT PROTECTION</span>
-            <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+            <span className="text-base text-[#B83200] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
           </Link>
         </div>
       </section>
 
       {/* 06. DETAILING FAQ SECTION */}
       <section className="relative w-full min-h-[75vh] py-24 sm:py-36 border-b border-[#D8D8D5] overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FAF8F5] via-[#F1EEE7] to-[#E8E4DB]">
-        {/* FAQPage JSON-LD Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-
         {/* Soft Radial Vignette Overlay */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,_transparent_50%,_rgba(0,0,0,0.05)_100%)]" />
 
@@ -417,7 +403,7 @@ export const DetailingPage: React.FC = () => {
               <h2 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-5xl sm:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-[0.96]">
                 DETAILING &amp; <br />
                 PAINT CARE <br />
-                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-2 inline-block transform -rotate-1">
+                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#B83200] lowercase pr-2 inline-block transform -rotate-1">
                   faq.
                 </span>
               </h2>
@@ -448,20 +434,20 @@ export const DetailingPage: React.FC = () => {
                       aria-expanded={isOpen}
                       aria-controls={`detailing-faq-ans-${idx}`}
                       onClick={() => toggleFaq(idx)}
-                      className="w-full py-4 text-left flex items-center justify-between gap-4 group/btn focus:outline-none focus:text-[#FF4B00] cursor-pointer min-h-[44px]"
+                      className="w-full py-4 text-left flex items-center justify-between gap-4 group/btn focus:outline-none focus:text-[#B83200] cursor-pointer min-h-[44px]"
                     >
                       <div className="flex items-center gap-4">
-                        <span className="font-mono text-xs font-bold text-[#FF4B00]">
+                        <span className="font-mono text-xs font-bold text-[#B83200]">
                           0{idx + 1}
                         </span>
                         <span className={`font-manrope font-extrabold text-base sm:text-lg uppercase transition-colors ${
-                          isOpen ? 'text-[#FF4B00]' : 'text-[#0A0A0A] group-hover/btn:text-[#FF4B00]'
+                          isOpen ? 'text-[#B83200]' : 'text-[#0A0A0A] group-hover/btn:text-[#B83200]'
                         }`}>
                           {faq.q}
                         </span>
                       </div>
 
-                      <span className={`font-mono text-2xl text-[#FF4B00] transition-transform duration-300 shrink-0 ${
+                      <span className={`font-mono text-2xl text-[#B83200] transition-transform duration-300 shrink-0 ${
                         isOpen ? 'rotate-180' : 'group-hover:scale-110'
                       }`}>
                         {isOpen ? '−' : '+'}
@@ -475,7 +461,7 @@ export const DetailingPage: React.FC = () => {
                         aria-labelledby={`detailing-faq-btn-${idx}`}
                         className="pb-8 px-2 pl-10 animate-fade-in"
                       >
-                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#FF4B00] pl-5">
+                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#B83200] pl-5">
                           {faq.a}
                         </p>
                       </div>

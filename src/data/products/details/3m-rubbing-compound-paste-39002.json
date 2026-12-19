@@ -1,0 +1,75 @@
+{
+  "id": "3m-rubbing-compound-paste-39002",
+  "slug": "3m-rubbing-compound-paste-39002",
+  "sku": "PN 39002",
+  "name": "3M™ Rubbing Compound Paste",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "Heavy-duty paste compound designed to aggressively remove heavy oxidation, chalking, deep scratches, and coarse surface defects.",
+  "fullDescription": "3M™ Rubbing Compound Paste PN 39002 is a paste formulation engineered for severe paint defect correction. Containing aggressive aluminum oxide abrasive minerals, it quickly levels heavy surface oxidation, deep scratches, acid rain etching, and coarse sanding marks. It restores dull, faded clear coats and single-stage paints prior to machine finishing.",
+  "specs": [
+    {
+      "label": "Volume",
+      "value": "16 fl oz / 473 mL Paste"
+    },
+    {
+      "label": "Abrasive Base",
+      "value": "Heavy-cut aluminum oxide mineral"
+    },
+    {
+      "label": "Cut Level",
+      "value": "Heavy cutting / oxidation leveling"
+    },
+    {
+      "label": "Application Method",
+      "value": "Hand buffing cloth or rotary foam pad"
+    },
+    {
+      "label": "Primary Purpose",
+      "value": "Restoring weathered and oxidized vehicle finishes"
+    }
+  ],
+  "applicationSteps": [
+    {
+      "step": 1,
+      "title": "Wash Vehicle",
+      "description": "Wash vehicle thoroughly and ensure panel is completely dry and cool."
+    },
+    {
+      "step": 2,
+      "title": "Apply Paste",
+      "description": "Scoop a small amount onto a damp application cloth or foam pad."
+    },
+    {
+      "step": 3,
+      "title": "Work Section",
+      "description": "Rub with firm, even pressure in back-and-forth strokes across a 2x2 ft area."
+    },
+    {
+      "step": 4,
+      "title": "Buff & Refine",
+      "description": "Wipe away haze with microfiber and follow with 3M Machine Polish for gloss."
+    }
+  ],
+  "image": "/images/products/3m/3m-rubbing-compound-paste-39002.jpg",
+  "detailRoute": "/products/3m-rubbing-compound-paste-39002",
+  "sourceUrl": "https://multimedia.3m.com/mws/media/928210J/3m-rubbing-compound-39002-16-fl-oz-6-per-case.jpg",
+  "isVerified": true,
+  "seoTitle": "3M™ Rubbing Compound Paste PN 39002 | TMR AI Car Care",
+  "seoDescription": "Level severe oxidation and deep clear coat scratches with 3M™ Rubbing Compound Paste PN 39002 at TMR AI Car Care.",
+  "seoH1": "3M™ Rubbing Compound Paste PN 39002",
+  "faqs": [
+    {
+      "q": "Can this be applied by hand on localized scratches?",
+      "a": "Yes, its paste consistency makes it ideal for targeted hand defect correction around door handles and key scratches."
+    },
+    {
+      "q": "Does it require a finishing polish afterwards?",
+      "a": "Yes, following with 3M Machine Polish eliminates compound micro-marring and restores high gloss."
+    }
+  ],
+  "relatedProductIds": [
+    "3m-perfect-it-ex-machine-polish",
+    "3m-compounding-pad"
+  ]
+}

@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     
+    <!-- TMR_ROUTE_HEAD_START -->
     <!-- PRIMARY METADATA -->
     <title>TMR AI Car Care | Car Detailing &amp; Automotive Protection in Tiruppur</title>
     <meta name="description" content="TMR AI Car Care is Tiruppur's premier studio for professional car detailing, 10H ceramic coating, self-healing PPF &amp; sun-control films." />
@@ -24,6 +25,7 @@
     <meta name="twitter:title" content="TMR AI Car Care | Car Detailing &amp; Automotive Protection in Tiruppur" />
     <meta name="twitter:description" content="TMR AI Car Care is Tiruppur's premier studio for professional car detailing, 10H ceramic coating, self-healing PPF &amp; sun-control films." />
     <meta name="twitter:image" content="https://tmraicarcare.com/images/protection/protection-hero.webp" />
+    <!-- TMR_ROUTE_HEAD_END -->
 
     <!-- FAVICONS -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -32,17 +34,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="shortcut icon" href="/favicon.ico?v=2" />
     
-    <!-- HERO LCP PRELOAD (RESPONSIVE 1920x1080 DESKTOP / 960x540 MOBILE) -->
-    <link rel="preload" as="image" href="/hero-sequence/frame-0001.webp" media="(min-width: 768px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/hero-sequence-mobile/frame-0001.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <!-- SELF-HOSTED CORE FONTS (NO EXTERNAL GOOGLE FONTS WATERFALL) & ROUTE-SPECIFIC PRELOADS INJECTED BY BUILD -->
 
-    <!-- GOOGLE FONTS: GEIST, PLUS JAKARTA SANS, INTER TIGHT, MANROPE, INSTRUMENT SERIF, BRICOLAGE GROTESQUE & SYNCOPATE -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
-
+    <!-- TMR_ROUTE_SCHEMA_START -->
     <!-- STRUCTURED DATA (JSON-LD MULTI-ENTITY GRAPH) -->
-    <script type="application/ld+json">
+    <script id="tmr-route-schema" type="application/ld+json" data-tmr-route-schema="true">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -82,61 +78,7 @@
             { "@type": "City", "name": "Tiruppur" },
             { "@type": "City", "name": "Coimbatore" },
             { "@type": "City", "name": "Erode" }
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Automotive Detailing & Protection Services",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Car Wash & Cleaning",
-                  "description": "Precision snow foam washing, interior steam sanitization, and underbody decontamination."
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Detailing & Paint Care",
-                  "description": "Multi-stage paint correction, swirl mark elimination, and gloss restoration."
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Ceramic Coating",
-                  "description": "9H & 10H quartz nano-ceramic shielding with extreme hydrophobic water beading."
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "PPF & Paint Protection Film",
-                  "description": "Self-healing TPU Paint Protection Film armor against rock chips and road debris."
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Sun-Control Window Films",
-                  "description": "Advanced ceramic window tints with up to 99% UV block and 95% IR heat rejection."
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Car Accessories",
-                  "description": "Curated interior styling, custom 7D floor mats, ambient lighting, and cockpit upgrades."
-                }
-              }
-            ]
-          }
+          ]
         },
         {
           "@type": "WebSite",
@@ -146,11 +88,12 @@
           "publisher": {
             "@id": "https://tmraicarcare.com/#organization"
           },
-          "inLanguage": "en-US"
+          "inLanguage": "en-IN"
         }
       ]
     }
     </script>
+    <!-- TMR_ROUTE_SCHEMA_END -->
   </head>
   <body class="bg-tmr-warmwhite text-tmr-softblack antialiased selection:bg-tmr-orange selection:text-white font-sans">
     <div id="root"></div>

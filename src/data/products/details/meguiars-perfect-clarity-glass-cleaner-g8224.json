@@ -1,0 +1,67 @@
+{
+  "id": "meguiars-perfect-clarity-glass-cleaner",
+  "slug": "meguiars-perfect-clarity-glass-cleaner-g8224",
+  "sku": "MEG-G8224",
+  "name": "Meguiar's Perfect Clarity Glass Cleaner",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Professional anti-hazing glass cleaner that stays clean longer with dust and water repellency.",
+  "fullDescription": "Meguiar's Perfect Clarity Glass Cleaner (G8224) spreads and wipes off quickly with superior cleaning ability to tackle bug splatter, tree sap, and smoker film with zero streaks.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G8224"
+    },
+    {
+      "label": "Volume",
+      "value": "24 oz / 709 ml"
+    },
+    {
+      "label": "Tint Safe",
+      "value": "100% Ammonia-Free"
+    },
+    {
+      "label": "Anti-Dust Tech",
+      "value": "Dust Repellent Hydrophobic Finish"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Spray lightly onto exterior or interior glass.",
+    "Wipe with folded microfiber glass towel.",
+    "Flip to dry side for crystal-clear finish."
+  ],
+  "image": "/images/products/meguiars/meguiars-perfect-clarity-glass-cleaner.jpg",
+  "detailRoute": "/products/meguiars-perfect-clarity-glass-cleaner-g8224",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Perfect Clarity Glass Cleaner G8224 | TMR AI Car Care",
+  "seoDescription": "Meguiar's Perfect Clarity Glass Cleaner (G8224) at TMR AI Car Care. Professional streak-free glass cleaner.",
+  "seoH1": "MEGUIAR'S PERFECT CLARITY GLASS CLEANER (G8224)",
+  "relatedProductIds": [
+    "meguiars-quik-interior-detailer",
+    "meguiars-gold-class-car-wash",
+    "meguiars-ultimate-quik-wax"
+  ],
+  "faqs": [
+    {
+      "q": "Is Meguiar's Perfect Clarity safe on window tint?",
+      "a": "Yes, it contains no ammonia and is 100% safe on aftermarket window films."
+    },
+    {
+      "q": "How does it prevent interior fogging?",
+      "a": "It removes oily polymer off-gassing that causes hazy glare on windshields."
+    },
+    {
+      "q": "Can it be used in direct sunlight?",
+      "a": "Yes, its anti-hazing formula resists flash drying."
+    },
+    {
+      "q": "Can it be used on home mirrors and windows?",
+      "a": "Yes, excellent for automotive and residential glass."
+    }
+  ]
+}

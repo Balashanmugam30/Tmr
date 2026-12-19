@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "passedAt": "2026-12-17T16:54:11.408Z",
+  "durationSec": 24.1,
+  "desktop": {
+    "preScrollFrameRequests": 2,
+    "atlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+    "idleDrawDelta": 0,
+    "midConvergeMs": 1080
+  },
+  "mobileSlow4G": {
+    "slowForward": {
+      "converged": true,
+      "convergenceMs": 973,
+      "target": 430,
+      "displayed": 430
+    },
+    "stopAndResume": {
+      "converged": true,
+      "convergenceMs": 2738,
+      "target": 690,
+      "displayed": 690
+    },
+    "multiPauseAndSmallSteps": {
+      "converged": true
+    },
+    "endToEndZero": {
+      "converged": true,
+      "finalAtlasUrl": "/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp",
+      "abortedCount": 0,
+      "retryCount": 0
+    }
+  }
+}

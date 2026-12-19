@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,7 +89,7 @@ export const CeramicSection: React.FC = () => {
             <div className="prot-editorial-item pt-2">
               <Link
                 to="/services/ceramic-coating"
-                aria-label="Explore TMR 10H ceramic coating packages in Tiruppur"
+                aria-label="EXPLORE CERAMIC PACKAGES — TMR 10H ceramic coating in Tiruppur"
                 className="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
               >
                 <span className="inline-flex items-center gap-2">
@@ -102,15 +103,15 @@ export const CeramicSection: React.FC = () => {
             {/* MICRO METRICS ROW */}
             <div className="prot-editorial-item pt-6 border-t border-white/10 grid grid-cols-3 gap-4 font-intertight text-xs uppercase tracking-wider">
               <div>
-                <span className="block text-[10px] text-white/40 font-bold">FINISH</span>
+                <span className="block text-[10px] text-white/75 font-bold">FINISH</span>
                 <span className="font-extrabold text-white text-sm">HIGH-GLOSS</span>
               </div>
               <div>
-                <span className="block text-[10px] text-white/40 font-bold">HYDROPHOBIC</span>
+                <span className="block text-[10px] text-white/75 font-bold">HYDROPHOBIC</span>
                 <span className="font-extrabold text-[#FF4B00] text-sm">ACTIVE</span>
               </div>
               <div>
-                <span className="block text-[10px] text-white/40 font-bold">PROTECTION</span>
+                <span className="block text-[10px] text-white/75 font-bold">PROTECTION</span>
                 <span className="font-extrabold text-white text-sm">LONG-TERM</span>
               </div>
             </div>
@@ -123,9 +124,10 @@ export const CeramicSection: React.FC = () => {
               ref={visualRef}
               className="relative w-full aspect-[16/10] max-h-[75vh] overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.7)] group bg-black"
             >
-              <img
+              <ResponsivePicture
                 src="/images/protection/protection-hero.webp"
                 alt="Hydrophobic water beading on 10H ceramic coated car paint surface at TMR Studio Tiruppur"
+                sizes="(max-width: 1024px) 92vw, 55vw"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.02]"

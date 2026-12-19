@@ -1,0 +1,68 @@
+{
+  "id": "3m-perfect-it-1-step-finishing-material",
+  "slug": "3m-perfect-it-1-step-finishing-material",
+  "sku": "PN 33039",
+  "name": "3M™ Perfect-It™ 1-Step Finishing Material",
+  "brand": "3M™ Automotive",
+  "category": "POLISHING",
+  "shortDescription": "All-in-one compound and finishing material engineered to cut like a compound and finish like a polish when used with Trizact 8000.",
+  "fullDescription": "3M™ Perfect-It™ 1-Step Finishing Material cuts sanding scratches and refines to a high gloss in a single machine pass following Trizact 8000 abrasive refinement.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "PN 33039"
+    },
+    {
+      "label": "System",
+      "value": "3M 1-Step Finishing System"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Efficiency",
+      "value": "Eliminates Traditional Step 2 & 3"
+    },
+    {
+      "label": "Origin",
+      "value": "3M Automotive Division"
+    }
+  ],
+  "applicationSteps": [
+    "Refine paint with 3M Trizact 3000 and 8000 foam discs.",
+    "Apply 3M 1-Step Finishing Material to 3M purple foam finishing pad.",
+    "Polish panel at 1200-1600 RPM until clear.",
+    "Wipe clean with a microfiber cloth."
+  ],
+  "image": "/images/products/3m/3m-perfect-it-1-step-finishing-material.jpg",
+  "detailRoute": "/products/3m-perfect-it-1-step-finishing-material",
+  "sourceUrl": "https://www.3m.com/",
+  "isVerified": true,
+  "seoTitle": "3M™ Perfect-It™ 1-Step Finishing Material PN 33039 | TMR AI Car Care Tiruppur",
+  "seoDescription": "3M™ Perfect-It™ 1-Step Finishing Material (PN 33039) at TMR AI Car Care. One-step cutting and gloss finishing formula.",
+  "seoH1": "3M™ PERFECT-IT™ 1-STEP FINISHING MATERIAL (PN 33039)",
+  "relatedProductIds": [
+    "3m-trizact-abrasives",
+    "3m-trizact-5000",
+    "3m-polishing-pad-05707"
+  ],
+  "faqs": [
+    {
+      "q": "How does 3M 1-Step Finishing Material work?",
+      "a": "When combined with 3M Trizact 8000 abrasive sanding, it cuts microscopic scratch valleys and brings clear coat directly to showroom gloss in one pass."
+    },
+    {
+      "q": "Can it replace multi-stage compounding?",
+      "a": "Yes, on factory clear coats properly refined with high-grit micro-abrasives, it halves shop cycle times."
+    },
+    {
+      "q": "Is it safe on soft clear coats?",
+      "a": "Yes, its diminishing micro-abrasives prevent burn-through and edge softening."
+    },
+    {
+      "q": "Does it produce dust?",
+      "a": "No, it features a wet-clinging formulation that eliminates airborne compounding dust."
+    }
+  ]
+}

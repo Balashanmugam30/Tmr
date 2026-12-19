@@ -1,5 +1,6 @@
 import React from 'react';
 import { ReactCompareSlider, ReactCompareSliderImage, ReactCompareSliderHandle } from 'react-compare-slider';
+import { getImageManifestEntry, getOptimizedImageUrl } from '@/utils/media';
 
 interface BeforeAfterRevealProps {
   beforeImage?: string;
@@ -20,14 +21,19 @@ export const BeforeAfterReveal: React.FC<BeforeAfterRevealProps> = ({
   afterLabel = 'AFTER',
   className = 'w-full aspect-[16/10] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)]',
 }) => {
+  const beforeMeta = getImageManifestEntry(beforeImage);
+  const afterMeta = getImageManifestEntry(afterImage);
+
   return (
     <div className="w-full relative select-none">
       <ReactCompareSlider
         itemOne={
           <div className="relative w-full h-full">
             <ReactCompareSliderImage
-              src={beforeImage}
+              src={getOptimizedImageUrl(beforeImage, 1200)}
               alt={beforeAlt}
+              width={beforeMeta?.width}
+              height={beforeMeta?.height}
               loading="lazy"
               decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -40,8 +46,10 @@ export const BeforeAfterReveal: React.FC<BeforeAfterRevealProps> = ({
         itemTwo={
           <div className="relative w-full h-full">
             <ReactCompareSliderImage
-              src={afterImage}
+              src={getOptimizedImageUrl(afterImage, 1200)}
               alt={afterAlt}
+              width={afterMeta?.width}
+              height={afterMeta?.height}
               loading="lazy"
               decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}

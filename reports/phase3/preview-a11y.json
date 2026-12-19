@@ -1,0 +1,182 @@
+{
+  "origin": "https://tmraicarcare-ioyh6hkcs-balashanmugam-ss-projects-171c4097.vercel.app",
+  "totalChecks": 35,
+  "totalViolations": 0,
+  "checks": [
+    {
+      "label": "desktop:/",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services/car-wash-cleaning",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services/detailing-paint-care",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services/ceramic-coating",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services/ppf-paint-protection",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services/sun-control-films",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/services/car-accessories",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/products",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/gallery",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/about",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/contact",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/privacy-policy",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/terms",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:/nonexistent-page-404",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:gallery-lightbox",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "desktop:contact-error-state",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services/car-wash-cleaning",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services/detailing-paint-care",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services/ceramic-coating",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services/ppf-paint-protection",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services/sun-control-films",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/services/car-accessories",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/products",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/products/3m-perfect-it-ex-ac-rubbing-compound",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/gallery",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/about",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/contact",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/privacy-policy",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/terms",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:/nonexistent-page-404",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "label": "mobile:open-drawer",
+      "violationCount": 0,
+      "violations": []
+    }
+  ]
+}

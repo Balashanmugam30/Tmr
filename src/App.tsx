@@ -1,79 +1,79 @@
-import React, { Suspense, lazy } from 'react';
+import React, { lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { RootLayout } from '@/layouts/RootLayout';
-import { HomePage } from '@/pages/HomePage';
+import { routeModules } from '@/utils/routePrefetch';
+import { useChunkRetryToken } from '@/components/ChunkErrorBoundary';
 
-const ServicesIndexPage = lazy(() =>
-  import('@/pages/ServicesIndexPage').then((m) => ({ default: m.ServicesIndexPage }))
-);
-const CarWashPage = lazy(() =>
-  import('@/pages/CarWashPage').then((m) => ({ default: m.CarWashPage }))
-);
-const DetailingPage = lazy(() =>
-  import('@/pages/DetailingPage').then((m) => ({ default: m.DetailingPage }))
-);
-const CeramicCoatingPage = lazy(() =>
-  import('@/pages/CeramicCoatingPage').then((m) => ({ default: m.CeramicCoatingPage }))
-);
-const PpfPage = lazy(() =>
-  import('@/pages/PpfPage').then((m) => ({ default: m.PpfPage }))
-);
-const SunControlFilmsPage = lazy(() =>
-  import('@/pages/SunControlFilmsPage').then((m) => ({ default: m.SunControlFilmsPage }))
-);
-const CarAccessoriesPage = lazy(() =>
-  import('@/pages/CarAccessoriesPage').then((m) => ({ default: m.CarAccessoriesPage }))
-);
-const ProductsPage = lazy(() =>
-  import('@/pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
-);
-const ProductDetailPage = lazy(() =>
-  import('@/pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage }))
-);
-const GalleryPage = lazy(() =>
-  import('@/pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
-);
-const AboutPage = lazy(() =>
-  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage }))
-);
-const ContactPage = lazy(() =>
-  import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
-const PrivacyPolicyPage = lazy(() =>
-  import('@/pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
-);
-const TermsPage = lazy(() =>
-  import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage }))
-);
-const NotFoundPage = lazy(() =>
-  import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
-);
+const lazyRouteCache = new Map<string, React.LazyExoticComponent<React.ComponentType>>();
+
+function getRetryableLazyComponent(
+  routeId: string,
+  loader: () => Promise<{ default: React.ComponentType }>,
+  retryToken: number
+): React.LazyExoticComponent<React.ComponentType> {
+  if (retryToken > 0) {
+    lazyRouteCache.delete(`${routeId}:${retryToken - 1}`);
+  }
+  const cacheKey = `${routeId}:${retryToken}`;
+  let cached = lazyRouteCache.get(cacheKey);
+  if (!cached) {
+    cached = lazy(loader);
+    lazyRouteCache.set(cacheKey, cached);
+  }
+  return cached;
+}
+
+function createRetryableRoute(
+  routeId: string,
+  loader: () => Promise<{ default: React.ComponentType }>
+): React.FC {
+  return function RetryableLazyRoute() {
+    const retryToken = useChunkRetryToken();
+    const Component = getRetryableLazyComponent(routeId, loader, retryToken);
+    return <Component />;
+  };
+}
+
+const HomePage = createRetryableRoute('home', () => routeModules.home().then((m) => ({ default: m.HomePage })));
+const ServicesIndexPage = createRetryableRoute('services', () => routeModules.services().then((m) => ({ default: m.ServicesIndexPage })));
+const CarWashPage = createRetryableRoute('carWash', () => routeModules.carWash().then((m) => ({ default: m.CarWashPage })));
+const DetailingPage = createRetryableRoute('detailing', () => routeModules.detailing().then((m) => ({ default: m.DetailingPage })));
+const CeramicCoatingPage = createRetryableRoute('ceramic', () => routeModules.ceramic().then((m) => ({ default: m.CeramicCoatingPage })));
+const PpfPage = createRetryableRoute('ppf', () => routeModules.ppf().then((m) => ({ default: m.PpfPage })));
+const SunControlFilmsPage = createRetryableRoute('sunControl', () => routeModules.sunControl().then((m) => ({ default: m.SunControlFilmsPage })));
+const CarAccessoriesPage = createRetryableRoute('accessories', () => routeModules.accessories().then((m) => ({ default: m.CarAccessoriesPage })));
+const ProductsPage = createRetryableRoute('products', () => routeModules.products().then((m) => ({ default: m.ProductsPage })));
+const ProductDetailPage = createRetryableRoute('productDetail', () => routeModules.productDetail().then((m) => ({ default: m.ProductDetailPage })));
+const GalleryPage = createRetryableRoute('gallery', () => routeModules.gallery().then((m) => ({ default: m.GalleryPage })));
+const AboutPage = createRetryableRoute('about', () => routeModules.about().then((m) => ({ default: m.AboutPage })));
+const ContactPage = createRetryableRoute('contact', () => routeModules.contact().then((m) => ({ default: m.ContactPage })));
+const PrivacyPolicyPage = createRetryableRoute('privacy', () => routeModules.privacy().then((m) => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = createRetryableRoute('terms', () => routeModules.terms().then((m) => ({ default: m.TermsPage })));
+const NotFoundPage = createRetryableRoute('notFound', () => routeModules.notFound().then((m) => ({ default: m.NotFoundPage })));
 
 export const App: React.FC = () => {
   return (
     <Router>
-      <Suspense fallback={<div className="min-h-screen bg-[#050505]" />}>
-        <Routes>
-          <Route path="/" element={<RootLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="services" element={<ServicesIndexPage />} />
-            <Route path="services/car-wash-cleaning" element={<CarWashPage />} />
-            <Route path="services/detailing-paint-care" element={<DetailingPage />} />
-            <Route path="services/ceramic-coating" element={<CeramicCoatingPage />} />
-            <Route path="services/ppf-paint-protection" element={<PpfPage />} />
-            <Route path="services/sun-control-films" element={<SunControlFilmsPage />} />
-            <Route path="services/car-accessories" element={<CarAccessoriesPage />} />
-            <Route path="products" element={<ProductsPage />} />
-            <Route path="products/:slug" element={<ProductDetailPage />} />
-            <Route path="gallery" element={<GalleryPage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="contact" element={<ContactPage />} />
-            <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="terms" element={<TermsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route path="/" element={<RootLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="services" element={<ServicesIndexPage />} />
+          <Route path="services/car-wash-cleaning" element={<CarWashPage />} />
+          <Route path="services/detailing-paint-care" element={<DetailingPage />} />
+          <Route path="services/ceramic-coating" element={<CeramicCoatingPage />} />
+          <Route path="services/ppf-paint-protection" element={<PpfPage />} />
+          <Route path="services/sun-control-films" element={<SunControlFilmsPage />} />
+          <Route path="services/car-accessories" element={<CarAccessoriesPage />} />
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="products/:slug" element={<ProductDetailPage />} />
+          <Route path="gallery" element={<GalleryPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="terms" element={<TermsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
     </Router>
   );
 };

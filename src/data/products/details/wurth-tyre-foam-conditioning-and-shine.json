@@ -1,0 +1,68 @@
+{
+  "id": "wurth-tyre-foam-spray",
+  "slug": "wurth-tyre-foam-conditioning-and-shine",
+  "sku": "Art. 0890121",
+  "name": "Würth Tyre Foam Conditioning & Shine",
+  "brand": "Würth",
+  "category": "PROTECTION",
+  "shortDescription": "One-step foaming tire treatment that cleans, restores deep black luster, and protects rubber against ozone cracking.",
+  "fullDescription": "Würth Tyre Foam (Art. 0890121) is a fast-acting aerosol foam that lifts road grime from tire sidewalls while leaving a rich OEM satin-black sheen without requiring scrubbing or wiping.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0890 121"
+    },
+    {
+      "label": "Volume",
+      "value": "500 ml Aerosol"
+    },
+    {
+      "label": "Application",
+      "value": "No-Wipe Aerosol Foam"
+    },
+    {
+      "label": "Protection",
+      "value": "UV & Ozone Degradation Barrier"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Shake can well before use.",
+    "Spray evenly onto tire sidewall from 15-20 cm away.",
+    "Allow foam to collapse and penetrate rubber.",
+    "Drive away once dry — no wiping required."
+  ],
+  "image": "/images/products/wurth/wurth-tyre-foam-spray.jpg",
+  "detailRoute": "/products/wurth-tyre-foam-conditioning-and-shine",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth Tyre Foam Conditioning & Shine Art. 0890121 | TMR AI Car Care",
+  "seoDescription": "Würth Tyre Foam (Art. 0890121) at TMR AI Car Care. One-step foaming tire cleaner and UV protectant.",
+  "seoH1": "WÜRTH TYRE FOAM CONDITIONING & SHINE (ART. 0890121)",
+  "relatedProductIds": [
+    "wurth-brake-cleaner-plus",
+    "wurth-auto-shampoo",
+    "wurth-high-gloss-wax"
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to scrub the tire after spraying?",
+      "a": "No, the expanding foam lifts surface dust and dries to a clean black finish without scrubbing."
+    },
+    {
+      "q": "Is it safe if foam gets on the alloy wheel?",
+      "a": "Yes, simply wipe away any overspray with a microfiber cloth."
+    },
+    {
+      "q": "Does it protect against brown tire bloom?",
+      "a": "Yes, conditioning agents seal rubber pores to prevent antiozonant blooming."
+    },
+    {
+      "q": "How many tires can one can treat?",
+      "a": "One 500ml aerosol can typically treats 20 to 30 tires."
+    }
+  ]
+}

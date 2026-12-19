@@ -17,6 +17,8 @@
     font-family: 'Manrope', sans-serif;
     color: #111111;
     background-color: #F5F4EF;
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   /* Accessibility focus ring */
@@ -24,6 +26,58 @@
     outline: 2px solid #FF4B00;
     outline-offset: 2px;
   }
+}
+
+.hero-stage-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hero-portrait-feather {
+  display: none;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-stage-media {
+    top: 11svh;
+    bottom: auto;
+    height: 54svh;
+    min-height: 96vw;
+    object-fit: cover;
+    object-position: 48% 50%;
+  }
+
+  .hero-portrait-feather {
+    display: block;
+    background: linear-gradient(
+      180deg,
+      #050505 0%,
+      #050505 11%,
+      rgba(5, 5, 5, 0) 21%,
+      rgba(5, 5, 5, 0) 53%,
+      rgba(5, 5, 5, 0.92) 64%,
+      #050505 70%,
+      #050505 100%
+    );
+  }
+}
+
+/* Top-layer backdrop containment for mobile dialog navigation drawer */
+dialog.tmr-mobile-drawer:modal {
+  background-color: rgba(5, 5, 5, 0.95);
+  color: #ffffff;
+  overscroll-behavior: contain;
+}
+
+dialog.tmr-mobile-drawer::backdrop {
+  background: rgba(5, 5, 5, 0.78);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 @layer utilities {
@@ -93,4 +147,58 @@ body.lightbox-open header {
 
 body.lightbox-open {
   overflow: hidden !important;
+}
+
+/* Short-screen landscape phones / tablets / compact desktop windows keep overlays and stage framing unclipped */
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 540px) {
+  .hero-overlay-panel {
+    left: 5vw !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: max(3.35rem, calc(2.75rem + env(safe-area-inset-bottom, 0px))) !important;
+    max-width: min(74vw, 32rem) !important;
+  }
+
+  .hero-overlay-title {
+    font-size: clamp(1.35rem, 6svh, 2.2rem) !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .hero-overlay-sub {
+    font-size: 0.9375rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .pt-landscape-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+    gap: 1rem !important;
+  }
+
+  .pt-landscape-grid > * {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  .pt-desktop-rail {
+    display: none !important;
+  }
+
+  .pt-mobile-pills {
+    display: flex !important;
+  }
+
+  .pt-landscape-title {
+    font-size: clamp(1.4rem, 6svh, 2.4rem) !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .pt-landscape-media {
+    max-height: 54svh !important;
+  }
+
+  .tmr-wa-float {
+    bottom: max(3rem, calc(2.5rem + env(safe-area-inset-bottom, 0px))) !important;
+    right: 0.75rem !important;
+    scale: 0.84;
+    transform-origin: bottom right;
+  }
 }

@@ -1,0 +1,67 @@
+{
+  "id": "meguiars-hyper-dressing-d170",
+  "slug": "meguiars-professional-hyper-dressing-d170",
+  "sku": "MEG-DRTU17032",
+  "name": "Meguiar's Professional Hyper Dressing D170",
+  "brand": "Meguiar's",
+  "category": "PROTECTION",
+  "shortDescription": "Water-based dressing featuring four customizable shine levels for engine bays, tires, wheel wells, and plastic trim.",
+  "fullDescription": "Meguiar's Professional Hyper Dressing D170 is a versatile water-based dressing that produces customizable gloss from high shine to OEM satin by varying dilution with water.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "D170 / DRTU17032"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz RTU / 1 Gal"
+    },
+    {
+      "label": "Base",
+      "value": "Water-Based Silicone Emulsion"
+    },
+    {
+      "label": "Versatility",
+      "value": "4 Gloss Levels (1:1 to 4:1)"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Dilute according to desired gloss (1:1 high gloss, 4:1 natural satin).",
+    "Spray evenly onto engine bay, wheel wells, or tires.",
+    "Allow to dry naturally or wipe with microfiber."
+  ],
+  "image": "/images/products/meguiars/meguiars-hyper-dressing-d170.jpg",
+  "detailRoute": "/products/meguiars-professional-hyper-dressing-d170",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Professional Hyper Dressing D170 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's D170 Hyper Dressing at TMR AI Car Care. Water-based engine, tire, and trim dressing with customizable gloss.",
+  "seoH1": "MEGUIAR'S PROFESSIONAL HYPER DRESSING D170",
+  "relatedProductIds": [
+    "meguiars-non-acid-wheel-cleaner-d143",
+    "meguiars-hyper-wash-d110",
+    "meguiars-iron-decon-d1801"
+  ],
+  "faqs": [
+    {
+      "q": "What are the dilution ratios for Hyper Dressing?",
+      "a": "1:1 for High Gloss, 2:1 for Medium Gloss, 3:1 for Satin, and 4:1 for Natural Finish."
+    },
+    {
+      "q": "Is Hyper Dressing safe in engine bays?",
+      "a": "Yes, its water-based formula is safe on engine hoses, plastics, and wiring harnesses."
+    },
+    {
+      "q": "Does it attract dust?",
+      "a": "No, because it is water-based, it dries non-sticky and will not attract road dust."
+    },
+    {
+      "q": "Can it be applied to wet surfaces?",
+      "a": "Yes, spray directly over wet engine compartments after washing."
+    }
+  ]
+}

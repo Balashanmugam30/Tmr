@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-ultimate-quik-wax",
+  "slug": "meguiars-ultimate-quik-wax-g200916",
+  "sku": "MEG-G200916",
+  "name": "Meguiar's Ultimate Quik Wax",
+  "brand": "Meguiar's",
+  "category": "PROTECTION",
+  "shortDescription": "Hydrophobic polymer spray wax providing non-whitening shine and water beading on paint, trim, and glass.",
+  "fullDescription": "Meguiar's Ultimate Quik Wax (G200916) features Hydrophobic Polymer Technology for relentless water beading and deep mirror shine. It can be applied in full sun and will not whiten plastic trim.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G200916"
+    },
+    {
+      "label": "Volume",
+      "value": "24 oz / 709 ml"
+    },
+    {
+      "label": "Technology",
+      "value": "Hydrophobic Polymer Tech"
+    },
+    {
+      "label": "Application",
+      "value": "Sun or Shade / Wet or Dry"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Shake well.",
+    "Mist onto clean paint surface.",
+    "Spread evenly with microfiber towel.",
+    "Flip towel to dry side for final buff."
+  ],
+  "image": "/images/products/meguiars/meguiars-ultimate-quik-wax.jpg",
+  "detailRoute": "/products/meguiars-ultimate-quik-wax-g200916",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Ultimate Quik Wax G200916 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's Ultimate Quik Wax (G200916) at TMR AI Car Care. Hydrophobic polymer spray wax for deep shine and protection.",
+  "seoH1": "MEGUIAR'S ULTIMATE QUIK WAX (G200916)",
+  "relatedProductIds": [
+    "meguiars-ultimate-polish",
+    "meguiars-hybrid-ceramic-wax",
+    "meguiars-gold-class-car-wash"
+  ],
+  "faqs": [
+    {
+      "q": "Can Ultimate Quik Wax be applied in direct sunlight?",
+      "a": "Yes, its formula is engineered for application in direct sun without streaking or baking on."
+    },
+    {
+      "q": "Will it leave white residue on plastic trim?",
+      "a": "No, it is 100% non-whitening on black plastic moldings and rubber trim."
+    },
+    {
+      "q": "Can it be used over ceramic coatings?",
+      "a": "Yes, it acts as an excellent topper for maintaining ceramic coating slickness."
+    },
+    {
+      "q": "How often should it be applied?",
+      "a": "Apply every 2-4 weeks after regular car washes."
+    }
+  ]
+}

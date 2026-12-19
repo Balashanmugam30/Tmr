@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-hot-rims-wheel-tire-cleaner",
+  "slug": "meguiars-hot-rims-wheel-tire-cleaner-g9524",
+  "sku": "MEG-G9524",
+  "name": "Meguiar's Hot Rims All Wheel & Tire Cleaner",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Extreme cling foaming wheel cleaner designed to dissolve baked-on brake dust and road grime from all factory wheels.",
+  "fullDescription": "Meguiar's Hot Rims All Wheel & Tire Cleaner (G9524) features Xtreme Cling foam that hangs on vertical wheel surfaces to break down heavy brake dust, road oil, and tire browning.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G9524"
+    },
+    {
+      "label": "Volume",
+      "value": "24 oz / 709 ml"
+    },
+    {
+      "label": "Cling Tech",
+      "value": "Xtreme Cling High-Adhesion Foam"
+    },
+    {
+      "label": "Wheel Safety",
+      "value": "Safe on all Factory Coated Wheels"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Ensure wheels and brakes are completely cool to the touch.",
+    "Spray liberally over wheel and tire sidewall.",
+    "Allow foam to dwell for 1-2 minutes.",
+    "Agitate with wheel brush and rinse with pressure washer."
+  ],
+  "image": "/images/products/meguiars/meguiars-hot-rims-wheel-tire-cleaner.jpg",
+  "detailRoute": "/products/meguiars-hot-rims-wheel-tire-cleaner-g9524",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Hot Rims Wheel & Tire Cleaner G9524 | TMR AI Car Care",
+  "seoDescription": "Meguiar's Hot Rims Wheel & Tire Cleaner (G9524) at TMR AI Car Care. Clinging foam to dissolve baked brake dust and road grime.",
+  "seoH1": "MEGUIAR'S HOT RIMS ALL WHEEL & TIRE CLEANER (G9524)",
+  "relatedProductIds": [
+    "meguiars-hot-shine-tire-spray",
+    "meguiars-non-acid-wheel-cleaner-d143",
+    "meguiars-gold-class-car-wash"
+  ],
+  "faqs": [
+    {
+      "q": "Can it be used on bare polished aluminum wheels?",
+      "a": "For bare uncoated aluminum, use Meguiar's Hot Rims Aluminum Wheel Cleaner."
+    },
+    {
+      "q": "Why must wheels be cool before application?",
+      "a": "Hot brake rotors and wheels can cause cleaners to dry prematurely and stain finishes."
+    },
+    {
+      "q": "Does it clean brown tire bloom?",
+      "a": "Yes, it pulls browning and old tire dressings out of rubber sidewalls."
+    },
+    {
+      "q": "Is agitation required?",
+      "a": "For neglected wheels, light agitation with a soft wheel brush maximizes results."
+    }
+  ]
+}

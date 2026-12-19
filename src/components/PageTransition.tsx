@@ -1,61 +1,36 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useLenis } from '@/layouts/RootLayout';
+import { scheduleScrollSyncRefresh } from '@/utils/scrollSync';
 
 interface PageTransitionProps {
   children: React.ReactNode;
 }
 
+/**
+ * Lightweight route settle wrapper that schedules a single animation-frame ScrollTrigger refresh
+ * when ScrollTrigger is mounted without pulling GSAP into the initial bundle.
+ */
 export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
-  const location = useLocation();
-  const { lenis } = useLenis();
-  const isInitialMountRef = useRef(true);
-  const [isProgressVisible, setIsProgressVisible] = useState(false);
-  const [scaleProgress, setScaleProgress] = useState(0);
+  const { pathname } = useLocation();
+  const firstRenderRef = useRef(true);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    lenis?.scrollTo(0, { immediate: true });
-
-    // Never block initial page paint/LCP with a transition curtain.
-    if (isInitialMountRef.current) {
-      isInitialMountRef.current = false;
+    if (firstRenderRef.current) {
+      firstRenderRef.current = false;
       return;
     }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    setIsProgressVisible(true);
-    setScaleProgress(0.35);
-
-    const midTimer = window.setTimeout(() => setScaleProgress(0.85), 90);
-    const doneTimer = window.setTimeout(() => setScaleProgress(1), 200);
-    const hideTimer = window.setTimeout(() => {
-      setIsProgressVisible(false);
-      setScaleProgress(0);
-    }, 340);
-
+    const rafId = window.requestAnimationFrame(() => {
+      scheduleScrollSyncRefresh();
+    });
     return () => {
-      window.clearTimeout(midTimer);
-      window.clearTimeout(doneTimer);
-      window.clearTimeout(hideTimer);
+      window.cancelAnimationFrame(rafId);
     };
-  }, [location.pathname, lenis]);
+  }, [pathname]);
 
   return (
-    <>
-      {/* Non-blocking top hairline route indicator using compositor transform */}
-      {isProgressVisible && (
-        <div
-          aria-hidden="true"
-          className="fixed top-0 left-0 right-0 h-[2px] z-[9999] pointer-events-none origin-left bg-[#FF4B00] transition-transform duration-200 ease-out"
-          style={{ transform: `scaleX(${scaleProgress})` }}
-        />
-      )}
-      <div>{children}</div>
-    </>
+    <div className="w-full">
+      {children}
+    </div>
   );
 };
 

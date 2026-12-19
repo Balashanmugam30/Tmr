@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-gold-class-car-wash",
+  "slug": "meguiars-gold-class-car-wash-shampoo-conditioner",
+  "sku": "MEG-G7164",
+  "name": "Meguiar's Gold Class Car Wash Shampoo & Conditioner",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Premium pH-balanced car wash shampoo that foams away dirt while conditioning paint with rich optical brighteners.",
+  "fullDescription": "Meguiar's Gold Class Car Wash Shampoo & Conditioner (G7164) is formulated to clean and condition paint in one easy step. Its rich suds gently lift dirt without stripping existing wax or sealant protection.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G7164"
+    },
+    {
+      "label": "Volume",
+      "value": "64 oz / 1.89 L"
+    },
+    {
+      "label": "pH Balance",
+      "value": "pH Neutral Wax Safe"
+    },
+    {
+      "label": "Formula",
+      "value": "Biodegradable Suds with Conditioners"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Dilute 1 oz of shampoo per gallon of water in wash bucket.",
+    "Rinse vehicle to remove loose grit.",
+    "Wash vehicle using microfiber wash mitt from top to bottom.",
+    "Rinse thoroughly and dry with plush microfiber drying towel."
+  ],
+  "image": "/images/products/meguiars/meguiars-gold-class-car-wash.jpg",
+  "detailRoute": "/products/meguiars-gold-class-car-wash-shampoo-conditioner",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Gold Class Car Wash Shampoo & Conditioner | TMR AI Car Care",
+  "seoDescription": "Meguiar's Gold Class Car Wash (G7164) at TMR AI Car Care Tiruppur. Premium pH-neutral foaming car wash shampoo.",
+  "seoH1": "MEGUIAR'S GOLD CLASS CAR WASH SHAMPOO & CONDITIONER",
+  "relatedProductIds": [
+    "meguiars-ultimate-wash-and-wax",
+    "meguiars-hot-rims-wheel-tire-cleaner",
+    "meguiars-hybrid-ceramic-wax"
+  ],
+  "faqs": [
+    {
+      "q": "Can Meguiar's Gold Class Shampoo be used in a foam cannon?",
+      "a": "Yes, it produces thick clinging foam in foam cannons and pressure washers."
+    },
+    {
+      "q": "Will it strip existing wax or ceramic coatings?",
+      "a": "No, its pH-neutral formula preserves waxes, sealants, and ceramic coatings."
+    },
+    {
+      "q": "What makes the conditioner ingredients beneficial?",
+      "a": "The conditioners sheet water off panels during rinsing, reducing drying time and preventing water spot formation."
+    },
+    {
+      "q": "Is it safe on matte finishes?",
+      "a": "For matte wraps or matte paint, a pure residue-free wash without gloss conditioners is recommended."
+    }
+  ]
+}

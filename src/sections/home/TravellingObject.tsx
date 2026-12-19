@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,12 +20,36 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
   const [mounted, setMounted] = useState<boolean>(false);
   const domRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : false
+  );
 
   useEffect(() => {
-    if (isReducedMotion || !mounted || !containerRef?.current) return;
+    setMounted(true);
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mqDesktop = window.matchMedia('(min-width: 768px)');
+    const onChange = () => setPrefersReducedMotion(mq.matches);
+    const onDesktopChange = () => setIsDesktop(mqDesktop.matches);
+    onChange();
+    onDesktopChange();
+    mq.addEventListener('change', onChange);
+    mqDesktop.addEventListener('change', onDesktopChange);
+    return () => {
+      mq.removeEventListener('change', onChange);
+      mqDesktop.removeEventListener('change', onDesktopChange);
+    };
+  }, []);
+
+  const reduced = isReducedMotion || prefersReducedMotion;
+
+  useEffect(() => {
+    if (reduced || !mounted || !isDesktop || !containerRef?.current) return;
 
     const applyProgress = (progress: number) => {
       const el = domRef.current;
@@ -123,9 +148,9 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
     }, containerRef);
 
     return () => ctx.revert();
-  }, [mounted, isReducedMotion, containerRef]);
+  }, [mounted, reduced, isDesktop, containerRef]);
 
-  if (isReducedMotion || !mounted) {
+  if (reduced || !mounted || !isDesktop) {
     return null;
   }
 
@@ -134,27 +159,27 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
       ref={domRef}
       data-travelling-object="true"
       aria-hidden="true"
-      className="fixed top-0 left-0 pointer-events-none z-[120] transition-transform duration-75 ease-out"
+      className="hidden md:block fixed top-0 left-0 pointer-events-none z-[120]"
       style={{
         opacity: 0,
         visibility: 'hidden',
         transform: 'translate3d(8vw, 18vh, 0) rotate(-5deg) scale(0.68)',
       }}
     >
-      <div className="relative max-w-[280px] sm:max-w-[380px] md:max-w-[480px] lg:max-w-[560px]">
+      <div className="relative w-[280px] sm:w-[380px] md:w-[480px] lg:w-[560px]">
         {/* Soft specular drop shadow layer */}
         <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-black/70 blur-2xl rounded-full scale-y-50 pointer-events-none" />
         
         {/* Isolated Transparent Polisher Object Image Element */}
-        <picture>
-          <source srcSet="/images/process/polisher-object.webp" type="image/webp" />
-          <img
-            src="/images/process/polisher-object.png"
-            alt=""
-            draggable={false}
-            className="w-full h-auto object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
-          />
-        </picture>
+        <ResponsivePicture
+          src="/images/process/polisher-object.png"
+          alt=""
+          sizes="(max-width: 768px) 380px, 560px"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="w-full h-auto object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
+        />
 
         {/* LED Status Glow Indicator on Polisher Handle */}
         <div className="absolute top-[38%] left-[28%] w-2.5 h-2.5 rounded-full bg-[#FF4B00] animate-pulse shadow-[0_0_14px_#FF4B00]" />

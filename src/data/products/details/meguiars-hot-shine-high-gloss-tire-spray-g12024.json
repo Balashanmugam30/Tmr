@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-hot-shine-tire-spray",
+  "slug": "meguiars-hot-shine-high-gloss-tire-spray-g12024",
+  "sku": "MEG-G12024",
+  "name": "Meguiar's Hot Shine High Gloss Tire Spray",
+  "brand": "Meguiar's",
+  "category": "PROTECTION",
+  "shortDescription": "High-gloss tire spray enriched with silicone polymers and UV blockers to prevent cracking and browning.",
+  "fullDescription": "Meguiar's Hot Shine Tire Spray (G12024) delivers deep, wet-look black tires while conditioning rubber with premium anti-ozonants that fight browning and weather aging.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G12024"
+    },
+    {
+      "label": "Volume",
+      "value": "24 oz / 709 ml"
+    },
+    {
+      "label": "Finish",
+      "value": "High-Gloss Wet Black"
+    },
+    {
+      "label": "Protection",
+      "value": "Anti-Ozonant UV Guard"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Clean tire sidewall with wheel cleaner and dry.",
+    "Hold spray 4-6 inches from tire and spray evenly.",
+    "Wipe off any overspray on wheels.",
+    "Allow 10 minutes to dry to avoid sling."
+  ],
+  "image": "/images/products/meguiars/meguiars-hot-shine-tire-spray.jpg",
+  "detailRoute": "/products/meguiars-hot-shine-high-gloss-tire-spray-g12024",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Hot Shine High Gloss Tire Spray G12024 | TMR AI Car Care",
+  "seoDescription": "Meguiar's Hot Shine Tire Spray (G12024) at TMR AI Car Care. High-gloss wet tire shine with anti-browning protection.",
+  "seoH1": "MEGUIAR'S HOT SHINE HIGH GLOSS TIRE SPRAY (G12024)",
+  "relatedProductIds": [
+    "meguiars-hot-rims-wheel-tire-cleaner",
+    "meguiars-hyper-dressing-d170",
+    "meguiars-gold-class-car-wash"
+  ],
+  "faqs": [
+    {
+      "q": "How do you prevent tire sling?",
+      "a": "Apply to clean, dry tires and wipe excess with an applicator sponge before driving."
+    },
+    {
+      "q": "Can it be used on interior plastics?",
+      "a": "No, this formula is engineered for exterior tires. Use Quik Interior Detailer for interior surfaces."
+    },
+    {
+      "q": "How does it protect against tire browning?",
+      "a": "Advanced anti-ozonants protect tire rubber polymers from UV degradation and oxidation."
+    },
+    {
+      "q": "How long does the wet shine last?",
+      "a": "Typically 2 to 3 weeks of high gloss."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "wurth-high-gloss-wax",
+  "slug": "wurth-high-gloss-liquid-polymer-wax",
+  "sku": "Art. 08930111",
+  "name": "Würth High-Gloss Liquid Polymer Wax",
+  "brand": "Würth",
+  "category": "PROTECTION",
+  "shortDescription": "Liquid polymer protective wax providing long-lasting mirror shine and resistance against environmental fallout.",
+  "fullDescription": "Würth High-Gloss Liquid Polymer Wax (Art. 08930111) seals automotive paintwork with a durable cross-linking polymer barrier, delivering deep optical gloss and long-lasting water repellency.",
+  "specs": [
+    {
+      "label": "Article Number",
+      "value": "0893 0111"
+    },
+    {
+      "label": "Volume",
+      "value": "500 ml"
+    },
+    {
+      "label": "Protection",
+      "value": "Synthetic Polymer Cross-Linking Sealant"
+    },
+    {
+      "label": "Durability",
+      "value": "Up to 4-6 Months"
+    },
+    {
+      "label": "Origin",
+      "value": "Würth Germany"
+    }
+  ],
+  "applicationSteps": [
+    "Ensure paint is clean and polished.",
+    "Apply thin layer using foam applicator pad.",
+    "Allow 10 minutes to haze.",
+    "Buff to a high-gloss reflection with a microfiber towel."
+  ],
+  "image": "/images/products/wurth/wurth-high-gloss-wax.jpg",
+  "detailRoute": "/products/wurth-high-gloss-liquid-polymer-wax",
+  "sourceUrl": "https://www.wuerth.in/",
+  "isVerified": true,
+  "seoTitle": "Würth High-Gloss Liquid Polymer Wax Art. 08930111 | TMR AI Car Care",
+  "seoDescription": "Würth High-Gloss Liquid Wax (Art. 08930111) at TMR AI Car Care. Synthetic polymer paint sealant for mirror reflection.",
+  "seoH1": "WÜRTH HIGH-GLOSS LIQUID POLYMER WAX (ART. 08930111)",
+  "relatedProductIds": [
+    "wurth-auto-shampoo",
+    "wurth-microfibre-polishing-cloth",
+    "wurth-active-glass-cleaner"
+  ],
+  "faqs": [
+    {
+      "q": "How does polymer wax compare to carnauba wax?",
+      "a": "Polymer waxes provide higher chemical and heat resistance, lasting 2-3 times longer than traditional carnauba waxes."
+    },
+    {
+      "q": "Can it be applied by machine?",
+      "a": "Yes, use a soft foam finishing pad on a dual-action polisher at low speed."
+    },
+    {
+      "q": "Does it protect against bird droppings and UV fading?",
+      "a": "Yes, the synthetic barrier resists chemical etching from acid rain and bird droppings."
+    },
+    {
+      "q": "Can it be layered?",
+      "a": "Yes, a second coat can be applied after 12 hours for enhanced depth and protection."
+    }
+  ]
+}

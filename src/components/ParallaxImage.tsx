@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,10 +48,11 @@ export const ParallaxImage: React.FC<ParallaxImageProps> = ({
 
   return (
     <div ref={containerRef} className={`overflow-hidden relative ${className}`}>
-      <img
+      <ResponsivePicture
         ref={imageRef}
         src={src}
         alt={alt}
+        sizes="(max-width: 768px) 95vw, 50vw"
         className="w-full h-full object-cover scale-110"
         loading="lazy"
         onError={(e) => {

@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-ultimate-wash-and-wax",
+  "slug": "meguiars-ultimate-wash-and-wax-g17748",
+  "sku": "MEG-G17748",
+  "name": "Meguiar's Ultimate Wash & Wax",
+  "brand": "Meguiar's",
+  "category": "CLEANING",
+  "shortDescription": "Hybrid carnauba and synthetic polymer wash shampoo that cleans vehicle paint while boosting wax protection and shine.",
+  "fullDescription": "Meguiar's Ultimate Wash & Wax (G17748) blends real carnauba wax and synthetic polymer technology to clean dirt and leave a freshly waxed high-gloss protective shine in every wash.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "G17748"
+    },
+    {
+      "label": "Volume",
+      "value": "48 oz / 1.42 L"
+    },
+    {
+      "label": "Wax Ingredients",
+      "value": "Carnauba + Synthetic Polymers"
+    },
+    {
+      "label": "pH Balance",
+      "value": "Neutral Wax-Boosting Formula"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Mix 1 oz per gallon of water in bucket or foam gun.",
+    "Wash vehicle panel by panel with microfiber mitt.",
+    "Rinse panel to reveal instant water beading.",
+    "Dry surface with microfiber towel."
+  ],
+  "image": "/images/products/meguiars/meguiars-ultimate-wash-and-wax.jpg",
+  "detailRoute": "/products/meguiars-ultimate-wash-and-wax-g17748",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Ultimate Wash & Wax G17748 | TMR AI Car Care Tiruppur",
+  "seoDescription": "Meguiar's Ultimate Wash & Wax (G17748) at TMR AI Car Care. Hybrid carnauba and polymer foaming car wash shampoo.",
+  "seoH1": "MEGUIAR'S ULTIMATE WASH & WAX (G17748)",
+  "relatedProductIds": [
+    "meguiars-gold-class-car-wash",
+    "meguiars-ultimate-quik-wax",
+    "meguiars-hybrid-ceramic-wax"
+  ],
+  "faqs": [
+    {
+      "q": "Does Ultimate Wash & Wax replace regular waxing?",
+      "a": "It extends and revitalizes your existing wax protection between regular waxing sessions."
+    },
+    {
+      "q": "Does it leave water spots if dried in the sun?",
+      "a": "Always wash in shade and dry promptly for a spotless high-gloss finish."
+    },
+    {
+      "q": "Is it safe on ceramic coated cars?",
+      "a": "Yes, safe on clear coats, vinyl, and ceramic coatings."
+    },
+    {
+      "q": "Can it be used on glass?",
+      "a": "Yes, it creates water beading on windshields and side glass."
+    }
+  ]
+}

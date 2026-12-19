@@ -1,0 +1,68 @@
+{
+  "id": "meguiars-m110-pro-speed-compound",
+  "slug": "meguiars-mirror-glaze-m110-ultra-pro-speed-compound",
+  "sku": "MEG-M11032",
+  "name": "Meguiar's Mirror Glaze M110 Ultra Pro Speed Compound",
+  "brand": "Meguiar's",
+  "category": "POLISHING",
+  "shortDescription": "Heavy-cut professional compounding formula designed for fast defect removal with exceptional gloss finish.",
+  "fullDescription": "Meguiar's Mirror Glaze M110 Ultra Pro Speed Compound quickly cuts P1200 and finer sanding marks while finishing down surprisingly clear, reducing the labor needed in secondary polishing steps.",
+  "specs": [
+    {
+      "label": "Part Number",
+      "value": "M11032"
+    },
+    {
+      "label": "Volume",
+      "value": "32 oz / 946 ml"
+    },
+    {
+      "label": "Cut Grade",
+      "value": "12 / 12 Heavy Cut"
+    },
+    {
+      "label": "Dust Level",
+      "value": "Ultra-Low Dusting Formula"
+    },
+    {
+      "label": "Origin",
+      "value": "Meguiar's USA"
+    }
+  ],
+  "applicationSteps": [
+    "Prime microfiber or foam cutting pad.",
+    "Work in 2ft x 2ft sections using moderate downward pressure.",
+    "Make 3-4 cross-hatch passes at medium machine speed.",
+    "Wipe clean and follow with Meguiar's M210."
+  ],
+  "image": "/images/products/meguiars/meguiars-m110-pro-speed-compound.jpg",
+  "detailRoute": "/products/meguiars-mirror-glaze-m110-ultra-pro-speed-compound",
+  "sourceUrl": "https://meguiarsdirect.com/",
+  "isVerified": true,
+  "seoTitle": "Meguiar's Mirror Glaze M110 Ultra Pro Speed Compound | TMR AI Car Care",
+  "seoDescription": "Meguiar's M110 Ultra Pro Speed Compound at TMR AI Car Care. Professional heavy-cut compound with ultra-low dust.",
+  "seoH1": "MEGUIAR'S MIRROR GLAZE M110 ULTRA PRO SPEED COMPOUND",
+  "relatedProductIds": [
+    "meguiars-m210-finishing-polish",
+    "meguiars-ultimate-compound",
+    "meguiars-hybrid-ceramic-wax"
+  ],
+  "faqs": [
+    {
+      "q": "What level of paint defects can M110 remove?",
+      "a": "It removes P1200 sand scratches, heavy oxidation, acid rain etching, and severe swirl marks."
+    },
+    {
+      "q": "Does M110 gum up pads?",
+      "a": "No, it features long work time and easy pad cleanout with a pad brush or air gun."
+    },
+    {
+      "q": "Which pad type provides maximum cut with M110?",
+      "a": "Meguiar's DA Microfiber Cutting Disc or rotary twisted wool pad."
+    },
+    {
+      "q": "Is M110 paint shop safe?",
+      "a": "Yes, 100% body shop safe with no silicone or paint contaminants."
+    }
+  ]
+}
