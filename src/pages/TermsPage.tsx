@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
+import { useRouteSeo } from '@/utils/seo';
 
 interface Clause {
   id: string;
@@ -26,30 +27,9 @@ const clauses: Clause[] = [
 export const TermsPage: React.FC = () => {
   const [activeClause, setActiveClause] = useState<string>('website-use');
 
+  useRouteSeo({ path: '/terms' });
+
   useEffect(() => {
-    // Dynamic SEO Metadata
-    const titleText = `Terms & Conditions | TMR AI Car Care Tiruppur`;
-    const descText = `Read the official website terms, enquiry rules, quote policies, and service interaction conditions for TMR AI Car Care in Tiruppur.`;
-    const canonicalUrl = `https://tmraicarcare.com/terms`;
-
-    document.title = titleText;
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', descText);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', canonicalUrl);
-
     // Scroll spy for active clause
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
@@ -146,7 +126,7 @@ export const TermsPage: React.FC = () => {
                         : 'text-[#A0A09C] hover:text-white'
                     }`}
                   >
-                    <span className="font-mono text-[10px] opacity-70">{clause.num}</span>
+                    <span className="font-mono text-[10px]">{clause.num}</span>
                     <span>{clause.title}</span>
                   </button>
                 );
@@ -165,7 +145,7 @@ export const TermsPage: React.FC = () => {
           </aside>
 
           {/* DOCUMENT CONTENT (MAX WIDTH ~750PX READING COLUMN) */}
-          <main className="lg:col-span-8 w-full min-w-0 max-w-[760px] break-words space-y-16 text-sm sm:text-base text-[#D8D8D5]/90 leading-relaxed">
+          <article className="lg:col-span-8 w-full min-w-0 max-w-[760px] break-words space-y-16 text-sm sm:text-base text-[#D8D8D5] leading-relaxed">
             
             {/* 01. WEBSITE USE & ACCESS */}
             <section id="website-use" className="scroll-mt-32 space-y-4">
@@ -362,14 +342,14 @@ export const TermsPage: React.FC = () => {
 
               <Link
                 to="/privacy-policy"
-                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#888885] hover:text-white transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#A8A8A4] hover:text-white transition-colors min-h-[44px]"
               >
                 <span>VIEW PRIVACY POLICY</span>
                 <span className="text-base">→</span>
               </Link>
             </div>
 
-          </main>
+          </article>
 
         </div>
       </div>

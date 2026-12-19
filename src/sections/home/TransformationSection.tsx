@@ -59,7 +59,7 @@ export const TransformationSection: React.FC = () => {
             <h2 className="trans-anim-item font-intertight font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-[#111111] leading-[0.92] tracking-[-0.04em]">
               FROM <br />
               DEFECT <br />
-              TO <span className="text-[#FF4B00]">REFLECTION.</span>
+              TO <span className="text-[#B83200]">REFLECTION.</span>
             </h2>
           </div>
 
@@ -71,13 +71,13 @@ export const TransformationSection: React.FC = () => {
               <Link
                 to="/gallery#transformation"
                 aria-label="SEE OUR WORK — TMR paint correction and detailing transformation gallery"
-                className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-[#111111] hover:text-[#FF4B00] transition-colors py-2 min-h-[44px] justify-center"
+                className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-[#111111] hover:text-[#B83200] transition-colors py-2 min-h-[44px] justify-center"
               >
                 <span className="inline-flex items-center gap-2">
                   <span>SEE OUR WORK</span>
-                  <span className="text-[#FF4B00] group-hover:translate-x-1.5 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
+                  <span className="text-[#B83200] group-hover:translate-x-1.5 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
                 </span>
-                <span className="h-[1.5px] w-10 group-hover:w-full bg-[#FF4B00] transition-all duration-300" />
+                <span className="h-[1.5px] w-10 group-hover:w-full bg-[#B83200] transition-all duration-300" />
               </Link>
             </div>
           </div>

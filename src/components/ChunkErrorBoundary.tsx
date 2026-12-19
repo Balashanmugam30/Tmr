@@ -107,7 +107,7 @@ export class ChunkErrorBoundary extends React.Component<
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="px-6 py-3 min-h-[44px] bg-[#FF4B00] hover:bg-white text-white hover:text-[#111111] font-extrabold text-xs uppercase tracking-widest rounded transition-colors cursor-pointer"
+                className="px-6 py-3 min-h-[44px] bg-[#C43400] hover:bg-white text-white hover:text-[#111111] font-extrabold text-xs uppercase tracking-widest rounded transition-colors cursor-pointer"
               >
                 Retry Loading
               </button>

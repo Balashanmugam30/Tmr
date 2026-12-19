@@ -32,8 +32,8 @@ export const ExternalProductSalesSection: React.FC = () => {
               href={EXTERNAL_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Shop automotive care products — opens external store"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#FF4B00] text-white font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-all rounded shadow-lg group cursor-pointer"
+              aria-label="SHOP PRODUCTS — opens external automotive care store"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#C43400] text-white font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-all rounded shadow-lg group cursor-pointer"
             >
               <span>SHOP PRODUCTS</span>
               <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

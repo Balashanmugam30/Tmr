@@ -562,7 +562,7 @@ export const ServiceIndexStage: React.FC = () => {
                     >
                       <span
                         className={`font-editorial text-3xl sm:text-4xl italic font-normal transition-colors duration-300 ${
-                          isActive ? 'text-[#FF4B00]' : 'text-[#858585] group-hover:text-[#111111]'
+                          isActive ? 'text-[#B83200]' : 'text-[#54534F] group-hover:text-[#111111]'
                         }`}
                       >
                         {item.indexNumber}
@@ -572,7 +572,7 @@ export const ServiceIndexStage: React.FC = () => {
                         className={`font-intertight font-extrabold tracking-tight uppercase leading-none transition-all duration-300 ${
                           isActive
                             ? 'text-3xl sm:text-4xl md:text-5xl text-[#111111] translate-x-1'
-                            : 'text-xl sm:text-2xl text-[#858585] group-hover:text-[#111111]'
+                            : 'text-xl sm:text-2xl text-[#54534F] group-hover:text-[#111111]'
                         }`}
                       >
                         {item.title}
@@ -585,14 +585,14 @@ export const ServiceIndexStage: React.FC = () => {
                         isActive ? 'max-h-40 opacity-100 pt-4' : 'max-h-0 opacity-0'
                       }`}
                     >
-                      <p className="text-sm sm:text-base text-[#858585] font-normal leading-relaxed max-w-md">
+                      <p className="text-sm sm:text-base text-[#54534F] font-normal leading-relaxed max-w-md">
                         {item.shortDesc}
                       </p>
 
                       <div className="pt-4">
                         <Link
                           to={`/services/${item.slug}`}
-                          className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#FF4B00] hover:text-[#111111] transition-colors min-h-[44px] py-2"
+                          className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#B83200] hover:text-[#111111] transition-colors min-h-[44px] py-2"
                           aria-label={`EXPLORE SERVICE — ${item.title}`}
                         >
                           <span>EXPLORE SERVICE</span>

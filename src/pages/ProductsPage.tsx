@@ -9,6 +9,7 @@ import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { LazyVideo } from '@/components/LazyVideo';
 import productMediaManifest from '@/data/productMediaManifest.json';
 import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
 
 registerMediaManifest(productMediaManifest);
 
@@ -332,83 +333,7 @@ export const ProductsPage: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    document.title = "3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care";
-
-    // Meta Description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute(
-      'content',
-      'Explore 3M car care and professional detailing products in Tiruppur at TMR AI Car Care. High-performance compounds, abrasives, polishes, and surface protection.'
-    );
-
-    // Canonical Link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', 'https://tmraicarcare.com/products');
-
-    // OpenGraph Title & Description
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', '3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care');
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute(
-      'content',
-      'Explore 3M car care and professional detailing products in Tiruppur at TMR AI Car Care. High-performance compounds, abrasives, polishes, and surface protection.'
-    );
-
-    // ItemList JSON-LD Schema
-    let schemaScript = document.getElementById('products-jsonld');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = 'products-jsonld';
-      schemaScript.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(schemaScript);
-    }
-    const jsonLdData = {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "3M Car Care & Professional Detailing Products in Tiruppur",
-      "description": "Curated professional 3M automotive detailing compounds, abrasives, polishes, and surface protection products at TMR AI Car Care Tiruppur.",
-      "url": "https://tmraicarcare.com/products",
-      "itemListElement": productsIndex.map((prod, index) => ({
-        "@type": "ListItem",
-        "position": index + 1,
-        "item": {
-          "@type": "Product",
-          "name": prod.name,
-          "sku": prod.sku,
-          "brand": {
-            "@type": "Brand",
-            "name": prod.brand
-          },
-          "description": prod.shortDescription,
-          "image": `https://tmraicarcare.com${prod.image}`,
-          "url": `https://tmraicarcare.com${prod.detailRoute}`
-        }
-      }))
-    };
-    schemaScript.textContent = JSON.stringify(jsonLdData);
-  }, []);
+  useRouteSeo({ path: '/products', productsList: productsIndex });
 
   const heroProducts: ProductItem[] = [
     {
@@ -565,7 +490,7 @@ export const ProductsPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row justify-center gap-4 items-stretch sm:items-center mb-8 w-full sm:w-auto">
             <a
               href="#product-catalogue"
-              className="px-5 sm:px-8 py-3.5 sm:py-4 bg-[#FF4B00] text-white rounded-full font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors inline-flex items-center justify-center gap-2 shadow-xl min-h-[44px]"
+              className="px-5 sm:px-8 py-3.5 sm:py-4 bg-[#C43400] text-white rounded-full font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors inline-flex items-center justify-center gap-2 shadow-xl min-h-[44px]"
             >
               <span>EXPLORE PRODUCTS COLLECTION</span>
               <span className="text-base">→</span>
@@ -595,7 +520,7 @@ export const ProductsPage: React.FC = () => {
               <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Paint Correction &amp; Polishing
               </h2>
-              <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
+              <p className="font-manrope text-xs sm:text-sm text-[#B3B3AD] max-w-xs leading-relaxed">
                 Remove P1200+ sand scratches, micro-marring, and swirl marks with 3M &amp; Meguiar's compounds.
               </p>
             </div>
@@ -605,7 +530,7 @@ export const ProductsPage: React.FC = () => {
               <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Surface Protection &amp; Ceramic
               </h2>
-              <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
+              <p className="font-manrope text-xs sm:text-sm text-[#B3B3AD] max-w-xs leading-relaxed">
                 Long-lasting hydrophobic barriers, quartz coatings, and self-healing TPU protection films.
               </p>
             </div>
@@ -615,7 +540,7 @@ export const ProductsPage: React.FC = () => {
               <h2 className="font-manrope font-extrabold text-base sm:text-lg uppercase text-[#F5F4EF] mb-2 tracking-tight">
                 Maintenance &amp; Wash Solutions
               </h2>
-              <p className="font-manrope text-xs sm:text-sm text-[#858585] max-w-xs leading-relaxed">
+              <p className="font-manrope text-xs sm:text-sm text-[#B3B3AD] max-w-xs leading-relaxed">
                 pH-neutral snow foams, quick waxes, and microfiber maintenance tools for lasting studio shine.
               </p>
             </div>
@@ -642,12 +567,12 @@ export const ProductsPage: React.FC = () => {
                         isActive ? "bg-white/5" : "hover:bg-white/5"
                       }`}
                     >
-                      <span className={`font-bold text-sm ${isActive ? "text-[#FF4B00]" : "text-white/40"}`}>
+                      <span className={`font-bold text-sm ${isActive ? "text-[#FF4B00]" : "text-white/75"}`}>
                         0{idx + 1}
                       </span>
                       <h2
                         className={`font-manrope font-extrabold text-4xl sm:text-6xl uppercase tracking-tighter leading-none ${
-                          isActive ? "text-[#FF4B00]" : "text-white/40 group-hover:text-white transition-colors"
+                          isActive ? "text-[#FF4B00]" : "text-white/75 group-hover:text-white transition-colors"
                         }`}
                       >
                         {world.title}
@@ -707,8 +632,8 @@ export const ProductsPage: React.FC = () => {
           {/* Right 50%: EDITORIAL CONTENT */}
           <div className="md:col-span-6 min-w-0 flex flex-col justify-center p-8 sm:p-12 md:p-16 lg:p-24 bg-[#F5F4EF]">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none mb-6">
-              ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">object.</span><br />
-              ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">purpose.</span>
+              ONE <span className="font-editorial italic font-normal text-[#B83200] lowercase">object.</span><br />
+              ONE <span className="font-editorial italic font-normal text-[#B83200] lowercase">purpose.</span>
             </h2>
 
             <div className="space-y-4 mb-8">
@@ -767,7 +692,7 @@ export const ProductsPage: React.FC = () => {
           <div className="pt-4">
             <Link
               to="/products/3m-perfect-it-ex-ac-rubbing-compound"
-              className="inline-block px-10 py-4 bg-[#FF4B00] text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors shadow-2xl"
+              className="inline-block px-10 py-4 bg-[#C43400] text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors shadow-2xl"
             >
               VIEW PRODUCT DETAILS →
             </Link>
@@ -782,7 +707,7 @@ export const ProductsPage: React.FC = () => {
           <div className="mb-12 text-center">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none">
               THE OBJECT,<br />
-              <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">closer.</span>
+              <span className="font-editorial italic font-normal text-[#B83200] lowercase">closer.</span>
             </h2>
           </div>
 
@@ -845,27 +770,27 @@ export const ProductsPage: React.FC = () => {
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-6 pb-8 border-b border-[#D8D8D5] mb-8">
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Product Name</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Product Name</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] leading-tight block">3M™ Perfect-It™ EX AC</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Part Number</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Part Number</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">PN 36060</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Category</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Category</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">Compounds &amp; Polishes</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Application</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Application</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">Paint Correction</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Scratch Grade</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Scratch Grade</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">P1200 or Finer</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#858585] uppercase tracking-widest block mb-1">Surface Finish</span>
+                <span className="text-[10px] text-[#54534F] uppercase tracking-widest block mb-1">Surface Finish</span>
                 <span className="font-bold text-xs sm:text-sm text-[#111111] block">High-Gloss Refinement</span>
               </div>
             </div>
@@ -888,7 +813,7 @@ export const ProductsPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start md:items-end mb-8">
             <div className="md:col-span-5 lg:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-[#111111] leading-none mb-2">
-                THE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">products.</span>
+                THE <span className="font-editorial italic font-normal text-[#B83200] lowercase">products.</span>
               </h2>
               <p className="font-manrope text-xs sm:text-sm text-[#333333] font-semibold uppercase tracking-widest">
                 Curated automotive-care products &amp; professional detailing supplies
@@ -926,7 +851,7 @@ export const ProductsPage: React.FC = () => {
                     onClick={() => setSelectedCategoryFilter(filter)}
                     className={`px-3.5 sm:px-4 py-2 rounded-full font-manrope font-bold text-xs uppercase tracking-widest transition-all min-h-[44px] inline-flex items-center ${
                       selectedCategoryFilter === filter
-                        ? "bg-[#FF4B00] text-white shadow-lg"
+                        ? "bg-[#C43400] text-white shadow-lg"
                         : "bg-white/10 text-[#333333] hover:bg-black/10 hover:text-black"
                     }`}
                   >
@@ -1001,7 +926,7 @@ export const ProductsPage: React.FC = () => {
 
                   <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
                     <div>
-                      <span className="font-bold text-[10px] text-white/40 uppercase tracking-widest block mb-1">
+                      <span className="font-bold text-[10px] text-white/75 uppercase tracking-widest block mb-1">
                         {product.brand}
                       </span>
                       <h3 className="font-manrope font-extrabold text-lg uppercase text-white group-hover:text-[#FF4B00] transition-colors leading-tight mb-2">
@@ -1120,7 +1045,7 @@ export const ProductsPage: React.FC = () => {
               href={`https://wa.me/${companyData.contact.whatsapp}?text=Booking%20Product%20Detailing%20Service`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#FF4B00] text-white px-8 py-4 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors rounded"
+              className="bg-[#C43400] text-white px-8 py-4 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-colors rounded"
             >
               WHATSAPP TMR
             </a>

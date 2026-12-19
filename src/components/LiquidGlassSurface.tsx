@@ -15,7 +15,7 @@ export const LiquidGlassSurface: React.FC<LiquidGlassSurfaceProps> = ({
   children,
   className = '',
   contentClassName = 'relative z-10 h-full flex items-center justify-center',
-  tint = 'rgba(18, 18, 22, 0.35)',
+  tint = 'rgba(10, 10, 12, 0.84)',
   blur = 14,
   specular = true,
   roundedClassName = 'rounded-full',

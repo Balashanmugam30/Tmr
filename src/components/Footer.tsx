@@ -61,7 +61,7 @@ export const Footer: React.FC = () => {
                 <Phone className="w-4 h-4 text-[#FF4B00]" />
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/45">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/75">
                   CALL / WHATSAPP
                 </div>
                 <a
@@ -79,7 +79,7 @@ export const Footer: React.FC = () => {
                 <MapPin className="w-4 h-4 text-[#FF4B00]" />
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/45">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/75">
                   LOCATION
                 </div>
                 <div className="font-extrabold text-sm sm:text-base text-[#F5F4EF]">
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
                 <Clock className="w-4 h-4 text-[#FF4B00]" />
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/45">
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#F5F4EF]/75">
                   WORKING HOURS
                 </div>
                 <div className="font-extrabold text-xs sm:text-sm text-[#F5F4EF]">
@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
               <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF4B00]">
                 PRECISION AUTOMOTIVE CARE
               </div>
-              <div className="text-xs font-bold text-white/50 uppercase tracking-wider">
+              <div className="text-xs font-bold text-white/75 uppercase tracking-wider">
                 TIRUPPUR, TAMIL NADU
               </div>
             </div>
@@ -131,9 +131,9 @@ export const Footer: React.FC = () => {
 
           {/* COLUMN 2 — NAVIGATION (2 Cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
               NAVIGATION
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-xs font-extrabold uppercase tracking-wider">
               {navigationItems.map((item) => (
                 <li key={item.href}>
@@ -152,9 +152,9 @@ export const Footer: React.FC = () => {
 
           {/* COLUMN 3 — SERVICES (4 Cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
+            <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00]">
               SERVICES
-            </h3>
+            </h2>
             <ul className="space-y-2 text-xs">
               {servicesData.map((service) => (
                 <li key={service.id}>
@@ -181,9 +181,9 @@ export const Footer: React.FC = () => {
           {/* COLUMN 4 — CONTACT + CONNECT (3 Cols) */}
           <div className="lg:col-span-3 space-y-5">
             <div>
-              <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
+              <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
                 CONTACT
-              </h3>
+              </h2>
               <div className="space-y-2 text-xs text-[#F5F4EF]/80 font-medium leading-relaxed">
                 <p>{companyData.address.fullText}</p>
                 <div className="space-y-1 font-bold text-white pt-1">
@@ -202,9 +202,9 @@ export const Footer: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
+              <h2 className="text-xs font-extrabold uppercase tracking-widest text-[#FF4B00] mb-3">
                 CONNECT
-              </h3>
+              </h2>
               <div className="flex flex-wrap gap-2.5">
                 {socialItems.map((social) => {
                   const Icon = social.icon;

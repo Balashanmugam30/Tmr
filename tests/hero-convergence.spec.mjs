@@ -84,6 +84,7 @@ async function runDesktopInvariants(browser) {
 
     await page.goto(`${TARGET_ORIGIN}/?heroDebug=1`, { waitUntil: 'load', timeout: 45000 });
     await page.waitForSelector('h1', { state: 'visible', timeout: 15000 });
+    await page.waitForFunction(() => typeof window.__TMR_HERO_TELEMETRY__ === 'function', undefined, { timeout: 15000 });
     await page.waitForTimeout(950);
 
     const idleStats = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
@@ -146,6 +147,7 @@ async function runMobileSlow4GScenarios(browser) {
 
     await page.goto(`${TARGET_ORIGIN}/?heroDebug=1`, { waitUntil: 'load', timeout: 60000 });
     await page.waitForSelector('h1', { state: 'visible', timeout: 25000 });
+    await page.waitForFunction(() => typeof window.__TMR_HERO_TELEMETRY__ === 'function', undefined, { timeout: 25000 });
     await page.waitForTimeout(1100);
 
     const base = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());

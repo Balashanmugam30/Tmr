@@ -39,7 +39,7 @@ export const ProtectionSpotlightSection: React.FC = () => {
               <Link
                 to="/services/ceramic-coating"
                 className="inline-flex items-center gap-3 border border-white/20 hover:border-white hover:bg-white hover:text-[#111111] text-white font-manrope font-bold text-xs uppercase tracking-widest px-8 py-4 transition-all duration-300 group"
-                aria-label="Explore Ceramic Coating details"
+                aria-label="EXPLORE CERAMIC — Ceramic Coating details"
               >
                 <span>EXPLORE CERAMIC</span>
                 <span className="text-base group-hover:translate-x-1 transition-transform">↗</span>
@@ -100,7 +100,7 @@ export const ProtectionSpotlightSection: React.FC = () => {
 
             {/* Clean Coverage Micro-List (No cards/pills) */}
             <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-widest text-white/80">
-              <span className="text-white/40 font-normal">COVERAGE:</span>
+              <span className="text-white/75 font-normal">COVERAGE:</span>
               <span>FRONT BUMPER</span>
               <span className="text-[#FF4B00]">•</span>
               <span>HOOD</span>
@@ -115,7 +115,7 @@ export const ProtectionSpotlightSection: React.FC = () => {
               <Link
                 to="/services/ppf-paint-protection"
                 className="inline-flex items-center gap-3 border border-white/20 hover:border-white hover:bg-white hover:text-[#111111] text-white font-manrope font-bold text-xs uppercase tracking-widest px-8 py-4 transition-all duration-300 group"
-                aria-label="Explore Paint Protection Film details"
+                aria-label="EXPLORE PPF — Paint Protection Film details"
               >
                 <span>EXPLORE PPF</span>
                 <span className="text-base group-hover:translate-x-1 transition-transform">↗</span>

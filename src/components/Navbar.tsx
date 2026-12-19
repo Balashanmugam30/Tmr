@@ -1,12 +1,15 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { navigationItems } from '@/data/navigation';
 import { megaMenuData } from '@/data/megaMenu';
 import { Logo } from './Logo';
-import { MegaMenuPanel } from './MegaMenuPanel';
 import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 import { LiquidGlassSurface } from './LiquidGlassSurface';
+
+const MegaMenuPanel = lazy(() =>
+  import('./MegaMenuPanel').then((m) => ({ default: m.MegaMenuPanel }))
+);
 
 export const Navbar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -94,7 +97,7 @@ export const Navbar: React.FC = () => {
     };
 
     const handleResize = () => {
-      if (resizeRafId === null) {
+      if (resizeRafId === null && (activeTabRef.current !== null)) {
         resizeRafId = window.requestAnimationFrame(() => {
           resizeRafId = null;
           updateDockRect();
@@ -102,11 +105,9 @@ export const Navbar: React.FC = () => {
       }
     };
 
-    const dockMeasureRaf = window.requestAnimationFrame(updateDockRect);
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     return () => {
-      window.cancelAnimationFrame(dockMeasureRaf);
       if (scrollRafId !== null) window.cancelAnimationFrame(scrollRafId);
       if (resizeRafId !== null) window.cancelAnimationFrame(resizeRafId);
       window.removeEventListener('scroll', handleScroll);
@@ -281,18 +282,20 @@ export const Navbar: React.FC = () => {
 
       {/* PORTAL-BASED MEGA MENU PANEL */}
       {activeConfig && (
-        <MegaMenuPanel
-          config={activeConfig}
-          dockRect={dockRect}
-          onMouseEnter={() => {
-            if (navTimeoutRef.current) {
-              clearTimeout(navTimeoutRef.current);
-              navTimeoutRef.current = null;
-            }
-          }}
-          onMouseLeave={handleMouseLeaveNav}
-          onNavigate={() => setActiveTab(null)}
-        />
+        <Suspense fallback={null}>
+          <MegaMenuPanel
+            config={activeConfig}
+            dockRect={dockRect}
+            onMouseEnter={() => {
+              if (navTimeoutRef.current) {
+                clearTimeout(navTimeoutRef.current);
+                navTimeoutRef.current = null;
+              }
+            }}
+            onMouseLeave={handleMouseLeaveNav}
+            onNavigate={() => setActiveTab(null)}
+          />
+        </Suspense>
       )}
 
       {/* MOBILE TRIGGER BUTTON */}
@@ -388,7 +391,7 @@ export const Navbar: React.FC = () => {
               to="/contact"
               {...getIntentPrefetchHandlers('/contact')}
               onClick={() => closeMobileMenu(false)}
-              className="flex items-center justify-center gap-2 w-full min-h-[48px] bg-[#FF4B00] text-white font-manrope font-extrabold text-xs uppercase tracking-widest py-4 rounded-xl shadow-lg hover:bg-white hover:text-black transition-colors"
+              className="flex items-center justify-center gap-2 w-full min-h-[48px] bg-[#C43400] text-white font-manrope font-extrabold text-xs uppercase tracking-widest py-4 rounded-xl shadow-lg hover:bg-white hover:text-black transition-colors"
             >
               <span>CONTACT TMR STUDIO →</span>
             </Link>

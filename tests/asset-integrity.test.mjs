@@ -123,26 +123,58 @@ test('self-hosted fonts exist on disk and Google Fonts CDN is absent from HTML s
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(indexSrc), false);
 
   const distIndexPath = path.join(REPO_ROOT, 'dist', 'index.html');
-  const distShellPath = path.join(REPO_ROOT, 'dist', 'app-shell.html');
+  const dist404Path = path.join(REPO_ROOT, 'dist', '404.html');
   assert.ok(fs.existsSync(distIndexPath), 'dist/index.html must exist after build');
-  assert.ok(fs.existsSync(distShellPath), 'dist/app-shell.html must exist after build');
+  assert.ok(fs.existsSync(dist404Path), 'dist/404.html must exist after build');
 
   const distIndex = fs.readFileSync(distIndexPath, 'utf8');
-  const distShell = fs.readFileSync(distShellPath, 'utf8');
+  const dist404 = fs.readFileSync(dist404Path, 'utf8');
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(distIndex), false);
-  assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(distShell), false);
+  assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(dist404), false);
   assert.match(distIndex, /\/opt\/hero\/poster-mobile-720\.[a-f0-9]+\.avif/);
   assert.match(distIndex, /HomePage-.*\.js/);
-  assert.equal(/\/opt\/hero\/|hero-sequence|HomePage-/.test(distShell), false);
+  assert.match(distIndex, /<link rel="canonical" href="https:\/\/tmraicarcare\.com\/"/);
+  assert.equal(/\/opt\/hero\/|hero-sequence|HomePage-/.test(dist404), false);
+  assert.match(dist404, /<meta name="robots" content="noindex, follow"/);
+  assert.equal(/<link rel="canonical"/.test(dist404), false, 'dist/404.html must omit canonical');
 
-  const shellsDir = path.join(REPO_ROOT, 'dist', '_shells');
-  assert.ok(fs.existsSync(shellsDir), 'dist/_shells route-isolated HTML directory must exist');
-  const shellFiles = fs.readdirSync(shellsDir).filter((f) => f.endsWith('.html'));
-  assert.ok(shellFiles.length >= 13, `Expected >= 13 route shells, found ${shellFiles.length}`);
-  for (const sf of shellFiles) {
-    const html = fs.readFileSync(path.join(shellsDir, sf), 'utf8');
-    assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html), false, `${sf} must not use Google Fonts`);
-    assert.equal(/\/opt\/hero\/|hero-sequence|HomePage-/.test(html), false, `${sf} must have zero Home leaks`);
+  const primaryHtmlFiles = [
+    'services.html',
+    'services/car-wash-cleaning.html',
+    'services/detailing-paint-care.html',
+    'services/ceramic-coating.html',
+    'services/ppf-paint-protection.html',
+    'services/sun-control-films.html',
+    'services/car-accessories.html',
+    'products.html',
+    'gallery.html',
+    'about.html',
+    'contact.html',
+    'privacy-policy.html',
+    'terms.html',
+  ];
+  for (const relPath of primaryHtmlFiles) {
+    const fullPath = path.join(REPO_ROOT, 'dist', relPath);
+    assert.ok(fs.existsSync(fullPath), `Missing static route HTML: ${relPath}`);
+    const html = fs.readFileSync(fullPath, 'utf8');
+    const routePath = `/${relPath.replace(/\.html$/, '')}`;
+    assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html), false, `${relPath} must not use Google Fonts`);
+    assert.equal(/\/opt\/hero\/|hero-sequence|HomePage-/.test(html), false, `${relPath} must have zero Home leaks`);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="https://tmraicarcare.com${routePath}"`),
+      `${relPath} must carry exact self-referencing canonical`
+    );
+  }
+
+  const indexList = require('../src/data/productsIndex.json');
+  for (const prod of indexList) {
+    const prodHtml = path.join(REPO_ROOT, 'dist', 'products', `${prod.slug}.html`);
+    assert.ok(fs.existsSync(prodHtml), `Missing static product HTML: products/${prod.slug}.html`);
+    const html = fs.readFileSync(prodHtml, 'utf8');
+    assert.ok(
+      html.includes(`<link rel="canonical" href="https://tmraicarcare.com/products/${prod.slug}"`),
+      `Product HTML ${prod.slug} must carry exact self-referencing canonical`
+    );
   }
 });
 

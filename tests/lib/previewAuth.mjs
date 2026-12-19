@@ -110,7 +110,7 @@ const RFC_DNS_HOST_RE =
  */
 export function redactSecrets(input, secrets = getEnvPreviewSecrets()) {
   let out = String(input ?? '');
-  out = out.replace(/([?&\b]_vercel_share=)[^&\s"']+/gi, '$1[REDACTED]');
+  out = out.replace(/((?:[?&]|^|\b)_vercel_share=)[^&\s"']+/gi, '$1[REDACTED]');
   out = out.replace(
     /((["']?)(?:x-vercel-protection-bypass|_vercel_jwt)\2\s*[:=]\s*(["']))(?:(?!\3)[^])+\3/gi,
     '$1[REDACTED]$3'
@@ -496,6 +496,10 @@ export async function resolveOriginScopedPreviewCookies(requestApi, baseUrl, opt
           `Deployment ID mismatch for ${authorizedOrigin}: expected ${process.env.VERCEL_VERIFIED_DEPLOYMENT_ID}, got ${meta?.id || 'unknown'}`
         );
       }
+    } else {
+      throw new Error(
+        `Refusing preview cookie bootstrap for unverified non-loopback host ${candidateHost}. Provide deploymentMetadata, verifyVercelMetadata, or keep inspectVercelDeployment enabled.`
+      );
     }
   }
 

@@ -63,7 +63,7 @@ export const DiagnosticsSection: React.FC = () => {
           <h2 className="font-manrope font-extrabold text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#111111] mb-3">
             WHAT NEEDS ATTENTION?
           </h2>
-          <p className="font-manrope text-sm sm:text-base text-[#858585] max-w-md font-normal leading-relaxed">
+          <p className="font-manrope text-sm sm:text-base text-[#54534F] max-w-md font-normal leading-relaxed">
             Choose what you're noticing and we'll point you to the right service.
           </p>
         </div>
@@ -80,13 +80,12 @@ export const DiagnosticsSection: React.FC = () => {
                   key={item.id}
                   onMouseEnter={() => setActiveIndex(idx)}
                   className={`group border-b border-[#D8D8D5] py-7 sm:py-9 cursor-pointer transition-all duration-300 ${
-                    isActive ? 'opacity-100 pl-2 sm:pl-4' : 'opacity-60 hover:opacity-100 hover:pl-2'
+                    isActive ? 'pl-2 sm:pl-4' : 'hover:pl-2'
                   }`}
                 >
                   <Link
                     to={`/services/${item.slug}`}
                     className="block w-full"
-                    aria-label={`Explore ${item.serviceTitle} for ${item.question}`}
                   >
                     <div className="flex items-center justify-between gap-4">
                       
@@ -94,7 +93,7 @@ export const DiagnosticsSection: React.FC = () => {
                       <div className="flex items-baseline gap-4 sm:gap-6">
                         <span
                           className={`font-editorial text-2xl sm:text-3xl italic font-normal transition-colors duration-300 ${
-                            isActive ? 'text-[#FF4B00]' : 'text-[#858585]'
+                            isActive ? 'text-[#B83200]' : 'text-[#54534F]'
                           }`}
                         >
                           {item.indexNumber}
@@ -115,7 +114,7 @@ export const DiagnosticsSection: React.FC = () => {
                               isActive ? 'max-h-12 opacity-100 pt-2' : 'max-h-0 opacity-0'
                             }`}
                           >
-                            <span className="font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#FF4B00] inline-flex items-center gap-2">
+                            <span className="font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#B83200] inline-flex items-center gap-2">
                               <span>RECOMMENDED: {item.serviceTitle}</span>
                             </span>
                           </div>
@@ -124,7 +123,7 @@ export const DiagnosticsSection: React.FC = () => {
 
                       {/* Arrow Link */}
                       <span
-                        className={`text-2xl sm:text-3xl text-[#FF4B00] transition-all duration-300 ${
+                        className={`text-2xl sm:text-3xl text-[#B83200] transition-all duration-300 ${
                           isActive
                             ? 'opacity-100 translate-x-1'
                             : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'
@@ -191,15 +190,15 @@ export const DiagnosticsSection: React.FC = () => {
 
         {/* Minimal Footer Consultation Action Link */}
         <div className="pt-12 flex items-center justify-between border-t border-[#D8D8D5] mt-12 font-manrope">
-          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#858585]">
+          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#54534F]">
             NOT SURE WHICH SERVICE IS RIGHT?
           </span>
           <a
             href="https://wa.me/919655626217"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#FF4B00] hover:text-[#111111] transition-colors"
-            aria-label="Talk to TMR on WhatsApp"
+            className="inline-flex items-center gap-2 font-manrope font-bold text-xs sm:text-sm uppercase tracking-widest text-[#B83200] hover:text-[#111111] transition-colors"
+            aria-label="TALK TO TMR — chat with TMR on WhatsApp"
           >
             <span>TALK TO TMR</span>
             <span className="text-base">↗</span>

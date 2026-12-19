@@ -1,24 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useRouteSeo } from '@/utils/seo';
 
 export const NotFoundPage: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
+  useRouteSeo({ path: '/404' });
+
   useEffect(() => {
-    // 404 Page Robots Meta (NOINDEX)
-    document.title = "404 — Page Not Found | TMR AI Car Care";
-
-    let robotsMeta = document.querySelector('meta[name="robots"]');
-    if (!robotsMeta) {
-      robotsMeta = document.createElement('meta');
-      robotsMeta.setAttribute('name', 'robots');
-      document.head.appendChild(robotsMeta);
-    }
-    robotsMeta.setAttribute('content', 'noindex, follow');
-
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.remove();
-
     // Reduced motion check
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;

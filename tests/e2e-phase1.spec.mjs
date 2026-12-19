@@ -203,7 +203,11 @@ async function runDesktopHeroCarouselAndExitRaceSuite(browser) {
   await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
   await waitForTelemetry(page);
-  await page.waitForTimeout(800);
+  await page.waitForFunction(
+    () => Boolean(window.__TMR_HERO_TELEMETRY__?.()?.atlasLoaded),
+    undefined,
+    { timeout: 6000 }
+  );
 
   const initialDebug = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
   assert.ok(initialDebug, 'Hero debug telemetry should mount on ?heroDebug=1');
@@ -396,7 +400,11 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
   await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
   await waitForTelemetry(page);
-  await page.waitForTimeout(800);
+  await page.waitForFunction(
+    () => Boolean(window.__TMR_HERO_TELEMETRY__?.()?.atlasLoaded),
+    undefined,
+    { timeout: 6000 }
+  );
 
   const mobileMode = await page.evaluate(() => ({
     coarse: window.matchMedia('(pointer: coarse)').matches,
@@ -526,6 +534,7 @@ async function runDynamicReducedMotionSuite(browser) {
   await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('section canvas', { timeout: 15000 });
   await waitForTelemetry(page);
+  await page.waitForSelector('#process-theatre button[aria-current="step"]', { state: 'attached', timeout: 5000 });
 
   const beforeReduce = await page.evaluate(() => ({
     heroHeight: document.querySelector('section:has(canvas)')?.getBoundingClientRect().height ?? 0,
@@ -768,6 +777,8 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
     assert.equal(homeGeo.skipOffscreen, false, `${vp.name} SKIP INTRO clipped offscreen`);
 
     // Check ProcessTheatre sticky geometry, left-column copy, horizontal fit & controls
+    await activePage.evaluate(() => window.scrollBy(0, 60));
+    await activePage.waitForSelector('#process-theatre', { state: 'attached', timeout: 6000 });
     await activePage.evaluate(() => {
       const el = document.getElementById('process-theatre');
       if (el) {
@@ -923,8 +934,13 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
   }
   assert.equal(badProducts.length, 0, `Failed product routes: ${JSON.stringify(badProducts)}`);
 
-  // 5D. Explicit NotFound route verification (P1-V07)
-  await page.goto(urlFor('/definitely-not-a-valid-route-404-check'), { waitUntil: 'domcontentloaded' });
+  assert.equal(errs.pageErrors.length, 0, `Route matrix pageErrors (pre-404): ${errs.pageErrors.join('; ')}`);
+  assert.equal(errs.consoleErrors.length, 0, `Route matrix consoleErrors (pre-404): ${errs.consoleErrors.join('; ')}`);
+  assert.equal(errs.failedRequiredRequests.length, 0, `Route matrix failed requests (pre-404): ${errs.failedRequiredRequests.join('; ')}`);
+
+  // 5D. Explicit NotFound route verification (P1-V07 + Phase 3 real HTTP 404)
+  const resp404 = await page.goto(urlFor('/definitely-not-a-valid-route-404-check'), { waitUntil: 'domcontentloaded' });
+  assert.equal(resp404?.status(), 404, `Expected real HTTP 404 for unknown route, got ${resp404?.status()}`);
   await page.waitForSelector('h1', { state: 'visible', timeout: 10000 });
   const notFoundCheck = await page.evaluate(() => ({
     h1: document.querySelector('h1')?.textContent?.trim() || '',
@@ -935,9 +951,15 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
   assert.match(notFoundCheck.h2, /this road doesn't exist/i);
   assert.equal(notFoundCheck.robots, 'noindex, follow');
 
+  const unexpected404Console = errs.consoleErrors.filter(
+    (msg) => !(msg.includes('/definitely-not-a-valid-route-404-check') && /status of 404/i.test(msg))
+  );
+  const unexpected404Reqs = errs.failedRequiredRequests.filter(
+    (msg) => !/^404 .*\/definitely-not-a-valid-route-404-check/.test(msg)
+  );
   assert.equal(errs.pageErrors.length, 0, `Route matrix pageErrors: ${errs.pageErrors.join('; ')}`);
-  assert.equal(errs.consoleErrors.length, 0, `Route matrix consoleErrors: ${errs.consoleErrors.join('; ')}`);
-  assert.equal(errs.failedRequiredRequests.length, 0, `Route matrix failed requests: ${errs.failedRequiredRequests.join('; ')}`);
+  assert.equal(unexpected404Console.length, 0, `Route matrix consoleErrors: ${unexpected404Console.join('; ')}`);
+  assert.equal(unexpected404Reqs.length, 0, `Route matrix failed requests: ${unexpected404Reqs.join('; ')}`);
   await context.close();
 }
 
@@ -988,6 +1010,7 @@ async function runCrossBrowserSmoke(browserType, name) {
         )
         .catch(() => {});
       if (route === '/') {
+        await waitForTelemetry(page);
         await page.evaluate(() => window.scrollTo(0, 1500));
         await waitForHeroSettled(page);
         const heroCanvasCount = await page.locator('main section').first().locator('canvas').count();

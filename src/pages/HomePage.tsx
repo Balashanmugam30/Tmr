@@ -1,115 +1,106 @@
-import React from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { ScrollyHero } from '@/sections/home/ScrollyHero';
-import { ManifestoSection } from '@/sections/home/ManifestoSection';
-import { ApproachProcessJourney } from '@/sections/home/ApproachProcessJourney';
-import { CeramicSection } from '@/sections/home/CeramicSection';
-import { PpfSection } from '@/sections/home/PpfSection';
-import { TransformationSection } from '@/sections/home/TransformationSection';
-import { GalleryShowcaseSection } from '@/sections/home/GalleryShowcaseSection';
-import { ShowroomSection } from '@/sections/home/ShowroomSection';
-import { FaqCtaSection } from '@/sections/home/FaqCtaSection';
-import { FinalCtaSection } from '@/sections/home/FinalCtaSection';
-import mediaCoreManifest from '@/data/mediaCoreManifest.json';
-import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
 
-registerMediaManifest(mediaCoreManifest);
+const loadBelowFoldModule = () => import('@/sections/home/HomeBelowFold');
+const HomeBelowFold = lazy(() => loadBelowFoldModule());
+
+function hasSavedDeepScrollPosition(): boolean {
+  try {
+    const raw = sessionStorage.getItem('tmr_scroll_positions_v1');
+    if (!raw) return false;
+    const map = JSON.parse(raw) as Record<string, unknown>;
+    const key = (window.history.state && (window.history.state as { key?: string }).key) || window.location.pathname;
+    const saved = map?.[key];
+    if (typeof saved === 'number' && saved > 40) return true;
+    const pathSaved = map?.[window.location.pathname];
+    return typeof pathSaved === 'number' && pathSaved > 40;
+  } catch {
+    return false;
+  }
+}
 
 export const HomePage: React.FC = () => {
-  React.useEffect(() => {
-    document.title = "TMR AI Car Care | Car Detailing & Automotive Protection in Tiruppur";
+  useRouteSeo({ path: '/' });
 
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      "TMR AI Car Care is Tiruppur's premier studio for professional car detailing, 10H ceramic coating, self-healing PPF & sun-control films."
+  const [mountBelowFold, setMountBelowFold] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return (
+      window.scrollY > 40 ||
+      window.location.hash.length > 0 ||
+      hasSavedDeepScrollPosition()
     );
+  });
 
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/');
-
-    // LocalBusiness JSON-LD Schema
-    let schemaScript = document.getElementById('home-local-business-schema');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = 'home-local-business-schema';
-      schemaScript.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(schemaScript);
-    }
-    const localBusinessLd = {
-      "@context": "https://schema.org",
-      "@type": "AutomotiveBusiness",
-      "name": "TMR AI Car Care Studio Tiruppur",
-      "url": "https://tmraicarcare.com/",
-      "logo": "https://tmraicarcare.com/images/tmr-ai-car-care-logo-dark.png",
-      "image": "https://tmraicarcare.com/images/protection/protection-hero.webp",
-      "telephone": "+919655626217",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Arulpuram, Karaiputhur",
-        "addressLocality": "Tiruppur",
-        "addressRegion": "Tamil Nadu",
-        "postalCode": "641605",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 11.1085,
-        "longitude": 77.3411
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "09:30",
-          "closes": "19:00"
-        }
-      ]
-    };
-    schemaScript.textContent = JSON.stringify(localBusinessLd);
+  const activateBelowFold = useCallback(() => {
+    setMountBelowFold(true);
   }, []);
+
+  useEffect(() => {
+    if (mountBelowFold) return;
+
+    const triggerImmediate = () => {
+      void loadBelowFoldModule();
+      activateBelowFold();
+    };
+
+    window.addEventListener('scroll', triggerImmediate, { passive: true, once: true });
+    window.addEventListener('wheel', triggerImmediate, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerImmediate, { passive: true, once: true });
+    window.addEventListener('pointerdown', triggerImmediate, { passive: true, once: true });
+    window.addEventListener('mousemove', triggerImmediate, { passive: true, once: true });
+    window.addEventListener('keydown', triggerImmediate, { once: true });
+    window.addEventListener('hashchange', triggerImmediate, { once: true });
+
+    let cancelled = false;
+    let timerId: number | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      timerId = window.setTimeout(() => {
+        if (!cancelled) {
+          void loadBelowFoldModule();
+          activateBelowFold();
+        }
+      }, 2800);
+    });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('scroll', triggerImmediate);
+      window.removeEventListener('wheel', triggerImmediate);
+      window.removeEventListener('touchstart', triggerImmediate);
+      window.removeEventListener('pointerdown', triggerImmediate);
+      window.removeEventListener('mousemove', triggerImmediate);
+      window.removeEventListener('keydown', triggerImmediate);
+      window.removeEventListener('hashchange', triggerImmediate);
+      window.cancelAnimationFrame(rafId);
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [mountBelowFold, activateBelowFold]);
 
   return (
     <div className="w-full bg-tmr-warmwhite">
       {/* 1. Cinematic Scroll-Driven Hero */}
       <ScrollyHero />
 
-      {/* 2. Manifesto: 01 / TMR */}
-      <ManifestoSection />
-
-      {/* 3 & 4. Continuous Approach + Process Theatre Journey */}
-      <ApproachProcessJourney />
-
-      {/* 5. Ceramic Coating: 03 / PROTECTION */}
-      <CeramicSection />
-
-      {/* 6. PPF: The Invisible Shield */}
-      <PpfSection />
-
-      {/* 7. Before / After Transformation Slider */}
-      <TransformationSection />
-
-      {/* 8. The Gallery Showcase */}
-      <GalleryShowcaseSection />
-
-      {/* 9. Tiruppur Showroom Location */}
-      <ShowroomSection />
-
-      {/* 10. FAQ: Questions, Answered */}
-      <FaqCtaSection />
-
-      {/* 11. Final Decision CTA: Your Car Deserves Better */}
-      <FinalCtaSection />
+      {/* Below-the-fold sections split out of critical initial Hero paint bundle */}
+      {mountBelowFold ? (
+        <Suspense
+          fallback={
+            <div
+              aria-hidden="true"
+              className="relative z-20 motion-safe:-mt-[100svh] min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
+            />
+          }
+        >
+          <HomeBelowFold />
+        </Suspense>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="relative z-20 motion-safe:-mt-[100svh] min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
+        />
+      )}
     </div>
   );
 };

@@ -69,17 +69,28 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       return;
     }
 
-    const gl = canvas.getContext('webgl') || (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null);
-    if (!gl) {
-      setWebglSupported(false);
-      return;
-    }
-
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mqReduced.matches) {
       setWebglSupported(false);
       return;
     }
+
+    const container = canvas.parentElement;
+    let isDisposedOrLost = false;
+    let isVisible = false;
+    let isRunning = false;
+    let animationFrameId = 0;
+    let cleanupWebGl: (() => void) | null = null;
+    let wakeWebGl: (() => void) | null = null;
+
+    const initWebGl = () => {
+      if (cleanupWebGl || isDisposedOrLost) return;
+
+      const gl = canvas.getContext('webgl') || (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null);
+      if (!gl) {
+        setWebglSupported(false);
+        return;
+      }
 
     // VERTEX SHADER
     const vsSource = `
@@ -229,14 +240,8 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     // Direct pointer event listeners on the container to prevent React rerenders
     let lastTime = 0;
     let lastPos = { x: 0.5, y: 0.5 };
-    const container = canvas.parentElement;
-
-    let animationFrameId = 0;
     let hoverValue = 0;
     let currentMouse = { x: 0.5, y: 0.5 };
-    let isVisible = false;
-    let isRunning = false;
-    let isDisposedOrLost = false;
     let stageW = container?.clientWidth || window.innerWidth;
     let stageH = container?.clientHeight || window.innerHeight;
 
@@ -381,40 +386,26 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       fallbackImg.src = getOptimizedImageUrl(imageSrc, 1200);
     };
 
-    // IntersectionObserver to pause rendering and upload already-loaded <ResponsivePicture> texture
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible) {
-            if (!imageRequested) {
-              imageRequested = true;
-              if (primaryImg) {
-                if (primaryImg.complete) {
-                  if (primaryImg.naturalWidth > 0) {
-                    uploadTexture(primaryImg);
-                  } else {
-                    onPrimaryError();
-                  }
-                } else {
-                  primaryImg.addEventListener('load', onPrimaryLoad, { once: true });
-                  primaryImg.addEventListener('error', onPrimaryError, { once: true });
-                }
-              } else {
-                onPrimaryError();
-              }
-            }
-            wakeLoop();
+    const startTextureLoadIfNeeded = () => {
+      if (imageRequested) return;
+      imageRequested = true;
+      if (primaryImg) {
+        if (primaryImg.complete) {
+          if (primaryImg.naturalWidth > 0) {
+            uploadTexture(primaryImg);
+          } else {
+            onPrimaryError();
           }
-        });
-      },
-      { rootMargin: '450px 0px', threshold: 0.01 }
-    );
-
-    observer.observe(canvas);
+        } else {
+          primaryImg.addEventListener('load', onPrimaryLoad, { once: true });
+          primaryImg.addEventListener('error', onPrimaryError, { once: true });
+        }
+      } else {
+        onPrimaryError();
+      }
+    };
 
     const detachListeners = () => {
-      observer.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityOrMotion);
       mqReduced.removeEventListener('change', onVisibilityOrMotion);
       canvas.removeEventListener('webglcontextlost', onContextLost);
@@ -453,9 +444,12 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     mqReduced.addEventListener('change', onVisibilityOrMotion);
     canvas.addEventListener('webglcontextlost', onContextLost);
 
-    return () => {
-      isDisposedOrLost = true;
-      cancelAnimationFrame(animationFrameId);
+    wakeWebGl = () => {
+      startTextureLoadIfNeeded();
+      wakeLoop();
+    };
+
+    cleanupWebGl = () => {
       ro?.disconnect();
       if (primaryImg) {
         primaryImg.removeEventListener('load', onPrimaryLoad);
@@ -471,6 +465,34 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       gl.deleteShader(vertShader);
       gl.deleteShader(fragShader);
       gl.deleteProgram(program);
+    };
+
+    wakeWebGl();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible) {
+            if (!cleanupWebGl) {
+              initWebGl();
+            } else {
+              wakeWebGl?.();
+            }
+          }
+        });
+      },
+      { rootMargin: '550px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(canvas);
+
+    return () => {
+      isDisposedOrLost = true;
+      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      cleanupWebGl?.();
     };
   }, [imageSrc]);
 

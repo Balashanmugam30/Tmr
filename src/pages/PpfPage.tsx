@@ -1,38 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import mediaCoreManifest from '@/data/mediaCoreManifest.json';
 import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
 import '@/styles/fonts-bricolage.css';
 
 registerMediaManifest(mediaCoreManifest);
 
 export const PpfPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  useEffect(() => {
-    document.title = "Paint Protection Film (PPF) in Tiruppur | TMR AI Car Care";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Self-healing TPU Paint Protection Film (PPF) installation in Tiruppur. Protect your car from stone chips, scratches, and road debris.'
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/services/ppf-paint-protection');
-  }, []);
 
   const faqs = [
     {
@@ -77,7 +55,7 @@ export const PpfPage: React.FC = () => {
       a: (
         <>
           They serve different primary purposes. PPF provides a physical film barrier against stone chips and road debris impact, whereas{' '}
-          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
           </Link>{' '}
           delivers hydrophobic water-beading and high gloss. Many owners combine both for total protection.
@@ -105,19 +83,25 @@ export const PpfPage: React.FC = () => {
     },
   ];
 
-  // FAQPage JSON-LD Structured Data
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.plainAnswer,
+  const extraSchemas = useMemo(
+    () => [
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.plainAnswer,
+          },
+        })),
       },
-    })),
-  };
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  useRouteSeo({ path: '/services/ppf-paint-protection', extraSchemas });
 
   const toggleFaq = (idx: number) => {
     setOpenFaq(openFaq === idx ? null : idx);
@@ -135,7 +119,7 @@ export const PpfPage: React.FC = () => {
           <div className="col-span-1 md:col-span-12">
             <h1 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-3xl sm:text-5xl lg:text-[88px] text-[#0A0A0A] uppercase tracking-tight leading-[0.96] mb-6">
               THE INVISIBLE <br />
-              <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-4 inline-block transform -rotate-1">
+              <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#B83200] lowercase pr-4 inline-block transform -rotate-1">
                 shield.
               </span>
             </h1>
@@ -155,19 +139,19 @@ export const PpfPage: React.FC = () => {
                 href={`https://wa.me/${companyData.contact.whatsapp}?text=Enquiry%20regarding%20PPF%20Installation`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer py-2 min-h-[44px]"
+                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#B83200] transition-colors group cursor-pointer py-2 min-h-[44px]"
               >
                 <span>ENQUIRE ABOUT PPF</span>
-                <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                <span className="text-base text-[#B83200] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
               </a>
               <a
                 href={`https://wa.me/${companyData.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer py-2 min-h-[44px]"
+                className="inline-flex items-center justify-center sm:justify-start gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#B83200] transition-colors group cursor-pointer py-2 min-h-[44px]"
               >
                 <span>WHATSAPP TMR</span>
-                <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                <span className="text-base text-[#B83200] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
               </a>
             </div>
           </div>
@@ -199,7 +183,7 @@ export const PpfPage: React.FC = () => {
         {/* 3 Principles — NO Cards, NO Boxes */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               01 — IMPACT PROTECTION
             </span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -211,7 +195,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               02 — SURFACE PRESERVATION
             </span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -223,7 +207,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               03 — CLEAR FINISH
             </span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -249,7 +233,7 @@ export const PpfPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">01</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">01</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               HIGHWAY DRIVERS
             </h3>
@@ -259,7 +243,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">02</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">02</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               NEW DELIVERIES
             </h3>
@@ -269,7 +253,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">03</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">03</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               HIGH-IMPACT ZONES
             </h3>
@@ -279,7 +263,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] block">04</span>
+            <span className="font-mono text-xs font-bold text-[#B83200] block">04</span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A] tracking-wider">
               RESALE VALUE
             </h3>
@@ -305,7 +289,7 @@ export const PpfPage: React.FC = () => {
             {/* 4 Compact Editorial Stages — NO 4-Image Gallery, NO Cards */}
             <div className="pt-6 space-y-6 border-t border-[#D8D8D5]">
               <div className="space-y-1">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   01 — INSPECT
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -317,7 +301,7 @@ export const PpfPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-4 border-t border-[#D8D8D5]">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   02 — PREPARE
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -329,7 +313,7 @@ export const PpfPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-4 border-t border-[#D8D8D5]">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   03 — ALIGN
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -341,7 +325,7 @@ export const PpfPage: React.FC = () => {
               </div>
 
               <div className="space-y-1 pt-4 border-t border-[#D8D8D5]">
-                <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+                <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
                   04 — FINISH
                 </span>
                 <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -421,7 +405,7 @@ export const PpfPage: React.FC = () => {
         {/* Buying Guide */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#D8D8D5]">
           <div className="space-y-2">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               OPTION 01
             </span>
             <h3 className="font-manrope font-bold text-lg uppercase text-[#0A0A0A]">
@@ -433,7 +417,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               OPTION 02
             </span>
             <h3 className="font-manrope font-bold text-lg uppercase text-[#0A0A0A]">
@@ -460,7 +444,7 @@ export const PpfPage: React.FC = () => {
         {/* Editorial Comparison — NO Large Boxed Tables */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-6 border-t border-[#D8D8D5]">
           <div className="space-y-4">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               PHYSICAL BARRIER
             </span>
             <h3 className="font-manrope font-bold text-2xl uppercase text-[#0A0A0A]">
@@ -472,7 +456,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               SURFACE LIQUID COATING
             </span>
             <h3 className="font-manrope font-bold text-2xl uppercase text-[#0A0A0A]">
@@ -480,7 +464,7 @@ export const PpfPage: React.FC = () => {
             </h3>
             <p className="font-manrope text-sm text-[#5F5E5E] leading-relaxed">
               A liquid coating that bonds with paint to enhance gloss, provide hydrophobic water-beading, and simplify routine maintenance. Explore our{' '}
-              <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+              <Link to="/services/ceramic-coating" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
                 ceramic coating services
               </Link>.
             </p>
@@ -501,7 +485,7 @@ export const PpfPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               01 — FIRST DAYS
             </span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -513,7 +497,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               02 — WASHING
             </span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -525,7 +509,7 @@ export const PpfPage: React.FC = () => {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-[#D8D8D5]">
-            <span className="font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest block">
               03 — ONGOING CARE
             </span>
             <h3 className="font-manrope font-bold text-base uppercase text-[#0A0A0A]">
@@ -540,12 +524,6 @@ export const PpfPage: React.FC = () => {
 
       {/* 08. PPF LOCAL-SEO FAQ SECTION */}
       <section className="relative w-full min-h-[75vh] py-24 sm:py-36 border-b border-[#D8D8D5] overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FAF8F5] via-[#F1EEE7] to-[#E8E4DB]">
-        {/* FAQPage JSON-LD Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-
         {/* Soft Radial Vignette Overlay */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,_transparent_50%,_rgba(0,0,0,0.05)_100%)]" />
 
@@ -556,7 +534,7 @@ export const PpfPage: React.FC = () => {
               <h2 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-5xl sm:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-[0.96]">
                 PPF &amp; PAINT <br />
                 PROTECTION <br />
-                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-2 inline-block transform -rotate-1">
+                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#B83200] lowercase pr-2 inline-block transform -rotate-1">
                   faq.
                 </span>
               </h2>
@@ -590,17 +568,17 @@ export const PpfPage: React.FC = () => {
                       className="w-full py-4 px-2 flex items-center justify-between text-left group cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#FF4B00]/40 min-h-[44px]"
                     >
                       <div className="flex items-baseline gap-4 pr-6">
-                        <span className="font-mono text-xs font-bold text-[#FF4B00] shrink-0">
+                        <span className="font-mono text-xs font-bold text-[#B83200] shrink-0">
                           {idx < 9 ? `0${idx + 1}` : idx + 1}
                         </span>
                         <span className={`font-manrope font-extrabold text-base sm:text-lg uppercase transition-colors duration-300 ${
-                          isOpen ? 'text-[#FF4B00]' : 'text-[#0A0A0A] group-hover:text-[#FF4B00]'
+                          isOpen ? 'text-[#B83200]' : 'text-[#0A0A0A] group-hover:text-[#B83200]'
                         }`}>
                           {faq.q}
                         </span>
                       </div>
 
-                      <span className={`font-mono text-2xl text-[#FF4B00] transition-transform duration-300 shrink-0 ${
+                      <span className={`font-mono text-2xl text-[#B83200] transition-transform duration-300 shrink-0 ${
                         isOpen ? 'rotate-180' : 'group-hover:scale-110'
                       }`}>
                         {isOpen ? '−' : '+'}
@@ -614,7 +592,7 @@ export const PpfPage: React.FC = () => {
                         aria-labelledby={`ppf-faq-btn-${idx}`}
                         className="pb-8 px-2 pl-10 animate-fade-in"
                       >
-                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#FF4B00] pl-5">
+                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#B83200] pl-5">
                           {faq.a}
                         </p>
                       </div>

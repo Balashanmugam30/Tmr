@@ -1,10 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { LazyVideo } from '@/components/LazyVideo';
 import mediaCoreManifest from '@/data/mediaCoreManifest.json';
 import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
 import '@/styles/fonts-bricolage.css';
 import '@/styles/fonts-about.css';
 
@@ -12,117 +13,7 @@ registerMediaManifest(mediaCoreManifest);
 
 export const AboutPage: React.FC = () => {
   const beliefVideoRef = useRef<HTMLVideoElement | null>(null);
-  useEffect(() => {
-    // Primary Page Title — Brand + Local Identity + Experience Intent
-    document.title = "About TMR AI Car Care | Automotive Detailing in Tiruppur | Experience Since 2009";
-
-    // Dynamic Meta Description for SEO Intent
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        "Learn about TMR AI Car Care in Tiruppur. Automotive-care experience dating back to 2009, founded by Meenakshi Sundharam, specializing in detailing, ceramic coating, and PPF."
-      );
-    }
-
-    // Dynamic Open Graph Metadata
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', 'About TMR AI Car Care | Automotive Detailing in Tiruppur | Experience Since 2009');
-    }
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) {
-      ogDesc.setAttribute(
-        'content',
-        "Learn about TMR AI Car Care in Tiruppur. Automotive-care experience dating back to 2009, founded by Meenakshi Sundharam, specializing in detailing, ceramic coating, and PPF."
-      );
-    }
-
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', 'https://tmraicarcare.com/about');
-    }
-
-    // Inject About Page JSON-LD Structured Data (Organization + BreadcrumbList + LocalBusiness)
-    const scriptId = 'about-jsonld-schema';
-    let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
-    if (!scriptEl) {
-      scriptEl = document.createElement('script');
-      scriptEl.id = scriptId;
-      scriptEl.type = 'application/ld+json';
-      document.head.appendChild(scriptEl);
-    }
-
-    const schemaData = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": ["AutoRepair", "LocalBusiness"],
-          "@id": "https://tmraicarcare.com/about/#organization",
-          "name": "TMR AI Car Care",
-          "url": "https://tmraicarcare.com/about",
-          "logo": "https://tmraicarcare.com/images/tmr-ai-car-care-logo.png",
-          "image": "https://tmraicarcare.com/images/about/about-hero-static.jpg",
-          "description": "TMR AI Car Care is Tiruppur's premier automotive detailing studio founded by Meenakshi Sundharam, built on automotive-care experience dating back to 2009. Specialized in professional car care, paint correction, ceramic coating, and PPF protection.",
-          "founder": {
-            "@type": "Person",
-            "name": "Meenakshi Sundharam"
-          },
-          "telephone": "+919655626217",
-          "email": "3m.chandramohankandhavelu@gmail.com",
-          "priceRange": "₹₹₹",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Arulpuram, Karaiputhur",
-            "addressLocality": "Tiruppur",
-            "addressRegion": "Tamil Nadu",
-            "postalCode": "641605",
-            "addressCountry": "IN"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 11.1085,
-            "longitude": 77.3411
-          },
-          "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-              "opens": "09:30",
-              "closes": "19:00"
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://tmraicarcare.com/about/#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://tmraicarcare.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "About TMR AI Car Care",
-              "item": "https://tmraicarcare.com/about"
-            }
-          ]
-        }
-      ]
-    };
-
-    scriptEl.text = JSON.stringify(schemaData);
-
-    return () => {
-      if (scriptEl && scriptEl.parentNode) {
-        scriptEl.parentNode.removeChild(scriptEl);
-      }
-    };
-  }, []);
+  useRouteSeo({ path: '/about' });
 
   return (
     <div className="w-full bg-[#050505] text-[#F5F4EF] font-manrope selection:bg-[#FF4B00] selection:text-white">
@@ -206,16 +97,16 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-6">
               
               <div className="space-y-3">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4B00] block">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block">
                   OUR STORY
                 </span>
                 <h2 className="font-manrope font-extrabold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tighter uppercase text-[#111111] leading-[0.95]">
                   FROM YEARS OF REAL VEHICLE CARE <br />
-                  <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">to TMR AI Car Care.</span>
+                  <span className="font-editorial italic font-normal text-[#B83200] lowercase">to TMR AI Car Care.</span>
                 </h2>
               </div>
 
-              <div className="space-y-5 font-manrope text-base sm:text-lg text-[#5f5e5e] leading-relaxed max-w-2xl border-l-2 border-[#FF4B00] pl-6">
+              <div className="space-y-5 font-manrope text-base sm:text-lg text-[#54534F] leading-relaxed max-w-2xl border-l-2 border-[#B83200] pl-6">
                 <p>
                   The experience behind TMR AI Car Care began in 2009 with a straightforward commitment to looking after vehicles properly. Long before the modern studio opened in Tiruppur, the work was built directly on the shop floor—learning how factory clear coats respond to different machine compounds, managing humidity during curing, and developing the patience required for genuine paint refinement.
                 </p>
@@ -257,9 +148,9 @@ export const AboutPage: React.FC = () => {
                 </div>
 
                 {/* Sub-Card Identifier */}
-                <div className="pt-3 px-2 pb-1 flex items-center justify-between text-xs font-mono text-[#777777] uppercase tracking-wider">
+                <div className="pt-3 px-2 pb-1 flex items-center justify-between text-xs font-mono text-[#54534F] uppercase tracking-wider">
                   <span>Leadership &amp; Studio Operations</span>
-                  <span className="text-[#FF4B00] font-bold">Arulpuram</span>
+                  <span className="text-[#B83200] font-bold">Arulpuram</span>
                 </div>
               </div>
             </div>
@@ -273,10 +164,10 @@ export const AboutPage: React.FC = () => {
               <span className="font-['Syncopate'] font-bold text-2xl sm:text-3xl text-[#111111] tracking-tight">
                 2009
               </span>
-              <span className="font-manrope font-extrabold text-[11px] uppercase tracking-widest text-[#FF4B00]">
+              <span className="font-manrope font-extrabold text-[11px] uppercase tracking-widest text-[#B83200]">
                 EXPERIENCE ROOTS
               </span>
-              <p className="text-xs text-[#666666] leading-relaxed font-normal">
+              <p className="text-xs text-[#54534F] leading-relaxed font-normal">
                 Automotive-care experience dating back to 2009.
               </p>
             </div>
@@ -285,10 +176,10 @@ export const AboutPage: React.FC = () => {
               <span className="font-['Syncopate'] font-bold text-2xl sm:text-3xl text-[#111111] tracking-tight">
                 ~500 / MONTH
               </span>
-              <span className="font-manrope font-extrabold text-[11px] uppercase tracking-widest text-[#FF4B00]">
+              <span className="font-manrope font-extrabold text-[11px] uppercase tracking-widest text-[#B83200]">
                 TYPICAL OPERATING SCALE
               </span>
-              <p className="text-xs text-[#666666] leading-relaxed font-normal">
+              <p className="text-xs text-[#54534F] leading-relaxed font-normal">
                 Approximate vehicle volume handled during the long-running operation.
               </p>
             </div>
@@ -297,10 +188,10 @@ export const AboutPage: React.FC = () => {
               <span className="font-['Syncopate'] font-bold text-xl sm:text-2xl text-[#111111] tracking-tight uppercase">
                 TIRUPPUR
               </span>
-              <span className="font-manrope font-extrabold text-[11px] uppercase tracking-widest text-[#FF4B00]">
+              <span className="font-manrope font-extrabold text-[11px] uppercase tracking-widest text-[#B83200]">
                 CURRENT STUDIO
               </span>
-              <p className="text-xs text-[#666666] leading-relaxed font-normal">
+              <p className="text-xs text-[#54534F] leading-relaxed font-normal">
                 Arulpuram, Tiruppur — 641605.
               </p>
             </div>
@@ -442,56 +333,56 @@ export const AboutPage: React.FC = () => {
             {/* Left Column — Editorial Heading, Details, Info Rail, Paired Actions */}
             <div className="lg:col-span-5 flex flex-col space-y-6">
               <div className="space-y-3">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4B00] block">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block">
                   FACILITY LOCATION
                 </span>
                 <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl lg:text-[52px] tracking-tight uppercase text-[#111111] leading-[1.02]">
                   SEE WHERE THE WORK <br className="hidden sm:inline" />
-                  <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">happens.</span>
+                  <span className="font-editorial italic font-normal text-[#B83200] lowercase">happens.</span>
                 </h2>
               </div>
 
-              <p className="font-manrope text-sm sm:text-base text-[#5f5e5e] leading-relaxed border-l-2 border-[#FF4B00] pl-4">
+              <p className="font-manrope text-sm sm:text-base text-[#54534F] leading-relaxed border-l-2 border-[#B83200] pl-4">
                 Our TMR AI Car Care studio is located at Arulpuram, Karaiputhur in Tiruppur. We welcome vehicle owners for paint assessments, protective film consultations, and scheduled detailing appointments.
               </p>
 
               {/* Compact Information Rail */}
               <div id="location" className="pt-2 border-t border-[#D8D8D5] grid grid-cols-1 sm:grid-cols-3 gap-4 text-left scroll-mt-24">
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF4B00] block">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#B83200] block">
                     LOCATION
                   </span>
                   <p className="font-manrope font-bold text-xs sm:text-sm text-[#111111] leading-snug">
                     Arulpuram
                   </p>
-                  <p className="text-[11px] text-[#666666] leading-tight">
+                  <p className="text-[11px] text-[#54534F] leading-tight">
                     Karaiputhur, Tiruppur — 641605
                   </p>
                 </div>
 
                 <div className="space-y-1 sm:border-l sm:border-[#D8D8D5] sm:pl-4">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF4B00] block">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#B83200] block">
                     OPERATING HOURS
                   </span>
                   <p className="font-manrope font-bold text-xs sm:text-sm text-[#111111] leading-snug">
                     9:30 AM – 7:00 PM
                   </p>
-                  <p className="text-[11px] text-[#666666] leading-tight">
+                  <p className="text-[11px] text-[#54534F] leading-tight">
                     Monday – Sunday
                   </p>
                 </div>
 
                 <div className="space-y-1 sm:border-l sm:border-[#D8D8D5] sm:pl-4">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF4B00] block">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#B83200] block">
                     STUDIO LINE
                   </span>
                   <a
                     href={`tel:${companyData.contact.phone}`}
-                    className="font-manrope font-bold text-xs sm:text-sm text-[#111111] hover:text-[#FF4B00] transition-colors leading-snug block"
+                    className="font-manrope font-bold text-xs sm:text-sm text-[#111111] hover:text-[#B83200] transition-colors leading-snug block"
                   >
                     {companyData.contact.phoneFormatted}
                   </a>
-                  <p className="text-[11px] text-[#666666] leading-tight">
+                  <p className="text-[11px] text-[#54534F] leading-tight">
                     Direct / WhatsApp Available
                   </p>
                 </div>
@@ -586,7 +477,7 @@ export const AboutPage: React.FC = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Link
                 to="/contact"
-                className="px-7 py-3.5 min-h-[44px] bg-[#FF4B00] text-white rounded-md font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors shadow-xl text-center inline-flex items-center justify-center gap-2 group"
+                className="px-7 py-3.5 min-h-[44px] bg-[#C43400] text-white rounded-md font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#050505] transition-colors shadow-xl text-center inline-flex items-center justify-center gap-2 group"
               >
                 <span>BOOK AN INSPECTION</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
@@ -604,7 +495,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             {/* Location & Gallery Links Line */}
-            <div className="pt-4 border-t border-white/15 text-xs text-[#858585] uppercase tracking-widest font-semibold flex flex-wrap items-center gap-3">
+            <div className="pt-4 border-t border-white/15 text-xs text-[#B3B3AD] uppercase tracking-widest font-semibold flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#FF4B00] motion-safe:animate-pulse" />
                 <span>Tiruppur, Tamil Nadu • Arulpuram</span>

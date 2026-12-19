@@ -14,6 +14,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import productMediaManifest from '@/data/productMediaManifest.json';
 import { registerMediaManifest } from '@/utils/media';
+import { applyRouteSeo } from '@/utils/seo';
 
 registerMediaManifest(productMediaManifest);
 
@@ -65,101 +66,20 @@ export const ProductDetailPage: React.FC = () => {
     : '';
 
   useEffect(() => {
-    if (!product) return;
-    // Page Title Target
-    document.title = titleText;
-
-    // Meta Description Target
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
+    if (!product) {
+      applyRouteSeo({ path: '/404' });
+      return;
     }
-    metaDesc.setAttribute('content', descText);
-
-    // Canonical Link Target
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', `https://tmraicarcare.com/products/${product.slug}`);
-
-    // OpenGraph Title & Description Target
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', titleText);
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute('content', descText);
-
-    // Product JSON-LD Schema (P0 Requirement)
-    let productSchema = document.getElementById('product-detail-schema');
-    if (!productSchema) {
-      productSchema = document.createElement('script');
-      productSchema.id = 'product-detail-schema';
-      productSchema.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(productSchema);
-    }
-    const productLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.name,
-      sku: product.sku,
-      brand: {
-        '@type': 'Brand',
-        name: product.brand,
+    applyRouteSeo({
+      path: `/products/${product.slug}`,
+      product,
+      metaOverrides: {
+        title: titleText,
+        description: descText,
+        ogTitle: titleText,
+        ogDescription: descText,
       },
-      description: product.shortDescription,
-      image: `https://tmraicarcare.com${product.image}`,
-      url: `https://tmraicarcare.com/products/${product.slug}`,
-    };
-    productSchema.textContent = JSON.stringify(productLd);
-
-    // BreadcrumbList JSON-LD Schema (P0 Requirement)
-    let breadcrumbSchema = document.getElementById('breadcrumb-schema');
-    if (!breadcrumbSchema) {
-      breadcrumbSchema = document.createElement('script');
-      breadcrumbSchema.id = 'breadcrumb-schema';
-      breadcrumbSchema.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(breadcrumbSchema);
-    }
-    const breadcrumbLd = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://tmraicarcare.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Products',
-          item: 'https://tmraicarcare.com/products',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: product.name,
-          item: `https://tmraicarcare.com/products/${product.slug}`,
-        },
-      ],
-    };
-    breadcrumbSchema.textContent = JSON.stringify(breadcrumbLd);
+    });
   }, [slug, product, titleText, descText]);
 
   if (!product) {
@@ -491,8 +411,8 @@ export const ProductDetailPage: React.FC = () => {
               href={EXTERNAL_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Shop automotive care products — opens external store"
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#FF4B00] text-white font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-all rounded shrink-0 shadow group cursor-pointer w-full sm:w-auto min-h-[44px]"
+              aria-label="SHOP PRODUCTS — opens external automotive care store"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#C43400] text-white font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#111111] transition-all rounded shrink-0 shadow group cursor-pointer w-full sm:w-auto min-h-[44px]"
             >
               <span>SHOP PRODUCTS</span>
               <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

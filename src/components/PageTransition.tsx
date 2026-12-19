@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { scheduleScrollSyncRefresh } from '@/utils/scrollSync';
 
 interface PageTransitionProps {
   children: React.ReactNode;
@@ -8,7 +8,7 @@ interface PageTransitionProps {
 
 /**
  * Lightweight route settle wrapper that schedules a single animation-frame ScrollTrigger refresh
- * without forcing synchronous reflows or overriding centralized POP scroll restoration.
+ * when ScrollTrigger is mounted without pulling GSAP into the initial bundle.
  */
 export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
   const { pathname } = useLocation();
@@ -20,9 +20,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ children }) => {
       return;
     }
     const rafId = window.requestAnimationFrame(() => {
-      if (ScrollTrigger.getAll().length > 0) {
-        ScrollTrigger.refresh();
-      }
+      scheduleScrollSyncRefresh();
     });
     return () => {
       window.cancelAnimationFrame(rafId);

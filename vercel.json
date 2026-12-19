@@ -94,67 +94,12 @@
       ]
     }
   ],
+  "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/services",
-      "destination": "/_shells/services.html"
-    },
-    {
-      "source": "/services/car-wash-cleaning",
-      "destination": "/_shells/services-car-wash.html"
-    },
-    {
-      "source": "/services/detailing-paint-care",
-      "destination": "/_shells/services-detailing.html"
-    },
-    {
-      "source": "/services/ceramic-coating",
-      "destination": "/_shells/services-ceramic.html"
-    },
-    {
-      "source": "/services/ppf-paint-protection",
-      "destination": "/_shells/services-ppf.html"
-    },
-    {
-      "source": "/services/sun-control-films",
-      "destination": "/_shells/services-sun-control.html"
-    },
-    {
-      "source": "/services/car-accessories",
-      "destination": "/_shells/services-accessories.html"
-    },
-    {
-      "source": "/products",
-      "destination": "/_shells/products.html"
-    },
-    {
-      "source": "/products/:slug",
-      "destination": "/_shells/product-detail.html"
-    },
-    {
-      "source": "/gallery",
-      "destination": "/_shells/gallery.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/_shells/about.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/_shells/contact.html"
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/_shells/privacy.html"
-    },
-    {
-      "source": "/terms",
-      "destination": "/_shells/terms.html"
-    },
-    {
-      "source": "/((?!api/|assets/|opt/|_shells/|hero-sequence/|hero-sequence-mobile/|hero-atlas/|images/|videos/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml).+)",
-      "destination": "/app-shell.html"
+      "source": "/api/(?!contact$)(.*)",
+      "destination": "/api/404"
     }
   ]
 }

@@ -31,6 +31,7 @@ export const Logo: React.FC<LogoProps> = ({
         sizes="180px"
         width={144}
         height={48}
+        fetchPriority="low"
         className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
           theme === 'dark' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
@@ -44,6 +45,7 @@ export const Logo: React.FC<LogoProps> = ({
         sizes="180px"
         width={144}
         height={48}
+        fetchPriority="low"
         className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
           theme === 'light' ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}

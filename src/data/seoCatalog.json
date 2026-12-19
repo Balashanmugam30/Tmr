@@ -1,0 +1,243 @@
+{
+  "siteUrl": "https://tmraicarcare.com",
+  "siteName": "TMR AI Car Care",
+  "defaultRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "noindexRobots": "noindex, follow",
+  "defaultOgImage": "/images/protection/protection-hero.webp",
+  "defaultOgImageAlt": "TMR AI Car Care ceramic coating and detailing studio in Tiruppur",
+  "logoUrl": "/images/tmr-ai-car-care-logo.png",
+  "organization": {
+    "name": "TMR AI Car Care",
+    "legalName": "TMR AI Car Care",
+    "founder": "Meenakshi Sundharam",
+    "description": "TMR AI Car Care is Tiruppur's premier destination for professional automotive detailing, 10H ceramic coating, self-healing paint protection film (PPF), sun-control window films, and premium car accessories.",
+    "telephone": "+919655626217",
+    "email": "3m.chandramohankandhavelu@gmail.com",
+    "priceRange": "₹₹₹",
+    "address": {
+      "streetAddress": "Arulpuram, Karaiputhur",
+      "addressLocality": "Tiruppur",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "641605",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "latitude": 11.1085,
+      "longitude": 77.3411
+    },
+    "openingHours": {
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "09:30",
+      "closes": "19:00"
+    },
+    "sameAs": [
+      "https://www.instagram.com/tmraicarcare/",
+      "https://www.facebook.com/profile.php?id=61594308280275",
+      "https://youtube.com/@tmrcarcare"
+    ],
+    "areaServed": [
+      "Tiruppur",
+      "Coimbatore",
+      "Erode"
+    ]
+  },
+  "routes": {
+    "/": {
+      "title": "TMR AI Car Care | Car Detailing & Automotive Protection in Tiruppur",
+      "description": "TMR AI Car Care is Tiruppur's premier studio for professional car detailing, 10H ceramic coating, self-healing PPF & sun-control films.",
+      "ogTitle": "TMR AI Car Care | Car Detailing & Automotive Protection in Tiruppur",
+      "ogDescription": "TMR AI Car Care is Tiruppur's premier studio for professional car detailing, 10H ceramic coating, self-healing PPF & sun-control films.",
+      "ogImage": "/images/protection/protection-hero.webp",
+      "ogImageAlt": "TMR AI Car Care ceramic coating and detailing studio in Tiruppur",
+      "breadcrumbName": "Home",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    "/services": {
+      "title": "Car Detailing & Protection Services in Tiruppur | TMR AI Car Care",
+      "description": "Explore premium automotive detailing, ceramic coating, paint protection film (PPF), sun control films, and car cleaning services at TMR AI Car Care in Tiruppur.",
+      "ogTitle": "Car Detailing & Protection Services in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Explore precision car wash, multi-stage detailing, 10H ceramic coating, self-healing PPF, sun-control films, and car accessories at TMR AI Car Care Tiruppur.",
+      "ogImage": "/images/services-hero-gloss.jpg",
+      "ogImageAlt": "Automotive detailing and protection services at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Services",
+      "parentRoute": "/",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/services/car-wash-cleaning": {
+      "title": "Car Wash & Cleaning in Tiruppur | TMR AI Car Care",
+      "description": "Professional car wash and cleaning in Tiruppur with water wash, foam wash, hand wash, interior cleaning and exterior vehicle care at TMR AI Car Care.",
+      "ogTitle": "Car Wash & Cleaning in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Safe water wash, snow foam wash, careful hand wash, wheel care, and interior cabin cleaning at TMR AI Car Care in Tiruppur.",
+      "ogImage": "/images/services/car-wash/car-wash-stitch-01.jpg",
+      "ogImageAlt": "Snow foam and precision car wash bay at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Car Wash & Cleaning",
+      "parentRoute": "/services",
+      "serviceName": "Car Wash & Cleaning",
+      "serviceSummary": "Precision snow foam washing, interior steam sanitization, and underbody decontamination.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/services/detailing-paint-care": {
+      "title": "Professional Car Detailing & Paint Care in Tiruppur | TMR AI Car Care",
+      "description": "Professional car detailing, machine paint correction, swirl mark removal, and paint restoration studio in Tiruppur at TMR AI Car Care.",
+      "ogTitle": "Professional Car Detailing & Paint Care in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Multi-stage machine paint correction, swirl mark removal, decontamination, and finish restoration at TMR AI Car Care in Tiruppur.",
+      "ogImage": "/images/services/detailing/detail-paint-hero.jpg",
+      "ogImageAlt": "Multi-stage machine paint correction at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Detailing & Paint Care",
+      "parentRoute": "/services",
+      "serviceName": "Detailing & Paint Care",
+      "serviceSummary": "Multi-stage paint correction, swirl mark elimination, and gloss restoration.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/services/ceramic-coating": {
+      "title": "Professional Ceramic Coating in Tiruppur | TMR AI Car Care",
+      "description": "10H ceramic coating application studio in Tiruppur providing hydrophobic protection, intense gloss, and paint surface seal for cars.",
+      "ogTitle": "Professional Ceramic Coating in Tiruppur | TMR AI Car Care",
+      "ogDescription": "High-gloss 10H nano-ceramic coating application for lasting hydrophobic protection and UV defense in Tiruppur.",
+      "ogImage": "/images/services/ceramic/ceramic-hero.jpg",
+      "ogImageAlt": "10H nano-ceramic coating application at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Ceramic Coating",
+      "parentRoute": "/services",
+      "serviceName": "Ceramic Coating",
+      "serviceSummary": "9H & 10H quartz nano-ceramic shielding with extreme hydrophobic water beading.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/services/ppf-paint-protection": {
+      "title": "Paint Protection Film (PPF) in Tiruppur | TMR AI Car Care",
+      "description": "Self-healing TPU Paint Protection Film (PPF) installation in Tiruppur. Protect your car from stone chips, scratches, and road debris.",
+      "ogTitle": "Paint Protection Film (PPF) in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Self-healing TPU Paint Protection Film (PPF) armor against stone chips, road debris, and scratches at TMR AI Car Care Tiruppur.",
+      "ogImage": "/images/services/ppf/ppf-hero.jpg",
+      "ogImageAlt": "Self-healing TPU Paint Protection Film installation at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "PPF & Paint Protection Film",
+      "parentRoute": "/services",
+      "serviceName": "PPF & Paint Protection Film",
+      "serviceSummary": "Self-healing TPU Paint Protection Film armor against rock chips and road debris.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/services/sun-control-films": {
+      "title": "Sun-Control & Car Window Film in Tiruppur | TMR AI Car Care",
+      "description": "High heat rejection nano-ceramic sun control window films for cars in Tiruppur. UV protection, glare reduction, and cabin thermal management.",
+      "ogTitle": "Sun-Control & Car Window Film in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Nano-ceramic automotive sun-control window films for UV defense, solar heat rejection, and glare control in Tiruppur.",
+      "ogImage": "/images/services/sun-control/sun-control-hero.jpg",
+      "ogImageAlt": "Automotive sun-control window film installation at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Sun-Control Films",
+      "parentRoute": "/services",
+      "serviceName": "Sun-Control Window Films",
+      "serviceSummary": "Advanced ceramic window tints for UV filtration, glare control, and cabin heat rejection.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/services/car-accessories": {
+      "title": "Automotive Car Accessories in Tiruppur | TMR AI Car Care",
+      "description": "Premium car accessories, 7D custom floor mats, boot liners, and interior utility upgrades fitted at TMR AI Car Care in Tiruppur.",
+      "ogTitle": "Automotive Car Accessories in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Curated 7D custom floor mats, boot liners, utility storage, and interior upgrades installed at TMR AI Car Care in Tiruppur.",
+      "ogImage": "/images/services/accessories/accessories-hero.jpg",
+      "ogImageAlt": "Precision automotive accessories and cabin upgrades at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Car Accessories",
+      "parentRoute": "/services",
+      "serviceName": "Car Accessories",
+      "serviceSummary": "Curated interior styling, custom 7D floor mats, ambient lighting, and cockpit upgrades.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/products": {
+      "title": "3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care",
+      "description": "Explore 3M car care and professional detailing products in Tiruppur at TMR AI Car Care. High-performance compounds, abrasives, polishes, and surface protection.",
+      "ogTitle": "3M Car Care & Detailing Products in Tiruppur | TMR AI Car Care",
+      "ogDescription": "Browse 63 professional 3M and Meguiar's car care compounds, abrasives, polishes, tapes, and surface protection products at TMR AI Car Care Tiruppur.",
+      "ogImage": "/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg",
+      "ogImageAlt": "3M Car Care and detailing products available at TMR AI Car Care Tiruppur",
+      "breadcrumbName": "Products",
+      "parentRoute": "/",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/gallery": {
+      "title": "Car Detailing Gallery Tiruppur | Ceramic Coating, PPF & Real Studio Photos | TMR AI Car Care",
+      "description": "Explore authentic photographs of TMR AI Car Care studio in Tiruppur. Real workshop bays, ceramic coating, precision surface refinement, wash ramps, 3M products & detailing team.",
+      "ogTitle": "Car Detailing Gallery Tiruppur | Real Studio & Detailing Archive | TMR AI Car Care",
+      "ogDescription": "Visual portfolio of authentic car detailing, ceramic coating, paint protection film (PPF), wash bays, and workshop team at TMR AI Car Care in Tiruppur.",
+      "ogImage": "/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg",
+      "ogImageAlt": "Panoramic view of TMR AI Car Care detailing studio in Tiruppur",
+      "breadcrumbName": "Gallery",
+      "parentRoute": "/",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/about": {
+      "title": "About TMR AI Car Care | Automotive Detailing in Tiruppur | Experience Since 2009",
+      "description": "Learn about TMR AI Car Care in Tiruppur. Automotive-care experience dating back to 2009, founded by Meenakshi Sundharam, specializing in detailing, ceramic coating, and PPF.",
+      "ogTitle": "About TMR AI Car Care | Automotive Detailing in Tiruppur | Experience Since 2009",
+      "ogDescription": "Learn about TMR AI Car Care in Tiruppur. Automotive-care experience dating back to 2009, founded by Meenakshi Sundharam, specializing in detailing, ceramic coating, and PPF.",
+      "ogImage": "/images/about/about-hero-static.jpg",
+      "ogImageAlt": "Inside TMR AI Car Care automotive detailing studio in Tiruppur",
+      "breadcrumbName": "About TMR AI Car Care",
+      "parentRoute": "/",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/contact": {
+      "title": "Contact TMR AI Car Care | Detailing Studio in Tiruppur",
+      "description": "Contact TMR AI Car Care detailing studio in Arulpuram, Tiruppur. Book detailing, ceramic coating, or PPF consultations today.",
+      "ogTitle": "Contact TMR AI Car Care | Detailing Studio in Tiruppur",
+      "ogDescription": "Reach TMR AI Car Care in Arulpuram, Tiruppur by phone, WhatsApp, or consultation enquiry for car detailing, ceramic coating, and PPF.",
+      "ogImage": "/images/contact/contact-hero-generated.jpg",
+      "ogImageAlt": "Contact TMR AI Car Care studio in Arulpuram, Tiruppur",
+      "breadcrumbName": "Contact",
+      "parentRoute": "/",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy | TMR AI Car Care Tiruppur",
+      "description": "Learn how TMR AI Car Care collects, uses, and protects personal information provided through our website, contact forms, and WhatsApp enquiries in Tiruppur.",
+      "ogTitle": "Privacy Policy | TMR AI Car Care Tiruppur",
+      "ogDescription": "Privacy Policy governing personal enquiry details and third-party communication tools used by TMR AI Car Care in Tiruppur.",
+      "ogImage": "/images/protection/protection-hero.webp",
+      "ogImageAlt": "TMR AI Car Care Privacy Policy",
+      "breadcrumbName": "Privacy Policy",
+      "parentRoute": "/",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/terms": {
+      "title": "Terms & Conditions | TMR AI Car Care Tiruppur",
+      "description": "Read the official website terms, enquiry rules, quote policies, and service interaction conditions for TMR AI Car Care in Tiruppur.",
+      "ogTitle": "Terms & Conditions | TMR AI Car Care Tiruppur",
+      "ogDescription": "Terms and Conditions for website enquiries, quotations, and studio services at TMR AI Car Care in Tiruppur.",
+      "ogImage": "/images/protection/protection-hero.webp",
+      "ogImageAlt": "TMR AI Car Care Terms and Conditions",
+      "breadcrumbName": "Terms & Conditions",
+      "parentRoute": "/",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/404": {
+      "title": "404 — Page Not Found | TMR AI Car Care",
+      "description": "The requested page could not be found on TMR AI Car Care. Explore our detailing services, product catalog, or studio contact information.",
+      "ogTitle": "404 — Page Not Found | TMR AI Car Care",
+      "ogDescription": "The requested page could not be found on TMR AI Car Care.",
+      "ogImage": "/images/protection/protection-hero.webp",
+      "ogImageAlt": "TMR AI Car Care",
+      "robots": "noindex, follow",
+      "isNoindex": true
+    }
+  }
+}

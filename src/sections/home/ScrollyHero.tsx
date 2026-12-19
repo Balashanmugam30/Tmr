@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from '@/layouts/RootLayout';
 import heroMediaManifest from '@/data/heroMediaManifest.json';
+import { scheduleScrollSyncRefresh } from '@/utils/scrollSync';
 import {
   TOTAL_FRAMES,
   LAST_FRAME_INDEX,
@@ -897,10 +897,12 @@ export const ScrollyHero: React.FC = () => {
       !cacheRef.current.has(target) &&
       !inFlight.has(target) &&
       queueMap.has(target) &&
-      inFlight.size < maxConcurrency + 1;
+      inFlight.size < Math.max(maxConcurrency, profile.concurrency) + 1;
 
     const reserveTargetLane =
       profile.isSlowNetwork || profile.useMobileFrames || adapted.constrained;
+
+    const limitNonTargetForMobileTarget = profile.useMobileFrames && !cacheRef.current.has(target);
 
     while ((inFlight.size < maxConcurrency || allowEmergencyTargetSlot()) && queueMap.size > 0) {
       const emergencyTargetOnly = inFlight.size >= maxConcurrency;
@@ -921,6 +923,15 @@ export const ScrollyHero: React.FC = () => {
 
       if (!nextJob) {
         scheduleCooldownWakeup();
+        break;
+      }
+
+      if (
+        !emergencyTargetOnly &&
+        limitNonTargetForMobileTarget &&
+        nextJob.index !== target &&
+        inFlight.size >= (profile.isSlowNetwork ? 1 : 2)
+      ) {
         break;
       }
 
@@ -1238,6 +1249,16 @@ export const ScrollyHero: React.FC = () => {
       const nextTarget = clamp(Math.round(heroProgress * LAST_FRAME_INDEX), 0, LAST_FRAME_INDEX);
       if (scrollY > 4 || nextTarget > 0) {
         startHeroMediaBootRef.current();
+        if (
+          atlasAbortRef.current &&
+          (!atlasLoadedRef.current || atlasGridRef.current !== FULL_FALLBACK_ATLAS_GRID) &&
+          atlasBootSettledRef.current &&
+          (profileRef.current.isSlowNetwork || profileRef.current.useMobileFrames)
+        ) {
+          atlasAbortRef.current.abort();
+          atlasAbortRef.current = null;
+          fullAtlasUpgradeAttemptedRef.current = false;
+        }
       }
       const prevTarget = targetFrameRef.current;
 
@@ -1363,7 +1384,7 @@ export const ScrollyHero: React.FC = () => {
       ) {
         resizeRefreshRafRef.current = window.requestAnimationFrame(() => {
           resizeRefreshRafRef.current = null;
-          ScrollTrigger.refresh();
+          scheduleScrollSyncRefresh();
         });
       }
 
@@ -1491,7 +1512,7 @@ export const ScrollyHero: React.FC = () => {
         vw: 1440,
         vh: 900,
       };
-      const estContainerFactor = boot.vw < 768 ? 7.5 : 9.5;
+      const estContainerFactor = boot.vw < 640 ? 4.2 : boot.vw < 768 ? 4.8 : 9.5;
       applyGeometryAndCanvas(
         boot.profile,
         false,
@@ -1529,6 +1550,7 @@ export const ScrollyHero: React.FC = () => {
         }
         window.addEventListener('resize', measureAndSizeCanvas, { passive: true });
         window.addEventListener('orientationchange', measureAndSizeCanvas, { passive: true });
+        window.addEventListener('tmr:below-fold-mounted', measureAndSizeCanvas);
         listenersAttached = true;
       }, 0);
     });
@@ -1550,6 +1572,7 @@ export const ScrollyHero: React.FC = () => {
       if (listenersAttached) {
         window.removeEventListener('resize', measureAndSizeCanvas);
         window.removeEventListener('orientationchange', measureAndSizeCanvas);
+        window.removeEventListener('tmr:below-fold-mounted', measureAndSizeCanvas);
       }
     };
   }, [drawSourceToCanvas, isReducedMotion, scheduleAroundTarget, syncScrollPosition]);
@@ -1643,7 +1666,10 @@ export const ScrollyHero: React.FC = () => {
           exitHoldPx: Math.round(geometryRef.current.exitHoldPx),
           containerHeightPx: Math.round(geometryRef.current.containerHeight),
           nextSectionTop: Math.round(
-            containerRef.current?.nextElementSibling?.getBoundingClientRect().top ?? 0
+            geometryRef.current.containerTop +
+              geometryRef.current.containerHeight -
+              geometryRef.current.exitHoldPx -
+              window.scrollY
           ),
           stickyOpacity: stickyRef.current?.style.opacity || '1',
           stickyTransform: stickyRef.current?.style.transform || 'none',
@@ -1684,6 +1710,7 @@ export const ScrollyHero: React.FC = () => {
     let activeAtlasController: AbortController | null = null;
     let atlasGraceTimer: number | null = null;
     let atlasUpgradeTimer: number | null = null;
+    let atlasBootstrapLoadedAt = 0;
 
     const decodeAtlasBlob = async (blob: Blob): Promise<DecodedFrameMedia> => {
       if (typeof createImageBitmap === 'function') {
@@ -1823,7 +1850,7 @@ export const ScrollyHero: React.FC = () => {
           const res = await fetch(heroMediaManifest.bootstrapAtlas.url, {
             signal: ctrl.signal,
             credentials: 'same-origin',
-            priority: 'high',
+            priority: posterImgRef.current?.complete ? 'high' : 'auto',
           } as RequestInit);
           if (!res.ok) return;
           const blob = await res.blob();
@@ -1837,17 +1864,18 @@ export const ScrollyHero: React.FC = () => {
           atlasMediaRef.current = decoded;
           atlasGridRef.current = BOOTSTRAP_ATLAS_GRID;
           atlasBytesRef.current = BOOTSTRAP_ATLAS_GRID.bytesRgba;
+          atlasBootstrapLoadedAt = performance.now();
           atlasLoadedRef.current = true;
           for (const [k, job] of queueMapRef.current.entries()) {
             if (job.role === 'keyframe') queueMapRef.current.delete(k);
           }
           scheduleDraw();
 
-          if (!isSaveData && (hasScrolledRef.current || targetFrameRef.current > 0)) {
+          if (!isSaveData) {
             atlasUpgradeTimer = window.setTimeout(() => {
               atlasUpgradeTimer = null;
               maybeUpgradeFullAtlasRef.current();
-            }, profileRef.current.isSlowNetwork ? 1800 : 800);
+            }, profileRef.current.isSlowNetwork ? 1800 : 1200);
           }
         } catch {
           // Fallback cleanly to individual keyframes and deferred 60-frame atlas upgrade
@@ -1886,10 +1914,25 @@ export const ScrollyHero: React.FC = () => {
       if (!preferDirectFullAtlas && !hasScrolledRef.current && targetFrameRef.current === 0) {
         return;
       }
+      const upgradeDelayMs = profileRef.current.isSlowNetwork ? 1800 : 1200;
+      if (atlasBootstrapLoadedAt > 0 && performance.now() - atlasBootstrapLoadedAt < upgradeDelayMs) {
+        return;
+      }
       const currentTarget = targetFrameRef.current;
+      const targetCached = cacheRef.current.has(currentTarget);
       const targetBlocked =
-        !cacheRef.current.has(currentTarget) &&
+        !targetCached &&
         (inFlightRef.current.has(currentTarget) || queueMapRef.current.has(currentTarget));
+      if (!preferDirectFullAtlas) {
+        if (
+          !isSettledRef.current ||
+          !targetCached ||
+          inFlightRef.current.size > 0 ||
+          queueMapRef.current.size > 0
+        ) {
+          return;
+        }
+      }
       const maxIdleConcurrentForUpgrade = profileRef.current.isSlowNetwork ? 0 : 1;
       if (!targetBlocked && inFlightRef.current.size <= maxIdleConcurrentForUpgrade) {
         loadFullAtlasUpgrade();
@@ -1920,34 +1963,46 @@ export const ScrollyHero: React.FC = () => {
       posterEl?.removeEventListener('load', onPosterReadyForBoot);
       posterEl?.removeEventListener('error', onPosterReadyForBoot);
       loadFallbackAtlas();
-      scheduleAroundTarget(targetFrameRef.current, {
-        includeKeyframes: false,
-        isSettling: true,
-        allowDenseRefinement: targetFrameRef.current > 0 || window.scrollY > 4,
-      });
+      if (window.scrollY > 4 || targetFrameRef.current > 0 || hasScrolledRef.current) {
+        scheduleAroundTarget(targetFrameRef.current, {
+          includeKeyframes: false,
+          isSettling: true,
+          allowDenseRefinement: true,
+        });
+      }
     };
     startHeroMediaBootRef.current = startHeroMediaBoot;
     const onPosterReadyForBoot = () => {
       if (bootStarted || !isMountedRef.current) return;
       if (bootTimerId !== null) window.clearTimeout(bootTimerId);
-      bootTimerId = window.setTimeout(startHeroMediaBoot, 160);
+      const scheduleBootAfterPaint = () => {
+        window.requestAnimationFrame(() => {
+          if (bootStarted || !isMountedRef.current) return;
+          bootTimerId = window.setTimeout(startHeroMediaBoot, 140);
+        });
+      };
+      if (posterEl && typeof posterEl.decode === 'function') {
+        void posterEl.decode().then(scheduleBootAfterPaint, scheduleBootAfterPaint);
+      } else {
+        scheduleBootAfterPaint();
+      }
     };
 
-    // Frame 0 draws locally from already-fetched poster element with zero extra HTTP traffic
-    scheduleAroundTarget(initialTarget, {
-      includeKeyframes: false,
-      isSettling: true,
-      allowDenseRefinement: initialTarget > 0,
-    });
-
-    if (initialTarget > 0) {
+    // Frame 0 draws locally from already-fetched poster element with zero extra HTTP traffic;
+    // defer neighbor frame transfers until first scroll so initial load stays maximally lean.
+    if (initialTarget > 0 || window.scrollY > 4) {
+      scheduleAroundTarget(initialTarget, {
+        includeKeyframes: false,
+        isSettling: true,
+        allowDenseRefinement: true,
+      });
       startHeroMediaBoot();
     } else if (posterEl && posterEl.complete && posterEl.naturalWidth > 0) {
-      bootTimerId = window.setTimeout(startHeroMediaBoot, 180);
+      onPosterReadyForBoot();
     } else {
       posterEl?.addEventListener('load', onPosterReadyForBoot, { once: true });
       posterEl?.addEventListener('error', onPosterReadyForBoot, { once: true });
-      bootTimerId = window.setTimeout(startHeroMediaBoot, 550);
+      bootTimerId = window.setTimeout(startHeroMediaBoot, 2200);
     }
 
     let visObserver: IntersectionObserver | null = null;

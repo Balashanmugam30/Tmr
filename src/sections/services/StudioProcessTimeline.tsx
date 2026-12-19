@@ -128,21 +128,21 @@ export const StudioProcessTimeline: React.FC = () => {
                     onClick={() => setActiveStage(idx)}
                     className={`cursor-pointer transition-all duration-300 border-l-2 pl-4 py-2 ${
                       isActive
-                        ? "border-[#FF4B00] opacity-100 translate-x-1"
-                        : "border-transparent opacity-40 hover:opacity-80"
+                        ? "border-[#FF4B00] translate-x-1"
+                        : "border-white/15 hover:border-white/40"
                     }`}
                   >
                     <div className="flex items-baseline gap-3">
                       <span
                         className={`font-editorial text-base sm:text-lg italic font-normal ${
-                          isActive ? "text-[#FF4B00]" : "text-white/60"
+                          isActive ? "text-[#FF4B00]" : "text-[#B3B3AD]"
                         }`}
                       >
                         {stage.number}
                       </span>
                       <h3
                         className={`font-intertight font-extrabold text-lg sm:text-xl uppercase tracking-wider ${
-                          isActive ? "text-white" : "text-white/70"
+                          isActive ? "text-white" : "text-white/80"
                         }`}
                       >
                         {stage.title}
@@ -165,7 +165,7 @@ export const StudioProcessTimeline: React.FC = () => {
 
             {/* Closing Consultation Action Link */}
             <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-white/40">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-white/75">
                 NOT SURE WHERE TO START?
               </span>
               <a
@@ -173,7 +173,7 @@ export const StudioProcessTimeline: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-manrope font-bold text-xs uppercase tracking-widest text-[#FF4B00] hover:text-white transition-colors"
-                aria-label="Talk to TMR team on WhatsApp"
+                aria-label="WHATSAPP TMR — talk to TMR team on WhatsApp"
               >
                 <span>WHATSAPP TMR</span>
                 <span className="text-sm">↗</span>

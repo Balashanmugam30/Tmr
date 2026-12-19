@@ -1,0 +1,75 @@
+name: TMR Quality & Security CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'release/*'
+      - 'perf/*'
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: tmr-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Build, SEO, API, A11y & E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check (src & api)
+        run: |
+          npx tsc --noEmit
+          npx tsc --noEmit --target es2022 --module esnext --moduleResolution bundler --strict --skipLibCheck api/contact.ts api/404.ts
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify production dependencies vulnerabilities
+        run: npm audit --omit=dev
+
+      - name: Run unit, hero-engine, security & asset integrity tests
+        run: npm run test:unit
+
+      - name: Run Contact API unit & security tests
+        run: node --test tests/contact-api.test.mjs
+
+      - name: Run static SEO, sitemap, schema & 404 HTML assertions
+        run: node tests/seo.test.mjs
+
+      - name: Install Playwright browsers (Chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: Run live local preview HTTP 200/404, A11y (axe-core) & Phase 3 E2E suites
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          PREVIEW_PID=$!
+          trap "kill $PREVIEW_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:4173 node tests/seo.test.mjs
+          BASE_URL=http://127.0.0.1:4173 node tests/accessibility.spec.mjs
+          BASE_URL=http://127.0.0.1:4173 node tests/e2e-phase3.spec.mjs

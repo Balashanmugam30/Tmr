@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
+import { useRouteSeo } from '@/utils/seo';
 
 interface Section {
   id: string;
@@ -23,30 +24,9 @@ const sections: Section[] = [
 export const PrivacyPolicyPage: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('overview');
 
+  useRouteSeo({ path: '/privacy-policy' });
+
   useEffect(() => {
-    // Dynamic SEO Metadata
-    const titleText = `Privacy Policy | TMR AI Car Care Tiruppur`;
-    const descText = `Learn how TMR AI Car Care collects, uses, and protects personal information provided through our website, contact forms, and WhatsApp enquiries in Tiruppur.`;
-    const canonicalUrl = `https://tmraicarcare.com/privacy-policy`;
-
-    document.title = titleText;
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', descText);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', canonicalUrl);
-
     // Scroll spy for active section
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
@@ -93,9 +73,9 @@ export const PrivacyPolicyPage: React.FC = () => {
             How TMR AI Car Care collects, uses and protects information provided through this website and related enquiries.
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs font-bold text-[#777570] tracking-wider uppercase font-mono">
+          <div className="flex flex-wrap items-center gap-6 text-xs font-bold text-[#54534F] tracking-wider uppercase font-mono">
             <span>EFFECTIVE DATE: AUGUST 2026</span>
-            <span className="text-[#FF4B00]">•</span>
+            <span className="text-[#B83200]">•</span>
             <span>LAST UPDATED: AUGUST 2026</span>
           </div>
         </div>
@@ -103,7 +83,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
       {/* MOBILE HORIZONTAL NAVIGATION RAIL */}
       <div className="lg:hidden sticky top-20 z-20 bg-[#F6F5F0]/95 backdrop-blur border-b border-[#E2DFD7] py-1 px-5 overflow-x-auto no-scrollbar flex items-center gap-4 text-xs font-extrabold uppercase tracking-wider">
-        <span className="text-[#999790] shrink-0 text-[10px]">ON THIS PAGE:</span>
+        <span className="text-[#54534F] shrink-0 text-[10px]">ON THIS PAGE:</span>
         {sections.map((section) => (
           <button
             key={section.id}
@@ -111,7 +91,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             type="button"
             className={`shrink-0 whitespace-nowrap transition-colors min-h-[44px] inline-flex items-center py-2 px-1 ${
               activeSection === section.id
-                ? 'text-[#FF4B00] border-b-2 border-[#FF4B00]'
+                ? 'text-[#B83200] border-b-2 border-[#B83200]'
                 : 'text-[#555450] hover:text-[#141414]'
             }`}
           >
@@ -126,10 +106,10 @@ export const PrivacyPolicyPage: React.FC = () => {
           
           {/* DESKTOP STICKY NAVIGATION */}
           <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-4 pr-6">
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#999790] block mb-4">
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#54534F] block mb-4">
               ON THIS PAGE
             </span>
-            <nav className="flex flex-col space-y-2.5 text-xs font-extrabold uppercase tracking-wider">
+            <nav aria-label="Privacy policy table of contents" className="flex flex-col space-y-2.5 text-xs font-extrabold uppercase tracking-wider">
               {sections.map((section) => {
                 const isActive = activeSection === section.id;
                 return (
@@ -139,11 +119,11 @@ export const PrivacyPolicyPage: React.FC = () => {
                     type="button"
                     className={`text-left transition-all duration-200 inline-flex items-center gap-2 ${
                       isActive
-                        ? 'text-[#FF4B00] translate-x-1 font-black'
-                        : 'text-[#66645E] hover:text-[#141414]'
+                        ? 'text-[#B83200] translate-x-1 font-black'
+                        : 'text-[#54534F] hover:text-[#141414]'
                     }`}
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isActive ? 'bg-[#FF4B00]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full transition-colors ${isActive ? 'bg-[#B83200]' : 'bg-transparent'}`} />
                     <span>{section.title}</span>
                   </button>
                 );
@@ -153,7 +133,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             <div className="pt-8 border-t border-[#E2DFD7]/80">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#141414] border-b border-[#FF4B00] pb-1 hover:text-[#FF4B00] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#141414] border-b border-[#B83200] pb-1 hover:text-[#B83200] transition-colors"
               >
                 <span>HAVE PRIVACY QUESTIONS?</span>
                 <span>→</span>
@@ -162,11 +142,11 @@ export const PrivacyPolicyPage: React.FC = () => {
           </aside>
 
           {/* DOCUMENT CONTENT (MAX WIDTH ~750PX READING COLUMN) */}
-          <main className="lg:col-span-8 w-full min-w-0 max-w-[760px] break-words space-y-16 text-sm sm:text-base text-[#33322E] leading-relaxed">
+          <article className="lg:col-span-8 w-full min-w-0 max-w-[760px] break-words space-y-16 text-sm sm:text-base text-[#33322E] leading-relaxed">
             
             {/* 1. OVERVIEW */}
             <section id="overview" className="scroll-mt-32 space-y-4">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">01. SCOPE</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">01. SCOPE</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Overview & Scope
               </h2>
@@ -181,7 +161,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 2. INFORMATION WE COLLECT */}
             <section id="information-collected" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">02. DATA TYPES</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">02. DATA TYPES</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Information We Collect
               </h2>
@@ -203,7 +183,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 3. HOW WE USE INFORMATION */}
             <section id="how-we-use" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">03. PURPOSE</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">03. PURPOSE</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 How We Use Information
               </h2>
@@ -224,7 +204,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 4. WHATSAPP & DIRECT ENQUIRIES */}
             <section id="whatsapp-contact" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">04. COMMUNICATION</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">04. COMMUNICATION</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 WhatsApp & Direct Enquiries
               </h2>
@@ -238,21 +218,21 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 5. COOKIES & LOCAL STORAGE */}
             <section id="cookies-storage" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">05. STORAGE</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">05. STORAGE</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Cookies & Local Storage
               </h2>
               <p>
-                Our website utilizes minimal technical cookies and client-side browser local storage to ensure smooth page transitions, remember user interface preferences, and analyze site stability.
+                Our website uses minimal technical browser session storage (`sessionStorage`) solely to preserve your scroll position across back/forward navigation during an active browsing session. No third-party advertising, behavioral profiling, or cross-site tracking cookies are deployed.
               </p>
               <p>
-                We do not deploy invasive third-party cross-site behavioral tracking cookies. You may disable cookies or clear local storage through your web browser settings at any time without restricting access to our core service content.
+                You may clear or disable browser storage in your web browser settings at any time without restricting access to our service or product information.
               </p>
             </section>
 
             {/* 6. DATA SHARING & THIRD PARTIES */}
             <section id="data-sharing" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">06. SHARING</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">06. SHARING</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Data Sharing & Third Parties
               </h2>
@@ -263,14 +243,16 @@ export const PrivacyPolicyPage: React.FC = () => {
                 Personal information is disclosed only under the following limited operational circumstances:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-[#44433E]">
-                <li><strong className="text-[#141414]">Technical Infrastructure Providers:</strong> Web hosting servers, DNS infrastructure, and security services processing site traffic.</li>
-                <li><strong className="text-[#141414]">Legal Obligations:</strong> Compliance with applicable laws in India, valid judicial orders, or governmental requests issued by authorized law enforcement agencies.</li>
+                <li><strong className="text-[#141414]">Website Hosting &amp; Security Infrastructure:</strong> Vercel hosts the website and serverless contact endpoint, processing standard HTTP request headers for availability, rate limiting, and transport security.</li>
+                <li><strong className="text-[#141414]">Transactional Enquiry Dispatch (Resend):</strong> When you submit the consultation form on our Contact page, your submitted enquiry details are transmitted through Resend solely to deliver notification emails to our Tiruppur studio team.</li>
+                <li><strong className="text-[#141414]">Interactive Location Map (Google Maps):</strong> Embedded location maps load third-party Google Maps tiles only when scrolled near or opened on our Contact page, subject to Google&apos;s privacy terms.</li>
+                <li><strong className="text-[#141414]">Legal Obligations:</strong> Compliance with applicable laws in India, valid judicial orders, or governmental requests issued by authorized authorities.</li>
               </ul>
             </section>
 
             {/* 7. DATA RETENTION */}
             <section id="data-retention" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">07. RETENTION</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">07. RETENTION</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Data Retention
               </h2>
@@ -281,7 +263,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 8. SECURITY */}
             <section id="security" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">08. PROTECTION</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">08. PROTECTION</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Data Security
               </h2>
@@ -292,7 +274,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 9. USER RIGHTS & FIDUCIARY CONTACT */}
             <section id="user-rights" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">09. YOUR RIGHTS</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">09. YOUR RIGHTS</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Your Rights & Data Fiduciary Contact
               </h2>
@@ -300,11 +282,11 @@ export const PrivacyPolicyPage: React.FC = () => {
                 In accordance with applicable Indian data protection frameworks, vehicle owners and website users have the right to request access to, correction of, or erasure of their personal information maintained in our studio records.
               </p>
               <div className="bg-[#ECEAE2] p-6 rounded-lg border border-[#DCD9CE] space-y-2 mt-4 font-mono text-xs">
-                <span className="font-extrabold text-[#FF4B00] uppercase tracking-wider block text-sm font-manrope">
+                <span className="font-extrabold text-[#A62B00] uppercase tracking-wider block text-sm font-manrope">
                   DATA FIDUCIARY CONTACT:
                 </span>
                 <p className="font-bold text-[#141414]">{companyData.name}</p>
-                <p className="text-[#555450]">{companyData.address.fullText}</p>
+                <p className="text-[#54534F]">{companyData.address.fullText}</p>
                 <p className="text-[#141414]">Phone: {companyData.contact.phoneFormatted}</p>
                 <p className="text-[#141414]">Email: {companyData.contact.email}</p>
               </div>
@@ -312,7 +294,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {/* 10. POLICY UPDATES */}
             <section id="policy-updates" className="scroll-mt-32 space-y-4 pt-8 border-t border-[#E2DFD7]">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#FF4B00]">10. UPDATES</span>
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B83200]">10. UPDATES</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141414] uppercase tracking-tight">
                 Policy Updates
               </h2>
@@ -325,7 +307,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             <div className="pt-12 border-t border-[#E2DFD7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#141414] border-b-2 border-[#FF4B00] pb-1 hover:text-[#FF4B00] transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#141414] border-b-2 border-[#B83200] pb-1 hover:text-[#B83200] transition-colors min-h-[44px]"
               >
                 <span>BACK TO CONTACT STUDIO</span>
                 <span className="text-base">→</span>
@@ -333,14 +315,14 @@ export const PrivacyPolicyPage: React.FC = () => {
 
               <Link
                 to="/terms"
-                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#777570] hover:text-[#141414] transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#54534F] hover:text-[#141414] transition-colors min-h-[44px]"
               >
                 <span>VIEW TERMS & CONDITIONS</span>
                 <span className="text-base">→</span>
               </Link>
             </div>
 
-          </main>
+          </article>
 
         </div>
       </div>

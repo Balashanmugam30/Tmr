@@ -8,6 +8,8 @@ import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { getOptimizedImageUrl, registerMediaManifest } from '@/utils/media';
 import galleryMediaManifest from '@/data/galleryMediaManifest.json';
+import { applyRouteSeo } from '@/utils/seo';
+import { SITE_URL, toAbsoluteUrl } from '@/utils/seoSchemas';
 
 registerMediaManifest(galleryMediaManifest);
 
@@ -627,115 +629,24 @@ export const GalleryPage: React.FC = () => {
 
   // SEO Metadata Injection: Document Title, Meta Tags, Canonical Link & JSON-LD ImageGallery Schema
   useEffect(() => {
-    document.title = "Car Detailing Gallery Tiruppur | Ceramic Coating, PPF & Real Studio Photos | TMR AI Car Care";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Explore authentic photographs of TMR AI Car Care studio in Tiruppur. Real workshop bays, ceramic coating, precision surface refinement, wash ramps, 3M products & detailing team.'
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/gallery');
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute('content', 'Car Detailing Gallery Tiruppur | Real Studio & Detailing Archive | TMR AI Car Care');
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute('content', 'Visual portfolio of authentic car detailing, ceramic coating, paint protection film (PPF), wash bays, and workshop team at TMR AI Car Care in Tiruppur.');
-
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute('content', 'https://tmraicarcare.com/gallery');
-
-    let ogImage = document.querySelector('meta[property="og:image"]');
-    if (!ogImage) {
-      ogImage = document.createElement('meta');
-      ogImage.setAttribute('property', 'og:image');
-      document.head.appendChild(ogImage);
-    }
-    ogImage.setAttribute('content', 'https://tmraicarcare.com/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg');
-
-    let schemaScript = document.getElementById('gallery-schema-script');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = 'gallery-schema-script';
-      schemaScript.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(schemaScript);
-    }
-
-    const jsonLdData = {
-      "@context": "https://schema.org",
-      "@graph": [
+    applyRouteSeo({
+      path: '/gallery',
+      extraSchemas: [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://tmraicarcare.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Gallery",
-              "item": "https://tmraicarcare.com/gallery"
-            }
-          ]
-        },
-        {
-          "@type": "ImageGallery",
-          "@id": "https://tmraicarcare.com/gallery/#imagegallery",
-          "name": "TMR AI Car Care Tiruppur Authentic Studio & Workshop Gallery",
-          "description": "Visual archive of authentic photographs from TMR AI Car Care facility, workshop bays, detailing technicians, and customer showroom in Tiruppur, Tamil Nadu.",
-          "url": "https://tmraicarcare.com/gallery",
-          "publisher": {
-            "@type": "AutoRepair",
-            "name": "TMR AI Car Care",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": companyData.address.street,
-              "addressLocality": companyData.address.city,
-              "addressRegion": companyData.address.state,
-              "postalCode": companyData.address.pincode,
-              "addressCountry": "IN"
-            },
-            "telephone": companyData.contact.phone
+          '@type': 'ImageGallery',
+          '@id': `${SITE_URL}/gallery/#imagegallery`,
+          name: 'TMR AI Car Care Tiruppur Authentic Studio & Workshop Gallery',
+          description:
+            'Visual archive of authentic photographs from TMR AI Car Care facility, workshop bays, detailing technicians, and customer showroom in Tiruppur, Tamil Nadu.',
+          url: `${SITE_URL}/gallery`,
+          publisher: {
+            '@id': `${SITE_URL}/#organization`,
           },
-          "image": [
-            heroVisual.src,
-            ...realStudioPhotos.map((p) => p.src)
-          ]
-        }
-      ]
-    };
-
-    schemaScript.textContent = JSON.stringify(jsonLdData);
+          image: [toAbsoluteUrl(heroVisual.src), ...realStudioPhotos.map((p) => toAbsoluteUrl(p.src))],
+        },
+      ],
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Section 03 Process IntersectionObserver for Connecting Line
@@ -931,8 +842,8 @@ export const GalleryPage: React.FC = () => {
                   onClick={() => setPhotoCategory(tab.val as any)}
                   className={`text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-lg border transition-all duration-300 min-h-[44px] inline-flex items-center ${
                     photoCategory === tab.val
-                      ? 'bg-[#FF4B00] border-[#FF4B00] text-white shadow-[0_0_20px_rgba(255,75,0,0.4)]'
-                      : 'bg-white/5 border-white/10 text-white/70 hover:text-white hover:border-white/30'
+                      ? 'bg-[#C43400] border-[#C43400] text-white shadow-[0_0_20px_rgba(196,52,0,0.4)]'
+                      : 'bg-white/5 border-white/10 text-white/75 hover:text-white hover:border-white/30'
                   }`}
                 >
                   {tab.label}
@@ -992,14 +903,14 @@ export const GalleryPage: React.FC = () => {
                 className="group flex flex-col space-y-4 p-6 sm:p-8 rounded-xl border border-transparent hover:border-[#D8D8D5] hover:bg-white/60 transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#FF4B00]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#111111]/30 group-hover:text-[#FF4B00] group-focus:text-[#FF4B00] transition-colors duration-300">
+                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#54534F] group-hover:text-[#B83200] group-focus:text-[#B83200] transition-colors duration-300">
                     01
                   </span>
-                  <span className="text-[10px] font-extrabold text-[#FF4B00] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-extrabold text-[#B83200] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                     STAGE ONE
                   </span>
                 </div>
-                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#FF4B00] transition-colors">
+                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#B83200] transition-colors">
                   DECONTAMINATION
                 </h3>
                 <p className="font-manrope text-xs sm:text-sm text-[#5f5e5e] leading-relaxed">
@@ -1014,14 +925,14 @@ export const GalleryPage: React.FC = () => {
                 className="group flex flex-col space-y-4 p-6 sm:p-8 rounded-xl border border-transparent hover:border-[#D8D8D5] hover:bg-white/60 transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#FF4B00] scroll-mt-24"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#111111]/30 group-hover:text-[#FF4B00] group-focus:text-[#FF4B00] transition-colors duration-300">
+                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#54534F] group-hover:text-[#B83200] group-focus:text-[#B83200] transition-colors duration-300">
                     02
                   </span>
-                  <span className="text-[10px] font-extrabold text-[#FF4B00] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-extrabold text-[#B83200] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                     STAGE TWO
                   </span>
                 </div>
-                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#FF4B00] transition-colors">
+                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#B83200] transition-colors">
                   CORRECTION
                 </h3>
                 <p className="font-manrope text-xs sm:text-sm text-[#5f5e5e] leading-relaxed">
@@ -1036,14 +947,14 @@ export const GalleryPage: React.FC = () => {
                 className="group flex flex-col space-y-4 p-6 sm:p-8 rounded-xl border border-transparent hover:border-[#D8D8D5] hover:bg-white/60 transition-all duration-300 cursor-pointer focus:outline-none focus:border-[#FF4B00] scroll-mt-24"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#111111]/30 group-hover:text-[#FF4B00] group-focus:text-[#FF4B00] transition-colors duration-300">
+                  <span className="font-manrope font-extrabold text-5xl sm:text-7xl text-[#54534F] group-hover:text-[#B83200] group-focus:text-[#B83200] transition-colors duration-300">
                     03
                   </span>
-                  <span className="text-[10px] font-extrabold text-[#FF4B00] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] font-extrabold text-[#B83200] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
                     STAGE THREE
                   </span>
                 </div>
-                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#FF4B00] transition-colors">
+                <h3 className="font-manrope font-extrabold text-xl sm:text-2xl text-[#111111] uppercase tracking-tight group-hover:text-[#B83200] transition-colors">
                   PROTECTION
                 </h3>
                 <p className="font-manrope text-xs sm:text-sm text-[#5f5e5e] leading-relaxed">
@@ -1170,8 +1081,8 @@ export const GalleryPage: React.FC = () => {
               {/* Primary: Book Inspection */}
               <a
                 href={`tel:${companyData.contact.phone.replace(/\s+/g, '')}`}
-                aria-label={`Call TMR AI Car Care at ${companyData.contact.phoneFormatted} to book an inspection`}
-                className="group relative inline-flex items-center gap-3.5 px-6 sm:px-7 py-3.5 min-h-[56px] sm:min-h-[60px] rounded-2xl bg-gradient-to-r from-[#FF4B00] via-[#FF5500] to-[#E04200] text-white border border-[#FF7A3D]/70 shadow-[0_12px_32px_rgba(255,75,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[0_18px_44px_rgba(255,75,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-[0_8px_20px_rgba(255,75,0,0.3)] transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-[#FF4B00] focus:ring-offset-2 focus:ring-offset-black cursor-pointer"
+                aria-label={`BOOK AN INSPECTION — call TMR AI Car Care at ${companyData.contact.phoneFormatted}`}
+                className="group relative inline-flex items-center gap-3.5 px-6 sm:px-7 py-3.5 min-h-[56px] sm:min-h-[60px] rounded-2xl bg-gradient-to-r from-[#C43400] via-[#B83200] to-[#A62B00] text-white border border-[#FF7A3D]/70 shadow-[0_12px_32px_rgba(196,52,0,0.35),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:shadow-[0_18px_44px_rgba(196,52,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-[#FF4B00] focus:ring-offset-2 focus:ring-offset-black cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-xl bg-black/20 border border-white/20 flex items-center justify-center text-white shrink-0 group-hover:scale-105 group-hover:rotate-6 transition-all duration-200">
                   <Phone className="w-4 h-4 text-white" />
@@ -1189,7 +1100,7 @@ export const GalleryPage: React.FC = () => {
                 href={`https://wa.me/${companyData.contact.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent("Hello TMR AI Car Care, I saw your studio gallery and would like to book a car detailing consultation.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with TMR AI Car Care on WhatsApp for consultation"
+                aria-label="CHAT ON WHATSAPP — Chat with TMR AI Car Care on WhatsApp for consultation"
                 className="group relative inline-flex items-center gap-3.5 px-6 sm:px-7 py-3.5 min-h-[56px] sm:min-h-[60px] rounded-2xl bg-gradient-to-b from-[#1c1c1c]/90 to-[#0e0e0e]/95 backdrop-blur-md text-white border border-white/15 hover:border-white/35 shadow-[0_10px_30px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.08)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.7)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-black cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 border border-[#25D366]/25 flex items-center justify-center text-[#25D366] shrink-0 group-hover:bg-[#25D366]/20 group-hover:border-[#25D366]/40 transition-all duration-200 shadow-sm">

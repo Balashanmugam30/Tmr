@@ -491,6 +491,7 @@ async function runProfile(browser, origin, cfg) {
 
     await page.goto(`${origin}/?heroDebug=1`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForSelector('h1', { state: 'visible', timeout: 25000 });
+    await page.waitForFunction(() => typeof window.__TMR_HERO_TELEMETRY__ === 'function', undefined, { timeout: 25000 });
     await page.waitForTimeout(cfg.network ? 1200 : 800);
 
     // Finalize LCP observer via harmless pointer tap BEFORE running any scroll scenarios
@@ -875,34 +876,43 @@ async function main() {
   };
 
   const collectGateFailures = () => {
-    const failures = [];
+    const functionalFailures = [];
+    const qualityFailures = [];
+    let scenarioRecordCount = 0;
+
     const inspectRun = (profileLabel, run) => {
       if (!run?.scenarios) return;
       for (const [scName, s] of Object.entries(run.scenarios)) {
         if (!s) continue;
+        scenarioRecordCount += 1;
         if (scName === 'reducedMotion' || scName === 'reducedMotionStaticCheck') {
           if (!(s.allStaticChecksPassed ?? s.passed)) {
-            failures.push(`${profileLabel}.${scName}: allStaticChecksPassed=false`);
+            functionalFailures.push(`${profileLabel}.${scName}: allStaticChecksPassed=false`);
           }
           continue;
         }
+        if (!s.indexConverged) {
+          functionalFailures.push(
+            `${profileLabel}.${scName}: indexConverged=false (tgt=${s.finalTargetFrame}, disp=${s.finalDisplayedFrame})`
+          );
+        }
         if (!s.exactHighResConverged) {
-          failures.push(
+          functionalFailures.push(
             `${profileLabel}.${scName}: exactHighResConverged=false (tgt=${s.finalTargetFrame}, disp=${s.finalDisplayedFrame}, atlas=${s.finalDisplayedIsAtlas}, hit=${s.finalExactCacheHit})`
           );
         }
         if (s.directionalCorrectness === false) {
-          failures.push(`${profileLabel}.${scName}: directionalCorrectness=false (inversions=${s.dirInversions})`);
+          functionalFailures.push(`${profileLabel}.${scName}: directionalCorrectness=false (inversions=${s.dirInversions})`);
         }
         const isSlowProfile = profileLabel.includes('mobile-slow4g');
         const maxHoldCeilingMs = isSlowProfile ? 5000 : 2500;
         if (typeof s.highResConvergeHoldMaxMs === 'number' && s.highResConvergeHoldMaxMs > maxHoldCeilingMs) {
-          failures.push(
+          qualityFailures.push(
             `${profileLabel}.${scName}: highResConvergeHoldMaxMs=${s.highResConvergeHoldMaxMs} > ${maxHoldCeilingMs}`
           );
         }
         if (!isSlowProfile && !s.settled) {
-          failures.push(`${profileLabel}.${scName}: settled=false on unconstrained profile`);
+          qualityFailures.push(`${profileLabel}.${scName}: settled=false on unconstrained profile`);
         }
       }
     };
@@ -912,10 +922,22 @@ async function main() {
     for (const r of runs.mobileSlow4G) inspectRun(r.runName || 'mobileSlow4G', r);
     if (runs.mobileMidTier) inspectRun(runs.mobileMidTier.runName || 'mobileMidTier', runs.mobileMidTier);
     if (runs.mobileReducedMotion) inspectRun(runs.mobileReducedMotion.runName || 'mobileReducedMotion', runs.mobileReducedMotion);
-    return failures;
+
+    const expectedFullCount = opts.profiles === 'all' && opts.reps === 3 ? 43 : null;
+    if (expectedFullCount !== null && scenarioRecordCount !== expectedFullCount) {
+      functionalFailures.push(`expected ${expectedFullCount} hero scenario records, recorded ${scenarioRecordCount}`);
+    }
+
+    return {
+      scenarioRecordCount,
+      functionalFailures,
+      qualityFailures,
+      allFailures: [...functionalFailures, ...qualityFailures],
+    };
   };
 
-  const gateFailures = collectGateFailures();
+  const gateAudit = collectGateFailures();
+  const gateFailures = gateAudit.allFailures;
 
   const summary = {
     schemaVersion: 3,
@@ -949,6 +971,11 @@ async function main() {
       'No physical Android device attached over ADB in this Windows environment; mobile timings reflect Chromium mobile + CDP CPU/network throttling.',
       'CDP Slow-4G emulation applies raw latency=150ms without Chrome DevTools Lighthouse (~3.75x RTT) multiplier; official Google Lighthouse scores and metrics are recorded in dedicated Lighthouse artifacts.',
     ],
+    scenarioRecordCount: gateAudit.scenarioRecordCount,
+    functionalGatePassed: gateAudit.functionalFailures.length === 0,
+    functionalGateFailures: gateAudit.functionalFailures,
+    qualityGatePassed: gateAudit.qualityFailures.length === 0,
+    qualityGateFailures: gateAudit.qualityFailures,
     gatePassed: gateFailures.length === 0,
     gateFailures,
     aggregates: {

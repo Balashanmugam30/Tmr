@@ -245,9 +245,10 @@ export const ScrollManager: React.FC = () => {
     // scroll state and counteract any pre-hydration browser scroll restoration without forced work at y=0.
     const isSamePathSearchChange = prevPath === location.pathname && Boolean(location.search);
     if (isInitialMount) {
-      persistScrollPosition(entryKey, 0);
-      if (window.scrollY !== 0) {
+      if (navEntry?.type === 'reload' && window.scrollY !== 0) {
         applyScrollImmediate(0);
+      } else {
+        persistScrollPosition(entryKey, Math.round(window.scrollY));
       }
     } else if (!isSamePathSearchChange) {
       rafId = window.requestAnimationFrame(() => {

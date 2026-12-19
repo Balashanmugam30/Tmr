@@ -75,6 +75,17 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
         const absOffset = Math.abs(offset);
         const angle = offset * angleStep;
 
+        const isInteractiveCard = isMobile ? absOffset === 0 : absOffset <= 1;
+        const inertTarget = itemEl as HTMLButtonElement & { inert?: boolean };
+        if (typeof inertTarget.inert === 'boolean') {
+          inertTarget.inert = !isInteractiveCard;
+        } else if (!isInteractiveCard) {
+          itemEl.setAttribute('inert', '');
+        } else {
+          itemEl.removeAttribute('inert');
+        }
+        itemEl.style.pointerEvents = isInteractiveCard ? 'auto' : 'none';
+
         const x = Math.sin(angle) * radius;
         const z = (Math.cos(angle) - 1) * (radius * 0.48);
         const rotateY = -angle * (180 / Math.PI) * 0.55;
@@ -291,7 +302,7 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
                 type="button"
                 ref={(el) => (itemsRef.current[idx] = el)}
                 aria-pressed={isActive}
-                aria-label={`${prod.name} (${prod.category})`}
+                tabIndex={isActive ? 0 : -1}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (didDragRef.current) {
@@ -313,9 +324,9 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
                       : 'bg-[#111111]/90 border border-white/10 shadow-[0_15px_30px_rgba(0,0,0,0.6)]'
                   }`}
                 >
-                  <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-[#858585] z-10">
+                  <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-[#B3B3AD] z-10">
                     <span />
-                    {isActive && <span className="text-[#FF4B00]">TMR VAULT</span>}
+                    {isActive && <span aria-hidden="true" className="text-[#FF4B00]">TMR VAULT</span>}
                   </div>
 
                   <div className="relative w-full h-[65%] my-auto flex items-center justify-center">
@@ -341,11 +352,12 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
                   <div className="pt-3 border-t border-white/10 z-10">
                     <span
                       className={`block font-manrope font-bold text-xs sm:text-sm uppercase line-clamp-1 ${
-                        isActive ? 'text-[#F5F4EF]' : 'text-white/60'
+                        isActive ? 'text-[#F5F4EF]' : 'text-white/75'
                       }`}
                     >
                       {prod.name}
                     </span>
+                    <span className="sr-only"> ({prod.category})</span>
                   </div>
                 </div>
               </button>

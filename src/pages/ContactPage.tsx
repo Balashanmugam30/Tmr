@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { companyData } from '@/data/company';
 import { SubmissionSuccessState } from '@/components/SubmissionSuccessState';
@@ -6,6 +6,7 @@ import { SubmissionErrorState } from '@/components/SubmissionErrorState';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import mediaCoreManifest from '@/data/mediaCoreManifest.json';
 import { registerMediaManifest } from '@/utils/media';
+import { useRouteSeo } from '@/utils/seo';
 import '@/styles/fonts-bricolage.css';
 
 registerMediaManifest(mediaCoreManifest);
@@ -21,59 +22,6 @@ export const ContactPage: React.FC = () => {
     honeypot: '',
   });
 
-  useEffect(() => {
-    document.title = "Contact TMR AI Car Care | Detailing Studio in Tiruppur";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      'content',
-      'Contact TMR AI Car Care detailing studio in Arulpuram, Tiruppur. Book detailing, ceramic coating, or PPF consultations today.'
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', 'https://tmraicarcare.com/contact');
-
-    // Contact & LocalBusiness JSON-LD Schema
-    let schemaScript = document.getElementById('contact-local-business-schema');
-    if (!schemaScript) {
-      schemaScript = document.createElement('script');
-      schemaScript.id = 'contact-local-business-schema';
-      schemaScript.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(schemaScript);
-    }
-    const contactLd = {
-      "@context": "https://schema.org",
-      "@type": "ContactPage",
-      "name": "Contact TMR AI Car Care Studio Tiruppur",
-      "url": "https://tmraicarcare.com/contact",
-      "mainEntity": {
-        "@type": "AutomotiveBusiness",
-        "name": "TMR AI Car Care Studio Tiruppur",
-        "url": "https://tmraicarcare.com/",
-        "telephone": "+919655626217",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Arulpuram, Karaiputhur",
-          "addressLocality": "Tiruppur",
-          "addressRegion": "Tamil Nadu",
-          "postalCode": "641605",
-          "addressCountry": "IN"
-        }
-      }
-    };
-    schemaScript.textContent = JSON.stringify(contactLd);
-  }, []);
-
   const faqs = [
     {
       id: "faq-location",
@@ -81,7 +29,7 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Our studio is located at Arulpuram, Tiruppur, Karaiputhur, Tamil Nadu — 641605. You can view our live studio location or get directions via{' '}
-          <a href="#studio-location" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <a href="#studio-location" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Google Maps on this page
           </a>.
         </>
@@ -94,16 +42,16 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           We specialize in comprehensive automotive care including{' '}
-          <Link to="/services/detailing-paint-care" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/detailing-paint-care" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             detailing &amp; paint care
           </Link>,{' '}
-          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             ceramic coating
           </Link>,{' '}
-          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             paint protection film (PPF)
           </Link>,{' '}
-          <Link to="/services/car-wash-cleaning" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/car-wash-cleaning" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             car wash &amp; cleaning
           </Link>, sun-control films, and premium car accessories.
         </>
@@ -116,7 +64,7 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Our paint correction process uses multi-stage machine polishing to eliminate swirl marks, light scratches, oxidation, and water spots, restoring deep clarity and reflection before applying protective ceramic or PPF coatings.{' '}
-          <Link to="/services/detailing-paint-care" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/detailing-paint-care" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Learn more about detailing &amp; paint care →
           </Link>
         </>
@@ -129,7 +77,7 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Ceramic coating forms a durable hydrophobic nanostructure barrier over your car's clear coat. It shields against UV rays, chemical stains, bird droppings, and road grime while delivering intense depth and hydrophobic water beading.{' '}
-          <Link to="/services/ceramic-coating" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ceramic-coating" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Explore ceramic coating →
           </Link>
         </>
@@ -142,7 +90,7 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Ceramic coating is a liquid polymer surface guard that enhances gloss and chemical stain resistance. Paint Protection Film (PPF) is an ultra-durable clear TPU film designed to physically absorb heavy impacts from stone chips, gravel, and scratches.{' '}
-          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             Compare PPF &amp; Ceramic Coating →
           </Link>
         </>
@@ -155,7 +103,7 @@ export const ContactPage: React.FC = () => {
       a: (
         <>
           Yes, we provide computer-cut TPU Paint Protection Film (PPF) installation for full-body coverage or high-impact areas like bonnets, bumpers, side mirrors, and door edges at our Tiruppur studio.{' '}
-          <Link to="/services/ppf-paint-protection" className="text-[#FF4B00] font-bold underline hover:text-[#0A0A0A] transition-colors">
+          <Link to="/services/ppf-paint-protection" className="text-[#B83200] font-bold underline hover:text-[#0A0A0A] transition-colors">
             View PPF services →
           </Link>
         </>
@@ -188,27 +136,45 @@ export const ContactPage: React.FC = () => {
     },
   ];
 
-  // Generate FAQPage JSON-LD Structured Data
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((faq) => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.plainAnswer,
+  const extraSchemas = useMemo(
+    () => [
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.plainAnswer,
+          },
+        })),
       },
-    })),
-  };
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  useRouteSeo({ path: '/contact', extraSchemas });
 
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [generatedWhatsappUrl, setGeneratedWhatsappUrl] = useState<string>('');
   const [formErrorMessage, setFormErrorMessage] = useState<string>('');
 
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const isSubmittingRef = React.useRef<boolean>(false);
+  const enquiryIdempotencyRef = React.useRef<{ signature: string; key: string }>({
+    signature: '',
+    key: '',
+  });
   const [shouldLoadMap, setShouldLoadMap] = useState<boolean>(false);
   const mapStageRef = React.useRef<HTMLDivElement>(null);
+
+  const generateEnquiryKey = (): string => {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return `tmr-enq-${crypto.randomUUID()}`;
+    }
+    return `tmr-enq-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  };
 
   useEffect(() => {
     if (shouldLoadMap) return;
@@ -236,6 +202,7 @@ export const ContactPage: React.FC = () => {
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current) return;
 
     if (!formData.name.trim() || !formData.phone.trim() || !formData.vehicle.trim()) {
       setFormErrorMessage('Please provide your name, phone number, and vehicle details before submitting.');
@@ -243,6 +210,21 @@ export const ContactPage: React.FC = () => {
       return;
     }
 
+    const payloadSignature = JSON.stringify({
+      name: formData.name.trim(),
+      phone: formData.phone.trim(),
+      vehicle: formData.vehicle.trim(),
+      service: formData.service.trim(),
+      message: formData.message.trim(),
+    });
+    if (enquiryIdempotencyRef.current.signature !== payloadSignature || !enquiryIdempotencyRef.current.key) {
+      enquiryIdempotencyRef.current = {
+        signature: payloadSignature,
+        key: generateEnquiryKey(),
+      };
+    }
+
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     setFormErrorMessage('');
 
@@ -251,6 +233,7 @@ export const ContactPage: React.FC = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Idempotency-Key': enquiryIdempotencyRef.current.key,
         },
         body: JSON.stringify(formData),
       });
@@ -258,12 +241,24 @@ export const ContactPage: React.FC = () => {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setFormErrorMessage(
-          data?.error || "We couldn't send your enquiry right now. Please try again or contact us directly on WhatsApp."
-        );
+        if (res.status === 429) {
+          const retryAfterRaw = res.headers?.get?.('retry-after');
+          const waitSeconds = retryAfterRaw ? Number.parseInt(retryAfterRaw, 10) : NaN;
+          setFormErrorMessage(
+            Number.isFinite(waitSeconds) && waitSeconds > 0
+              ? `Too many enquiry attempts. Please wait ${waitSeconds} seconds and try again, or contact us directly on WhatsApp.`
+              : data?.error || 'Too many requests right now. Please wait a moment and try again.'
+          );
+        } else {
+          setFormErrorMessage(
+            data?.error || "We couldn't send your enquiry right now. Please try again or contact us directly on WhatsApp."
+          );
+        }
         setSubmitStatus('error');
         return;
       }
+
+      enquiryIdempotencyRef.current = { signature: '', key: '' };
 
       // WhatsApp URL with encoded message
       const whatsappText = `TMR AI Car Care — Website Enquiry\nName: ${formData.name.trim()}\nPhone: ${formData.phone.trim()}\nVehicle: ${formData.vehicle.trim()}\nService: ${formData.service.trim()}\nMessage: ${formData.message.trim() || 'None provided'}\nWebsite:\nhttps://tmraicarcare.com`;
@@ -276,6 +271,7 @@ export const ContactPage: React.FC = () => {
       setFormErrorMessage("We couldn't send your enquiry right now. Please try again or contact us directly on WhatsApp.");
       setSubmitStatus('error');
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -295,7 +291,7 @@ export const ContactPage: React.FC = () => {
               <h1 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-3xl sm:text-6xl lg:text-[88px] text-[#0A0A0A] uppercase tracking-tight leading-[0.96] select-none">
                 GET IN <br />
                 TOUCH WITH <br />
-                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-4 inline-block transform -rotate-1">
+                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#9A2800] lowercase pr-4 inline-block transform -rotate-1">
                   tmr.
                 </span>
               </h1>
@@ -303,7 +299,7 @@ export const ContactPage: React.FC = () => {
 
             {/* Supporting Copy & CTA */}
             <div className="space-y-6 pt-6 sm:pt-12">
-              <p className="font-manrope text-sm sm:text-base text-[#3A3837] leading-relaxed max-w-md font-normal border-l-2 border-[#FF4B00] pl-4">
+              <p className="font-manrope text-sm sm:text-base text-[#3A3837] leading-relaxed max-w-md font-normal border-l-2 border-[#9A2800] pl-4">
                 Tell us what your vehicle needs and we'll help you find the right next step.
               </p>
 
@@ -314,10 +310,10 @@ export const ContactPage: React.FC = () => {
                     e.preventDefault();
                     document.getElementById('contact-details')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#FF4B00] transition-colors group cursor-pointer py-2 min-h-[44px]"
+                  className="inline-flex items-center gap-3 font-manrope font-extrabold text-xs uppercase tracking-widest text-[#0A0A0A] hover:text-[#9A2800] transition-colors group cursor-pointer py-2 min-h-[44px]"
                 >
                   <span>CONTACT TMR</span>
-                  <span className="text-base text-[#FF4B00] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                  <span className="text-base text-[#9A2800] group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                 </a>
               </div>
             </div>
@@ -353,14 +349,14 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-6 space-y-10">
               
               <div className="space-y-4">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4B00] block">
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#B83200] block">
                   COMMUNICATION CHANNELS
                 </span>
                 <h2 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-3xl sm:text-5xl lg:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-[0.96]">
                   TELL US WHAT <br />
-                  YOUR CAR <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-2 inline-block transform -rotate-1">needs.</span>
+                  YOUR CAR <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#B83200] lowercase pr-2 inline-block transform -rotate-1">needs.</span>
                 </h2>
-                <p className="font-manrope text-base sm:text-lg text-[#5F5E5E] leading-relaxed max-w-lg">
+                <p className="font-manrope text-base sm:text-lg text-[#54534F] leading-relaxed max-w-lg">
                   Tell us what you drive, what it needs, and we'll help you find the right next step.
                 </p>
               </div>
@@ -375,14 +371,14 @@ export const ContactPage: React.FC = () => {
                   className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group hover:pl-3 transition-all duration-300 min-h-[44px]"
                 >
                   <div>
-                    <span className="font-mono text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[11px] font-bold text-[#B83200] uppercase tracking-widest block mb-1">
                       01 / WHATSAPP DIRECT
                     </span>
-                    <span className="font-manrope font-extrabold text-xl sm:text-2xl text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+                    <span className="font-manrope font-extrabold text-xl sm:text-2xl text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                       {companyData.contact.whatsappFormatted}
                     </span>
                   </div>
-                  <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest pt-2 sm:pt-0">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest pt-2 sm:pt-0">
                     <span>CHAT NOW</span>
                     <span className="text-base group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                   </div>
@@ -394,14 +390,14 @@ export const ContactPage: React.FC = () => {
                   className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group hover:pl-3 transition-all duration-300 min-h-[44px]"
                 >
                   <div>
-                    <span className="font-mono text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[11px] font-bold text-[#B83200] uppercase tracking-widest block mb-1">
                       02 / CALL STUDIO
                     </span>
-                    <span className="font-manrope font-extrabold text-xl sm:text-2xl text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors">
+                    <span className="font-manrope font-extrabold text-xl sm:text-2xl text-[#0A0A0A] group-hover:text-[#B83200] transition-colors">
                       {companyData.contact.phoneFormatted}
                     </span>
                   </div>
-                  <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest pt-2 sm:pt-0">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest pt-2 sm:pt-0">
                     <span>CALL NOW</span>
                     <span className="text-base group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                   </div>
@@ -413,14 +409,14 @@ export const ContactPage: React.FC = () => {
                   className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group hover:pl-3 transition-all duration-300 min-h-[44px]"
                 >
                   <div>
-                    <span className="font-mono text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[11px] font-bold text-[#B83200] uppercase tracking-widest block mb-1">
                       03 / EMAIL CONSULTATION
                     </span>
-                    <span className="font-manrope font-extrabold text-sm sm:text-base md:text-lg lg:text-xl text-[#0A0A0A] group-hover:text-[#FF4B00] transition-colors break-all">
+                    <span className="font-manrope font-extrabold text-sm sm:text-base md:text-lg lg:text-xl text-[#0A0A0A] group-hover:text-[#B83200] transition-colors break-all">
                       {companyData.contact.email}
                     </span>
                   </div>
-                  <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest pt-2 sm:pt-0">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest pt-2 sm:pt-0">
                     <span>SEND MAIL</span>
                     <span className="text-base group-hover:translate-x-1.5 transition-transform duration-300">→</span>
                   </div>
@@ -431,7 +427,7 @@ export const ContactPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 border-t border-[#D8D8D5]">
                 {/* Location Block */}
                 <div id="tiruppur-workshop" className="space-y-2 scroll-mt-24">
-                  <span className="font-mono text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest block">
+                  <span className="font-mono text-[11px] font-bold text-[#B83200] uppercase tracking-widest block">
                     STUDIO
                   </span>
                   <p className="font-manrope font-bold text-sm text-[#0A0A0A] leading-relaxed">
@@ -442,7 +438,7 @@ export const ContactPage: React.FC = () => {
                       href={companyData.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono font-bold text-xs uppercase tracking-widest text-[#FF4B00] hover:text-[#0A0A0A] transition-colors group"
+                      className="inline-flex items-center gap-2 font-mono font-bold text-xs uppercase tracking-widest text-[#B83200] hover:text-[#0A0A0A] transition-colors group"
                     >
                       <span>GET DIRECTIONS</span>
                       <span className="group-hover:translate-x-1 transition-transform">↗</span>
@@ -452,12 +448,12 @@ export const ContactPage: React.FC = () => {
 
                 {/* Hours Block */}
                 <div id="workshop-hours" className="space-y-2 scroll-mt-24">
-                  <span className="font-mono text-[11px] font-bold text-[#FF4B00] uppercase tracking-widest block">
+                  <span className="font-mono text-[11px] font-bold text-[#B83200] uppercase tracking-widest block">
                     HOURS
                   </span>
                   <div>
                     <p className="font-manrope font-bold text-sm text-[#0A0A0A]">{companyData.hours.weekdays}</p>
-                    <p className="font-manrope text-xs text-[#666666] pt-1">{companyData.hours.sunday}</p>
+                    <p className="font-manrope text-xs text-[#54534F] pt-1">{companyData.hours.sunday}</p>
                   </div>
                 </div>
               </div>
@@ -469,7 +465,18 @@ export const ContactPage: React.FC = () => {
               {submitStatus === 'success' ? (
                 <SubmissionSuccessState
                   whatsappUrl={generatedWhatsappUrl}
-                  onReset={() => setSubmitStatus('idle')}
+                  onReset={() => {
+                    enquiryIdempotencyRef.current = { signature: '', key: '' };
+                    setFormData({
+                      name: '',
+                      phone: '',
+                      vehicle: '',
+                      service: 'Detailing & Paint Care',
+                      message: '',
+                      honeypot: '',
+                    });
+                    setSubmitStatus('idle');
+                  }}
                 />
               ) : submitStatus === 'error' ? (
                 <SubmissionErrorState
@@ -502,7 +509,7 @@ export const ContactPage: React.FC = () => {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Rahul Sharma"
-                          className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/40"
+                          className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/60"
                         />
                       </div>
 
@@ -519,7 +526,7 @@ export const ContactPage: React.FC = () => {
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+91 96556 26217"
-                          className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/40"
+                          className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/60"
                         />
                       </div>
                     </div>
@@ -537,7 +544,7 @@ export const ContactPage: React.FC = () => {
                           value={formData.vehicle}
                           onChange={(e) => setFormData({ ...formData, vehicle: e.target.value })}
                           placeholder="e.g. BMW M4 / Porsche 911"
-                          className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/40"
+                          className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/60"
                         />
                       </div>
 
@@ -573,7 +580,7 @@ export const ContactPage: React.FC = () => {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell us about your vehicle's current condition or specific services needed..."
-                        className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/40"
+                        className="w-full bg-white/[0.04] border border-white/15 rounded-lg p-3.5 text-sm text-white focus:border-[#FF4B00] focus:bg-white/[0.08] focus:outline-none transition-all duration-300 placeholder:text-white/60"
                       />
                     </div>
 
@@ -593,7 +600,7 @@ export const ContactPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 sm:py-5 bg-[#FF4B00] text-white font-manrope font-extrabold text-xs uppercase tracking-widest rounded-lg hover:bg-white hover:text-[#0A0A0A] transition-all duration-300 flex items-center justify-center gap-3 group shadow-xl disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                      className="w-full py-4 sm:py-5 bg-[#C43400] text-white font-manrope font-extrabold text-xs uppercase tracking-widest rounded-lg hover:bg-white hover:text-[#0A0A0A] transition-all duration-300 flex items-center justify-center gap-3 group shadow-xl disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <span>{isSubmitting ? 'PROCESSING ENQUIRY...' : 'SUBMIT ENQUIRY VIA WHATSAPP'}</span>
                       <span className="text-base group-hover:translate-x-1.5 transition-transform duration-300">→</span>
@@ -630,7 +637,7 @@ export const ContactPage: React.FC = () => {
                 href={companyData.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#FF4B00] text-white px-8 py-4 font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#0A0A0A] transition-colors shadow-lg inline-flex items-center gap-2"
+                className="bg-[#C43400] text-white px-8 py-4 font-manrope font-extrabold text-xs uppercase tracking-widest hover:bg-white hover:text-[#0A0A0A] transition-colors shadow-lg inline-flex items-center gap-2"
               >
                 <span>OPEN IN GOOGLE MAPS</span>
                 <span>↗</span>
@@ -676,12 +683,6 @@ export const ContactPage: React.FC = () => {
         id="contact-faq"
         className="relative w-full min-h-[85vh] py-24 sm:py-36 border-b border-[#D8D8D5] overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FAF8F5] via-[#F1EEE7] to-[#E8E4DB]"
       >
-        {/* FAQPage JSON-LD Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
-        />
-
         {/* Soft Radial Vignette Overlay */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,_transparent_50%,_rgba(0,0,0,0.05)_100%)]" />
 
@@ -693,19 +694,19 @@ export const ContactPage: React.FC = () => {
               <h2 className="font-['Instrument_Serif','Editorial_New',serif] font-normal text-5xl sm:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-[0.96]">
                 FREQUENTLY <br />
                 ASKED <br />
-                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#FF4B00] lowercase pr-2 inline-block transform -rotate-1">
+                <span className="font-['Bricolage_Grotesque',serif] font-extrabold italic text-[#B83200] lowercase pr-2 inline-block transform -rotate-1">
                   questions.
                 </span>
               </h2>
 
-              <p className="font-manrope text-base sm:text-lg text-[#5F5E5E] leading-relaxed max-w-md">
+              <p className="font-manrope text-base sm:text-lg text-[#54534F] leading-relaxed max-w-md">
                 Find practical answers about TMR AI Car Care services, appointments, vehicle care, paint correction, ceramic coating, PPF, and visiting our Tiruppur studio.
               </p>
 
               <div className="pt-4">
                 <a
                   href="#contact-details"
-                  className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#FF4B00] uppercase tracking-widest hover:text-[#0A0A0A] transition-colors group"
+                  className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#B83200] uppercase tracking-widest hover:text-[#0A0A0A] transition-colors group"
                 >
                   <span>HAVE A SPECIFIC QUESTION? CONTACT US</span>
                   <span className="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
@@ -735,20 +736,20 @@ export const ContactPage: React.FC = () => {
                       aria-expanded={isOpen}
                       aria-controls={`faq-ans-${idx}`}
                       onClick={() => toggleFaq(idx)}
-                      className="w-full py-7 px-2 flex items-center justify-between text-left group cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#FF4B00]/40"
+                      className="w-full py-7 px-2 flex items-center justify-between text-left group cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#B83200]/40"
                     >
                       <div className="flex items-baseline gap-4 pr-6">
-                        <span className="font-mono text-xs font-bold text-[#FF4B00] shrink-0">
+                        <span className="font-mono text-xs font-bold text-[#B83200] shrink-0">
                           0{idx + 1}
                         </span>
                         <span className={`font-manrope font-extrabold text-lg sm:text-xl transition-colors duration-300 ${
-                          isOpen ? 'text-[#FF4B00]' : 'text-[#0A0A0A] group-hover:text-[#FF4B00]'
+                          isOpen ? 'text-[#B83200]' : 'text-[#0A0A0A] group-hover:text-[#B83200]'
                         }`}>
                           {faq.q}
                         </span>
                       </div>
 
-                      <span className={`font-mono text-2xl text-[#FF4B00] transition-transform duration-300 shrink-0 ${
+                      <span className={`font-mono text-2xl text-[#B83200] transition-transform duration-300 shrink-0 ${
                         isOpen ? 'rotate-180' : 'group-hover:scale-110'
                       }`}>
                         {isOpen ? '−' : '+'}
@@ -762,7 +763,7 @@ export const ContactPage: React.FC = () => {
                         aria-labelledby={`faq-btn-${idx}`}
                         className="pb-8 px-2 pl-10 animate-fade-in"
                       >
-                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#FF4B00] pl-5">
+                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#B83200] pl-5">
                           {faq.a}
                         </p>
                       </div>

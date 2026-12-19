@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
+import { scheduleScrollSyncRefresh } from '@/utils/scrollSync';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,11 +95,16 @@ export const FaqCtaSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  const refreshFaqScrollLayout = () => {
+    window.setTimeout(() => scheduleScrollSyncRefresh(), 320);
+  };
+
   // DESKTOP INTENTIONAL HOVER HANDLER (WITH 120MS DELAY & UNIFIED QUESTION+ANSWER CONTAINER)
   const handleItemMouseEnter = (id: string) => {
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
     hoverTimerRef.current = setTimeout(() => {
       setOpenId(id);
+      refreshFaqScrollLayout();
     }, 120);
   };
 
@@ -113,6 +119,7 @@ export const FaqCtaSection: React.FC = () => {
   const handleItemClick = (id: string) => {
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
     setOpenId((prev) => (prev === id ? '' : id));
+    refreshFaqScrollLayout();
   };
 
   return (
@@ -132,7 +139,7 @@ export const FaqCtaSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-3">
             <h2 className="faq-anim-text font-intertight font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase text-[#111111] leading-[0.9] tracking-[-0.04em]">
               BEFORE <br />
-              YOU <span className="text-[#FF4B00]">ARRIVE.</span>
+              YOU <span className="text-[#B83200]">ARRIVE.</span>
             </h2>
           </div>
 
@@ -163,7 +170,7 @@ export const FaqCtaSection: React.FC = () => {
                   className="w-full py-5 text-left flex items-center justify-between gap-4 font-intertight group focus:outline-none"
                 >
                   <div className="flex items-center gap-4 transition-transform duration-300" style={{ transform: isOpen ? 'translateX(6px)' : 'none' }}>
-                    <span className={`text-xs font-extrabold transition-colors ${isOpen ? 'text-[#FF4B00]' : 'text-black/30'}`}>
+                    <span className={`text-xs font-extrabold transition-colors ${isOpen ? 'text-[#B83200]' : 'text-[#54534F]'}`}>
                       {item.number}
                     </span>
                     <h3 className={`text-base sm:text-lg lg:text-xl uppercase transition-colors ${isOpen ? 'font-extrabold text-[#111111]' : 'font-bold text-black/80 group-hover:text-[#111111]'}`}>
@@ -208,13 +215,13 @@ export const FaqCtaSection: React.FC = () => {
         <div className="pt-4 flex items-center justify-between border-t border-black/15 font-intertight">
           <Link
             to="/contact"
-            className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-[#111111] hover:text-[#FF4B00] transition-colors"
+            className="group inline-flex flex-col gap-1 text-xs font-extrabold uppercase tracking-widest text-[#111111] hover:text-[#B83200] transition-colors"
           >
             <span className="inline-flex items-center gap-2">
               <span>STILL HAVE QUESTIONS? CONTACT TMR</span>
-              <span className="text-[#FF4B00] group-hover:translate-x-1.5 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
+              <span className="text-[#B83200] group-hover:translate-x-1.5 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
             </span>
-            <span className="h-[1.5px] w-10 group-hover:w-full bg-[#FF4B00] transition-all duration-300" />
+            <span className="h-[1.5px] w-10 group-hover:w-full bg-[#B83200] transition-all duration-300" />
           </Link>
         </div>
       </Container>
