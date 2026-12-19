@@ -98,7 +98,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/api/(?!contact$)(.*)",
+      "source": "/api/(.*)",
       "destination": "/api/404"
     }
   ]
