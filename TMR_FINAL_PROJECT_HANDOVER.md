@@ -73,7 +73,7 @@ If a future regression occurs in production on `https://tmraicarcare.com/`:
 
 ## 4. Developer Manual Acceptance Checklist
 
-The following two operational checks were **intentionally not automated** in order to respect real-hardware and live client-email boundaries:
+The following three operational checks were **intentionally not automated** in order to respect real-hardware and live client-email boundaries:
 
 - [ ] **Live Contact Form E2E Delivery Check (`https://tmraicarcare.com/contact`):**
   Submit one real test enquiry via the live `/contact` form and confirm delivery arrives cleanly in the client inbox from Resend using the configured verified sending domain (`tmraicarcare.com` / `RESEND_API_KEY` verified in Vercel `production` environment).
