@@ -850,7 +850,7 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
         if (
           !IS_REMOTE_VERCEL_PREVIEW ||
           attempt === 2 ||
-          !/ERR_CONNECTION_RESET|NS_ERROR_ABORT|NS_ERROR_NET_RESET|ECONNRESET/i.test(String(err))
+          !/ERR_CONNECTION_RESET|NS_ERROR_ABORT|NS_ERROR_NET_RESET|ECONNRESET|Timeout\s+\d+ms\s+exceeded/i.test(String(err))
         ) {
           throw err;
         }
@@ -968,9 +968,8 @@ async function runCrossBrowserSmoke(browserType, name) {
   const browser = await browserType.launch({ headless: true });
   try {
     const context = await newAuthedContext(browser, { viewport: { width: 1280, height: 800 } });
-    const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
-
     for (const route of ['/', '/services', '/products', '/gallery', '/contact']) {
+      const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
       const page = await context.newPage();
       attachStrictErrorListeners(page, errs);
       const targetUrl = urlFor(route, route === '/');
@@ -1041,8 +1040,9 @@ async function runCrossBrowserSmoke(browserType, name) {
     }
 
     // Gallery lightbox Escape check on dedicated tab
+    const galleryErrs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
     const galleryPage = await context.newPage();
-    attachStrictErrorListeners(galleryPage, errs);
+    attachStrictErrorListeners(galleryPage, galleryErrs);
     await galleryPage.goto(urlFor('/gallery'), { waitUntil: 'domcontentloaded' });
     await galleryPage.waitForSelector('button:has(img)', { state: 'visible', timeout: 10000 });
     await galleryPage.locator('button:has(img)').first().click();
@@ -1050,9 +1050,9 @@ async function runCrossBrowserSmoke(browserType, name) {
     await galleryPage.keyboard.press('Escape');
     await galleryPage.waitForFunction(() => !document.body.classList.contains('lightbox-open'), undefined, { timeout: 5000 });
 
-    assert.equal(errs.pageErrors.length, 0, `${name} pageErrors: ${errs.pageErrors.join('; ')}`);
-    assert.equal(errs.consoleErrors.length, 0, `${name} consoleErrors: ${errs.consoleErrors.join('; ')}`);
-    assert.equal(errs.failedRequiredRequests.length, 0, `${name} failedRequests: ${errs.failedRequiredRequests.join('; ')}`);
+    assert.equal(galleryErrs.pageErrors.length, 0, `${name} pageErrors: ${galleryErrs.pageErrors.join('; ')}`);
+    assert.equal(galleryErrs.consoleErrors.length, 0, `${name} consoleErrors: ${galleryErrs.consoleErrors.join('; ')}`);
+    assert.equal(galleryErrs.failedRequiredRequests.length, 0, `${name} failedRequests: ${galleryErrs.failedRequiredRequests.join('; ')}`);
     await galleryPage.close();
     await context.close();
   } finally {

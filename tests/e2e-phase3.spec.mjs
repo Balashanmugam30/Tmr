@@ -67,12 +67,22 @@ async function main() {
     // Navigate SPA -> /services -> /about -> /products -> /404 -> /
     await page.getByRole('link', { name: 'Services' }).first().click();
     await page.waitForURL('**/services');
-    await page.waitForTimeout(200);
+    await page.waitForFunction(
+      () => document.querySelector('link[rel="canonical"]')?.getAttribute('href') === 'https://tmraicarcare.com/services',
+      undefined,
+      { timeout: 10000 }
+    );
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://tmraicarcare.com/services');
 
     await page.getByRole('link', { name: 'About' }).first().click();
     await page.waitForURL('**/about');
-    await page.waitForTimeout(200);
+    await page.waitForFunction(
+      () =>
+        document.querySelector('link[rel="canonical"]')?.getAttribute('href') === 'https://tmraicarcare.com/about' &&
+        document.querySelectorAll('script[type="application/ld+json"]').length === 1,
+      undefined,
+      { timeout: 10000 }
+    );
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://tmraicarcare.com/about');
     assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1);
 
@@ -85,7 +95,11 @@ async function main() {
     assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
     await page.getByRole('link', { name: /BACK TO HOME/i }).click();
     await page.waitForURL(`${ORIGIN}/`);
-    await page.waitForTimeout(200);
+    await page.waitForFunction(
+      () => document.querySelector('link[rel="canonical"]')?.getAttribute('href') === 'https://tmraicarcare.com/',
+      undefined,
+      { timeout: 10000 }
+    );
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://tmraicarcare.com/');
     assert.match((await page.locator('meta[name="robots"]').getAttribute('content')) || '', /^index,\s*follow/i);
     summary.spaMetadataTransitions = 'passed';
@@ -100,7 +114,13 @@ async function main() {
     await searchInput.fill('36060');
     await page.getByRole('link', { name: /3M.*Perfect-It.*EX AC Rubbing Compound/i }).first().click();
     await page.waitForURL('**/products/3m-perfect-it-ex-ac-rubbing-compound');
-    await page.waitForTimeout(250);
+    await page.waitForFunction(
+      () =>
+        document.querySelector('link[rel="canonical"]')?.getAttribute('href') ===
+        'https://tmraicarcare.com/products/3m-perfect-it-ex-ac-rubbing-compound',
+      undefined,
+      { timeout: 10000 }
+    );
     assert.equal(
       await page.locator('link[rel="canonical"]').getAttribute('href'),
       'https://tmraicarcare.com/products/3m-perfect-it-ex-ac-rubbing-compound'
