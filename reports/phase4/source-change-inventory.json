@@ -1,0 +1,380 @@
+{
+  "generatedAt": "2026-12-24T16:17:21.248Z",
+  "branch": "fix/phase-4-visual-restoration",
+  "originalCommit": "ea3da97c4090b30df73587542c78d6c20066560a",
+  "prePhase4Commit": "80d1cd69b6ca0cd287c6c80ecd819f2f155b2d9a",
+  "verifiedAppCommit": "2c2f250ddf9feffe2d02bd783c5ceb6905b7fe3d",
+  "totalChangedFiles": 1750,
+  "countsByArea": {
+    "public/opt": 1700,
+    "scripts/lib": 1,
+    "scripts/optimize-media.mjs": 1,
+    "src/components": 8,
+    "src/context": 1,
+    "src/data": 6,
+    "src/layouts": 1,
+    "src/pages": 11,
+    "src/sections": 13,
+    "src/styles": 1,
+    "src/utils": 1,
+    "tests/asset-integrity.test.mjs": 1,
+    "tests/benchmarks": 1,
+    "tests/e2e-phase1.spec.mjs": 1,
+    "tests/hero-convergence.spec.mjs": 1,
+    "tests/heroEngine.test.mjs": 1,
+    "tests/phase4-visual-restoration.spec.mjs": 1
+  },
+  "codeAndConfigFiles": [
+    {
+      "status": "M",
+      "path": "scripts/lib/media-worker.py",
+      "file": "scripts/lib/media-worker.py",
+      "insertions": 27,
+      "deletions": 10
+    },
+    {
+      "status": "M",
+      "path": "scripts/optimize-media.mjs",
+      "file": "scripts/optimize-media.mjs",
+      "insertions": 15,
+      "deletions": 16
+    },
+    {
+      "status": "M",
+      "path": "src/components/FloatingWhatsApp.tsx",
+      "file": "src/components/FloatingWhatsApp.tsx",
+      "insertions": 10,
+      "deletions": 2
+    },
+    {
+      "status": "M",
+      "path": "src/components/HomeHeroStaticFallback.tsx",
+      "file": "src/components/HomeHeroStaticFallback.tsx",
+      "insertions": 3,
+      "deletions": 4
+    },
+    {
+      "status": "M",
+      "path": "src/components/LazyVideo.tsx",
+      "file": "src/components/LazyVideo.tsx",
+      "insertions": 2,
+      "deletions": 2
+    },
+    {
+      "status": "M",
+      "path": "src/components/LiquidGlassSurface.tsx",
+      "file": "src/components/LiquidGlassSurface.tsx",
+      "insertions": 5,
+      "deletions": 5
+    },
+    {
+      "status": "M",
+      "path": "src/components/Logo.tsx",
+      "file": "src/components/Logo.tsx",
+      "insertions": 6,
+      "deletions": 3
+    },
+    {
+      "status": "M",
+      "path": "src/components/Navbar.tsx",
+      "file": "src/components/Navbar.tsx",
+      "insertions": 44,
+      "deletions": 15
+    },
+    {
+      "status": "M",
+      "path": "src/components/PageTransition.tsx",
+      "file": "src/components/PageTransition.tsx",
+      "insertions": 34,
+      "deletions": 3
+    },
+    {
+      "status": "M",
+      "path": "src/components/ProductHeroCarousel.tsx",
+      "file": "src/components/ProductHeroCarousel.tsx",
+      "insertions": 8,
+      "deletions": 8
+    },
+    {
+      "status": "M",
+      "path": "src/context/NavbarThemeContext.tsx",
+      "file": "src/context/NavbarThemeContext.tsx",
+      "insertions": 80,
+      "deletions": 26
+    },
+    {
+      "status": "M",
+      "path": "src/data/galleryMediaManifest.json",
+      "file": "src/data/galleryMediaManifest.json",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/data/heroMediaManifest.json",
+      "file": "src/data/heroMediaManifest.json",
+      "insertions": 14,
+      "deletions": 14
+    },
+    {
+      "status": "M",
+      "path": "src/data/logoManifest.json",
+      "file": "src/data/logoManifest.json",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/data/mediaCoreManifest.json",
+      "file": "src/data/mediaCoreManifest.json",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/data/mediaManifest.json",
+      "file": "src/data/mediaManifest.json",
+      "insertions": 2640,
+      "deletions": 1728
+    },
+    {
+      "status": "M",
+      "path": "src/data/productMediaManifest.json",
+      "file": "src/data/productMediaManifest.json",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/layouts/RootLayout.tsx",
+      "file": "src/layouts/RootLayout.tsx",
+      "insertions": 1,
+      "deletions": 11
+    },
+    {
+      "status": "M",
+      "path": "src/pages/AboutPage.tsx",
+      "file": "src/pages/AboutPage.tsx",
+      "insertions": 4,
+      "deletions": 4
+    },
+    {
+      "status": "M",
+      "path": "src/pages/CarAccessoriesPage.tsx",
+      "file": "src/pages/CarAccessoriesPage.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/pages/CeramicCoatingPage.tsx",
+      "file": "src/pages/CeramicCoatingPage.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/pages/ContactPage.tsx",
+      "file": "src/pages/ContactPage.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/pages/DetailingPage.tsx",
+      "file": "src/pages/DetailingPage.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/pages/GalleryPage.tsx",
+      "file": "src/pages/GalleryPage.tsx",
+      "insertions": 5,
+      "deletions": 5
+    },
+    {
+      "status": "M",
+      "path": "src/pages/HomePage.tsx",
+      "file": "src/pages/HomePage.tsx",
+      "insertions": 6,
+      "deletions": 4
+    },
+    {
+      "status": "M",
+      "path": "src/pages/PpfPage.tsx",
+      "file": "src/pages/PpfPage.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/pages/ProductDetailPage.tsx",
+      "file": "src/pages/ProductDetailPage.tsx",
+      "insertions": 2,
+      "deletions": 2
+    },
+    {
+      "status": "M",
+      "path": "src/pages/ProductsPage.tsx",
+      "file": "src/pages/ProductsPage.tsx",
+      "insertions": 5,
+      "deletions": 5
+    },
+    {
+      "status": "M",
+      "path": "src/pages/SunControlFilmsPage.tsx",
+      "file": "src/pages/SunControlFilmsPage.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/BeforeAfterReveal.tsx",
+      "file": "src/sections/home/BeforeAfterReveal.tsx",
+      "insertions": 3,
+      "deletions": 3
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/FaqCtaSection.tsx",
+      "file": "src/sections/home/FaqCtaSection.tsx",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/FinalCtaSection.tsx",
+      "file": "src/sections/home/FinalCtaSection.tsx",
+      "insertions": 2,
+      "deletions": 2
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/GalleryRevealItem.tsx",
+      "file": "src/sections/home/GalleryRevealItem.tsx",
+      "insertions": 13,
+      "deletions": 11
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/ManifestoSection.tsx",
+      "file": "src/sections/home/ManifestoSection.tsx",
+      "insertions": 181,
+      "deletions": 192
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/PpfInteractiveSurface.tsx",
+      "file": "src/sections/home/PpfInteractiveSurface.tsx",
+      "insertions": 6,
+      "deletions": 25
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/ProcessTheatreSection.tsx",
+      "file": "src/sections/home/ProcessTheatreSection.tsx",
+      "insertions": 10,
+      "deletions": 4
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/ScrollyHero.tsx",
+      "file": "src/sections/home/ScrollyHero.tsx",
+      "insertions": 582,
+      "deletions": 618
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/TransformationSection.tsx",
+      "file": "src/sections/home/TransformationSection.tsx",
+      "insertions": 2,
+      "deletions": 2
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/TravellingObject.tsx",
+      "file": "src/sections/home/TravellingObject.tsx",
+      "insertions": 4,
+      "deletions": 13
+    },
+    {
+      "status": "M",
+      "path": "src/sections/home/heroEngine.ts",
+      "file": "src/sections/home/heroEngine.ts",
+      "insertions": 445,
+      "deletions": 329
+    },
+    {
+      "status": "M",
+      "path": "src/sections/services/ServiceIndexStage.tsx",
+      "file": "src/sections/services/ServiceIndexStage.tsx",
+      "insertions": 7,
+      "deletions": 7
+    },
+    {
+      "status": "M",
+      "path": "src/sections/services/ServicesLiquidHeroCanvas.tsx",
+      "file": "src/sections/services/ServicesLiquidHeroCanvas.tsx",
+      "insertions": 5,
+      "deletions": 24
+    },
+    {
+      "status": "M",
+      "path": "src/styles/index.css",
+      "file": "src/styles/index.css",
+      "insertions": 12,
+      "deletions": 33
+    },
+    {
+      "status": "M",
+      "path": "src/utils/media.ts",
+      "file": "src/utils/media.ts",
+      "insertions": 10,
+      "deletions": 0
+    },
+    {
+      "status": "M",
+      "path": "tests/asset-integrity.test.mjs",
+      "file": "tests/asset-integrity.test.mjs",
+      "insertions": 1,
+      "deletions": 1
+    },
+    {
+      "status": "A",
+      "path": "tests/benchmarks/phase4-hero-fidelity.mjs",
+      "file": "tests/benchmarks/phase4-hero-fidelity.mjs",
+      "insertions": 565,
+      "deletions": 0
+    },
+    {
+      "status": "M",
+      "path": "tests/e2e-phase1.spec.mjs",
+      "file": "tests/e2e-phase1.spec.mjs",
+      "insertions": 9,
+      "deletions": 6
+    },
+    {
+      "status": "M",
+      "path": "tests/hero-convergence.spec.mjs",
+      "file": "tests/hero-convergence.spec.mjs",
+      "insertions": 13,
+      "deletions": 21
+    },
+    {
+      "status": "M",
+      "path": "tests/heroEngine.test.mjs",
+      "file": "tests/heroEngine.test.mjs",
+      "insertions": 101,
+      "deletions": 81
+    },
+    {
+      "status": "A",
+      "path": "tests/phase4-visual-restoration.spec.mjs",
+      "file": "tests/phase4-visual-restoration.spec.mjs",
+      "insertions": 335,
+      "deletions": 0
+    }
+  ],
+  "regeneratedMediaDerivativeFilesCount": 1700
+}

@@ -1,0 +1,12 @@
+{
+  "origin": "https://tmraicarcare-3osrb0ty2-balashanmugam-ss-projects-171c4097.vercel.app",
+  "browsers": [
+    "chromium-desktop",
+    "chromium-mobile-reduced-motion",
+    "webkit-desktop"
+  ],
+  "contactFlow": "passed",
+  "spaMetadataTransitions": "passed",
+  "productsAndGallery": "passed",
+  "http404Checks": "passed"
+}

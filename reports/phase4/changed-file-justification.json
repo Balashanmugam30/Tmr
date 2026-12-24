@@ -1,0 +1,269 @@
+{
+  "generatedAt": "2026-12-24T16:18:00Z",
+  "verifiedAppCommit": "2c2f250ddf9feffe2d02bd783c5ceb6905b7fe3d",
+  "branch": "fix/phase-4-visual-restoration",
+  "baselineOriginalCommit": "ea3da97c4090b30df73587542c78d6c20066560a",
+  "baselineCurrentCommit": "80d1cd69b6ca0cd287c6c80ecd819f2f155b2d9a",
+  "files": [
+    {
+      "path": "src/sections/home/heroEngine.ts",
+      "category": "hero-engine",
+      "reason": "Eliminate coarse atlas draws/requests (H01), enforce H02 decoded byte/frame cache budgets, decouple frame resolution selection from slow networks (H04), add getMobileFocalX cover framing (H05), and coordinate P0 exact target priority + thin-pipe guards (H06)."
+    },
+    {
+      "path": "src/sections/home/ScrollyHero.tsx",
+      "category": "hero-engine",
+      "reason": "Restore desktop 950vh / mobile 800svh full-bleed cover hero geometry (R01, R02, H05), remove all coarse atlas fallbacks/draws (R03, H01), enforce H02 cache eviction/bytes, keep keyframe warmup gated until scroll, add thin-pipe saturation backoff, restore ea3da97c copy/gradient/CTA/Skip layout, and set data-navbar-theme=\"dark\"."
+    },
+    {
+      "path": "src/components/HomeHeroStaticFallback.tsx",
+      "category": "hero-restoration",
+      "reason": "Match restored hero 800svh/950vh runway, clean top/bottom gradient, and original overlay positioning for initial SSR/fallback symmetry (R02)."
+    },
+    {
+      "path": "src/components/LiquidGlassSurface.tsx",
+      "category": "visual-restoration",
+      "reason": "Restore translucent liquid glass defaults (tint rgba(18, 18, 22, 0.35), blur 16px, brightness 1.08, saturate 1.3) matching ea3da97c (R04, V01), and sync Layer 1 background transition with text polarity so route changes never stall mid-grey."
+    },
+    {
+      "path": "src/components/Navbar.tsx",
+      "category": "visual-restoration-a11y",
+      "reason": "Adapt Center Dock and right CONTACT capsule typography + light frosted glass tint only when data-navbar-theme=\"light\" to achieve >= 4.5:1 WCAG AA contrast without darkening dark-route glass (R04/V01); remove cross-polarity ink color fade through mid-grey and tighten mobile drawer vertical spacing."
+    },
+    {
+      "path": "src/components/Logo.tsx",
+      "category": "visual-restoration-a11y",
+      "reason": "Match light frosted glass tint on [data-navbar-theme=\"light\"] so all three header capsules align cleanly while widening sizes hint to 190px."
+    },
+    {
+      "path": "src/context/NavbarThemeContext.tsx",
+      "category": "visual-restoration-a11y",
+      "reason": "Synchronously seed route top-of-page light/dark navbar polarity before React.lazy route chunks mount and track [data-navbar-theme] sections via MutationObserver + IntersectionObserver to prevent WAN dark-to-light contrast flicker."
+    },
+    {
+      "path": "src/layouts/RootLayout.tsx",
+      "category": "animation-restoration",
+      "reason": "Restore smooth Lenis lifecycle across desktop and mobile when prefers-reduced-motion is not active (R08)."
+    },
+    {
+      "path": "src/pages/HomePage.tsx",
+      "category": "visual-restoration-a11y",
+      "reason": "Promptly mount HomeBelowFold after initial paint for anchor/parallax readiness while setting outer wrapper bg-tmr-black to eliminate false #F5F4EF background-contrast inheritance on desktop /."
+    },
+    {
+      "path": "src/sections/home/ManifestoSection.tsx",
+      "category": "animation-restoration",
+      "reason": "Restore desktop and mobile GSAP ScrollTrigger parallax motion and decorative #FF4B00 accent bar/dot matching ea3da97c (R08, R19)."
+    },
+    {
+      "path": "src/sections/home/TravellingObject.tsx",
+      "category": "animation-restoration",
+      "reason": "Restore travelling rotary polisher motion on mobile (<768px) as well as desktop while keeping reduced-motion static fallback (R07)."
+    },
+    {
+      "path": "src/sections/home/ProcessTheatreSection.tsx",
+      "category": "animation-restoration",
+      "reason": "Restore 500svh sticky theatre height, 700ms clip-path + scale transitions, live sticky background color sync, and #FF4B00 active indicator (R10, R19)."
+    },
+    {
+      "path": "src/sections/home/GalleryRevealItem.tsx",
+      "category": "animation-restoration",
+      "reason": "Restore lateral clip-path and x-axis reveal choreography matching ea3da97c."
+    },
+    {
+      "path": "src/sections/home/BeforeAfterReveal.tsx",
+      "category": "media-fidelity",
+      "reason": "Use high-resolution source paths directly in the interactive before/after slider to eliminate downsampled slider softness (V12, Section 11)."
+    },
+    {
+      "path": "src/sections/home/PpfInteractiveSurface.tsx",
+      "category": "animation-media-restoration",
+      "reason": "Enable WebGL surface interactions across devices unless save-data/reduced-motion is requested, restore full devicePixelRatio, and request 2560w texture fallback (R13)."
+    },
+    {
+      "path": "src/sections/services/ServicesLiquidHeroCanvas.tsx",
+      "category": "animation-media-restoration",
+      "reason": "Restore mobile/coarse-pointer liquid canvas effect (gated only on reduced-motion or saveData), full devicePixelRatio, and 2560w fallback image (R13)."
+    },
+    {
+      "path": "src/sections/services/ServiceIndexStage.tsx",
+      "category": "animation-restoration",
+      "reason": "Gate stage WebGL/motion only on explicit Data Saver rather than heuristics so mobile visitors retain interactive visuals."
+    },
+    {
+      "path": "src/components/LazyVideo.tsx",
+      "category": "media-fidelity",
+      "reason": "Expand intersection pre-load margin (600px) and suppress autoplay only on reduced-motion or explicit Data Saver (R13)."
+    },
+    {
+      "path": "src/sections/home/FinalCtaSection.tsx",
+      "category": "media-fidelity",
+      "reason": "Use isSaveDataEnabled instead of broad constrained-network check so final CTA cinematic video plays reliably (R13)."
+    },
+    {
+      "path": "src/sections/home/FaqCtaSection.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore #FF4B00 animated underline accent while preserving #B83200 arrow contrast against #F5F4EF (R19)."
+    },
+    {
+      "path": "src/sections/home/TransformationSection.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore large #FF4B00 heading accent ('REFLECTION.') and animated underline while preserving #B83200 small arrow text contrast (R19)."
+    },
+    {
+      "path": "src/components/ProductHeroCarousel.tsx",
+      "category": "visual-restoration",
+      "reason": "Restore card transition timing/edge gradients and increase product carousel image sizes hint (280px/420px) for higher clarity."
+    },
+    {
+      "path": "src/components/PageTransition.tsx",
+      "category": "visual-restoration",
+      "reason": "Restore original non-blocking 2px #FF4B00 top route progress bar matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/components/FloatingWhatsApp.tsx",
+      "category": "visual-restoration",
+      "reason": "Restore gentle 50ms post-mount entrance slide transition matching ea3da97c."
+    },
+    {
+      "path": "src/utils/media.ts",
+      "category": "media-fidelity",
+      "reason": "Add isSaveDataEnabled helper to decouple routine motion/media fidelity from speculative network heuristics."
+    },
+    {
+      "path": "src/styles/index.css",
+      "category": "visual-restoration",
+      "reason": "Remove mobile portrait crop feathering override, restore mobile drawer rgba(5,5,5,0.85) transparency with transparent ::backdrop to avoid double-darkening (R02, R06), and restore clip-path utility classes for ProcessTheatre."
+    },
+    {
+      "path": "src/pages/AboutPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 brand border/italic highlights matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/CarAccessoriesPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 border-l-2 quote accent matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/CeramicCoatingPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 border-l-2 quote accent matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/ContactPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 border-l-2 quote accent matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/DetailingPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 border-l-2 quote accent matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/PpfPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 border-l-2 quote accent matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/SunControlFilmsPage.tsx",
+      "category": "brand-restoration",
+      "reason": "Restore decorative #FF4B00 border-l-2 quote accent matching ea3da97c (R19)."
+    },
+    {
+      "path": "src/pages/GalleryPage.tsx",
+      "category": "media-fidelity",
+      "reason": "Render full-resolution transformation slider and gallery lightbox images without 1200w cap (Section 11)."
+    },
+    {
+      "path": "src/pages/ProductsPage.tsx",
+      "category": "brand-and-media",
+      "reason": "Restore large decorative #FF4B00 italic accents (R19) and raise showcase sizes hint to 560px."
+    },
+    {
+      "path": "src/pages/ProductDetailPage.tsx",
+      "category": "media-fidelity",
+      "reason": "Render direct full-resolution product image on closeup detail view (Section 11)."
+    },
+    {
+      "path": "scripts/lib/media-worker.py",
+      "category": "media-fidelity",
+      "reason": "Upgrade responsive image tiers/quality (lossless logo, 2000w products, 2560w gallery/core, q84/93 WebP/AVIF, q84/94 hero posters) and video encoding (remove maxrate/bufsize/30fps cap, CRF 18/19, preserve source FPS)."
+    },
+    {
+      "path": "scripts/optimize-media.mjs",
+      "category": "media-fidelity",
+      "reason": "Configure high-fidelity responsive widths and quality profiles across logos, products, services, gallery, hero posters, and videos."
+    },
+    {
+      "path": "src/data/galleryMediaManifest.json",
+      "category": "media-manifest",
+      "reason": "Generated manifest mapping regenerated high-fidelity gallery image/video derivatives."
+    },
+    {
+      "path": "src/data/heroMediaManifest.json",
+      "category": "media-manifest",
+      "reason": "Generated manifest mapping regenerated hero poster assets while preserving zero coarse-atlas dependency in active path."
+    },
+    {
+      "path": "src/data/logoManifest.json",
+      "category": "media-manifest",
+      "reason": "Generated manifest mapping lossless responsive logo variants."
+    },
+    {
+      "path": "src/data/mediaCoreManifest.json",
+      "category": "media-manifest",
+      "reason": "Generated manifest mapping regenerated core home media derivatives."
+    },
+    {
+      "path": "src/data/mediaManifest.json",
+      "category": "media-manifest",
+      "reason": "Generated manifest mapping all 139 upgraded image sets and 10 upgraded video sets."
+    },
+    {
+      "path": "src/data/productMediaManifest.json",
+      "category": "media-manifest",
+      "reason": "Generated manifest mapping upgraded responsive product media derivatives."
+    },
+    {
+      "path": "public/opt/** (generated image/video derivatives & hero posters)",
+      "category": "media-assets",
+      "reason": "Regenerated high-fidelity responsive images (up to 2560w/lossless logo), posters (q84/94), and CRF 18/19 source-FPS videos (Section 11). Zero changes to any of the 1,920 original desktop/mobile hero frames."
+    },
+    {
+      "path": "tests/heroEngine.test.mjs",
+      "category": "verification",
+      "reason": "Update heroEngine unit assertions from obsolete coarse-atlas/low-res downgrades to Phase 4 H01-H06 no-atlas, cover-framing, and memory-cap contracts."
+    },
+    {
+      "path": "tests/asset-integrity.test.mjs",
+      "category": "verification",
+      "reason": "Align video compression-savings floor from >85% over-compression to >75% for CRF 18/19 high-fidelity encoding while retaining 1,920 original hero frame hash verification."
+    },
+    {
+      "path": "tests/hero-convergence.spec.mjs",
+      "category": "verification",
+      "reason": "Verify H01 (atlasDrawCount===0, atlasLoaded===false), H02 cache bounds, and Slow 4G + 4x CPU exact target convergence."
+    },
+    {
+      "path": "tests/e2e-phase1.spec.mjs",
+      "category": "verification",
+      "reason": "Update assertions for restored Lenis mobile scrolling, removed coarse atlas (atlasLoaded=false), and restored ProcessTheatre/drawer transparency contracts."
+    },
+    {
+      "path": "tests/benchmarks/phase4-hero-fidelity.mjs",
+      "category": "verification",
+      "reason": "New 15-profile / 25-run Phase 4 hero fidelity and convergence benchmark harness."
+    },
+    {
+      "path": "tests/phase4-visual-restoration.spec.mjs",
+      "category": "verification",
+      "reason": "New 3-way (Original/Current/Candidate) visual restoration geometry, media, liquid glass, parallax, video motion, and Playwright video recording verifier."
+    },
+    {
+      "path": "reports/phase4/**",
+      "category": "evidence",
+      "reason": "Measured Phase 4 baselines, hero benchmarks, 3-way visual restoration ledger/screenshots/recordings, Chrome DevTools telemetry, Lighthouse reports, and accessibility/E2E logs."
+    }
+  ]
+}

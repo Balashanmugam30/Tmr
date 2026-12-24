@@ -1,0 +1,35 @@
+{
+  "origin": "https://tmraicarcare-3osrb0ty2-balashanmugam-ss-projects-171c4097.vercel.app",
+  "passedAt": "2026-12-24T15:48:36.536Z",
+  "durationSec": 28.9,
+  "desktop": {
+    "preScrollFrameRequests": 26,
+    "atlasUrl": null,
+    "idleDrawDelta": 0,
+    "midConvergeMs": 1361
+  },
+  "mobileSlow4G": {
+    "slowForward": {
+      "converged": true,
+      "convergenceMs": 853,
+      "target": 430,
+      "displayed": 430
+    },
+    "stopAndResume": {
+      "converged": true,
+      "convergenceMs": 835,
+      "target": 689,
+      "displayed": 689
+    },
+    "multiPauseAndSmallSteps": {
+      "converged": true
+    },
+    "endToEndZero": {
+      "converged": true,
+      "atlasLoaded": false,
+      "atlasDrawCount": 0,
+      "abortedCount": 26,
+      "retryCount": 0
+    }
+  }
+}

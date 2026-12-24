@@ -1,0 +1,344 @@
+{
+  "generatedAt": "2026-12-24T15:40:31.472Z",
+  "candidateUrl": "http://127.0.0.1:4177",
+  "threeWay": {
+    "1440x900": {
+      "candidate": {
+        "label": "candidate",
+        "metrics": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "heroHeightPx": 8550,
+          "canvasTop": 0,
+          "canvasHeight": 900,
+          "canvasWidth": 1440,
+          "canvasBitmapW": 1440,
+          "canvasBitmapH": 900,
+          "h1Top": 396,
+          "h1Color": "rgb(255, 255, 255)",
+          "glassBg": "rgba(0, 0, 0, 0)",
+          "heroTelemetry": {
+            "totalFrames": 960,
+            "sequenceEnd": 0.8824,
+            "tierName": "high-desktop",
+            "rawProgress": 0,
+            "heroProgress": 0,
+            "targetFrame": 0,
+            "destinationFrame": 0,
+            "displayedFrame": 0,
+            "displayedIsAtlas": false,
+            "frameLag": 0,
+            "activeStateIndex": 0,
+            "scrollVelocity": 0,
+            "targetVelocity": 0,
+            "adaptiveStride": 1,
+            "direction": 1,
+            "exactCacheHit": true,
+            "decodedCacheSize": 26,
+            "cacheCapacity": 120,
+            "cachedBytes": 215654400,
+            "cachedMiB": 205.66,
+            "maxCacheBytes": 536870912,
+            "maxCacheMiB": 512,
+            "atlasUrl": null,
+            "atlasLoaded": false,
+            "atlasBytes": 0,
+            "atlasDrawCount": 0,
+            "runtimeConstrained": false,
+            "effectiveConcurrency": 8,
+            "adaptiveTierChanges": 0,
+            "generationId": 0,
+            "reservedBytes": 0,
+            "reservedMiB": 0,
+            "readyKeyframeCount": 3,
+            "totalKeyframeCount": 49,
+            "keyframeCoveragePct": 6.1,
+            "inFlightRequestCount": 0,
+            "queuedCount": 0,
+            "highestQueuePriority": 5,
+            "fetchCount": 26,
+            "fetchStarted": 26,
+            "fetchCompleted": 26,
+            "fetchTimedOut": 0,
+            "abortedCount": 0,
+            "fetchAborted": 0,
+            "decodeCount": 26,
+            "decodeStarted": 26,
+            "decodeCompleted": 26,
+            "avgDecodeMs": 73.03,
+            "totalDecodeMs": 1898.8,
+            "avgQueueWaitMs": 176.96,
+            "avgTtfbMs": 29.31,
+            "avgTransferMs": 14.76,
+            "avgDrawMs": 1.6,
+            "avgMainThreadDelayMs": 347.13,
+            "ewmaNetworkMs": 72.1,
+            "ewmaDecodeMs": 74.8,
+            "staleRejectCount": 0,
+            "decodeErrorCount": 0,
+            "http404Count": 0,
+            "httpErrorCount": 0,
+            "cacheHitCount": 1,
+            "exactDrawCount": 1,
+            "fallbackDrawCount": 0,
+            "indexChangeCount": 1,
+            "refinementDrawCount": 0,
+            "drawSeq": 1,
+            "recentDrawEvents": [
+              {
+                "seq": 1,
+                "ts": 688.3,
+                "prevFrame": -1,
+                "frameIndex": 0,
+                "targetFrame": 0,
+                "source": "cache",
+                "isExact": true,
+                "kind": "initial"
+              }
+            ],
+            "fallbackFrame": -1,
+            "fallbackDistance": 0,
+            "drawDelta": 0,
+            "drawTimestamp": 688.3,
+            "duplicateRequestCount": 0,
+            "retryCount": 0,
+            "ewmaLoadMs": 72.1,
+            "scrollY": 0,
+            "heroTravelPx": 6750,
+            "totalScrollSpanPx": 7650,
+            "exitHoldPx": 900,
+            "containerHeightPx": 8550,
+            "nextSectionTop": 7650,
+            "stickyOpacity": "1",
+            "stickyTransform": "none",
+            "usingMobileFrames": false,
+            "reducedMotion": false
+          }
+        },
+        "shots": {
+          "hero_0": "reports\\phase4\\visual\\candidate-1440x900-hero-0.png",
+          "hero_25": "reports\\phase4\\visual\\candidate-1440x900-hero-25.png",
+          "hero_50": "reports\\phase4\\visual\\candidate-1440x900-hero-50.png",
+          "hero_85": "reports\\phase4\\visual\\candidate-1440x900-hero-85.png"
+        }
+      }
+    },
+    "390x844": {
+      "candidate": {
+        "label": "candidate",
+        "metrics": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "heroHeightPx": 6752,
+          "canvasTop": 0,
+          "canvasHeight": 844,
+          "canvasWidth": 390,
+          "canvasBitmapW": 780,
+          "canvasBitmapH": 1688,
+          "h1Top": 236,
+          "h1Color": "rgb(255, 255, 255)",
+          "glassBg": "rgba(0, 0, 0, 0)",
+          "heroTelemetry": {
+            "totalFrames": 960,
+            "sequenceEnd": 0.8571,
+            "tierName": "standard-mobile",
+            "rawProgress": 0,
+            "heroProgress": 0,
+            "targetFrame": 0,
+            "destinationFrame": 0,
+            "displayedFrame": 0,
+            "displayedIsAtlas": false,
+            "frameLag": 0,
+            "activeStateIndex": 0,
+            "scrollVelocity": 0,
+            "targetVelocity": 0,
+            "adaptiveStride": 1,
+            "direction": 1,
+            "exactCacheHit": true,
+            "decodedCacheSize": 18,
+            "cacheCapacity": 72,
+            "cachedBytes": 37324800,
+            "cachedMiB": 35.6,
+            "maxCacheBytes": 134217728,
+            "maxCacheMiB": 128,
+            "atlasUrl": null,
+            "atlasLoaded": false,
+            "atlasBytes": 0,
+            "atlasDrawCount": 0,
+            "runtimeConstrained": false,
+            "effectiveConcurrency": 4,
+            "adaptiveTierChanges": 0,
+            "generationId": 0,
+            "reservedBytes": 0,
+            "reservedMiB": 0,
+            "readyKeyframeCount": 2,
+            "totalKeyframeCount": 36,
+            "keyframeCoveragePct": 5.6,
+            "inFlightRequestCount": 0,
+            "queuedCount": 0,
+            "highestQueuePriority": 4,
+            "fetchCount": 18,
+            "fetchStarted": 18,
+            "fetchCompleted": 18,
+            "fetchTimedOut": 0,
+            "abortedCount": 0,
+            "fetchAborted": 0,
+            "decodeCount": 18,
+            "decodeStarted": 18,
+            "decodeCompleted": 18,
+            "avgDecodeMs": 11.98,
+            "totalDecodeMs": 215.7,
+            "avgQueueWaitMs": 99.34,
+            "avgTtfbMs": 13.25,
+            "avgTransferMs": 1.95,
+            "avgDrawMs": 1.7,
+            "avgMainThreadDelayMs": 0,
+            "ewmaNetworkMs": 12,
+            "ewmaDecodeMs": 11.2,
+            "staleRejectCount": 0,
+            "decodeErrorCount": 0,
+            "http404Count": 0,
+            "httpErrorCount": 0,
+            "cacheHitCount": 1,
+            "exactDrawCount": 1,
+            "fallbackDrawCount": 0,
+            "indexChangeCount": 1,
+            "refinementDrawCount": 0,
+            "drawSeq": 1,
+            "recentDrawEvents": [
+              {
+                "seq": 1,
+                "ts": 229.7,
+                "prevFrame": -1,
+                "frameIndex": 0,
+                "targetFrame": 0,
+                "source": "cache",
+                "isExact": true,
+                "kind": "initial"
+              }
+            ],
+            "fallbackFrame": -1,
+            "fallbackDistance": 0,
+            "drawDelta": 0,
+            "drawTimestamp": 229.7,
+            "duplicateRequestCount": 0,
+            "retryCount": 0,
+            "ewmaLoadMs": 12,
+            "scrollY": 0,
+            "heroTravelPx": 5064,
+            "totalScrollSpanPx": 5908,
+            "exitHoldPx": 844,
+            "containerHeightPx": 6752,
+            "nextSectionTop": 5908,
+            "stickyOpacity": "1",
+            "stickyTransform": "none",
+            "usingMobileFrames": true,
+            "reducedMotion": false
+          }
+        },
+        "shots": {
+          "hero_0": "reports\\phase4\\visual\\candidate-390x844-hero-0.png",
+          "hero_25": "reports\\phase4\\visual\\candidate-390x844-hero-25.png",
+          "hero_50": "reports\\phase4\\visual\\candidate-390x844-hero-50.png",
+          "hero_85": "reports\\phase4\\visual\\candidate-390x844-hero-85.png",
+          "mobile_nav_open": "reports\\phase4\\visual\\candidate-mobile-nav-open.png"
+        }
+      }
+    }
+  },
+  "motion": {
+    "desktop": {
+      "videoPath": "reports\\phase4\\recordings\\phase4-homepage-desktop.webm",
+      "polisherUniquePositions": 5,
+      "manifestoActiveTransforms": 16,
+      "bottomState": {
+        "beforeAfterSrcs": [
+          {
+            "src": "http://127.0.0.1:4177/images/gallery/gallery-tmr-vehicle-before.jpg",
+            "natW": 1376
+          },
+          {
+            "src": "http://127.0.0.1:4177/images/gallery/gallery-tmr-vehicle-after.jpg",
+            "natW": 1376
+          }
+        ],
+        "videos": [
+          {
+            "src": "http://127.0.0.1:4177/opt/videos/approach__approach-cinematic/desktop.9feca3ad.mp4",
+            "opacity": "1",
+            "paused": true,
+            "readyState": 4
+          },
+          {
+            "src": "http://127.0.0.1:4177/opt/videos/cta__cta-cinematic/desktop.26d58ab5.mp4",
+            "opacity": "1",
+            "paused": true,
+            "readyState": 4
+          }
+        ],
+        "hasBrandOrangeFF4B00": true
+      }
+    },
+    "mobileMenuStyle": {
+      "bg": "rgba(5, 5, 5, 0.85)",
+      "backdrop": "blur(40px)"
+    },
+    "mobile": {
+      "videoPath": "reports\\phase4\\recordings\\phase4-homepage-mobile.webm",
+      "polisherUniquePositions": 6,
+      "manifestoActiveTransforms": 16,
+      "bottomState": {
+        "beforeAfterSrcs": [
+          {
+            "src": "http://127.0.0.1:4177/images/gallery/gallery-tmr-vehicle-before.jpg",
+            "natW": 1376
+          },
+          {
+            "src": "http://127.0.0.1:4177/images/gallery/gallery-tmr-vehicle-after.jpg",
+            "natW": 1376
+          }
+        ],
+        "videos": [
+          {
+            "src": "http://127.0.0.1:4177/opt/videos/approach__approach-cinematic/mobile.5735210a.mp4",
+            "opacity": "1",
+            "paused": true,
+            "readyState": 4
+          },
+          {
+            "src": "http://127.0.0.1:4177/opt/videos/cta__cta-cinematic/mobile.0785a292.mp4",
+            "opacity": "1",
+            "paused": true,
+            "readyState": 4
+          }
+        ],
+        "hasBrandOrangeFF4B00": true
+      }
+    }
+  },
+  "crossBrowser": {
+    "chromium": {
+      "widthsChecked": 16,
+      "overflows": []
+    },
+    "firefox": {
+      "widthsChecked": 3,
+      "overflows": []
+    },
+    "webkit": {
+      "widthsChecked": 3,
+      "overflows": []
+    }
+  },
+  "restorationChecks": {
+    "R01_desktopHeroTimingAndOverlay": "verified",
+    "R02_mobileHero800svhAndFullBleedCover": "verified",
+    "R03_heroNoCoarseAtlas": "verified",
+    "R04_liquidGlassLightTintRestored": "verified",
+    "R06_mobileMenuTransparency": "verified",
+    "R07_mobileTravellingPolisher": "verified",
+    "R08_manifestoParallax": "verified",
+    "R13_videoMotionRestored": "verified",
+    "R19_brandPaletteFF4B00": "verified"
+  }
+}

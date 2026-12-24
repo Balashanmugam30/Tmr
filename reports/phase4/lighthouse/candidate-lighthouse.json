@@ -1,0 +1,1565 @@
+{
+  "schemaVersion": 2,
+  "tool": "google-lighthouse-node-api",
+  "label": "candidate-phase4",
+  "gitCommit": "2c2f250ddf9feffe2d02bd783c5ceb6905b7fe3d",
+  "deploymentId": "local-vite-preview",
+  "baseOrigin": "http://127.0.0.1:4177",
+  "capturedAt": "2026-12-24T15:46:57.424Z",
+  "methodology": {
+    "cachePolicy": "Cold HTTP cache per run via CDP Network.clearBrowserCache; origin-scoped _vercel_jwt host cookie preserved only when auditing protected non-production Vercel previews via disableStorageReset=true.",
+    "desktopConfig": "lighthouse/core/config/desktop-config.js (1350x940 broadband emulation)",
+    "mobileConfig": "lighthouse default config (Moto G Power 412x823 + Slow 4G Lantern throttling)"
+  },
+  "results": {
+    "desktop": {
+      "/": {
+        "runs": [
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 74,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 347,
+              "lcpMs": 347,
+              "tbtMs": 712,
+              "cls": 0.0001,
+              "speedIndexMs": 1056,
+              "ttiMs": 2073,
+              "totalByteWeight": 6343172,
+              "networkRequestsCount": 47
+            },
+            "lcpElementSnippet": null,
+            "topOpportunities": []
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 96,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 318,
+              "lcpMs": 1317,
+              "tbtMs": 8,
+              "cls": 0,
+              "speedIndexMs": 759,
+              "ttiMs": 1693,
+              "totalByteWeight": 6343172,
+              "networkRequestsCount": 47
+            },
+            "lcpElementSnippet": "<h1 class=\"hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5…\">",
+            "topOpportunities": []
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 97,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 385,
+              "lcpMs": 1300,
+              "tbtMs": 8,
+              "cls": 0,
+              "speedIndexMs": 763,
+              "ttiMs": 1680,
+              "totalByteWeight": 6343172,
+              "networkRequestsCount": 47
+            },
+            "lcpElementSnippet": "<h1 class=\"hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5…\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 96,
+            "min": 74,
+            "max": 97,
+            "runs": [
+              74,
+              96,
+              97
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 1300,
+            "min": 347,
+            "max": 1317,
+            "runs": [
+              347,
+              1317,
+              1300
+            ]
+          },
+          "fcpMs": {
+            "median": 347,
+            "min": 318,
+            "max": 385,
+            "runs": [
+              347,
+              318,
+              385
+            ]
+          },
+          "tbtMs": {
+            "median": 8,
+            "min": 8,
+            "max": 712,
+            "runs": [
+              712,
+              8,
+              8
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0.0001,
+            "runs": [
+              0.0001,
+              0,
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 763,
+            "min": 759,
+            "max": 1056,
+            "runs": [
+              1056,
+              759,
+              763
+            ]
+          },
+          "totalByteWeight": {
+            "median": 6343172,
+            "min": 6343172,
+            "max": 6343172,
+            "runs": [
+              6343172,
+              6343172,
+              6343172
+            ]
+          }
+        }
+      },
+      "/services": {
+        "runs": [
+          {
+            "url": "/services",
+            "statusCode": 200,
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 312,
+              "lcpMs": 758,
+              "tbtMs": 12,
+              "cls": 0,
+              "speedIndexMs": 621,
+              "ttiMs": 940,
+              "totalByteWeight": 757459,
+              "networkRequestsCount": 22
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/services-hero-gloss/w1672.5c9ce77a.avif\" width=\"1672\" height=\"941\" decoding=\"async\" alt=\"\" aria-hidden=\"true\" fetchpriority=\"high\" class=\"absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 …\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 758,
+            "min": 758,
+            "max": 758,
+            "runs": [
+              758
+            ]
+          },
+          "fcpMs": {
+            "median": 312,
+            "min": 312,
+            "max": 312,
+            "runs": [
+              312
+            ]
+          },
+          "tbtMs": {
+            "median": 12,
+            "min": 12,
+            "max": 12,
+            "runs": [
+              12
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 621,
+            "min": 621,
+            "max": 621,
+            "runs": [
+              621
+            ]
+          },
+          "totalByteWeight": {
+            "median": 757459,
+            "min": 757459,
+            "max": 757459,
+            "runs": [
+              757459
+            ]
+          }
+        }
+      },
+      "/products": {
+        "runs": [
+          {
+            "url": "/products",
+            "statusCode": 200,
+            "scores": {
+              "performance": 99,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 375,
+              "lcpMs": 881,
+              "tbtMs": 28,
+              "cls": 0,
+              "speedIndexMs": 759,
+              "ttiMs": 1114,
+              "totalByteWeight": 614533,
+              "networkRequestsCount": 23
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/products__3m__3m-perfect-it-ex-rubbing-co…\" width=\"320\" height=\"320\" decoding=\"async\" alt=\"3M™ Perfect-It™ EX AC Rubbing Compound\" loading=\"eager\" fetchpriority=\"high\" class=\"max-h-full w-auto object-contain transition-all duration-700 scale-105 dro…\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 99,
+            "min": 99,
+            "max": 99,
+            "runs": [
+              99
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 881,
+            "min": 881,
+            "max": 881,
+            "runs": [
+              881
+            ]
+          },
+          "fcpMs": {
+            "median": 375,
+            "min": 375,
+            "max": 375,
+            "runs": [
+              375
+            ]
+          },
+          "tbtMs": {
+            "median": 28,
+            "min": 28,
+            "max": 28,
+            "runs": [
+              28
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 759,
+            "min": 759,
+            "max": 759,
+            "runs": [
+              759
+            ]
+          },
+          "totalByteWeight": {
+            "median": 614533,
+            "min": 614533,
+            "max": 614533,
+            "runs": [
+              614533
+            ]
+          }
+        }
+      },
+      "/gallery": {
+        "runs": [
+          {
+            "url": "/gallery",
+            "statusCode": 200,
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 377,
+              "lcpMs": 679,
+              "tbtMs": 2,
+              "cls": 0,
+              "speedIndexMs": 675,
+              "ttiMs": 883,
+              "totalByteWeight": 494833,
+              "networkRequestsCount": 16
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/gallery__studio__tmr-ai-car-care-facility…\" width=\"1024\" height=\"461\" decoding=\"async\" alt=\"Panoramic establishing view of TMR AI Car Care facility, entrance totem si…\" loading=\"eager\" fetchpriority=\"high\" class=\"w-full h-full object-cover will-change-transform scale-105 brightness-105 …\" style=\"transform: translate3d(0px, 0px, 0px);\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 679,
+            "min": 679,
+            "max": 679,
+            "runs": [
+              679
+            ]
+          },
+          "fcpMs": {
+            "median": 377,
+            "min": 377,
+            "max": 377,
+            "runs": [
+              377
+            ]
+          },
+          "tbtMs": {
+            "median": 2,
+            "min": 2,
+            "max": 2,
+            "runs": [
+              2
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 675,
+            "min": 675,
+            "max": 675,
+            "runs": [
+              675
+            ]
+          },
+          "totalByteWeight": {
+            "median": 494833,
+            "min": 494833,
+            "max": 494833,
+            "runs": [
+              494833
+            ]
+          }
+        }
+      },
+      "/about": {
+        "runs": [
+          {
+            "url": "/about",
+            "statusCode": 200,
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 313,
+              "lcpMs": 724,
+              "tbtMs": 0,
+              "cls": 0.0001,
+              "speedIndexMs": 610,
+              "ttiMs": 757,
+              "totalByteWeight": 672256,
+              "networkRequestsCount": 24
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/about__about-hero-static/w1672.2cd80736.a…\" width=\"1672\" height=\"941\" decoding=\"async\" alt=\"TMR AI Car Care detailing studio in Tiruppur\" fetchpriority=\"high\" class=\"absolute inset-0 w-full h-full object-cover object-center pointer-events-n…\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 724,
+            "min": 724,
+            "max": 724,
+            "runs": [
+              724
+            ]
+          },
+          "fcpMs": {
+            "median": 313,
+            "min": 313,
+            "max": 313,
+            "runs": [
+              313
+            ]
+          },
+          "tbtMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "cls": {
+            "median": 0.0001,
+            "min": 0.0001,
+            "max": 0.0001,
+            "runs": [
+              0.0001
+            ]
+          },
+          "speedIndexMs": {
+            "median": 610,
+            "min": 610,
+            "max": 610,
+            "runs": [
+              610
+            ]
+          },
+          "totalByteWeight": {
+            "median": 672256,
+            "min": 672256,
+            "max": 672256,
+            "runs": [
+              672256
+            ]
+          }
+        }
+      },
+      "/contact": {
+        "runs": [
+          {
+            "url": "/contact",
+            "statusCode": 200,
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 308,
+              "lcpMs": 652,
+              "tbtMs": 0,
+              "cls": 0,
+              "speedIndexMs": 503,
+              "ttiMs": 674,
+              "totalByteWeight": 533386,
+              "networkRequestsCount": 17
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/contact__contact-hero-generated/w768.6d07…\" width=\"1086\" height=\"1448\" decoding=\"async\" alt=\"Professional automotive detailing, vehicle paint care and surface refineme…\" fetchpriority=\"high\" class=\"w-full h-full object-cover object-center\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 652,
+            "min": 652,
+            "max": 652,
+            "runs": [
+              652
+            ]
+          },
+          "fcpMs": {
+            "median": 308,
+            "min": 308,
+            "max": 308,
+            "runs": [
+              308
+            ]
+          },
+          "tbtMs": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 503,
+            "min": 503,
+            "max": 503,
+            "runs": [
+              503
+            ]
+          },
+          "totalByteWeight": {
+            "median": 533386,
+            "min": 533386,
+            "max": 533386,
+            "runs": [
+              533386
+            ]
+          }
+        }
+      }
+    },
+    "mobile": {
+      "/": {
+        "runs": [
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 79,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1246,
+              "lcpMs": 4418,
+              "tbtMs": 268,
+              "cls": 0,
+              "speedIndexMs": 2204,
+              "ttiMs": 6861,
+              "totalByteWeight": 2024434,
+              "networkRequestsCount": 38
+            },
+            "lcpElementSnippet": "<h1 class=\"hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5…\">",
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "3.0 s",
+                "savings": {
+                  "TBT": 250
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 84 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 300
+                }
+              }
+            ]
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 79,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1241,
+              "lcpMs": 4472,
+              "tbtMs": 268,
+              "cls": 0,
+              "speedIndexMs": 2438,
+              "ttiMs": 6833,
+              "totalByteWeight": 2024434,
+              "networkRequestsCount": 38
+            },
+            "lcpElementSnippet": "<h1 class=\"hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5…\">",
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "3.1 s",
+                "savings": {
+                  "TBT": 250
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 84 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 300
+                }
+              }
+            ]
+          },
+          {
+            "url": "/",
+            "statusCode": 200,
+            "scores": {
+              "performance": 79,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1247,
+              "lcpMs": 4494,
+              "tbtMs": 248,
+              "cls": 0,
+              "speedIndexMs": 2289,
+              "ttiMs": 6844,
+              "totalByteWeight": 2024434,
+              "networkRequestsCount": 38
+            },
+            "lcpElementSnippet": "<h1 class=\"hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5…\">",
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "2.8 s",
+                "savings": {
+                  "TBT": 250
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 84 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 300
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 79,
+            "min": 79,
+            "max": 79,
+            "runs": [
+              79,
+              79,
+              79
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100,
+              100,
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 4472,
+            "min": 4418,
+            "max": 4494,
+            "runs": [
+              4418,
+              4472,
+              4494
+            ]
+          },
+          "fcpMs": {
+            "median": 1246,
+            "min": 1241,
+            "max": 1247,
+            "runs": [
+              1246,
+              1241,
+              1247
+            ]
+          },
+          "tbtMs": {
+            "median": 268,
+            "min": 248,
+            "max": 268,
+            "runs": [
+              268,
+              268,
+              248
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0,
+              0,
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 2289,
+            "min": 2204,
+            "max": 2438,
+            "runs": [
+              2204,
+              2438,
+              2289
+            ]
+          },
+          "totalByteWeight": {
+            "median": 2024434,
+            "min": 2024434,
+            "max": 2024434,
+            "runs": [
+              2024434,
+              2024434,
+              2024434
+            ]
+          }
+        }
+      },
+      "/services": {
+        "runs": [
+          {
+            "url": "/services",
+            "statusCode": 200,
+            "scores": {
+              "performance": 90,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1242,
+              "lcpMs": 3263,
+              "tbtMs": 184,
+              "cls": 0,
+              "speedIndexMs": 1636,
+              "ttiMs": 4416,
+              "totalByteWeight": 4263922,
+              "networkRequestsCount": 24
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/services-hero-gloss/w768.f6524c97.avif\" width=\"1672\" height=\"941\" decoding=\"async\" alt=\"\" aria-hidden=\"true\" fetchpriority=\"high\" class=\"absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 …\">",
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "2.0 s",
+                "savings": {
+                  "TBT": 200
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 75 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 150
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 90,
+            "min": 90,
+            "max": 90,
+            "runs": [
+              90
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 3263,
+            "min": 3263,
+            "max": 3263,
+            "runs": [
+              3263
+            ]
+          },
+          "fcpMs": {
+            "median": 1242,
+            "min": 1242,
+            "max": 1242,
+            "runs": [
+              1242
+            ]
+          },
+          "tbtMs": {
+            "median": 184,
+            "min": 184,
+            "max": 184,
+            "runs": [
+              184
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1636,
+            "min": 1636,
+            "max": 1636,
+            "runs": [
+              1636
+            ]
+          },
+          "totalByteWeight": {
+            "median": 4263922,
+            "min": 4263922,
+            "max": 4263922,
+            "runs": [
+              4263922
+            ]
+          }
+        }
+      },
+      "/products": {
+        "runs": [
+          {
+            "url": "/products",
+            "statusCode": 200,
+            "scores": {
+              "performance": 89,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1397,
+              "lcpMs": 3189,
+              "tbtMs": 222,
+              "cls": 0,
+              "speedIndexMs": 1439,
+              "ttiMs": 4431,
+              "totalByteWeight": 620778,
+              "networkRequestsCount": 22
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/products__3m__3m-perfect-it-ex-rubbing-co…\" width=\"320\" height=\"320\" decoding=\"async\" alt=\"3M™ Perfect-It™ EX AC Rubbing Compound\" loading=\"eager\" fetchpriority=\"high\" class=\"max-h-full w-auto object-contain transition-all duration-700 scale-105 dro…\">",
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "2.8 s",
+                "savings": {
+                  "TBT": 200
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 89,
+            "min": 89,
+            "max": 89,
+            "runs": [
+              89
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 3189,
+            "min": 3189,
+            "max": 3189,
+            "runs": [
+              3189
+            ]
+          },
+          "fcpMs": {
+            "median": 1397,
+            "min": 1397,
+            "max": 1397,
+            "runs": [
+              1397
+            ]
+          },
+          "tbtMs": {
+            "median": 222,
+            "min": 222,
+            "max": 222,
+            "runs": [
+              222
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1439,
+            "min": 1439,
+            "max": 1439,
+            "runs": [
+              1439
+            ]
+          },
+          "totalByteWeight": {
+            "median": 620778,
+            "min": 620778,
+            "max": 620778,
+            "runs": [
+              620778
+            ]
+          }
+        }
+      },
+      "/gallery": {
+        "runs": [
+          {
+            "url": "/gallery",
+            "statusCode": 200,
+            "scores": {
+              "performance": 88,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1240,
+              "lcpMs": 2870,
+              "tbtMs": 320,
+              "cls": 0,
+              "speedIndexMs": 1620,
+              "ttiMs": 3837,
+              "totalByteWeight": 442786,
+              "networkRequestsCount": 16
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/gallery__studio__tmr-ai-car-care-facility…\" width=\"1024\" height=\"461\" decoding=\"async\" alt=\"Panoramic establishing view of TMR AI Car Care facility, entrance totem si…\" loading=\"eager\" fetchpriority=\"high\" class=\"w-full h-full object-cover will-change-transform scale-105 brightness-105 …\" style=\"transform: translate3d(0px, 0px, 0px);\">",
+            "topOpportunities": [
+              {
+                "id": "mainthread-work-breakdown",
+                "title": "Minimize main-thread work",
+                "score": 0,
+                "displayValue": "2.2 s",
+                "savings": {
+                  "TBT": 300
+                }
+              },
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 60 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 300
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 88,
+            "min": 88,
+            "max": 88,
+            "runs": [
+              88
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 2870,
+            "min": 2870,
+            "max": 2870,
+            "runs": [
+              2870
+            ]
+          },
+          "fcpMs": {
+            "median": 1240,
+            "min": 1240,
+            "max": 1240,
+            "runs": [
+              1240
+            ]
+          },
+          "tbtMs": {
+            "median": 320,
+            "min": 320,
+            "max": 320,
+            "runs": [
+              320
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1620,
+            "min": 1620,
+            "max": 1620,
+            "runs": [
+              1620
+            ]
+          },
+          "totalByteWeight": {
+            "median": 442786,
+            "min": 442786,
+            "max": 442786,
+            "runs": [
+              442786
+            ]
+          }
+        }
+      },
+      "/about": {
+        "runs": [
+          {
+            "url": "/about",
+            "statusCode": 200,
+            "scores": {
+              "performance": 92,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1246,
+              "lcpMs": 3209,
+              "tbtMs": 138,
+              "cls": 0,
+              "speedIndexMs": 1660,
+              "ttiMs": 4617,
+              "totalByteWeight": 576039,
+              "networkRequestsCount": 23
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/about__about-hero-static/w768.b45533cf.av…\" width=\"1672\" height=\"941\" decoding=\"async\" alt=\"TMR AI Car Care detailing studio in Tiruppur\" fetchpriority=\"high\" class=\"absolute inset-0 w-full h-full object-cover object-center pointer-events-n…\">",
+            "topOpportunities": [
+              {
+                "id": "image-delivery-insight",
+                "title": "Improve image delivery",
+                "score": 0,
+                "displayValue": "Est savings of 17 KiB",
+                "savings": {
+                  "FCP": 0,
+                  "LCP": 150
+                }
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 92,
+            "min": 92,
+            "max": 92,
+            "runs": [
+              92
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 3209,
+            "min": 3209,
+            "max": 3209,
+            "runs": [
+              3209
+            ]
+          },
+          "fcpMs": {
+            "median": 1246,
+            "min": 1246,
+            "max": 1246,
+            "runs": [
+              1246
+            ]
+          },
+          "tbtMs": {
+            "median": 138,
+            "min": 138,
+            "max": 138,
+            "runs": [
+              138
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1660,
+            "min": 1660,
+            "max": 1660,
+            "runs": [
+              1660
+            ]
+          },
+          "totalByteWeight": {
+            "median": 576039,
+            "min": 576039,
+            "max": 576039,
+            "runs": [
+              576039
+            ]
+          }
+        }
+      },
+      "/contact": {
+        "runs": [
+          {
+            "url": "/contact",
+            "statusCode": 200,
+            "scores": {
+              "performance": 91,
+              "accessibility": 100,
+              "bestPractices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "fcpMs": 1241,
+              "lcpMs": 2972,
+              "tbtMs": 214,
+              "cls": 0,
+              "speedIndexMs": 1363,
+              "ttiMs": 3727,
+              "totalByteWeight": 533386,
+              "networkRequestsCount": 17
+            },
+            "lcpElementSnippet": "<img src=\"http://127.0.0.1:4177/opt/images/contact__contact-hero-generated/w768.6d07…\" width=\"1086\" height=\"1448\" decoding=\"async\" alt=\"Professional automotive detailing, vehicle paint care and surface refineme…\" fetchpriority=\"high\" class=\"w-full h-full object-cover object-center\">",
+            "topOpportunities": []
+          }
+        ],
+        "aggregates": {
+          "performanceScore": {
+            "median": 91,
+            "min": 91,
+            "max": 91,
+            "runs": [
+              91
+            ]
+          },
+          "accessibilityScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "bestPracticesScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "seoScore": {
+            "median": 100,
+            "min": 100,
+            "max": 100,
+            "runs": [
+              100
+            ]
+          },
+          "lcpMs": {
+            "median": 2972,
+            "min": 2972,
+            "max": 2972,
+            "runs": [
+              2972
+            ]
+          },
+          "fcpMs": {
+            "median": 1241,
+            "min": 1241,
+            "max": 1241,
+            "runs": [
+              1241
+            ]
+          },
+          "tbtMs": {
+            "median": 214,
+            "min": 214,
+            "max": 214,
+            "runs": [
+              214
+            ]
+          },
+          "cls": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "runs": [
+              0
+            ]
+          },
+          "speedIndexMs": {
+            "median": 1363,
+            "min": 1363,
+            "max": 1363,
+            "runs": [
+              1363
+            ]
+          },
+          "totalByteWeight": {
+            "median": 533386,
+            "min": 533386,
+            "max": 533386,
+            "runs": [
+              533386
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-24T16:17:30Z",
+  "tool": "chrome-devtools-mcp",
+  "deploymentId": "dpl_CuMdTCiter35f8hoN6jcDUDLUxhR",
+  "commit": "2c2f250ddf9feffe2d02bd783c5ceb6905b7fe3d",
+  "previewDesktop1440x900": {
+    "url": "https://tmraicarcare-3osrb0ty2-balashanmugam-ss-projects-171c4097.vercel.app/?heroDebug=1",
+    "viewport": "1440x900x1",
+    "cpuThrottlingRate": 1,
+    "networkConditions": "none (live HTTPS Vercel CDN, cold HTTP cache)",
+    "lcpMs": 655,
+    "lcpBreakdown": {
+      "ttfbMs": 423,
+      "renderDelayMs": 233
+    },
+    "lcpElement": "h1.hero-overlay-title",
+    "cls": 0,
+    "forcedReflowMs": 109,
+    "forcedReflowBreakdown": [
+      "103 ms in gsap-vendor ScrollTrigger refresh",
+      "6 ms in HomeBelowFold chunk",
+      "1 ms in HomeBelowFold ScrollTrigger helper"
+    ],
+    "imageDeliveryWastedKb": 62.9,
+    "consoleErrorsApp": 0,
+    "consoleErrorsPreviewPlatformOnly": [
+      "Content Security Policy blocked Vercel Preview Toolbar script https://vercel.live/_next-live/feedback/feedback.js (expected under production script-src CSP on preview domain)"
+    ],
+    "heroTelemetryAfterEndScroll": {
+      "scrollY": 6750,
+      "heroTravelPx": 6750,
+      "containerHeightPx": 8550,
+      "tierName": "high-desktop",
+      "targetFrame": 959,
+      "destinationFrame": 959,
+      "displayedFrame": 959,
+      "frameLag": 0,
+      "exactCacheHit": true,
+      "decodedCacheSize": 64,
+      "cacheCapacity": 120,
+      "cachedMiB": 506.25,
+      "maxCacheMiB": 512,
+      "atlasLoaded": false,
+      "atlasDrawCount": 0,
+      "readyKeyframeCount": 48,
+      "totalKeyframeCount": 49,
+      "keyframeCoveragePct": 98,
+      "avgDecodeMs": 57.38,
+      "avgTtfbMs": 102.91,
+      "avgTransferMs": 25.18,
+      "avgDrawMs": 0.33,
+      "ewmaNetworkMs": 142.6,
+      "http404Count": 0,
+      "httpErrorCount": 0,
+      "fetchStarted": 98,
+      "fetchCompleted": 98,
+      "fetchAborted": 0
+    }
+  },
+  "previewMobileSlow4G4xCPU": {
+    "url": "https://tmraicarcare-3osrb0ty2-balashanmugam-ss-projects-171c4097.vercel.app/?heroDebug=1",
+    "viewport": "390x844x2 (mobile, touch)",
+    "cpuThrottlingRate": 4,
+    "networkConditions": "Slow 4G (cold HTTP cache)",
+    "lcpMs": 1154,
+    "lcpBreakdown": {
+      "ttfbMs": 566,
+      "renderDelayMs": 588
+    },
+    "lcpElement": "h1.hero-overlay-title",
+    "cls": 0.01,
+    "forcedReflowMs": 665,
+    "forcedReflowBreakdown": [
+      "569 ms in gsap-vendor ScrollTrigger refresh under 4x CPU",
+      "83 ms in HomeBelowFold ScrollTrigger enable under 4x CPU",
+      "57 ms in HomePage main mount under 4x CPU",
+      "51 ms across HomeBelowFold ScrollTrigger helpers under 4x CPU"
+    ],
+    "imageDeliveryWastedKb": 88.2,
+    "consoleErrorsApp": 0,
+    "consoleErrorsPreviewPlatformOnly": [
+      "Content Security Policy blocked Vercel Preview Toolbar script https://vercel.live/_next-live/feedback/feedback.js"
+    ],
+    "heroTelemetryAfterEndScroll": {
+      "scrollY": 5064,
+      "heroTravelPx": 5064,
+      "containerHeightPx": 6752,
+      "tierName": "standard-mobile",
+      "targetFrame": 959,
+      "destinationFrame": 959,
+      "displayedFrame": 959,
+      "frameLag": 0,
+      "exactCacheHit": true,
+      "decodedCacheSize": 12,
+      "cacheCapacity": 72,
+      "cachedMiB": 23.73,
+      "maxCacheMiB": 128,
+      "atlasLoaded": false,
+      "atlasDrawCount": 0,
+      "fallbackDrawCount": 0,
+      "exactDrawCount": 2,
+      "runtimeConstrained": true,
+      "avgDecodeMs": 24.96,
+      "avgTtfbMs": 546.5,
+      "avgTransferMs": 755.7,
+      "avgDrawMs": 1.95,
+      "ewmaNetworkMs": 1068.8,
+      "http404Count": 0,
+      "httpErrorCount": 0,
+      "fetchStarted": 13,
+      "fetchCompleted": 12,
+      "fetchAborted": 0
+    }
+  }
+}

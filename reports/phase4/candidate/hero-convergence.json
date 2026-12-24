@@ -1,0 +1,35 @@
+{
+  "origin": "http://127.0.0.1:4177",
+  "passedAt": "2026-12-24T15:40:55.718Z",
+  "durationSec": 23.3,
+  "desktop": {
+    "preScrollFrameRequests": 26,
+    "atlasUrl": null,
+    "idleDrawDelta": 0,
+    "midConvergeMs": 1082
+  },
+  "mobileSlow4G": {
+    "slowForward": {
+      "converged": true,
+      "convergenceMs": 747,
+      "target": 430,
+      "displayed": 430
+    },
+    "stopAndResume": {
+      "converged": true,
+      "convergenceMs": 1752,
+      "target": 689,
+      "displayed": 689
+    },
+    "multiPauseAndSmallSteps": {
+      "converged": true
+    },
+    "endToEndZero": {
+      "converged": true,
+      "atlasLoaded": false,
+      "atlasDrawCount": 0,
+      "abortedCount": 22,
+      "retryCount": 0
+    }
+  }
+}
