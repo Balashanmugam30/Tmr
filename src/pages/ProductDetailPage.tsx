@@ -197,11 +197,11 @@ export const ProductDetailPage: React.FC = () => {
             <div className="md:col-span-6 min-w-0 relative mt-4 md:mt-0">
               <div className="relative w-full aspect-[4/3] bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center p-8 shadow-2xl">
                 <div className="absolute inset-0 bg-radial from-[#FF4B00]/10 via-transparent to-black/80 pointer-events-none" />
-                <ResponsivePicture
+                <img
                   src={product.image}
                   alt={`${product.name} ${product.sku}`}
-                  sizes="(max-width: 768px) 90vw, 45vw"
                   fetchPriority="high"
+                  decoding="async"
                   className="w-4/5 h-4/5 object-contain relative z-10 group-hover:scale-105 transition-transform duration-500"
                   onError={(e) => {
                     e.currentTarget.style.opacity = '0.7';

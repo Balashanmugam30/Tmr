@@ -12,19 +12,8 @@ interface PpfInteractiveSurfaceProps {
 function isInitialPpfWebglEnabled(): boolean {
   if (typeof window === 'undefined') return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const nav = navigator as Navigator & {
-    deviceMemory?: number;
-    hardwareConcurrency?: number;
-    connection?: { saveData?: boolean };
-  };
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   if (nav.connection?.saveData) return false;
-  if (
-    window.innerWidth < 768 &&
-    ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
-      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2))
-  ) {
-    return false;
-  }
   return true;
 }
 
@@ -54,17 +43,9 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
     if (!canvas) return;
 
     const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      hardwareConcurrency?: number;
       connection?: { saveData?: boolean };
     };
-    const isLowPowerDevice =
-      Boolean(nav.connection?.saveData) ||
-      (window.innerWidth < 768 &&
-        ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
-          (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2)));
-
-    if (isLowPowerDevice) {
+    if (nav.connection?.saveData) {
       setWebglSupported(false);
       return;
     }
@@ -306,7 +287,7 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       }
 
       if (stageW > 0 && stageH > 0) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = window.devicePixelRatio || 1;
         const width = Math.round(stageW * dpr);
         const height = Math.round(stageH * dpr);
         if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
@@ -383,7 +364,7 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
       fallbackImg.onload = () => {
         if (fallbackImg) uploadTexture(fallbackImg);
       };
-      fallbackImg.src = getOptimizedImageUrl(imageSrc, 1200);
+      fallbackImg.src = getOptimizedImageUrl(imageSrc, 2560);
     };
 
     const startTextureLoadIfNeeded = () => {
@@ -502,7 +483,7 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
         src={imageSrc}
         alt=""
         aria-hidden="true"
-        sizes="(max-width: 768px) 95vw, 55vw"
+        sizes="100vw"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"
@@ -517,7 +498,7 @@ export const PpfInteractiveSurface: React.FC<PpfInteractiveSurfaceProps> = ({
         src={imageSrc}
         alt=""
         aria-hidden="true"
-        sizes="(max-width: 768px) 95vw, 55vw"
+        sizes="100vw"
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-65"

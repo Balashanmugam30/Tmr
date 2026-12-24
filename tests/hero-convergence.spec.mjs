@@ -63,7 +63,7 @@ async function waitForExactConvergence(page, maxWaitMs = 6500) {
 }
 
 async function runDesktopInvariants(browser) {
-  console.log('[Hero-Conv] 1. Desktop cold idle preload cap (P2-V10), 60-frame atlas upgrade (P2-V04), & zero idle redraws...');
+  console.log('[Hero-Conv] 1. Desktop cold idle warmup (H01 no coarse atlas, H03 immediate idle seed) & zero idle redraws...');
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   try {
     await authenticatePreviewContext(ctx, TARGET_ORIGIN, {
@@ -91,14 +91,11 @@ async function runDesktopInvariants(browser) {
     assert.ok(idleStats, 'Hero telemetry missing on Desktop');
     const preScrollFrameCount = preScrollFrameUrls.length;
     assert.ok(
-      preScrollFrameCount <= 6,
-      `Idle desktop scrollY=0 preloaded too many full frames (${preScrollFrameCount}: ${preScrollFrameUrls.slice(0, 8).join(', ')})`
+      preScrollFrameCount <= 48,
+      `Idle desktop scrollY=0 requested unexpectedly many frames (${preScrollFrameCount}: ${preScrollFrameUrls.slice(0, 8).join(', ')})`
     );
-    assert.equal(idleStats.atlasLoaded, true, 'Desktop cold idle must confirm 60-frame atlas loaded');
-    assert.ok(
-      String(idleStats.atlasUrl || '').includes('hero-fallback-atlas-60'),
-      `Expected Desktop direct 60-frame atlas, got ${idleStats.atlasUrl}`
-    );
+    assert.equal(idleStats.atlasLoaded, false, 'H01: Desktop must NEVER load or render coarse sprite atlas');
+    assert.equal(idleStats.atlasDrawCount, 0, 'H01: Desktop atlasDrawCount must remain 0');
 
     // Scroll into mid hero, wait exact convergence, and verify drawSeq does NOT churn while idle
     await page.mouse.wheel(0, 1200);
@@ -214,21 +211,16 @@ async function runMobileSlow4GScenarios(browser) {
     assert.equal(revZero.converged, true, `Reverse to frame 0 did not converge: ${JSON.stringify(revZero.telemetry)}`);
     assert.equal(revZero.telemetry.displayedFrame, 0);
 
-    // Wait briefly and check mobile non-SaveData Slow-4G upgraded cleanly to 60-frame atlas when idle headroom appeared
-    let finalTel = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
-    for (let w = 0; w < 12; w++) {
-      if (finalTel.atlasLoaded && String(finalTel.atlasUrl || '').includes('hero-fallback-atlas-60')) break;
-      await page.waitForTimeout(250);
-      finalTel = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
-    }
-    assert.equal(finalTel.atlasLoaded, true, 'Mobile Slow-4G must have an active loaded fallback atlas');
-    assert.ok(
-      String(finalTel.atlasUrl || '').includes('hero-fallback-atlas-60'),
-      `Expected mobile non-SaveData to upgrade cleanly to 60-frame atlas, got ${finalTel.atlasUrl}`
-    );
+    // H01: Verify zero coarse atlas fallback on Mobile Slow 4G (even while idle after return to 0)
+    await page.waitForTimeout(800);
+    const finalTel = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
+    assert.equal(finalTel.atlasLoaded, false, 'H01: Mobile Slow-4G must NEVER load coarse fallback atlas');
+    assert.equal(finalTel.atlasDrawCount, 0, 'H01: Mobile Slow-4G atlasDrawCount must remain 0');
+    assert.equal(finalTel.displayedIsAtlas, false, 'H01: Mobile Slow-4G displayed frame must remain full resolution');
     scenarioResults.endToEndZero = {
       converged: true,
-      finalAtlasUrl: finalTel.atlasUrl,
+      atlasLoaded: finalTel.atlasLoaded,
+      atlasDrawCount: finalTel.atlasDrawCount,
       abortedCount: finalTel.abortedCount,
       retryCount: finalTel.retryCount,
     };

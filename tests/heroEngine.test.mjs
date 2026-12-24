@@ -101,10 +101,10 @@ test('estimateFrameByteSize guards degenerate dimensions', () => {
   assert.equal(engine.estimateFrameByteSize(0, -10), 4);
 });
 
-test('getMobileFocalX & computeHeroCanvasRect keep portrait vehicle subject well framed', () => {
-  assert.equal(engine.getMobileFocalX(-20), 0.5);
-  assert.equal(engine.getMobileFocalX(760), 0.37);
-  assert.equal(engine.getMobileFocalX(959), 0.48);
+test('getMobileFocalX & computeHeroCanvasRect render full-bleed cover framing with centered vehicle focal point', () => {
+  assert.equal(engine.getMobileFocalX(-20), 0.48);
+  assert.equal(engine.getMobileFocalX(760), 0.55);
+  assert.equal(engine.getMobileFocalX(959), 0.5);
 
   const portrait = engine.computeHeroCanvasRect({
     canvasW: 390,
@@ -114,8 +114,9 @@ test('getMobileFocalX & computeHeroCanvasRect keep portrait vehicle subject well
     isPortraitMobile: true,
     focalX: 0.43,
   });
-  assert.ok(portrait.drawWidth >= 390 * 1.56, 'portrait must keep ~1.56x horizontal car stage instead of 3.85x zoom');
-  assert.ok(portrait.offsetY > 0, 'portrait letterboxed stage starts below top navbar inset');
+  assert.ok(portrait.drawHeight === 844, 'full-bleed cover fills exact viewport height');
+  assert.ok(portrait.drawWidth > 1490, 'full-bleed cover maintains native 16:9 width across 844px height');
+  assert.equal(portrait.offsetY, 0, 'H05: portrait letterbox top/bottom bars are eliminated');
   assert.ok(portrait.offsetX < 0 && Math.abs(portrait.offsetX) < portrait.drawWidth);
 
   const desktopWide = engine.computeHeroCanvasRect({
@@ -131,19 +132,19 @@ test('getMobileFocalX & computeHeroCanvasRect keep portrait vehicle subject well
   assert.ok(desktopWide.offsetY < 0);
 });
 
-test('detectHeroProfile classifies tiers and respects byte caps', () => {
+test('detectHeroProfile classifies tiers by H02 budgets and decouples slow-network from mobile downscale', () => {
   const ssrProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
   assert.equal(ssrProfile.tierName, 'standard-desktop');
 
-  const slowNet = withMockBrowserEnv(
+  const slowNetDesktop = withMockBrowserEnv(
     { innerWidth: 1440 },
     { deviceMemory: 8, hardwareConcurrency: 8, connection: { effectiveType: '3g', saveData: false } },
     () => engine.detectHeroProfile()
   );
-  assert.equal(slowNet.tierName, 'slow-network');
-  assert.equal(slowNet.useMobileFrames, true);
-  assert.equal(slowNet.concurrency, 2);
-  assert.ok(slowNet.maxCacheBytes <= 40 * 1024 * 1024);
+  assert.equal(slowNetDesktop.isSlowNetwork, true);
+  assert.equal(slowNetDesktop.useMobileFrames, false, 'H04: slow desktop network never downscales to mobile 960x540 frames');
+  assert.equal(slowNetDesktop.concurrency, 3);
+  assert.ok(slowNetDesktop.maxCacheBytes >= 96 * 1024 * 1024);
 
   const lowMemMobile = withMockBrowserEnv(
     { innerWidth: 390 },
@@ -151,7 +152,8 @@ test('detectHeroProfile classifies tiers and respects byte caps', () => {
     () => engine.detectHeroProfile()
   );
   assert.equal(lowMemMobile.tierName, 'low-memory-mobile');
-  assert.equal(lowMemMobile.maxCacheBytes, 40 * 1024 * 1024);
+  assert.equal(lowMemMobile.maxCacheSize, 48);
+  assert.equal(lowMemMobile.maxCacheBytes, 64 * 1024 * 1024);
 
   const stdMobile = withMockBrowserEnv(
     { innerWidth: 390 },
@@ -159,7 +161,8 @@ test('detectHeroProfile classifies tiers and respects byte caps', () => {
     () => engine.detectHeroProfile()
   );
   assert.equal(stdMobile.tierName, 'standard-mobile');
-  assert.equal(stdMobile.maxCacheBytes, 64 * 1024 * 1024);
+  assert.equal(stdMobile.maxCacheSize, 72);
+  assert.equal(stdMobile.maxCacheBytes, 128 * 1024 * 1024);
 
   const highDesktop = withMockBrowserEnv(
     { innerWidth: 1440 },
@@ -167,7 +170,8 @@ test('detectHeroProfile classifies tiers and respects byte caps', () => {
     () => engine.detectHeroProfile()
   );
   assert.equal(highDesktop.tierName, 'high-desktop');
-  assert.equal(highDesktop.maxCacheBytes, 240 * 1024 * 1024);
+  assert.equal(highDesktop.maxCacheSize, 120);
+  assert.equal(highDesktop.maxCacheBytes, 512 * 1024 * 1024);
 });
 
 test('adaptProfileForRuntime dials back windows and concurrency under slow load/decode', () => {
@@ -182,13 +186,30 @@ test('adaptProfileForRuntime dials back windows and concurrency under slow load/
 
   const moderate = engine.adaptProfileForRuntime(base, { ewmaLoadMs: 500, avgDecodeMs: 50 });
   assert.equal(moderate.constrained, true);
-  assert.ok(moderate.concurrency <= 4);
+  assert.ok(moderate.concurrency < base.concurrency && moderate.concurrency <= 7);
 
   const severe = engine.adaptProfileForRuntime(base, { ewmaLoadMs: 900, avgDecodeMs: 220 });
   assert.equal(severe.constrained, true);
   assert.ok(severe.concurrency <= 3);
   assert.ok(severe.forwardWindow < base.forwardWindow);
   assert.ok(severe.reverseWindow < base.reverseWindow);
+
+  // H04 adaptive EWMA 0.2 hysteresis: requires >= minSamples & 3 unhealthy windows to step down, 5 healthy to recover
+  let st = engine.createAdaptiveRuntimeState(base);
+  const t0 = st.lastEvaluatedAt;
+  for (let i = 0; i < 8; i++) {
+    st = engine.recordAdaptiveRuntimeSample(st, { networkMs: 950, decodeMs: 220, now: t0 + 1100 + i * 25 }, base);
+  }
+  assert.equal(st.tierChanges, 0, 'single evaluation window must not step down concurrency prematurely');
+  assert.equal(st.concurrency, base.concurrency);
+  st = engine.recordAdaptiveRuntimeSample(st, { networkMs: 950, decodeMs: 220, now: t0 + 2300 }, base);
+  assert.equal(st.tierChanges, 0);
+  st = engine.recordAdaptiveRuntimeSample(st, { networkMs: 950, decodeMs: 220, now: t0 + 3400 }, base);
+  assert.equal(st.tierChanges, 1, '3 unhealthy windows step concurrency down once');
+  assert.equal(st.concurrency, base.concurrency - 1);
+  assert.equal(st.constrained, true);
+  const stepDownWins = engine.getAdaptiveWindows(base, st);
+  assert.ok(stepDownWins.forwardWindow < base.forwardWindow);
 });
 
 test('computeHeroGeometry derives bounded travel, hold and sequenceEnd from DOM overlap', () => {
@@ -231,11 +252,11 @@ test('buildKeyframePlan orders endpoints first and midpoint-bisects remaining fr
 test('adaptive stride & velocity lead scale smoothly with scroll rate and clear on settle', () => {
   const ssrProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
   const tp = engine.estimateThroughputFramesPerSec(ssrProfile, 250);
-  assert.equal(tp, 16);
+  assert.equal(tp, 24);
   assert.equal(engine.computeAdaptiveStride(10, tp), 1);
-  assert.equal(engine.computeAdaptiveStride(28, tp), 2);
-  assert.equal(engine.computeAdaptiveStride(60, tp), 4);
-  assert.equal(engine.computeAdaptiveStride(150, tp), 8);
+  assert.equal(engine.computeAdaptiveStride(40, tp), 2);
+  assert.equal(engine.computeAdaptiveStride(80, tp), 4);
+  assert.equal(engine.computeAdaptiveStride(220, tp), 8);
 
   const leadMoving = engine.computeVelocityLeadFrames({
     velocityFramesPerSec: 80,
@@ -379,8 +400,8 @@ test('findNearestAtlasTile enforces directional monotonicity and computes valid 
   assert.ok(Math.abs(settled.frameIndex - 140) <= 17);
 });
 
-test('selectRenderFrame & selectBestRenderSource prefer exact cache, avoid downgrade flicker, and fill scrub gaps with closer atlas', () => {
-  // Exact cache wins even over loaded atlas
+test('H01: selectRenderFrame & selectBestRenderSource strictly never return coarse atlas tiles and prevent downgrade flicker', () => {
+  // Exact cache wins even if caller sets atlasLoaded=true
   const exact = engine.selectBestRenderSource({
     target: 310,
     displayed: 290,
@@ -392,8 +413,8 @@ test('selectRenderFrame & selectBestRenderSource prefer exact cache, avoid downg
   });
   assert.deepEqual(exact, { source: 'cache', frameIndex: 310, isExact: true });
 
-  // When cache only has 100 (dist=205) and target=305, atlas (~309 or ~293) is strictly closer -> picks atlas!
-  const atlasFill = engine.selectBestRenderSource({
+  // When only frame 100 is cached and target=305, hold crisp frame 100 instead of falling back to coarse atlas!
+  const crispHold = engine.selectBestRenderSource({
     target: 305,
     displayed: 100,
     displayedIsAtlas: false,
@@ -402,35 +423,19 @@ test('selectRenderFrame & selectBestRenderSource prefer exact cache, avoid downg
     cacheKeys: [100],
     atlasLoaded: true,
   });
-  assert.equal(atlasFill?.source, 'atlas');
-  assert.ok(atlasFill && atlasFill.frameIndex > 250 && atlasFill.frameIndex <= 305);
+  assert.equal(crispHold, null, 'already displaying best crisp cached frame 100; do not downgrade to coarse atlas');
 
-  // Tie between high-res cached frame and atlas tile keeps high-res (no downgrade flicker)
-  const atlasTileFrame = engine.FALLBACK_ATLAS_FRAME_INDICES[10]; // e.g. exact tile frame index
-  const tie = engine.selectBestRenderSource({
-    target: atlasTileFrame + 2,
-    displayed: 0,
+  // If currently uninitialized (displayed=-1) and frame 290 is in cache, draw crisp frame 290 directly
+  const crispCache = engine.selectBestRenderSource({
+    target: 305,
+    displayed: -1,
     displayedIsAtlas: false,
     direction: 1,
     isSettled: false,
-    cacheKeys: [atlasTileFrame],
+    cacheKeys: [290],
     atlasLoaded: true,
   });
-  assert.equal(tie?.source, 'cache');
-  assert.equal(tie?.frameIndex, atlasTileFrame);
-
-  // When currently displayed frame came from atlas and is NOT in high-res cache, never return phantom 'cache' entry
-  const atlasDisplayed = engine.selectBestRenderSource({
-    target: 330,
-    displayed: 309,
-    displayedIsAtlas: true,
-    direction: 1,
-    isSettled: false,
-    cacheKeys: [0],
-    atlasLoaded: true,
-  });
-  assert.notEqual(atlasDisplayed?.source, 'cache', 'Echoed atlas displayed index must never masquerade as a cache entry');
-  assert.equal(atlasDisplayed?.source, 'atlas');
+  assert.deepEqual(crispCache, { source: 'cache', frameIndex: 290, isExact: false });
 });
 
 test('selectEvictionCandidate never evicts displayed/target/drawing and protects local runway before distant frames', () => {
@@ -484,12 +489,12 @@ test('versioned immutable fallback atlas URL matches SHA-256 of asset in public/
   assert.equal(actualSha, engine.FALLBACK_ATLAS_SHA256);
 });
 
-test('updatePriorityQueue supports velocity leadFrames and deferNeighborsForSlowTarget', () => {
+test('updatePriorityQueue keeps exact target as P0 TARGET ahead of velocity lead', () => {
   const desktopProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
   const plan = engine.buildKeyframePlan(desktopProfile.keyframeStride);
   const queueMap = new Map();
 
-  // Fast moving forward with leadFrames > 0 queues effectiveLead as TARGET and target as RUNWAY
+  // H06: Exact target (300) ALWAYS keeps highest P0 TARGET priority; velocity lead (306) is P1 RUNWAY
   engine.updatePriorityQueue({
     queueMap,
     target: 300,
@@ -506,10 +511,10 @@ test('updatePriorityQueue supports velocity leadFrames and deferNeighborsForSlow
     allowDenseRefinement: false,
     leadFrames: 6,
   });
-  assert.equal(queueMap.get(306)?.role, 'target');
-  assert.equal(queueMap.get(306)?.priority, engine.JobPriority.TARGET);
-  assert.equal(queueMap.get(300)?.role, 'runway');
-  assert.equal(queueMap.get(300)?.priority, engine.JobPriority.RUNWAY);
+  assert.equal(queueMap.get(300)?.role, 'target');
+  assert.equal(queueMap.get(300)?.priority, engine.JobPriority.TARGET);
+  assert.equal(queueMap.get(306)?.role, 'runway');
+  assert.equal(queueMap.get(306)?.priority, engine.JobPriority.RUNWAY);
 
   // Slow network / mobile settling uncached target defers surrounding neighbors until target is cached
   const slowProfile = withMockBrowserEnv(
@@ -555,8 +560,8 @@ test('updatePriorityQueue supports velocity leadFrames and deferNeighborsForSlow
   assert.ok(queueMap.size > 2);
 });
 
-test('selectBestRenderSource handles missing atlas, reverse scrub arbitration, and no-op cache draws', () => {
-  // No atlas loaded and empty cache -> null
+test('selectBestRenderSource handles reverse scrub crisp cache fallback and no-op cache draws', () => {
+  // Empty cache -> null (never atlas)
   assert.equal(
     engine.selectBestRenderSource({
       target: 150,
@@ -570,8 +575,8 @@ test('selectBestRenderSource handles missing atlas, reverse scrub arbitration, a
     null
   );
 
-  // Reverse scrub (-1): atlas tile closer than distant cache wins
-  const reverseAtlas = engine.selectBestRenderSource({
+  // Reverse scrub (-1): selects closest crisp cached frame in direction without downgrading to atlas
+  const reverseCache = engine.selectBestRenderSource({
     target: 200,
     displayed: 500,
     displayedIsAtlas: false,
@@ -580,8 +585,8 @@ test('selectBestRenderSource handles missing atlas, reverse scrub arbitration, a
     cacheKeys: [450],
     atlasLoaded: true,
   });
-  assert.equal(reverseAtlas?.source, 'atlas');
-  assert.ok(reverseAtlas && reverseAtlas.frameIndex >= 200 && reverseAtlas.frameIndex <= 500);
+  assert.equal(reverseCache?.source, 'cache');
+  assert.equal(reverseCache?.frameIndex, 450);
 
   // Unchanged cached display returns null (no redundant canvas draw)
   assert.equal(
@@ -619,7 +624,7 @@ test('selectRequestsToCancel uses 380ms settled protect window and cancels obsol
   assert.deepEqual(cancel, [300]);
 });
 
-test('findNearestAtlasTile & selectBestRenderSource support 16-frame bootstrap AtlasGridDescriptor', () => {
+test('H01/H06 unit checks: never pick atlas over cache Grid, P0 target wins even with leadFrames', () => {
   const bootstrapGrid = {
     indices: [0, 64, 128, 192, 256, 320, 384, 448, 511, 575, 639, 703, 767, 831, 895, 959],
     cols: 4,
@@ -630,29 +635,16 @@ test('findNearestAtlasTile & selectBestRenderSource support 16-frame bootstrap A
   const sel = engine.selectBestRenderSource({
     target: 350,
     displayed: 100,
-    displayedIsAtlas: true,
+    displayedIsAtlas: false,
     direction: 1,
     isSettled: false,
     cacheKeys: [],
     atlasLoaded: true,
     atlasGrid: bootstrapGrid,
   });
-  assert.equal(sel?.source, 'atlas');
-  assert.equal(sel?.frameIndex, 320);
-  assert.equal(sel?.atlasTile?.sx, 192);
-  assert.equal(sel?.atlasTile?.sy, 108);
+  assert.equal(sel, null, 'H01: selectBestRenderSource holds crisp frame when no closer crisp cache exists');
 
-  // When settled on sparse 16-frame bootstrap atlas, snap nearest tile (64) rather than sticking on 0 when target=60
-  const settledSnap = engine.findNearestAtlasTile({
-    target: 60,
-    displayed: 0,
-    direction: 1,
-    isSettled: true,
-    grid: bootstrapGrid,
-  });
-  assert.equal(settledSnap?.frameIndex, 64);
-
-  // When effectiveLead holds TARGET priority ahead of RUNWAY target, pick TARGET (102) first
+  // Exact target keeps TARGET priority even with leadFrames=2
   const desktopProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
   const qMap = new Map();
   engine.updatePriorityQueue({
@@ -678,7 +670,7 @@ test('findNearestAtlasTile & selectBestRenderSource support 16-frame bootstrap A
     allowKeyframesNow: false,
     canRetry: () => true,
   });
-  assert.equal(picked?.index, 102);
+  assert.equal(picked?.index, 100);
   assert.equal(picked?.priority, engine.JobPriority.TARGET);
 });
 
@@ -753,7 +745,7 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
   });
   assert.equal(allowedTarget?.index, 100);
 
-  // 4. Compact pre-scroll idle warmup queues at most 2 ahead frames on desktop
+  // 4. H03 initial idle warmup prepares up to initialNearbyWindow (24) + endpoint 959 on desktop
   const desktopProfile = withMockBrowserEnv(undefined, undefined, () => engine.detectHeroProfile());
   const idleQ = new Map();
   engine.updatePriorityQueue({
@@ -771,7 +763,10 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
     isSettling: true,
     allowDenseRefinement: false,
   });
-  assert.ok(idleQ.size <= 2 && idleQ.has(1) && idleQ.has(2), `expected <=2 idle jobs, got ${idleQ.size}`);
+  assert.ok(
+    idleQ.size >= desktopProfile.initialNearbyWindow && idleQ.has(1) && idleQ.has(959),
+    `expected idle initial warmup >=${desktopProfile.initialNearbyWindow} incl. endpoint 959, got ${idleQ.size}`
+  );
 
   // 5. Monotonic settle guard prevents forward scroll at 384->434 from overshooting onto 448 and backtracking
   const noOvershoot = engine.findNearestAtlasTile({
@@ -812,9 +807,10 @@ test('P2-V01/V02/V04/V10 regressions: no-op exact redraw guard, anti-downgrade, 
     isSettling: true,
     allowDenseRefinement: true,
   });
-  assert.ok(settledDesktopQ.size <= 6, `expected <=6 settled desktop neighbors (1 concurrent batch), got ${settledDesktopQ.size}`);
+  assert.ok(settledDesktopQ.size <= 16, `expected <=16 settled desktop neighbors, got ${settledDesktopQ.size}`);
   assert.equal(settledDesktopQ.has(400), false);
-  assert.equal(settledDesktopQ.has(445), false);
+  assert.equal(settledDesktopQ.has(420), false);
+  assert.equal(settledDesktopQ.has(445), true); // inside H02 high-desktop reverseWindow=20
   assert.equal(settledDesktopQ.has(480), false);
 
   // Verify active target bypasses normal retry cap exhaustion when isTarget=true

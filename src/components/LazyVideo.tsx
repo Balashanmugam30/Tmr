@@ -21,7 +21,7 @@ export const LazyVideo = React.forwardRef<HTMLVideoElement, LazyVideoProps>(
       src,
       posterFallback,
       posterAlt = '',
-      rootMargin = '350px 0px',
+      rootMargin = '600px 0px',
       threshold = 0.05,
       className = '',
       autoPlay = true,
@@ -80,7 +80,7 @@ export const LazyVideo = React.forwardRef<HTMLVideoElement, LazyVideoProps>(
       return () => io.disconnect();
     }, [isConstrained, isReducedMotion, rootMargin, shouldLoadVideo]);
 
-    const showFallbackPoster = isReducedMotion || isConstrained || videoFailed || !shouldLoadVideo;
+    const showFallbackPoster = isReducedMotion || (isConstrained && Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)) || videoFailed || !shouldLoadVideo;
     useImperativeHandle(
       forwardedRef,
       () => videoRef.current as HTMLVideoElement,

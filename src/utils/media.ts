@@ -73,6 +73,16 @@ export function buildVariantSrcSet(variants?: MediaVariant[]): string {
   return variants.map((v) => `${v.url} ${v.w}w`).join(', ');
 }
 
+/**
+ * Returns true only when the user explicitly enabled Data Saver mode.
+ * Used to avoid blocking ordinary mobile/mid-tier motion experiences (V09).
+ */
+export function isSaveDataEnabled(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return Boolean(conn?.saveData);
+}
+
 export function isConstrainedNetwork(): boolean {
   if (typeof navigator === 'undefined') return false;
   const conn = (navigator as Navigator & {

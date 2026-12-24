@@ -632,8 +632,8 @@ export const ProductsPage: React.FC = () => {
           {/* Right 50%: EDITORIAL CONTENT */}
           <div className="md:col-span-6 min-w-0 flex flex-col justify-center p-8 sm:p-12 md:p-16 lg:p-24 bg-[#F5F4EF]">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none mb-6">
-              ONE <span className="font-editorial italic font-normal text-[#B83200] lowercase">object.</span><br />
-              ONE <span className="font-editorial italic font-normal text-[#B83200] lowercase">purpose.</span>
+              ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">object.</span><br />
+              ONE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">purpose.</span>
             </h2>
 
             <div className="space-y-4 mb-8">
@@ -707,7 +707,7 @@ export const ProductsPage: React.FC = () => {
           <div className="mb-12 text-center">
             <h2 className="font-manrope font-extrabold text-4xl sm:text-6xl text-[#111111] uppercase tracking-tighter leading-none">
               THE OBJECT,<br />
-              <span className="font-editorial italic font-normal text-[#B83200] lowercase">closer.</span>
+              <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">closer.</span>
             </h2>
           </div>
 
@@ -723,7 +723,7 @@ export const ProductsPage: React.FC = () => {
                 ref={inspectImgRef}
                 src="/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg"
                 alt="3M™ Perfect-It™ EX AC Rubbing Compound technical specimen view"
-                sizes="(max-width: 768px) 85vw, 520px"
+                sizes="(max-width: 768px) 85vw, 560px"
                 loading="lazy"
                 className="w-3/5 h-3/5 object-contain transition-transform duration-300 ease-out"
                 style={{
@@ -813,7 +813,7 @@ export const ProductsPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start md:items-end mb-8">
             <div className="md:col-span-5 lg:col-span-4 min-w-0">
               <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tighter text-[#111111] leading-none mb-2">
-                THE <span className="font-editorial italic font-normal text-[#B83200] lowercase">products.</span>
+                THE <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">products.</span>
               </h2>
               <p className="font-manrope text-xs sm:text-sm text-[#333333] font-semibold uppercase tracking-widest">
                 Curated automotive-care products &amp; professional detailing supplies

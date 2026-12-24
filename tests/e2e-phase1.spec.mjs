@@ -204,17 +204,18 @@ async function runDesktopHeroCarouselAndExitRaceSuite(browser) {
   await page.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
   await waitForTelemetry(page);
   await page.waitForFunction(
-    () => Boolean(window.__TMR_HERO_TELEMETRY__?.()?.atlasLoaded),
+    () => (window.__TMR_HERO_TELEMETRY__?.()?.displayedFrame ?? -1) >= 0,
     undefined,
     { timeout: 6000 }
   );
 
   const initialDebug = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
   assert.ok(initialDebug, 'Hero debug telemetry should mount on ?heroDebug=1');
-  assert.ok(initialDebug.atlasUrl && initialDebug.atlasUrl.includes('.webp'), 'Versioned atlas URL should be exposed');
+  assert.equal(initialDebug.atlasLoaded, false, 'H01: coarse fallback atlas must not be loaded on Desktop');
+  assert.equal(initialDebug.displayedIsAtlas, false, 'H01: Desktop must never render coarse atlas tile');
   assert.ok(
-    initialDebug.displayedFrame >= 0 || initialDebug.atlasLoaded,
-    `Expected initial frame or atlas ready, got ${JSON.stringify(initialDebug)}`
+    initialDebug.displayedFrame >= 0,
+    `Expected crisp initial frame ready, got ${JSON.stringify(initialDebug)}`
   );
 
   // Rapid forward wheel -> verify sticky stays pinned mid-hero -> rapid reverse -> converge
@@ -401,7 +402,7 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
   await page.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
   await waitForTelemetry(page);
   await page.waitForFunction(
-    () => Boolean(window.__TMR_HERO_TELEMETRY__?.()?.atlasLoaded),
+    () => (window.__TMR_HERO_TELEMETRY__?.()?.displayedFrame ?? -1) >= 0,
     undefined,
     { timeout: 6000 }
   );
@@ -410,9 +411,11 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
     coarse: window.matchMedia('(pointer: coarse)').matches,
     lenisMounted: Boolean(window.__TMR_LENIS__),
     usingMobileFrames: Boolean(window.__TMR_HERO_TELEMETRY__?.()?.usingMobileFrames),
+    atlasLoaded: Boolean(window.__TMR_HERO_TELEMETRY__?.()?.atlasLoaded),
   }));
   assert.equal(mobileMode.coarse, true, 'Mobile touch context must report coarse pointer');
-  assert.equal(mobileMode.lenisMounted, false, 'Lenis must stay unmounted on coarse touch mobile <1024px');
+  assert.equal(mobileMode.lenisMounted, true, 'R05: Restored original Lenis smooth scrolling when reduced-motion is off');
+  assert.equal(mobileMode.atlasLoaded, false, 'H01: Mobile hero must never load coarse fallback atlas');
   assert.equal(mobileMode.usingMobileFrames, true, 'Mobile hero must select mobile frame profile');
 
   for (let i = 0; i < 4; i++) {

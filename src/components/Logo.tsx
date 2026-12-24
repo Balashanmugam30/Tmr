@@ -28,7 +28,7 @@ export const Logo: React.FC<LogoProps> = ({
       <ResponsivePicture
         src={LOGO_LIGHT_TRANSPARENT_SRC}
         alt="TMR AI Car Care"
-        sizes="180px"
+        sizes="190px"
         width={144}
         height={48}
         fetchPriority="low"
@@ -42,7 +42,7 @@ export const Logo: React.FC<LogoProps> = ({
         src={LOGO_DARK_TRANSPARENT_SRC}
         alt=""
         aria-hidden="true"
-        sizes="180px"
+        sizes="190px"
         width={144}
         height={48}
         fetchPriority="low"
@@ -61,8 +61,11 @@ export const Logo: React.FC<LogoProps> = ({
     >
       {useGlass ? (
         <LiquidGlassSurface
+          tint={theme === 'light' ? 'rgba(245, 244, 239, 0.72)' : undefined}
           roundedClassName="rounded-[20px]"
-          className="h-[62px] w-[175px] sm:w-[190px] px-3.5 py-1.5 border border-white/20 group-hover:border-[#FF4B00]/60 transition-colors flex items-center justify-center"
+          className={`h-[62px] w-[175px] sm:w-[190px] px-3.5 py-1.5 border ${
+            theme === 'light' ? 'border-black/15' : 'border-white/20'
+          } group-hover:border-[#FF4B00]/60 transition-colors flex items-center justify-center`}
         >
           {content}
         </LiquidGlassSurface>

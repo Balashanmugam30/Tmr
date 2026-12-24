@@ -37,45 +37,16 @@
   object-position: 50% 50%;
 }
 
-.hero-portrait-feather {
-  display: none;
-}
-
-@media (max-width: 767px) and (orientation: portrait) {
-  .hero-stage-media {
-    top: 11svh;
-    bottom: auto;
-    height: 54svh;
-    min-height: 96vw;
-    object-fit: cover;
-    object-position: 48% 50%;
-  }
-
-  .hero-portrait-feather {
-    display: block;
-    background: linear-gradient(
-      180deg,
-      #050505 0%,
-      #050505 11%,
-      rgba(5, 5, 5, 0) 21%,
-      rgba(5, 5, 5, 0) 53%,
-      rgba(5, 5, 5, 0.92) 64%,
-      #050505 70%,
-      #050505 100%
-    );
-  }
-}
-
-/* Top-layer backdrop containment for mobile dialog navigation drawer */
+/* Top-layer backdrop containment matching ea3da97c drawer transparency without double-darkening */
 dialog.tmr-mobile-drawer:modal {
-  background-color: rgba(5, 5, 5, 0.95);
+  background-color: rgba(5, 5, 5, 0.85);
   color: #ffffff;
   overscroll-behavior: contain;
 }
 
 dialog.tmr-mobile-drawer::backdrop {
-  background: rgba(5, 5, 5, 0.78);
-  backdrop-filter: blur(8px);
+  background: transparent;
+  backdrop-filter: none;
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -87,6 +58,14 @@ dialog.tmr-mobile-drawer::backdrop {
   
   .font-manrope {
     font-family: 'Manrope', sans-serif;
+  }
+
+  .clip-path-full {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+
+  .clip-path-inset {
+    clip-path: inset(8% 8% 8% 8%);
   }
 
   /* Custom scrollbar styling */

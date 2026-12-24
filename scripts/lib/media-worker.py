@@ -17,14 +17,26 @@ def file_sha8(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:8]
 
 
-def encode_variant(im: Image.Image, fmt: str, quality: int, speed: int = 6) -> bytes:
+def encode_variant(
+    im: Image.Image,
+    fmt: str,
+    quality: int,
+    speed: int = 6,
+    lossless: bool = False,
+) -> bytes:
     buf = io.BytesIO()
     if fmt == "avif":
         save_im = im if im.mode in ("RGB", "RGBA") else im.convert("RGBA" if "A" in im.getbands() else "RGB")
-        save_im.save(buf, "AVIF", quality=quality, speed=speed)
+        if lossless:
+            save_im.save(buf, "AVIF", quality=92, speed=4)
+        else:
+            save_im.save(buf, "AVIF", quality=quality, speed=speed)
     elif fmt == "webp":
         save_im = im if im.mode in ("RGB", "RGBA") else im.convert("RGBA" if "A" in im.getbands() else "RGB")
-        save_im.save(buf, "WEBP", quality=quality, method=5)
+        if lossless:
+            save_im.save(buf, "WEBP", lossless=True, quality=100, method=5)
+        else:
+            save_im.save(buf, "WEBP", quality=quality, method=5)
     else:
         raise ValueError(f"Unsupported format: {fmt}")
     return buf.getvalue()
@@ -59,9 +71,9 @@ def build_hero_assets(repo_root: str) -> dict:
     im_mob = ImageOps.exif_transpose(Image.open(mobile_src)).convert("RGB")
 
     poster_specs = [
-        ("poster-mobile-720", im_mob, 720, 405, 54, 76),
-        ("poster-desktop-1440", im_desk, 1440, 810, 52, 76),
-        ("poster-desktop-1920", im_desk, 1920, 1080, 52, 76),
+        ("poster-mobile-720", im_mob, 960, 540, 84, 94),
+        ("poster-desktop-1440", im_desk, 1440, 810, 84, 94),
+        ("poster-desktop-1920", im_desk, 1920, 1080, 84, 94),
     ]
 
     posters = {}
@@ -125,8 +137,9 @@ def _process_single_image(args: tuple) -> tuple:
     widths = sorted(set(w for w in job["widths"] if w <= orig_w) | {min(orig_w, max(job["widths"]))})
     if not widths:
         widths = [orig_w]
-    q_avif = job.get("avifQuality", 58 if not has_alpha else 64)
-    q_webp = job.get("webpQuality", 78 if not has_alpha else 82)
+    lossless = bool(job.get("lossless", False))
+    q_avif = job.get("avifQuality", 86 if has_alpha else 82)
+    q_webp = job.get("webpQuality", 94 if has_alpha else 93)
 
     avif_sources = []
     webp_sources = []
@@ -136,8 +149,12 @@ def _process_single_image(args: tuple) -> tuple:
         h = max(1, round(orig_h * (w / orig_w)))
         resized = im_conv if (w == orig_w and h == orig_h) else im_conv.resize((w, h), Image.Resampling.LANCZOS)
         stem = f"w{w}"
-        avif_meta = write_hashed(out_subdir, stem, "avif", encode_variant(resized, "avif", q_avif, 6), w, h)
-        webp_meta = write_hashed(out_subdir, stem, "webp", encode_variant(resized, "webp", q_webp, 5), w, h)
+        avif_meta = write_hashed(
+            out_subdir, stem, "avif", encode_variant(resized, "avif", q_avif, 5, lossless=lossless), w, h
+        )
+        webp_meta = write_hashed(
+            out_subdir, stem, "webp", encode_variant(resized, "webp", q_webp, 5, lossless=lossless), w, h
+        )
         avif_sources.append({
             "url": f"/opt/images/{job['slug']}/{avif_meta['filename']}",
             "w": w,

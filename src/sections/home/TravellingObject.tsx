@@ -26,30 +26,21 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
       : false
   );
 
-  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : false
-  );
-
   useEffect(() => {
     setMounted(true);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mqDesktop = window.matchMedia('(min-width: 768px)');
     const onChange = () => setPrefersReducedMotion(mq.matches);
-    const onDesktopChange = () => setIsDesktop(mqDesktop.matches);
     onChange();
-    onDesktopChange();
     mq.addEventListener('change', onChange);
-    mqDesktop.addEventListener('change', onDesktopChange);
     return () => {
       mq.removeEventListener('change', onChange);
-      mqDesktop.removeEventListener('change', onDesktopChange);
     };
   }, []);
 
   const reduced = isReducedMotion || prefersReducedMotion;
 
   useEffect(() => {
-    if (reduced || !mounted || !isDesktop || !containerRef?.current) return;
+    if (reduced || !mounted || !containerRef?.current) return;
 
     const applyProgress = (progress: number) => {
       const el = domRef.current;
@@ -148,9 +139,9 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
     }, containerRef);
 
     return () => ctx.revert();
-  }, [mounted, reduced, isDesktop, containerRef]);
+  }, [mounted, reduced, containerRef]);
 
-  if (reduced || !mounted || !isDesktop) {
+  if (reduced || !mounted) {
     return null;
   }
 
@@ -159,7 +150,7 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
       ref={domRef}
       data-travelling-object="true"
       aria-hidden="true"
-      className="hidden md:block fixed top-0 left-0 pointer-events-none z-[120]"
+      className="fixed top-0 left-0 pointer-events-none z-[120]"
       style={{
         opacity: 0,
         visibility: 'hidden',

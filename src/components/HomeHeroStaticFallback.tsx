@@ -9,7 +9,7 @@ export const HomeHeroStaticFallback: React.FC = () => {
   return (
     <section
       aria-label="Hero showcase loading"
-      className="relative w-full bg-tmr-black z-10 h-[420svh] sm:h-[480svh] md:h-[950vh]"
+      className="relative w-full bg-tmr-black z-10 h-[800vh] supports-[height:800svh]:h-[800svh] md:h-[950vh]"
     >
       <div className="sticky top-0 left-0 h-[100svh] min-h-[100svh] w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]">
         <picture className="contents pointer-events-none">
@@ -48,11 +48,10 @@ export const HomeHeroStaticFallback: React.FC = () => {
           />
         </picture>
 
-        <div className="hero-portrait-feather absolute inset-0 pointer-events-none z-[1]" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-tmr-black/75 via-tmr-black/20 to-tmr-black/35 pointer-events-none z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-tmr-black/70 via-tmr-black/20 to-transparent pointer-events-none z-[1]" />
 
         <div className="relative z-10 w-full flex-1 min-h-0 pointer-events-none">
-          <div className="hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl z-20">
+          <div className="hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl z-20">
             <h1 className="hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5.25rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">
               THE ART OF CAR CARE.
             </h1>

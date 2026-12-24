@@ -22,30 +22,9 @@ export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, []);
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-navbar-theme]'));
-    if (sections.length === 0) {
-      updateThemeSafe('dark');
-      return;
-    }
+    let initRaf: number | null = null;
+    let observedSections: HTMLElement[] = [];
 
-    // One-time route-mount measurement via rAF (never on per-pixel scroll).
-    const initRaf = window.requestAnimationFrame(() => {
-      const navbarTop = 0;
-      const navbarBottom = 120;
-      let initialTheme: NavbarTheme = 'dark';
-      for (const section of sections) {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= navbarBottom && rect.bottom >= navbarTop) {
-          const attrTheme = section.getAttribute('data-navbar-theme');
-          if (attrTheme === 'light' || attrTheme === 'dark') {
-            initialTheme = attrTheme;
-          }
-        }
-      }
-      updateThemeSafe(initialTheme);
-    });
-
-    // IntersectionObserver monitors only top viewport strip without scroll layout reflows.
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -63,10 +42,68 @@ export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }
     );
 
-    sections.forEach((section) => observer.observe(section));
+    const evaluateCurrentTheme = (sections: HTMLElement[]) => {
+      if (initRaf !== null) {
+        window.cancelAnimationFrame(initRaf);
+      }
+      if (sections.length === 0) {
+        updateThemeSafe('dark');
+        return;
+      }
+
+      // One-time route/lazy-mount measurement via rAF (never on per-pixel scroll).
+      initRaf = window.requestAnimationFrame(() => {
+        initRaf = null;
+        const navbarTop = 0;
+        const navbarBottom = 120;
+        let initialTheme: NavbarTheme = 'dark';
+        for (const section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= navbarBottom && rect.bottom >= navbarTop) {
+            const attrTheme = section.getAttribute('data-navbar-theme');
+            if (attrTheme === 'light' || attrTheme === 'dark') {
+              initialTheme = attrTheme;
+            }
+          }
+        }
+        updateThemeSafe(initialTheme);
+      });
+    };
+
+    const syncSections = (forceEvaluate = false) => {
+      const nextSections = Array.from(document.querySelectorAll<HTMLElement>('[data-navbar-theme]'));
+      const changed =
+        nextSections.length !== observedSections.length ||
+        nextSections.some((el, idx) => el !== observedSections[idx]);
+
+      if (!changed && !forceEvaluate) return;
+
+      if (changed) {
+        observer.disconnect();
+        observedSections = nextSections;
+        nextSections.forEach((section) => observer.observe(section));
+      }
+
+      evaluateCurrentTheme(observedSections);
+    };
+
+    syncSections(true);
+
+    const mutationObserver = new MutationObserver(() => {
+      syncSections(false);
+    });
+    if (document.body) {
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-navbar-theme'],
+      });
+    }
 
     return () => {
-      window.cancelAnimationFrame(initRaf);
+      if (initRaf !== null) window.cancelAnimationFrame(initRaf);
+      mutationObserver.disconnect();
       observer.disconnect();
     };
   }, [location.pathname, location.search, updateThemeSafe]);

@@ -117,7 +117,7 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
             opacity,
             zIndex,
             transformPerspective: 1200,
-            duration: 0.85,
+            duration: 0.95,
             ease: 'power2.out',
             overwrite: 'auto',
           });
@@ -271,8 +271,8 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
       aria-label="TMR Product Vault Curved Runway"
     >
       {/* Edge Fade Masks */}
-      <div className="absolute top-0 bottom-0 left-0 w-12 sm:w-36 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
-      <div className="absolute top-0 bottom-0 right-0 w-12 sm:w-36 bg-gradient-to-l from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
+      <div className="absolute top-0 bottom-0 left-0 w-24 sm:w-48 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
+      <div className="absolute top-0 bottom-0 right-0 w-24 sm:w-48 bg-gradient-to-l from-[#050505] via-[#050505]/80 to-transparent z-40 pointer-events-none" />
 
       {/* 3D Perspective Curved Arc Stage */}
       <div
@@ -318,7 +318,7 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
                 style={{ transformStyle: 'preserve-3d' }}
               >
                 <div
-                  className={`relative w-48 sm:w-60 md:w-72 lg:w-80 h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden transition-colors duration-500 ${
+                  className={`relative w-48 sm:w-60 md:w-72 lg:w-80 h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden transition-all duration-700 ${
                     isActive
                       ? 'bg-[#141414] border-2 border-[#FF4B00]/60 shadow-[0_25px_50px_rgba(0,0,0,0.9)]'
                       : 'bg-[#111111]/90 border border-white/10 shadow-[0_15px_30px_rgba(0,0,0,0.6)]'
@@ -333,12 +333,12 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
                     <ResponsivePicture
                       src={prod.image}
                       alt={prod.name}
-                      sizes="(max-width: 768px) 192px, 320px"
-                      width={260}
-                      height={260}
+                      sizes="(max-width: 768px) 280px, 420px"
+                      width={320}
+                      height={320}
                       loading={isActive || Math.abs(idx - activeIndex) <= 1 ? 'eager' : 'lazy'}
                       fetchPriority={isActive ? 'high' : undefined}
-                      className={`max-h-full w-auto object-contain transition-transform duration-500 ${
+                      className={`max-h-full w-auto object-contain transition-all duration-700 ${
                         isActive
                           ? 'scale-105 drop-shadow-[0_15px_25px_rgba(0,0,0,0.9)]'
                           : 'drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] filter brightness-90'

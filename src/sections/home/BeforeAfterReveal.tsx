@@ -1,6 +1,6 @@
 import React from 'react';
 import { ReactCompareSlider, ReactCompareSliderImage, ReactCompareSliderHandle } from 'react-compare-slider';
-import { getImageManifestEntry, getOptimizedImageUrl } from '@/utils/media';
+import { getImageManifestEntry } from '@/utils/media';
 
 interface BeforeAfterRevealProps {
   beforeImage?: string;
@@ -30,7 +30,7 @@ export const BeforeAfterReveal: React.FC<BeforeAfterRevealProps> = ({
         itemOne={
           <div className="relative w-full h-full">
             <ReactCompareSliderImage
-              src={getOptimizedImageUrl(beforeImage, 1200)}
+              src={beforeImage}
               alt={beforeAlt}
               width={beforeMeta?.width}
               height={beforeMeta?.height}
@@ -46,7 +46,7 @@ export const BeforeAfterReveal: React.FC<BeforeAfterRevealProps> = ({
         itemTwo={
           <div className="relative w-full h-full">
             <ReactCompareSliderImage
-              src={getOptimizedImageUrl(afterImage, 1200)}
+              src={afterImage}
               alt={afterAlt}
               width={afterMeta?.width}
               height={afterMeta?.height}

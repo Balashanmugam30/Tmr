@@ -44,6 +44,8 @@ export interface QueuedFrameJob {
   role: JobRole;
   distance: number;
   ladderOrder: number;
+  enqueuedAt?: number;
+  generationId?: number;
 }
 
 export interface HeroTierProfile {
@@ -56,10 +58,37 @@ export interface HeroTierProfile {
   concurrency: number;
   forwardWindow: number;
   reverseWindow: number;
+  initialNearbyWindow: number;
   keyframeStride: number;
   requestTimeoutMs: number;
   allowBackgroundWarmup: boolean;
 }
+
+export interface AdaptiveRuntimeState {
+  ewmaNetworkMs: number;
+  ewmaDecodeMs: number;
+  sampleCount: number;
+  lastEvaluatedAt: number;
+  unhealthyWindows: number;
+  healthyWindows: number;
+  lastTierChangeAt: number;
+  concurrency: number;
+  constrained: boolean;
+  tierChanges: number;
+}
+
+export const ADAPTIVE_POLICY_CONFIG = {
+  ewmaAlpha: 0.2,
+  minSamples: 8,
+  evalIntervalMs: 1000,
+  unhealthyWindowsForStepDown: 3,
+  healthyWindowsForRecovery: 5,
+  minTierChangeIntervalMs: 3000,
+  networkUnhealthyMs: 420,
+  networkSevereMs: 750,
+  decodeUnhealthyMs: 110,
+  decodeSevereMs: 180,
+} as const;
 
 export interface HeroGeometry {
   containerTop: number;
@@ -124,7 +153,7 @@ export interface RenderSourceSelection {
 }
 
 export function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
+  return Math.max(min, Math.min(max, value));
 }
 
 export function estimateFrameByteSize(width: number, height: number): number {
@@ -134,25 +163,22 @@ export function estimateFrameByteSize(width: number, height: number): number {
 }
 
 export function getFrameUrl(frameIndex: number, useMobileFrames: boolean): string {
-  const frameNumber = String(clamp(frameIndex, 0, LAST_FRAME_INDEX) + 1).padStart(4, '0');
-  const dir = useMobileFrames ? 'hero-sequence-mobile' : 'hero-sequence';
-  return `/${dir}/frame-${frameNumber}.webp`;
+  const safeIdx = clamp(Math.round(frameIndex), 0, LAST_FRAME_INDEX);
+  const padded = String(safeIdx + 1).padStart(4, '0');
+  return useMobileFrames
+    ? `/hero-sequence-mobile/frame-${padded}.webp`
+    : `/hero-sequence/frame-${padded}.webp`;
 }
 
-const FOCAL_ANCHORS: Array<[number, number]> = [
-  [0, 0.50],
-  [60, 0.45],
-  [180, 0.43],
-  [620, 0.44],
-  [760, 0.37],
-  [860, 0.48],
-  [959, 0.48],
+// Smooth focal anchor points (x-ratio across 16:9 width) retained for compatibility
+const FOCAL_ANCHORS: ReadonlyArray<[number, number]> = [
+  [0, 0.48],
+  [240, 0.42],
+  [480, 0.5],
+  [720, 0.56],
+  [959, 0.5],
 ];
 
-/**
- * Piecewise-linear horizontal focal coordinate (0..1) tracking the vehicle subject,
- * DRL headlights, and rotary polisher across the 960-frame sequence on portrait mobile screens.
- */
 export function getMobileFocalX(frameIndex: number): number {
   const clamped = clamp(frameIndex, 0, LAST_FRAME_INDEX);
   for (let i = 1; i < FOCAL_ANCHORS.length; i++) {
@@ -167,34 +193,21 @@ export function getMobileFocalX(frameIndex: number): number {
 }
 
 /**
- * Computes drawImage destination rect for both desktop/landscape cover fill and portrait mobile
- * studio-blended framing (preserving ~2.4x more horizontal vehicle silhouette on narrow viewports).
+ * Computes full-bleed cover drawImage destination rect across desktop and mobile viewports,
+ * restoring original edge-to-edge composition from baseline commit ea3da97c (H05).
  */
 export function computeHeroCanvasRect(params: {
   canvasW: number;
   canvasH: number;
   mediaW: number;
   mediaH: number;
-  isPortraitMobile: boolean;
-  focalX: number;
+  isPortraitMobile?: boolean;
+  focalX?: number;
 }): { offsetX: number; offsetY: number; drawWidth: number; drawHeight: number } {
-  const { canvasW, canvasH, mediaW, mediaH, isPortraitMobile, focalX } = params;
+  const { canvasW, canvasH, mediaW, mediaH } = params;
   const imgRatio = mediaW / Math.max(1, mediaH);
-
-  if (isPortraitMobile) {
-    // Frame the 16:9 vehicle horizontally (~60-66% visible width) centered around the active focal subject
-    const stageTop = canvasH * 0.11;
-    const stageHeight = Math.max(canvasW * 0.96, canvasH * 0.54);
-    const drawHeight = stageHeight;
-    const drawWidth = Math.max(canvasW * 1.56, drawHeight * imgRatio);
-    const maxOverflowX = Math.max(0, drawWidth - canvasW);
-    const clampedFocal = clamp(focalX, 0.25, 0.75);
-    const offsetX = -maxOverflowX * clampedFocal;
-    const offsetY = stageTop;
-    return { offsetX, offsetY, drawWidth, drawHeight };
-  }
-
   const canvasRatio = canvasW / Math.max(1, canvasH);
+
   if (canvasRatio > imgRatio) {
     const drawWidth = canvasW;
     const drawHeight = canvasW / imgRatio;
@@ -216,21 +229,26 @@ export function computeHeroCanvasRect(params: {
   };
 }
 
+/**
+ * Separates device visual-quality selection (desktop vs mobile frames, H02 budgets)
+ * from network scheduling classification (concurrency & warmups, H04).
+ */
 export function detectHeroProfile(): HeroTierProfile {
   if (typeof window === 'undefined') {
     return {
       tierName: 'standard-desktop',
       useMobileFrames: false,
       isSlowNetwork: false,
-      maxCacheSize: 32,
-      maxCacheBytes: 160 * 1024 * 1024,
-      maxDpr: 1.5,
-      concurrency: 4,
-      forwardWindow: 12,
-      reverseWindow: 8,
-      keyframeStride: 32,
-      requestTimeoutMs: 4200,
-      allowBackgroundWarmup: false,
+      maxCacheSize: 96,
+      maxCacheBytes: 384 * 1024 * 1024,
+      maxDpr: 2,
+      concurrency: 6,
+      forwardWindow: 32,
+      reverseWindow: 16,
+      initialNearbyWindow: 24,
+      keyframeStride: 24,
+      requestTimeoutMs: 5000,
+      allowBackgroundWarmup: true,
     };
   }
 
@@ -246,39 +264,23 @@ export function detectHeroProfile(): HeroTierProfile {
   const isMobileViewport = window.innerWidth < 768;
   const isSlowNetwork =
     saveData || effectiveType === 'slow-2g' || effectiveType === '2g' || effectiveType === '3g';
-  const useMobileFrames = isMobileViewport || saveData;
 
-  if (isSlowNetwork) {
-    return {
-      tierName: 'slow-network',
-      useMobileFrames: true,
-      isSlowNetwork: true,
-      maxCacheSize: 24,
-      maxCacheBytes: 36 * 1024 * 1024,
-      maxDpr: isMobileViewport ? 1.15 : 1.25,
-      concurrency: 2,
-      forwardWindow: 6,
-      reverseWindow: 4,
-      keyframeStride: 64,
-      requestTimeoutMs: 6500,
-      allowBackgroundWarmup: true,
-    };
-  }
-
+  // Visual source strictly follows viewport class so slow network never forces mobile assets on desktop (H04)
   if (isMobileViewport && (memoryGb <= 3 || cores <= 2)) {
     return {
       tierName: 'low-memory-mobile',
       useMobileFrames: true,
-      isSlowNetwork: false,
-      maxCacheSize: 28,
-      maxCacheBytes: 40 * 1024 * 1024,
-      maxDpr: 1.25,
-      concurrency: 3,
-      forwardWindow: 8,
-      reverseWindow: 5,
-      keyframeStride: 48,
-      requestTimeoutMs: 5500,
-      allowBackgroundWarmup: true,
+      isSlowNetwork,
+      maxCacheSize: 48,
+      maxCacheBytes: 64 * 1024 * 1024,
+      maxDpr: 2,
+      concurrency: 2,
+      forwardWindow: 12,
+      reverseWindow: 6,
+      initialNearbyWindow: 8,
+      keyframeStride: 32,
+      requestTimeoutMs: isSlowNetwork ? 7500 : 5800,
+      allowBackgroundWarmup: !saveData,
     };
   }
 
@@ -286,16 +288,17 @@ export function detectHeroProfile(): HeroTierProfile {
     return {
       tierName: 'standard-mobile',
       useMobileFrames: true,
-      isSlowNetwork: false,
-      maxCacheSize: 40,
-      maxCacheBytes: 64 * 1024 * 1024,
-      maxDpr: 1.35,
-      concurrency: 4,
-      forwardWindow: 10,
-      reverseWindow: 6,
-      keyframeStride: 32,
-      requestTimeoutMs: 4800,
-      allowBackgroundWarmup: true,
+      isSlowNetwork,
+      maxCacheSize: 72,
+      maxCacheBytes: 128 * 1024 * 1024,
+      maxDpr: 2,
+      concurrency: isSlowNetwork ? 2 : 4,
+      forwardWindow: 20,
+      reverseWindow: 10,
+      initialNearbyWindow: 16,
+      keyframeStride: 28,
+      requestTimeoutMs: isSlowNetwork ? 7500 : 5200,
+      allowBackgroundWarmup: !saveData,
     };
   }
 
@@ -303,61 +306,202 @@ export function detectHeroProfile(): HeroTierProfile {
     return {
       tierName: 'high-desktop',
       useMobileFrames: false,
-      isSlowNetwork: false,
-      maxCacheSize: 40,
-      maxCacheBytes: 240 * 1024 * 1024,
-      maxDpr: 1.75,
-      concurrency: 6,
-      forwardWindow: 16,
-      reverseWindow: 10,
-      keyframeStride: 24,
-      requestTimeoutMs: 4200,
-      allowBackgroundWarmup: true,
+      isSlowNetwork,
+      maxCacheSize: 120,
+      maxCacheBytes: 512 * 1024 * 1024,
+      maxDpr: 2,
+      concurrency: isSlowNetwork ? 3 : 8,
+      forwardWindow: 40,
+      reverseWindow: 20,
+      initialNearbyWindow: 24,
+      keyframeStride: 20,
+      requestTimeoutMs: isSlowNetwork ? 7500 : 4800,
+      allowBackgroundWarmup: !saveData,
     };
   }
 
   return {
     tierName: 'standard-desktop',
     useMobileFrames: false,
-    isSlowNetwork: false,
-    maxCacheSize: 32,
-    maxCacheBytes: 160 * 1024 * 1024,
-    maxDpr: 1.5,
-    concurrency: 4,
-    forwardWindow: 12,
-    reverseWindow: 8,
-    keyframeStride: 32,
-    requestTimeoutMs: 4400,
-    allowBackgroundWarmup: true,
+    isSlowNetwork,
+    maxCacheSize: 96,
+    maxCacheBytes: 384 * 1024 * 1024,
+    maxDpr: 2,
+    concurrency: isSlowNetwork ? 3 : 6,
+    forwardWindow: 32,
+    reverseWindow: 16,
+    initialNearbyWindow: 24,
+    keyframeStride: 24,
+    requestTimeoutMs: isSlowNetwork ? 7500 : 5000,
+    allowBackgroundWarmup: !saveData,
+  };
+}
+
+export function createAdaptiveRuntimeState(
+  base: HeroTierProfile,
+  now = typeof performance !== 'undefined' ? performance.now() : 0
+): AdaptiveRuntimeState {
+  return {
+    ewmaNetworkMs: base.isSlowNetwork ? 520 : base.useMobileFrames ? 180 : 120,
+    ewmaDecodeMs: base.useMobileFrames ? 22 : 18,
+    sampleCount: 0,
+    lastEvaluatedAt: now,
+    unhealthyWindows: 0,
+    healthyWindows: 0,
+    lastTierChangeAt: 0,
+    concurrency: base.concurrency,
+    constrained: base.isSlowNetwork,
+    tierChanges: 0,
   };
 }
 
 /**
- * Smoothly adapts effective fetch windows and concurrency from measured runtime load & decode latency
- * without oscillating aggressively when capabilities stabilize.
+ * Hysteresis-protected EWMA controller (alpha=0.2, min 8 samples, 1s windows, 3 unhealthy down / 5 healthy up, 3s cooldown).
+ * Modulates network scheduling concurrency & speculative windows by +-1 step without downgrading image quality.
+ */
+export function recordAdaptiveRuntimeSample(
+  prev: AdaptiveRuntimeState,
+  sample: { networkMs: number; decodeMs: number; now: number },
+  base: HeroTierProfile
+): AdaptiveRuntimeState {
+  const alpha = ADAPTIVE_POLICY_CONFIG.ewmaAlpha;
+  const safeNet = Math.max(0, sample.networkMs);
+  const safeDec = Math.max(0, sample.decodeMs);
+  const ewmaNetworkMs =
+    prev.sampleCount === 0 ? safeNet : prev.ewmaNetworkMs * (1 - alpha) + safeNet * alpha;
+  const ewmaDecodeMs =
+    prev.sampleCount === 0 ? safeDec : prev.ewmaDecodeMs * (1 - alpha) + safeDec * alpha;
+  const sampleCount = prev.sampleCount + 1;
+
+  if (
+    sampleCount < ADAPTIVE_POLICY_CONFIG.minSamples ||
+    sample.now - prev.lastEvaluatedAt < ADAPTIVE_POLICY_CONFIG.evalIntervalMs
+  ) {
+    return {
+      ...prev,
+      ewmaNetworkMs,
+      ewmaDecodeMs,
+      sampleCount,
+    };
+  }
+
+  const isUnhealthy =
+    ewmaNetworkMs > ADAPTIVE_POLICY_CONFIG.networkUnhealthyMs ||
+    ewmaDecodeMs > ADAPTIVE_POLICY_CONFIG.decodeUnhealthyMs;
+  const isHealthy =
+    ewmaNetworkMs <= ADAPTIVE_POLICY_CONFIG.networkUnhealthyMs * 0.8 &&
+    ewmaDecodeMs <= ADAPTIVE_POLICY_CONFIG.decodeUnhealthyMs * 0.8;
+
+  const unhealthyWindows = isUnhealthy ? prev.unhealthyWindows + 1 : 0;
+  const healthyWindows = isHealthy ? prev.healthyWindows + 1 : 0;
+  const minConcurrency = base.useMobileFrames ? 2 : Math.min(2, base.concurrency);
+  const cooldownElapsed =
+    prev.lastTierChangeAt === 0 ||
+    sample.now - prev.lastTierChangeAt >= ADAPTIVE_POLICY_CONFIG.minTierChangeIntervalMs;
+
+  let concurrency = clamp(prev.concurrency, minConcurrency, base.concurrency);
+  let lastTierChangeAt = prev.lastTierChangeAt;
+  let tierChanges = prev.tierChanges;
+
+  if (
+    cooldownElapsed &&
+    unhealthyWindows >= ADAPTIVE_POLICY_CONFIG.unhealthyWindowsForStepDown &&
+    concurrency > minConcurrency
+  ) {
+    concurrency -= 1;
+    lastTierChangeAt = sample.now;
+    tierChanges += 1;
+    return {
+      ewmaNetworkMs,
+      ewmaDecodeMs,
+      sampleCount,
+      lastEvaluatedAt: sample.now,
+      unhealthyWindows: 0,
+      healthyWindows: 0,
+      lastTierChangeAt,
+      concurrency,
+      constrained: concurrency < base.concurrency || base.isSlowNetwork,
+      tierChanges,
+    };
+  }
+
+  if (
+    cooldownElapsed &&
+    healthyWindows >= ADAPTIVE_POLICY_CONFIG.healthyWindowsForRecovery &&
+    concurrency < base.concurrency
+  ) {
+    concurrency += 1;
+    lastTierChangeAt = sample.now;
+    tierChanges += 1;
+    return {
+      ewmaNetworkMs,
+      ewmaDecodeMs,
+      sampleCount,
+      lastEvaluatedAt: sample.now,
+      unhealthyWindows: 0,
+      healthyWindows: 0,
+      lastTierChangeAt,
+      concurrency,
+      constrained: concurrency < base.concurrency || base.isSlowNetwork,
+      tierChanges,
+    };
+  }
+
+  return {
+    ewmaNetworkMs,
+    ewmaDecodeMs,
+    sampleCount,
+    lastEvaluatedAt: sample.now,
+    unhealthyWindows,
+    healthyWindows,
+    lastTierChangeAt,
+    concurrency,
+    constrained: concurrency < base.concurrency || isUnhealthy || base.isSlowNetwork,
+    tierChanges,
+  };
+}
+
+export function getAdaptiveWindows(
+  base: HeroTierProfile,
+  state: AdaptiveRuntimeState
+): { concurrency: number; forwardWindow: number; reverseWindow: number; constrained: boolean } {
+  const ratio = clamp(state.concurrency / Math.max(1, base.concurrency), 0.25, 1);
+  return {
+    concurrency: clamp(state.concurrency, 2, base.concurrency),
+    forwardWindow: Math.max(6, Math.round(base.forwardWindow * ratio)),
+    reverseWindow: Math.max(4, Math.round(base.reverseWindow * ratio)),
+    constrained: state.constrained || state.concurrency < base.concurrency,
+  };
+}
+
+/**
+ * Compatibility helper retained for unit/benchmark callers: maps separated/stateless metrics to scheduling windows.
  */
 export function adaptProfileForRuntime(
   base: HeroTierProfile,
   metrics: { ewmaLoadMs: number; avgDecodeMs: number }
 ): { concurrency: number; forwardWindow: number; reverseWindow: number; constrained: boolean } {
   const { ewmaLoadMs, avgDecodeMs } = metrics;
-  const severelyConstrained = ewmaLoadMs > 750 || avgDecodeMs > 180;
-  const moderatelyConstrained = ewmaLoadMs > 420 || avgDecodeMs > 110;
+  const severelyConstrained =
+    ewmaLoadMs > ADAPTIVE_POLICY_CONFIG.networkSevereMs ||
+    avgDecodeMs > ADAPTIVE_POLICY_CONFIG.decodeSevereMs;
+  const moderatelyConstrained =
+    ewmaLoadMs > ADAPTIVE_POLICY_CONFIG.networkUnhealthyMs ||
+    avgDecodeMs > ADAPTIVE_POLICY_CONFIG.decodeUnhealthyMs;
 
   if (severelyConstrained) {
-    const extremelySlow = ewmaLoadMs > 1200;
     return {
       concurrency: Math.max(2, Math.min(base.concurrency, 3)),
-      forwardWindow: Math.max(3, Math.floor(base.forwardWindow * (extremelySlow ? 0.38 : 0.55))),
-      reverseWindow: Math.max(2, Math.floor(base.reverseWindow * (extremelySlow ? 0.4 : 0.5))),
+      forwardWindow: Math.max(6, Math.floor(base.forwardWindow * 0.55)),
+      reverseWindow: Math.max(4, Math.floor(base.reverseWindow * 0.5)),
       constrained: true,
     };
   }
   if (moderatelyConstrained) {
     return {
-      concurrency: Math.max(3, Math.min(base.concurrency, 4)),
-      forwardWindow: Math.max(5, Math.floor(base.forwardWindow * 0.75)),
-      reverseWindow: Math.max(4, Math.floor(base.reverseWindow * 0.75)),
+      concurrency: Math.max(3, Math.min(base.concurrency, Math.max(3, base.concurrency - 1))),
+      forwardWindow: Math.max(8, Math.floor(base.forwardWindow * 0.75)),
+      reverseWindow: Math.max(5, Math.floor(base.reverseWindow * 0.75)),
       constrained: true,
     };
   }
@@ -365,7 +509,7 @@ export function adaptProfileForRuntime(
     concurrency: base.concurrency,
     forwardWindow: base.forwardWindow,
     reverseWindow: base.reverseWindow,
-    constrained: false,
+    constrained: base.isSlowNetwork,
   };
 }
 
@@ -418,62 +562,55 @@ export function buildKeyframePlan(stride: number): KeyframePlan {
   }
 
   const bisected: number[] = [];
-  const pushed = new Set<number>();
-  const addFrame = (idx: number) => {
-    if (!pushed.has(idx)) {
-      pushed.add(idx);
+  const added = new Set<number>();
+  const addIdx = (idx: number) => {
+    if (!added.has(idx)) {
+      added.add(idx);
       bisected.push(idx);
     }
   };
 
-  addFrame(raw[0]);
-  addFrame(raw[raw.length - 1]);
+  addIdx(raw[0]);
+  addIdx(raw[raw.length - 1]);
 
-  if (raw.length > 2) {
-    const segments: Array<[number, number]> = [[1, raw.length - 2]];
-    while (segments.length > 0) {
-      const nextRound: Array<[number, number]> = [];
-      for (const [lo, hi] of segments) {
-        if (lo > hi) continue;
-        const mid = (lo + hi) >> 1;
-        addFrame(raw[mid]);
-        if (lo <= mid - 1) nextRound.push([lo, mid - 1]);
-        if (mid + 1 <= hi) nextRound.push([mid + 1, hi]);
-      }
-      segments.length = 0;
-      for (const seg of nextRound) {
-        segments.push(seg);
-      }
-    }
+  const queue: Array<[number, number]> = [[0, raw.length - 1]];
+  let head = 0;
+  while (head < queue.length) {
+    const [lo, hi] = queue[head++];
+    if (hi - lo <= 1) continue;
+    const mid = Math.floor((lo + hi) / 2);
+    addIdx(raw[mid]);
+    queue.push([lo, mid]);
+    queue.push([mid, hi]);
   }
 
   const orderMap = new Map<number, number>();
-  bisected.forEach((frameIndex, pos) => {
-    orderMap.set(frameIndex, pos);
-  });
+  bisected.forEach((frameIdx, order) => orderMap.set(frameIdx, order));
 
   return {
     sorted: raw,
     bisected,
-    set: new Set(raw),
+    set: added,
     orderMap,
   };
 }
 
 export function estimateThroughputFramesPerSec(profile: HeroTierProfile, ewmaLoadMs: number): number {
-  const safeLatency = clamp(ewmaLoadMs, 35, 2000);
-  return (profile.concurrency * 1000) / safeLatency;
+  const safeMs = Math.max(35, ewmaLoadMs);
+  return (profile.concurrency * 1000) / safeMs;
 }
 
 export function computeAdaptiveStride(
   velocityFramesPerSec: number,
   throughputFramesPerSec: number
 ): 1 | 2 | 4 | 8 {
-  const cap = Math.max(8, throughputFramesPerSec);
-  if (velocityFramesPerSec <= cap * 0.9) return 1;
-  if (velocityFramesPerSec <= cap * 2.0) return 2;
-  if (velocityFramesPerSec <= cap * 4.2) return 4;
-  return 8;
+  if (velocityFramesPerSec <= Math.max(12, throughputFramesPerSec * 1.15)) {
+    return 1;
+  }
+  const ratio = velocityFramesPerSec / Math.max(1, throughputFramesPerSec);
+  if (ratio >= 6.5) return 8;
+  if (ratio >= 3.2) return 4;
+  return 2;
 }
 
 export function computeVelocityLeadFrames(params: {
@@ -481,19 +618,15 @@ export function computeVelocityLeadFrames(params: {
   ewmaLoadMs: number;
   stride: 1 | 2 | 4 | 8;
   isSettling: boolean;
+  horizonSeconds?: number;
 }): number {
-  const { velocityFramesPerSec, ewmaLoadMs, stride, isSettling } = params;
-  if (isSettling || stride === 1 || velocityFramesPerSec < 16) {
-    return 0;
-  }
-  const ewmaSec = clamp(ewmaLoadMs / 1000, 0.05, 0.9);
-  const rawLead = Math.round(velocityFramesPerSec * ewmaSec * 0.55);
-  return clamp(rawLead, 2, 18);
+  if (params.isSettling) return 0;
+  const horizonSec = clamp(params.horizonSeconds ?? 0.2, 0.15, 0.25);
+  const rawLead = Math.round(params.velocityFramesPerSec * horizonSec);
+  const minLead = params.stride >= 4 ? params.stride : params.velocityFramesPerSec >= 18 ? 2 : 0;
+  return clamp(Math.max(rawLead, minLead), 0, 28);
 }
 
-/**
- * Non-destructively update the persistent priority queue map.
- */
 export function updatePriorityQueue(params: {
   queueMap: Map<number, QueuedFrameJob>;
   target: number;
@@ -509,6 +642,7 @@ export function updatePriorityQueue(params: {
   includeKeyframes: boolean;
   isSettling: boolean;
   allowDenseRefinement: boolean;
+  generationId?: number;
 }): void {
   const {
     queueMap,
@@ -525,13 +659,14 @@ export function updatePriorityQueue(params: {
     includeKeyframes,
     isSettling,
     allowDenseRefinement,
+    generationId = 0,
   } = params;
 
-  const aheadSlots = stride === 1 ? profile.forwardWindow : Math.min(8, Math.ceil(profile.forwardWindow / 2));
+  const aheadSlots = stride === 1 ? profile.forwardWindow : Math.min(12, Math.ceil(profile.forwardWindow / 2));
   const reverseSlots = stride >= 4 ? Math.min(4, profile.reverseWindow) : profile.reverseWindow;
   const maxLocalRetentionRadius = isSettling
-    ? Math.max(4, Math.min(aheadSlots, 4))
-    : Math.max(profile.forwardWindow * Math.max(1, Math.min(stride, 4)), 32);
+    ? Math.max(8, Math.min(profile.forwardWindow, 16))
+    : Math.max(profile.forwardWindow * Math.max(1, Math.min(stride, 3)), 40);
 
   for (const [idx, job] of queueMap.entries()) {
     const isTarget = idx === target;
@@ -554,7 +689,7 @@ export function updatePriorityQueue(params: {
 
     const dist = Math.abs(idx - target);
     const signedOffset = (idx - target) * direction;
-    const isTrailingOverBudget = isSettling && !isTarget && signedOffset < -2;
+    const isTrailingOverBudget = isSettling && !isTarget && signedOffset < -reverseSlots;
     if (!isTarget && (dist > maxLocalRetentionRadius || isTrailingOverBudget)) {
       queueMap.delete(idx);
       continue;
@@ -565,6 +700,7 @@ export function updatePriorityQueue(params: {
     job.role = 'refine';
   }
 
+  const now = typeof performance !== 'undefined' ? performance.now() : 0;
   const upsert = (index: number, priority: JobPriority, role: JobRole) => {
     if (index < 0 || index > LAST_FRAME_INDEX) return;
     const isTarget = index === target;
@@ -580,6 +716,7 @@ export function updatePriorityQueue(params: {
         existing.role = role;
       }
       existing.distance = dist;
+      existing.generationId = generationId;
       return;
     }
 
@@ -589,29 +726,27 @@ export function updatePriorityQueue(params: {
       role,
       distance: dist,
       ladderOrder,
+      enqueuedAt: now,
+      generationId,
     });
   };
 
+  // Exact current/settled target is ALWAYS P0 (never demoted behind speculative lead)
+  upsert(target, JobPriority.TARGET, 'target');
+
+  if (target <= 8) upsert(0, JobPriority.TARGET, 'target');
+  if (target >= LAST_FRAME_INDEX - 8) upsert(LAST_FRAME_INDEX, JobPriority.TARGET, 'target');
+
   const effectiveLead =
     !isSettling && leadFrames > 0 ? clamp(target + direction * leadFrames, 0, LAST_FRAME_INDEX) : target;
-  upsert(effectiveLead, JobPriority.TARGET, 'target');
   if (effectiveLead !== target) {
-    upsert(target, JobPriority.RUNWAY, 'runway');
+    upsert(effectiveLead, JobPriority.RUNWAY, 'runway');
   }
 
-  // On slow/mobile or throttled runtime while settling an uncached target, prioritize target + 1 neighbor first
-  // so scarce HTTP concurrency isn't saturated with surrounding frames ahead of exact convergence.
-  const deferNeighborsForSlowTarget =
-    isSettling &&
-    (profile.isSlowNetwork || profile.useMobileFrames || profile.concurrency <= 4) &&
-    !cacheHas(target);
-  if (deferNeighborsForSlowTarget) {
+  // While settling an uncached target on constrained devices/networks, promote target + immediate neighbor first
+  if (isSettling && !cacheHas(target) && (profile.isSlowNetwork || profile.concurrency <= 3)) {
     for (const [k, existingJob] of queueMap.entries()) {
-      if (
-        k !== target &&
-        k !== target + direction &&
-        existingJob.priority >= JobPriority.REVERSE
-      ) {
+      if (k !== target && k !== target + direction && existingJob.priority >= JobPriority.REVERSE) {
         queueMap.delete(k);
       }
     }
@@ -619,25 +754,30 @@ export function updatePriorityQueue(params: {
     return;
   }
 
-  // Compact idle/minimal warmup pre-scroll: avoid eager 15-19 frame bursts at initial paint
+  // Initial post-paint boot preparation: bounded nearby window + endpoint + sparse high-quality keyframes
   if (!allowDenseRefinement && isSettling) {
-    const idleAhead = profile.useMobileFrames ? 1 : 2;
-    for (let s = 1; s <= idleAhead; s++) {
-      upsert(target + direction * s, JobPriority.RUNWAY, 'runway');
+    const nearbyCount = Math.min(profile.initialNearbyWindow, aheadSlots);
+    for (let s = 1; s <= nearbyCount; s++) {
+      upsert(
+        target + direction * s,
+        s <= 4 ? JobPriority.RUNWAY : JobPriority.BACKGROUND,
+        s <= 4 ? 'runway' : 'background'
+      );
+    }
+    upsert(LAST_FRAME_INDEX, JobPriority.KEYFRAME, 'keyframe');
+    if (includeKeyframes && profile.allowBackgroundWarmup) {
+      for (const k of keyframePlan.bisected) {
+        upsert(k, JobPriority.KEYFRAME, 'keyframe');
+      }
     }
     return;
   }
 
-  // Keep post-settle buffer compact across tiers so lingering background prefetches drain in a single batch
-  const boundedAhead = isSettling
-    ? Math.min(4, aheadSlots)
-    : aheadSlots;
-  const boundedReverse = isSettling
-    ? Math.min(profile.isSlowNetwork || profile.useMobileFrames ? 2 : 2, reverseSlots)
-    : reverseSlots;
+  const boundedAhead = isSettling ? Math.min(8, aheadSlots) : aheadSlots;
+  const boundedReverse = isSettling ? Math.min(4, reverseSlots) : reverseSlots;
 
   if (stride === 1) {
-    const immediateAhead = Math.min(4, boundedAhead);
+    const immediateAhead = Math.min(6, boundedAhead);
     for (let s = 1; s <= immediateAhead; s++) {
       upsert(target + direction * s, JobPriority.RUNWAY, 'runway');
     }
@@ -645,15 +785,15 @@ export function updatePriorityQueue(params: {
       upsert(target + direction * s, JobPriority.REFINE, 'refine');
     }
   } else {
-    const runwayOrigin = effectiveLead;
+    const origin = target;
     const alignedStart =
       direction > 0
-        ? Math.ceil((runwayOrigin + 1) / stride) * stride
-        : Math.floor((runwayOrigin - 1) / stride) * stride;
+        ? Math.ceil((origin + 1) / stride) * stride
+        : Math.floor((origin - 1) / stride) * stride;
     for (let step = 0; step < boundedAhead; step++) {
       const candidate = alignedStart + direction * step * stride;
       if (candidate < 0 || candidate > LAST_FRAME_INDEX) break;
-      upsert(candidate, step < 3 ? JobPriority.RUNWAY : JobPriority.REFINE, step < 3 ? 'runway' : 'refine');
+      upsert(candidate, step < 4 ? JobPriority.RUNWAY : JobPriority.REFINE, step < 4 ? 'runway' : 'refine');
     }
   }
 
@@ -665,7 +805,6 @@ export function updatePriorityQueue(params: {
     upsert(target - direction * s, JobPriority.REFINE, 'refine');
   }
 
-  // Only queue individual sparse keyframes when fallback atlas is absent/unloaded
   if (includeKeyframes && profile.allowBackgroundWarmup) {
     for (const k of keyframePlan.bisected) {
       upsert(k, JobPriority.KEYFRAME, 'keyframe');
@@ -673,8 +812,8 @@ export function updatePriorityQueue(params: {
   }
 
   if (isSettling || allowDenseRefinement || stride === 1) {
-    const aheadBackfillRadius = isSettling ? Math.min(3, boundedAhead) : 4;
-    const reverseBackfillRadius = isSettling ? Math.min(2, boundedReverse) : 4;
+    const aheadBackfillRadius = isSettling ? Math.min(6, boundedAhead) : 4;
+    const reverseBackfillRadius = isSettling ? Math.min(3, boundedReverse) : 3;
     for (let d = 1; d <= aheadBackfillRadius; d++) {
       upsert(target + direction * d, JobPriority.REFINE, 'refine');
     }
@@ -705,11 +844,9 @@ export function pickNextQueuedJob(params: {
   if (queueMap.size === 0) return null;
 
   let activeCount = 0;
-  let activeKeyframeCount = 0;
   let targetInFlight = false;
   for (const req of inFlight) {
     activeCount += 1;
-    if (req.role === 'keyframe' || req.isKeyframe) activeKeyframeCount += 1;
     if (req.index === target) targetInFlight = true;
   }
 
@@ -718,12 +855,11 @@ export function pickNextQueuedJob(params: {
     return urgentJob;
   }
 
-  // Keep 1 fast-lane concurrency slot clear of background/refinement churn on constrained links
   const backgroundSlotCap =
     reserveTargetLane && Number.isFinite(maxConcurrency) && maxConcurrency >= 2
       ? maxConcurrency - 1
       : maxConcurrency;
-  const allowNonImmediateBackground = activeCount < backgroundSlotCap;
+  const allowBackgroundNow = activeCount < backgroundSlotCap;
 
   let bestUrgent: QueuedFrameJob | null = null;
   let bestKeyframe: QueuedFrameJob | null = null;
@@ -731,8 +867,8 @@ export function pickNextQueuedJob(params: {
   for (const job of queueMap.values()) {
     if (!canRetry(job.index, job.index === target)) continue;
 
-    if (job.role === 'keyframe') {
-      if (!allowKeyframesNow || !allowNonImmediateBackground) continue;
+    if (job.role === 'keyframe' || job.priority === JobPriority.KEYFRAME) {
+      if (!allowKeyframesNow || !allowBackgroundNow) continue;
       if (
         !bestKeyframe ||
         job.ladderOrder < bestKeyframe.ladderOrder ||
@@ -743,7 +879,7 @@ export function pickNextQueuedJob(params: {
       continue;
     }
 
-    if (job.priority >= JobPriority.REVERSE && job.distance > 1 && !allowNonImmediateBackground) {
+    if (job.priority >= JobPriority.REVERSE && job.distance > 2 && !allowBackgroundNow) {
       continue;
     }
 
@@ -756,25 +892,14 @@ export function pickNextQueuedJob(params: {
     }
   }
 
-  if (
-    allowKeyframesNow &&
-    bestKeyframe &&
-    activeKeyframeCount === 0 &&
-    (!bestUrgent || bestUrgent.priority >= JobPriority.REVERSE || bestUrgent.distance > 4)
-  ) {
+  // P0/P1/P2 strictly outrank P3/background work so target & runway are never starved
+  if (bestUrgent && bestUrgent.priority <= JobPriority.REVERSE) {
+    return bestUrgent;
+  }
+  if (allowKeyframesNow && bestKeyframe) {
     return bestKeyframe;
   }
-
-  if (
-    allowKeyframesNow &&
-    bestKeyframe &&
-    (!bestUrgent || bestKeyframe.priority < bestUrgent.priority)
-  ) {
-    return bestKeyframe;
-  }
-
-  if (bestUrgent) return bestUrgent;
-  return allowKeyframesNow ? bestKeyframe : null;
+  return bestUrgent;
 }
 
 export function selectRequestsToCancel(params: {
@@ -812,20 +937,27 @@ export function selectRequestsToCancel(params: {
     minProtectMs ?? (isSettled ? 450 : Math.max(700, Math.round(clamp(ewmaLoadMs, 150, 1400) * 1.05)));
   const ewmaSec = clamp(ewmaLoadMs / 1000, 0.1, 1.0);
   const behindHorizon = Math.max(
-    56,
-    profile.reverseWindow * 3 + Math.round(velocityFramesPerSec * ewmaSec * 1.25)
+    48,
+    profile.reverseWindow * 2 + Math.round(velocityFramesPerSec * ewmaSec)
   );
   const aheadHorizon = Math.max(
-    72,
-    Math.round(profile.forwardWindow * 2.2 + velocityFramesPerSec * Math.max(0.6, ewmaSec))
+    64,
+    profile.forwardWindow * 2 + Math.round(velocityFramesPerSec * Math.max(0.5, ewmaSec))
   );
   const candidates: Array<{ index: number; obsolescenceScore: number }> = [];
 
   for (const req of inFlight) {
     if (req.state !== 'FETCHING' || req.responseReceivedAt !== null) continue;
     if (req.isKeyframe || req.role === 'keyframe') continue;
-    if (req.index === target || req.index === displayed || Math.abs(req.index - target) <= 8) continue;
-    if (req.index === 0 && displayed < 0) continue;
+    if (
+      req.index === target ||
+      req.index === displayed ||
+      req.index === 0 ||
+      req.index === LAST_FRAME_INDEX ||
+      Math.abs(req.index - target) <= 24
+    ) {
+      continue;
+    }
 
     if (now - req.startedAt < effectiveProtectMs) continue;
 
@@ -847,7 +979,7 @@ export function selectRequestsToCancel(params: {
 }
 
 /**
- * Resolve nearest tile from a fallback sprite atlas matching directional progression.
+ * Resolve nearest tile from historical fallback atlas descriptor (unused by visible H01 render path).
  */
 export function findNearestAtlasTile(params: {
   target: number;
@@ -858,6 +990,9 @@ export function findNearestAtlasTile(params: {
 }): FallbackAtlasTile | null {
   const { target, displayed, direction, isSettled, grid = FULL_FALLBACK_ATLAS_GRID } = params;
   const indices = grid.indices;
+  const cols = grid.cols;
+  const tileW = grid.tileW;
+  const tileH = grid.tileH;
   let chosenSlot = -1;
 
   if (direction > 0 && (displayed < 0 || displayed <= target)) {
@@ -865,70 +1000,57 @@ export function findNearestAtlasTile(params: {
       const f = indices[i];
       if (f > target) continue;
       if (displayed >= 0 && f < displayed) continue;
-      chosenSlot = i;
+      if (chosenSlot < 0 || f > indices[chosenSlot]) {
+        chosenSlot = i;
+      }
     }
   } else if (direction < 0 && (displayed < 0 || displayed >= target)) {
-    for (let i = indices.length - 1; i >= 0; i--) {
+    for (let i = 0; i < indices.length; i++) {
       const f = indices[i];
       if (f < target) continue;
       if (displayed >= 0 && f > displayed) continue;
-      chosenSlot = i;
-    }
-  } else if (isSettled || Math.abs(displayed - target) > 12) {
-    let bestDist = Infinity;
-    for (let i = 0; i < indices.length; i++) {
-      const f = indices[i];
-      const d = Math.abs(f - target);
-      if (d < bestDist) {
-        bestDist = d;
+      if (chosenSlot < 0 || f < indices[chosenSlot]) {
         chosenSlot = i;
       }
     }
   }
 
-  if (isSettled) {
-    // Only allow settling across target onto the overshoot side when displayed is either unset or >55 frames stale;
-    // when already within 55 frames on the approaching side, keep progression monotonic toward target so exact settle never backtracks.
-    const approachingMonotonic =
-      displayed >= 0 &&
-      Math.abs(target - displayed) <= 55 &&
-      ((direction > 0 && displayed <= target) || (direction < 0 && displayed >= target));
+  if (chosenSlot < 0) {
+    if (!isSettled && displayed >= 0 && Math.abs(displayed - target) <= 12) {
+      return null;
+    }
+    let bestSameSide = -1;
+    let bestSameSideDist = Infinity;
+    let bestAny = -1;
+    let bestAnyDist = Infinity;
 
-    let bestNearestSlot = chosenSlot;
-    let bestNearestDist =
-      chosenSlot >= 0 ? Math.abs(indices[chosenSlot] - target) : Infinity;
     for (let i = 0; i < indices.length; i++) {
       const f = indices[i];
-      if (approachingMonotonic && (f - target) * direction > 0) {
-        continue;
+      const dist = Math.abs(f - target);
+      const onTrailingSide = direction > 0 ? f <= target : f >= target;
+      if (onTrailingSide && dist < bestSameSideDist) {
+        bestSameSideDist = dist;
+        bestSameSide = i;
       }
-      if (approachingMonotonic && displayed >= 0 && (f - displayed) * direction < 0) {
-        continue;
-      }
-      const d = Math.abs(f - target);
-      if (d < bestNearestDist) {
-        bestNearestDist = d;
-        bestNearestSlot = i;
+      if (dist < bestAnyDist) {
+        bestAnyDist = dist;
+        bestAny = i;
       }
     }
-    if (
-      chosenSlot < 0 ||
-      bestNearestDist < Math.abs(indices[chosenSlot] - target)
-    ) {
-      chosenSlot = bestNearestSlot;
-    }
+
+    chosenSlot = bestSameSide >= 0 ? bestSameSide : bestAny;
   }
 
   if (chosenSlot < 0) return null;
-  const col = chosenSlot % grid.cols;
-  const row = Math.floor(chosenSlot / grid.cols);
+  const col = chosenSlot % cols;
+  const row = Math.floor(chosenSlot / cols);
   return {
     atlasSlot: chosenSlot,
     frameIndex: indices[chosenSlot],
-    sx: col * grid.tileW,
-    sy: row * grid.tileH,
-    sw: grid.tileW,
-    sh: grid.tileH,
+    sx: col * tileW,
+    sy: row * tileH,
+    sw: tileW,
+    sh: tileH,
   };
 }
 
@@ -1012,10 +1134,11 @@ export function selectRenderFrame(params: {
 }
 
 /**
- * Arbitrate between full/mobile high-resolution cache and compact fallback atlas:
- * - Exact cached frame ALWAYS wins immediately.
- * - During active scrub misses, pick whichever monotonic candidate (high-res cache vs atlas tile)
- *   is closer to `target`. High-res wins ties cleanly with zero downgrade flicker.
+ * H01 compliant render arbitration:
+ * 1. Exact original-quality decoded target frame.
+ * 2. Nearest monotonic sharp decoded frame within direction & budget.
+ * 3. Hold current sharp frame (null return) while P0 resolves exact target.
+ * Coarse 256x144 / 192x108 atlases are excluded from visible rendering on both desktop and mobile.
  */
 export function selectBestRenderSource(params: {
   target: number;
@@ -1024,14 +1147,13 @@ export function selectBestRenderSource(params: {
   direction: 1 | -1;
   isSettled: boolean;
   cacheKeys: Iterable<number>;
-  atlasLoaded: boolean;
+  atlasLoaded?: boolean;
   atlasGrid?: AtlasGridDescriptor;
 }): RenderSourceSelection | null {
-  const { target, displayed, displayedIsAtlas, direction, isSettled, cacheKeys, atlasLoaded, atlasGrid } = params;
+  const { target, displayed, displayedIsAtlas, direction, isSettled, cacheKeys } = params;
   const cacheSet = new Set(cacheKeys);
   const hi = selectRenderFrame({ target, displayed, direction, isSettled, cacheKeys: cacheSet });
 
-  // Prevent selectRenderFrame's displayed echo from impersonating a high-res cache hit when displayed came from the atlas
   const hiFrameIndex =
     hi.frameIndex !== null && (cacheSet.has(hi.frameIndex) || (!displayedIsAtlas && hi.frameIndex === displayed))
       ? hi.frameIndex
@@ -1042,50 +1164,9 @@ export function selectBestRenderSource(params: {
     return { source: 'cache', frameIndex: hiFrameIndex, isExact: true };
   }
 
-  if (!atlasLoaded) {
-    if (hiFrameIndex === null || !cacheSet.has(hiFrameIndex)) return null;
-    if (hiFrameIndex === displayed && !displayedIsAtlas) return null;
-    return { source: 'cache', frameIndex: hiFrameIndex, isExact: false };
-  }
-
-  const atlas = findNearestAtlasTile({ target, displayed, direction, isSettled, grid: atlasGrid });
-  if (hiFrameIndex === null && !atlas) return null;
-
-  const isSparseBootstrapAtlas = (atlasGrid?.indices.length ?? 60) < 40;
-  const displayedHighResClose =
-    displayed >= 0 && !displayedIsAtlas && cacheSet.has(displayed) && Math.abs(target - displayed) <= 8;
-
-  if (hiFrameIndex !== null && cacheSet.has(hiFrameIndex) && atlas) {
-    const hiDist = Math.abs(target - hiFrameIndex);
-    const atlasDist = Math.abs(target - atlas.frameIndex);
-
-    // Only use atlas when it is meaningfully closer to target than any available high-res frame
-    const atlasWorthDowngrade = isSparseBootstrapAtlas
-      ? atlasDist * 2 < hiDist && hiDist > 12
-      : atlasDist < hiDist && (!displayedHighResClose || atlasDist + 3 < hiDist);
-    if (atlasWorthDowngrade) {
-      if (atlas.frameIndex === displayed && displayedIsAtlas) return null;
-      return { source: 'atlas', frameIndex: atlas.frameIndex, isExact: false, atlasTile: atlas };
-    }
-    if (hiFrameIndex === displayed && !displayedIsAtlas) return null;
-    return { source: 'cache', frameIndex: hiFrameIndex, isExact: false };
-  }
-
-  if (hiFrameIndex !== null && cacheSet.has(hiFrameIndex)) {
-    if (hiFrameIndex === displayed && !displayedIsAtlas) return null;
-    return { source: 'cache', frameIndex: hiFrameIndex, isExact: false };
-  }
-
-  if (atlas) {
-    // Do not downgrade an already close high-res frame into a distant coarse atlas tile when settling
-    if (displayedHighResClose && Math.abs(target - atlas.frameIndex) >= Math.abs(target - displayed)) {
-      return null;
-    }
-    if (atlas.frameIndex === displayed && displayedIsAtlas) return null;
-    return { source: 'atlas', frameIndex: atlas.frameIndex, isExact: false, atlasTile: atlas };
-  }
-
-  return null;
+  if (hiFrameIndex === null || !cacheSet.has(hiFrameIndex)) return null;
+  if (hiFrameIndex === displayed && !displayedIsAtlas) return null;
+  return { source: 'cache', frameIndex: hiFrameIndex, isExact: false };
 }
 
 export function selectEvictionCandidate(params: {
@@ -1097,8 +1178,19 @@ export function selectEvictionCandidate(params: {
   direction: 1 | -1;
   profile: HeroTierProfile;
   keyframeSet: Set<number>;
+  inFlightSet?: Set<number>;
 }): number | null {
-  const { entries, lruClock, target, displayed, drawing, direction, profile, keyframeSet } = params;
+  const {
+    entries,
+    lruClock,
+    target,
+    displayed,
+    drawing,
+    direction,
+    profile,
+    keyframeSet,
+    inFlightSet,
+  } = params;
 
   let bestUnprotected: number | null = null;
   let bestUnprotectedScore = -Infinity;
@@ -1108,20 +1200,24 @@ export function selectEvictionCandidate(params: {
 
   for (const [key, lastUsed] of entries) {
     if (key === displayed || key === target || key === drawing) continue;
+    if (inFlightSet?.has(key)) continue;
 
     const signedDiff = (key - target) * direction;
     const dist = Math.abs(key - target);
     const inImmediateLocal = dist <= 5;
     const inRunwayBuffer =
-      (signedDiff > 0 && signedDiff <= Math.min(10, profile.forwardWindow)) ||
-      (signedDiff < 0 && -signedDiff <= Math.min(6, profile.reverseWindow));
+      (signedDiff > 0 && signedDiff <= Math.min(12, profile.forwardWindow)) ||
+      (signedDiff < 0 && -signedDiff <= Math.min(8, profile.reverseWindow));
+    const isEndpoint = key === 0 || key === LAST_FRAME_INDEX;
     const isSparseKeyframe = keyframeSet.has(key);
 
     const ageScore = (lruClock - lastUsed) * 0.05;
     const score = dist + ageScore + (signedDiff < 0 ? 15 : 0);
 
-    if (inImmediateLocal || inRunwayBuffer || isSparseKeyframe) {
-      const protectedScore = score - (inImmediateLocal ? 1000 : inRunwayBuffer ? 500 : 250);
+    if (inImmediateLocal || inRunwayBuffer || isSparseKeyframe || isEndpoint) {
+      const protectedScore =
+        score -
+        (inImmediateLocal ? 1000 : isEndpoint ? 800 : inRunwayBuffer ? 500 : 250);
       if (protectedScore > bestProtectedScore) {
         bestProtectedScore = protectedScore;
         bestProtectedFallback = key;

@@ -6,7 +6,7 @@ import { ReactCompareSlider, ReactCompareSliderImage, ReactCompareSliderHandle }
 import { companyData } from '@/data/company';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
-import { getOptimizedImageUrl, registerMediaManifest } from '@/utils/media';
+import { registerMediaManifest } from '@/utils/media';
 import galleryMediaManifest from '@/data/galleryMediaManifest.json';
 import { applyRouteSeo } from '@/utils/seo';
 import { SITE_URL, toAbsoluteUrl } from '@/utils/seoSchemas';
@@ -991,7 +991,7 @@ export const GalleryPage: React.FC = () => {
               itemOne={
                 <div className="relative w-full h-full">
                   <ReactCompareSliderImage
-                    src={getOptimizedImageUrl(transformationVisuals.before.src, 1200)}
+                    src={transformationVisuals.before.src}
                     alt={transformationVisuals.before.alt}
                     loading="lazy"
                     decoding="async"
@@ -1005,7 +1005,7 @@ export const GalleryPage: React.FC = () => {
               itemTwo={
                 <div className="relative w-full h-full">
                   <ReactCompareSliderImage
-                    src={getOptimizedImageUrl(transformationVisuals.after.src, 1200)}
+                    src={transformationVisuals.after.src}
                     alt={transformationVisuals.after.alt}
                     loading="lazy"
                     decoding="async"
@@ -1182,11 +1182,11 @@ export const GalleryPage: React.FC = () => {
 
             {/* Centered Image (object-contain — full visual preserved, clean subtle shadow) */}
             <div className="flex-1 flex items-center justify-center h-full max-h-[70vh] sm:max-h-[74vh] px-1 sm:px-6">
-              <ResponsivePicture
+              <img
                 key={currentLightboxPhoto.id}
                 src={currentLightboxPhoto.src}
                 alt={currentLightboxPhoto.alt}
-                sizes="85vw"
+                decoding="async"
                 className="max-h-[68vh] sm:max-h-[72vh] max-w-[85vw] object-contain rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] border border-white/15 animate-in fade-in zoom-in-95 duration-200"
               />
             </div>

@@ -1,26 +1,26 @@
 {
   "posters": {
     "poster-mobile-720": {
-      "avif": "/opt/hero/poster-mobile-720.929d19a7.avif",
-      "webp": "/opt/hero/poster-mobile-720.9b2650b4.webp",
-      "avifBytes": 32232,
-      "webpBytes": 39426,
-      "width": 720,
-      "height": 405
+      "avif": "/opt/hero/poster-mobile-720.b62acd4a.avif",
+      "webp": "/opt/hero/poster-mobile-720.d78a25c2.webp",
+      "avifBytes": 110663,
+      "webpBytes": 116698,
+      "width": 960,
+      "height": 540
     },
     "poster-desktop-1440": {
-      "avif": "/opt/hero/poster-desktop-1440.64e9c3b9.avif",
-      "webp": "/opt/hero/poster-desktop-1440.587ade83.webp",
-      "avifBytes": 116149,
-      "webpBytes": 154972,
+      "avif": "/opt/hero/poster-desktop-1440.7749c742.avif",
+      "webp": "/opt/hero/poster-desktop-1440.4952cb22.webp",
+      "avifBytes": 237163,
+      "webpBytes": 309798,
       "width": 1440,
       "height": 810
     },
     "poster-desktop-1920": {
-      "avif": "/opt/hero/poster-desktop-1920.9b34b658.avif",
-      "webp": "/opt/hero/poster-desktop-1920.91abce4b.webp",
-      "avifBytes": 175082,
-      "webpBytes": 243818,
+      "avif": "/opt/hero/poster-desktop-1920.3670ac71.avif",
+      "webp": "/opt/hero/poster-desktop-1920.102b93a3.webp",
+      "avifBytes": 355289,
+      "webpBytes": 381688,
       "width": 1920,
       "height": 1080
     }

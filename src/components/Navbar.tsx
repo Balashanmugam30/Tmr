@@ -6,12 +6,15 @@ import { megaMenuData } from '@/data/megaMenu';
 import { Logo } from './Logo';
 import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 import { LiquidGlassSurface } from './LiquidGlassSurface';
+import { useNavbarTheme } from '@/context/NavbarThemeContext';
 
 const MegaMenuPanel = lazy(() =>
   import('./MegaMenuPanel').then((m) => ({ default: m.MegaMenuPanel }))
 );
 
 export const Navbar: React.FC = () => {
+  const { theme } = useNavbarTheme();
+  const isLightTheme = theme === 'light';
   const [isVisible, setIsVisible] = useState(true);
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -223,7 +226,12 @@ export const Navbar: React.FC = () => {
             onMouseLeave={handleMouseLeaveNav}
             className="pointer-events-auto hidden lg:block absolute left-1/2 -translate-x-1/2 top-0 z-[1100]"
           >
-            <LiquidGlassSurface className="h-[62px] px-3 border border-white/20">
+            <LiquidGlassSurface
+              tint={isLightTheme ? 'rgba(245, 244, 239, 0.72)' : undefined}
+              className={`h-[62px] px-3 border ${
+                isLightTheme ? 'border-black/15' : 'border-white/20'
+              }`}
+            >
               <nav className="flex items-center gap-1 font-manrope text-xs font-bold uppercase tracking-wider relative z-10">
                 {navigationItems.map((item) => {
                   const itemKey = item.label.trim().toUpperCase();
@@ -243,14 +251,26 @@ export const Navbar: React.FC = () => {
                         {...getIntentPrefetchHandlers(item.href)}
                         className={`relative px-4 py-2 rounded-full transition-colors duration-200 flex items-center gap-1.5 ${
                           isActive
-                            ? 'text-white font-extrabold shadow-sm'
+                            ? `${isLightTheme ? 'text-[#050505]' : 'text-white'} font-extrabold shadow-sm`
                             : isHovered
-                            ? 'text-white font-bold bg-white/10'
+                            ? `${
+                                isLightTheme
+                                  ? 'text-[#050505] bg-black/8'
+                                  : 'text-white bg-white/10'
+                              } font-bold`
+                            : isLightTheme
+                            ? 'text-[#0A0A0A] hover:text-black hover:bg-black/5'
                             : 'text-white/80 hover:text-white hover:bg-white/5'
                         }`}
                       >
                         {isActive && (
-                          <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]" />
+                          <div
+                            className={`absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0 ${
+                              isLightTheme
+                                ? 'bg-black/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                                : 'bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
+                            }`}
+                          />
                         )}
 
                         <span className="relative z-10">{item.label}</span>
@@ -268,8 +288,17 @@ export const Navbar: React.FC = () => {
           {/* ZONE 3: RIGHT CONTACT ACTION CAPSULE */}
           <div className="pointer-events-auto shrink-0 z-[1010] hidden lg:block">
             <Link to="/contact" {...getIntentPrefetchHandlers('/contact')} className="inline-flex">
-              <LiquidGlassSurface className="h-[62px] px-6 border border-white/20 hover:border-[#FF4B00]/60 transition-colors">
-                <div className="group inline-flex items-center justify-center gap-2 text-white font-manrope font-extrabold text-xs uppercase tracking-widest leading-none relative z-10 my-auto">
+              <LiquidGlassSurface
+                tint={isLightTheme ? 'rgba(245, 244, 239, 0.72)' : undefined}
+                className={`h-[62px] px-6 border ${
+                  isLightTheme ? 'border-black/15' : 'border-white/20'
+                } hover:border-[#FF4B00]/60 transition-colors`}
+              >
+                <div
+                  className={`group inline-flex items-center justify-center gap-2 ${
+                    isLightTheme ? 'text-[#0A0A0A]' : 'text-white'
+                  } font-manrope font-extrabold text-xs uppercase tracking-widest leading-none relative z-10 my-auto`}
+                >
                   <span>CONTACT</span>
                   <ArrowUpRight className="w-4 h-4 text-[#FF4B00] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform shrink-0" />
                 </div>
@@ -304,7 +333,7 @@ export const Navbar: React.FC = () => {
           ref={mobileToggleBtnRef}
           type="button"
           onClick={() => (isMobileOpen ? closeMobileMenu() : openMobileMenu())}
-          className="p-3 bg-[#050505]/80 backdrop-blur-xl border border-white/20 rounded-2xl text-white hover:text-[#FF4B00] transition-colors shadow-[0_8px_30px_rgba(0,0,0,0.25)] min-h-[48px] min-w-[48px] flex items-center justify-center"
+          className="p-3 bg-[#050505]/75 backdrop-blur-xl border border-white/20 rounded-2xl text-white hover:text-[#FF4B00] transition-colors shadow-[0_8px_30px_rgba(0,0,0,0.25)] min-h-[48px] min-w-[48px] flex items-center justify-center"
           aria-label="Toggle Navigation Menu"
           aria-expanded={isMobileOpen}
           aria-controls="tmr-mobile-navigation-drawer"
@@ -328,7 +357,7 @@ export const Navbar: React.FC = () => {
             closeMobileMenu(true);
           }
         }}
-        className="tmr-mobile-drawer lg:hidden fixed inset-0 w-screen max-w-none h-[100dvh] max-h-none m-0 p-0 bg-[#050505]/95 text-white border-0 backdrop-blur-2xl overflow-y-auto overscroll-contain open:flex flex-col justify-between"
+        className="tmr-mobile-drawer lg:hidden fixed inset-0 w-screen max-w-none h-[100dvh] max-h-none m-0 p-0 bg-[#050505]/85 text-white border-0 backdrop-blur-2xl overflow-y-auto overscroll-contain open:flex flex-col justify-between"
       >
         <div className="pt-[max(1.25rem,env(safe-area-inset-top,0px))] px-6 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] min-h-full flex flex-col justify-between">
           <div className="space-y-6">
@@ -351,14 +380,14 @@ export const Navbar: React.FC = () => {
               </button>
             </div>
 
-            <nav aria-label="Mobile sections" className="space-y-3 font-manrope">
+            <nav aria-label="Mobile sections" className="space-y-2 font-manrope">
               {navigationItems.map((item) => (
-                <div key={item.label} className="border-b border-white/10 pb-3">
+                <div key={item.label} className="border-b border-white/10 pb-2">
                   <Link
                     to={item.href}
                     {...getIntentPrefetchHandlers(item.href)}
                     onClick={() => closeMobileMenu(false)}
-                    className={`min-h-[44px] text-xl font-extrabold uppercase tracking-wider flex items-center justify-between ${
+                    className={`min-h-[36px] text-xl font-extrabold uppercase tracking-wider flex items-center justify-between ${
                       location.pathname === item.href ? 'text-[#FF4B00]' : 'text-white'
                     }`}
                   >
@@ -367,14 +396,14 @@ export const Navbar: React.FC = () => {
                   </Link>
 
                   {item.subItems && item.subItems.length > 0 && (
-                    <div className="mt-2 pl-4 border-l border-white/15 space-y-1">
+                    <div className="mt-1.5 pl-4 border-l border-white/15 space-y-0.5">
                       {item.subItems.map((sub, sIdx) => (
                         <Link
                           key={sIdx}
                           to={sub.href}
                           {...getIntentPrefetchHandlers(sub.href)}
                           onClick={() => closeMobileMenu(false)}
-                          className="min-h-[44px] flex items-center text-xs font-bold uppercase tracking-wider text-white/75 hover:text-[#FF4B00] transition-colors"
+                          className="min-h-[28px] flex items-center text-xs font-bold uppercase tracking-wider text-white/75 hover:text-[#FF4B00] transition-colors"
                         >
                           {sub.label}
                         </Link>
@@ -386,7 +415,7 @@ export const Navbar: React.FC = () => {
             </nav>
           </div>
 
-          <div className="pt-8 border-t border-white/15">
+          <div className="pt-4 border-t border-white/15">
             <Link
               to="/contact"
               {...getIntentPrefetchHandlers('/contact')}

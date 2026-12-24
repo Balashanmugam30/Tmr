@@ -61,7 +61,7 @@ export const HomePage: React.FC = () => {
           void loadBelowFoldModule();
           activateBelowFold();
         }
-      }, 2800);
+      }, 220);
     });
 
     return () => {
@@ -79,7 +79,7 @@ export const HomePage: React.FC = () => {
   }, [mountBelowFold, activateBelowFold]);
 
   return (
-    <div className="w-full bg-tmr-warmwhite">
+    <div className="w-full bg-tmr-black">
       {/* 1. Cinematic Scroll-Driven Hero */}
       <ScrollyHero />
 
@@ -88,8 +88,9 @@ export const HomePage: React.FC = () => {
         <Suspense
           fallback={
             <div
+              id="manifesto"
               aria-hidden="true"
-              className="relative z-20 motion-safe:-mt-[100svh] min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
+              className="relative z-20 motion-safe:-mt-[100vh] supports-[margin-top:-100svh]:motion-safe:-mt-[100svh] min-h-[100vh] supports-[min-height:100svh]:min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
             />
           }
         >
@@ -97,8 +98,9 @@ export const HomePage: React.FC = () => {
         </Suspense>
       ) : (
         <div
+          id="manifesto"
           aria-hidden="true"
-          className="relative z-20 motion-safe:-mt-[100svh] min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
+          className="relative z-20 motion-safe:-mt-[100vh] supports-[margin-top:-100svh]:motion-safe:-mt-[100svh] min-h-[100vh] supports-[min-height:100svh]:min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
         />
       )}
     </div>

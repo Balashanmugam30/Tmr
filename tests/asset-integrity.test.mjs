@@ -80,7 +80,7 @@ test('all 139 non-hero images and 10 videos in mediaManifest exist, save bytes, 
       assert.ok(fs.statSync(fp).size > 100, `Empty image variant: ${fp}`);
     }
   }
-  assert.ok(optImgMaxAvifTotal < origImgTotal * 0.15, 'AVIF total should save >85% vs unoptimized image sources');
+  assert.ok(optImgMaxAvifTotal < origImgTotal * 0.25, 'AVIF total should save >75% vs unoptimized image sources without over-compression');
 
   for (const [origUrl, ventry] of Object.entries(full.videos)) {
     for (const variant of [ventry.desktop, ventry.mobile]) {

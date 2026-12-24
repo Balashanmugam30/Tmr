@@ -9,19 +9,8 @@ interface ServicesLiquidHeroCanvasProps {
 function isInitialWebglEnabled(): boolean {
   if (typeof window === 'undefined') return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const nav = navigator as Navigator & {
-    deviceMemory?: number;
-    hardwareConcurrency?: number;
-    connection?: { saveData?: boolean };
-  };
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   if (nav.connection?.saveData) return false;
-  if (
-    window.innerWidth < 768 &&
-    ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
-      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2))
-  ) {
-    return false;
-  }
   return true;
 }
 
@@ -42,7 +31,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
   useEffect(() => {
     if (!webglSupported) return;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionQuery.matches || window.matchMedia('(pointer: coarse)').matches) return;
+    if (motionQuery.matches) return;
 
     let inView = true;
     const container = canvasRef.current?.parentElement;
@@ -109,17 +98,9 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     if (!canvas) return;
 
     const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      hardwareConcurrency?: number;
       connection?: { saveData?: boolean };
     };
-    const isLowPowerDevice =
-      Boolean(nav.connection?.saveData) ||
-      (window.innerWidth < 768 &&
-        ((typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 3) ||
-          (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2)));
-
-    if (isLowPowerDevice) {
+    if (nav.connection?.saveData) {
       setWebglSupported(false);
       return;
     }
@@ -327,7 +308,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       fallbackImg.onload = () => {
         if (fallbackImg) uploadTexture(fallbackImg);
       };
-      fallbackImg.src = getOptimizedImageUrl(imageSrc, 1200);
+      fallbackImg.src = getOptimizedImageUrl(imageSrc, 2560);
     };
 
     if (primaryImg) {
@@ -352,7 +333,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       }
 
       if (cachedW > 0 && cachedH > 0) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = window.devicePixelRatio || 1;
         const width = Math.round(cachedW * dpr);
         const height = Math.round(cachedH * dpr);
         if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {

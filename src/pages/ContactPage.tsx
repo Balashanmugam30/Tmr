@@ -763,7 +763,7 @@ export const ContactPage: React.FC = () => {
                         aria-labelledby={`faq-btn-${idx}`}
                         className="pb-8 px-2 pl-10 animate-fade-in"
                       >
-                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#B83200] pl-5">
+                        <p className="font-manrope text-base text-[#4A4846] leading-relaxed border-l-2 border-[#FF4B00] pl-5">
                           {faq.a}
                         </p>
                       </div>

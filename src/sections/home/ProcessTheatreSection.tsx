@@ -61,6 +61,10 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
             lastIndex = index;
             setActiveStageIndex(index);
           }
+
+          if (stickyRef.current) {
+            stickyRef.current.style.backgroundColor = processStages[index].bgColor;
+          }
         },
       });
     }, containerRef);
@@ -90,7 +94,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
       className={`relative w-full z-20 selection:bg-[#FF4B00] selection:text-white ${
         isReducedMotion
           ? 'min-h-0 h-auto'
-          : 'h-[250svh] sm:h-[275svh] lg:h-[500vh]'
+          : 'h-[500vh] supports-[height:500svh]:h-[500svh]'
       }`}
     >
       {/* STICKY LIGHT PASTEL THEATRE VIEWPORT CONTAINER */}
@@ -147,7 +151,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                         </span>
                       </div>
                       {isActive && (
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#B83200] motion-safe:animate-pulse shrink-0 ml-2" aria-hidden="true" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF4B00] motion-safe:animate-pulse shrink-0 ml-2" aria-hidden="true" />
                       )}
                     </button>
                   );
@@ -195,8 +199,10 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
                     <div
                       key={stage.id}
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-                        isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                      className={`absolute inset-0 w-full h-full transition-all duration-700 ease-out motion-reduce:transition-none ${
+                        isActive
+                          ? 'opacity-100 scale-100 clip-path-full z-10'
+                          : 'opacity-0 scale-105 clip-path-inset z-0 pointer-events-none'
                       }`}
                     >
                       <ResponsivePicture

@@ -59,7 +59,7 @@ export const TransformationSection: React.FC = () => {
             <h2 className="trans-anim-item font-intertight font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl uppercase text-[#111111] leading-[0.92] tracking-[-0.04em]">
               FROM <br />
               DEFECT <br />
-              TO <span className="text-[#B83200]">REFLECTION.</span>
+              TO <span className="text-[#FF4B00]">REFLECTION.</span>
             </h2>
           </div>
 
@@ -77,7 +77,7 @@ export const TransformationSection: React.FC = () => {
                   <span>SEE OUR WORK</span>
                   <span className="text-[#B83200] group-hover:translate-x-1.5 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
                 </span>
-                <span className="h-[1.5px] w-10 group-hover:w-full bg-[#B83200] transition-all duration-300" />
+                <span className="h-[1.5px] w-10 group-hover:w-full bg-[#FF4B00] transition-all duration-300" />
               </Link>
             </div>
           </div>

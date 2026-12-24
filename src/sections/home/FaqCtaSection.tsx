@@ -221,7 +221,7 @@ export const FaqCtaSection: React.FC = () => {
               <span>STILL HAVE QUESTIONS? CONTACT TMR</span>
               <span className="text-[#B83200] group-hover:translate-x-1.5 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
             </span>
-            <span className="h-[1.5px] w-10 group-hover:w-full bg-[#B83200] transition-all duration-300" />
+            <span className="h-[1.5px] w-10 group-hover:w-full bg-[#FF4B00] transition-all duration-300" />
           </Link>
         </div>
       </Container>

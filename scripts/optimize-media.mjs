@@ -37,21 +37,21 @@ function slugFromPublicPath(publicPath) {
 
 function getImageJobProfile(url) {
   if (url.includes('tmr-ai-car-care-logo-')) {
-    return { widths: [180, 360], avifQuality: 68, webpQuality: 86 };
+    return { widths: [360, 540, 1024], avifQuality: 92, webpQuality: 100, lossless: true };
   }
   if (url.includes('/founder-')) {
-    return { widths: [360, 640], avifQuality: 60, webpQuality: 80 };
+    return { widths: [480, 640], avifQuality: 84, webpQuality: 94 };
   }
   if (url.startsWith('/images/products/')) {
-    return { widths: [320, 640], avifQuality: 66, webpQuality: 84 };
+    return { widths: [320, 640, 1280, 2000], avifQuality: 84, webpQuality: 93 };
   }
   if (url.startsWith('/images/gallery/')) {
-    return { widths: [480, 768, 1200], avifQuality: 58, webpQuality: 78 };
+    return { widths: [480, 768, 1200, 1920, 2560], avifQuality: 84, webpQuality: 93 };
   }
   if (url.includes('polisher-object')) {
-    return { widths: [360, 640, 960], avifQuality: 64, webpQuality: 82 };
+    return { widths: [480, 768, 1024], avifQuality: 86, webpQuality: 94 };
   }
-  return { widths: [480, 768, 1200, 1600], avifQuality: 58, webpQuality: 78 };
+  return { widths: [480, 768, 1200, 1672, 1920, 2560], avifQuality: 84, webpQuality: 93 };
 }
 
 function readExistingMediaManifest() {
@@ -158,7 +158,7 @@ function optimizeAllImages(existing, force) {
 }
 
 function transcodeVideoVariant(srcDisk, outTemp, { maxWidth, maxHeight, crf, maxrate, fpsCap }) {
-  // Always keep even dimensions for yuv420p compatibility and clamp without upscaling
+  // Preserve native source FPS and tonal fidelity without destructive VBV rate clamping
   const scaleFilter =
     `scale='min(${maxWidth},iw)':'min(${maxHeight},ih)':force_original_aspect_ratio=decrease,` +
     `scale=trunc(iw/2)*2:trunc(ih/2)*2`;
@@ -182,10 +182,9 @@ function transcodeVideoVariant(srcDisk, outTemp, { maxWidth, maxHeight, crf, max
     'yuv420p',
     '-crf',
     String(crf),
-    '-maxrate',
-    maxrate,
-    '-bufsize',
-    `${parseInt(maxrate, 10) * 2}k`,
+    ...(maxrate
+      ? ['-maxrate', maxrate, '-bufsize', `${parseInt(maxrate, 10) * 2}k`]
+      : []),
     '-movflags',
     '+faststart',
     outTemp,
@@ -209,7 +208,7 @@ from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB")
 w, h = im.size
 out = {}
-for fmt, ext, q in [("AVIF", "avif", 56), ("WEBP", "webp", 78)]:
+for fmt, ext, q in [("AVIF", "avif", 84), ("WEBP", "webp", 93)]:
     b = io.BytesIO()
     if fmt == "AVIF":
         im.save(b, "AVIF", quality=q, speed=4)
@@ -269,11 +268,11 @@ function optimizeAllVideos(existing, force) {
     console.log(`[optimize-media] Transcoding video ${publicPath} (${vid.w}x${vid.h}, ${vid.mb} MB)...`);
     const isPortrait = vid.h > vid.w;
     const deskSpec = isPortrait
-      ? { maxWidth: 1080, maxHeight: 1920, crf: 24, maxrate: '1500k', fpsCap: 30 }
-      : { maxWidth: 1920, maxHeight: 1080, crf: 23, maxrate: '2200k', fpsCap: 30 };
+      ? { maxWidth: 1440, maxHeight: 2560, crf: 18 }
+      : { maxWidth: 2560, maxHeight: 1440, crf: 18 };
     const mobSpec = isPortrait
-      ? { maxWidth: 540, maxHeight: 960, crf: 25, maxrate: '800k', fpsCap: 30 }
-      : { maxWidth: 960, maxHeight: 540, crf: 25, maxrate: '850k', fpsCap: 30 };
+      ? { maxWidth: 1080, maxHeight: 1920, crf: 19 }
+      : { maxWidth: 1280, maxHeight: 720, crf: 19 };
 
     const tmpDesk = path.join(os.tmpdir(), `tmr-vid-desk-${slug}.mp4`);
     const tmpMob = path.join(os.tmpdir(), `tmr-vid-mob-${slug}.mp4`);

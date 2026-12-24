@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getVideoManifestEntry, isConstrainedNetwork } from '@/utils/media';
+import { getVideoManifestEntry, isSaveDataEnabled } from '@/utils/media';
 import { LazyVideo } from '@/components/LazyVideo';
 
 interface ServiceVideoItem {
@@ -122,7 +122,7 @@ export const ServiceIndexStage: React.FC = () => {
     activeIndexRef.current = activeIndex;
     prevIndexRef.current = prevIndex;
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isDesktop = desktopReady && !isConstrainedNetwork();
+    const isDesktop = desktopReady && !isSaveDataEnabled();
     videoRefs.current.forEach((video, idx) => {
       if (!video) return;
 
@@ -140,7 +140,7 @@ export const ServiceIndexStage: React.FC = () => {
   // WebGL Directional Liquid Displacement Shader Engine (desktop >=1024px only + single initialization)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !desktopReady || isConstrainedNetwork()) return;
+    if (!canvas || !desktopReady || isSaveDataEnabled()) return;
 
     const gl = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
     if (!gl) return;
@@ -455,7 +455,7 @@ export const ServiceIndexStage: React.FC = () => {
         entries.forEach((entry) => {
           isVisible = entry.isIntersecting;
           if (isVisible && !document.hidden && window.innerWidth >= 1024 && !isReducedMotion) {
-            if (!isConstrainedNetwork()) {
+            if (!isSaveDataEnabled()) {
               setLoadedIndices((prev) => {
                 if (prev.has(activeIndexRef.current)) return prev;
                 const next = new Set(prev);
@@ -635,7 +635,7 @@ export const ServiceIndexStage: React.FC = () => {
                       <video
                         key={item.id}
                         ref={(el) => (videoRefs.current[idx] = el)}
-                        src={loadedIndices.has(idx) && !isConstrainedNetwork() ? streamUrl : undefined}
+                        src={loadedIndices.has(idx) && !isSaveDataEnabled() ? streamUrl : undefined}
                         poster={vidMeta?.posterAvif || vidMeta?.posterWebp}
                         onLoadedData={() => {
                           if (idx === activeIndexRef.current) wakeRenderRef.current();
@@ -651,7 +651,7 @@ export const ServiceIndexStage: React.FC = () => {
                 </div>
 
                 {/* Optimized Poster Backdrop when Canvas is Waiting or Under Constrained Network / Reduced Motion */}
-                {(!hasDesktopFrame || isConstrainedNetwork()) && (() => {
+                {(!hasDesktopFrame || isSaveDataEnabled()) && (() => {
                   const activeVidMeta = getVideoManifestEntry(servicesList[activeIndex]?.videoSrc);
                   return activeVidMeta?.posterAvif ? (
                     <picture className="contents pointer-events-none">
@@ -670,7 +670,7 @@ export const ServiceIndexStage: React.FC = () => {
                 })()}
 
                 {/* WebGL Directional Liquid Displacement Canvas (Upright, Unstretched, 100% Fitted) */}
-                {!isConstrainedNetwork() && (
+                {!isSaveDataEnabled() && (
                   <canvas
                     ref={canvasRef}
                     className={`w-full h-full object-cover block absolute inset-0 z-10 pointer-events-none transition-opacity duration-300 ${

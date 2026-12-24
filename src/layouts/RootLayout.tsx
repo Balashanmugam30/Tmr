@@ -30,18 +30,12 @@ export const RootLayout: React.FC = () => {
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const coarseTouchQuery = window.matchMedia('(pointer: coarse)');
     let lenis: Lenis | null = null;
     let rafId: number | null = null;
     let isMounting = false;
     let disposed = false;
 
-    const shouldUseLenis = (): boolean => {
-      if (reducedMotionQuery.matches) return false;
-      // Preserve native mobile touch scrolling without continuous rAF ticker overhead
-      if (coarseTouchQuery.matches && window.innerWidth < 1024) return false;
-      return true;
-    };
+    const shouldUseLenis = (): boolean => !reducedMotionQuery.matches;
 
     const unmountLenis = () => {
       if (!lenis) return;
@@ -108,15 +102,11 @@ export const RootLayout: React.FC = () => {
 
     syncMode();
     reducedMotionQuery.addEventListener('change', syncMode);
-    coarseTouchQuery.addEventListener('change', syncMode);
-    window.addEventListener('resize', syncMode, { passive: true });
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       disposed = true;
       reducedMotionQuery.removeEventListener('change', syncMode);
-      coarseTouchQuery.removeEventListener('change', syncMode);
-      window.removeEventListener('resize', syncMode);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       unmountLenis();
     };

@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
 import { companyData } from '@/data/company';
-import { getVideoManifestEntry, isConstrainedNetwork } from '@/utils/media';
+import { getVideoManifestEntry, isSaveDataEnabled } from '@/utils/media';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -145,7 +145,7 @@ export const FinalCtaSection: React.FC = () => {
           const prefersReduced =
             typeof window !== 'undefined' &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const allowStream = shouldLoadVideo && !prefersReduced && !isConstrainedNetwork();
+          const allowStream = shouldLoadVideo && !prefersReduced && !isSaveDataEnabled();
           const chosenSrc = ctaVideo
             ? typeof window !== 'undefined' && window.innerWidth < 768
               ? ctaVideo.mobile

@@ -7,9 +7,6 @@ import {
   TOTAL_FRAMES,
   LAST_FRAME_INDEX,
   MAX_RETRIES_PER_FRAME,
-  FALLBACK_ATLAS_URL,
-  FALLBACK_ATLAS_BYTES_RGBA,
-  FULL_FALLBACK_ATLAS_GRID,
   JobPriority,
   type RequestState,
   type JobRole,
@@ -17,14 +14,15 @@ import {
   type HeroTierProfile,
   type HeroGeometry,
   type KeyframePlan,
-  type FallbackAtlasTile,
-  type AtlasGridDescriptor,
+  type AdaptiveRuntimeState,
   clamp,
   estimateFrameByteSize,
   getFrameUrl,
-  getMobileFocalX,
   computeHeroCanvasRect,
   detectHeroProfile,
+  createAdaptiveRuntimeState,
+  recordAdaptiveRuntimeSample,
+  getAdaptiveWindows,
   adaptProfileForRuntime,
   computeHeroGeometry,
   buildKeyframePlan,
@@ -40,34 +38,74 @@ import {
 
 type DecodedFrameMedia = ImageBitmap | HTMLImageElement;
 
-const BOOTSTRAP_ATLAS_GRID: AtlasGridDescriptor = {
-  indices: heroMediaManifest.bootstrapAtlas.indices,
-  cols: heroMediaManifest.bootstrapAtlas.cols,
-  tileW: heroMediaManifest.bootstrapAtlas.tileW,
-  tileH: heroMediaManifest.bootstrapAtlas.tileH,
-  bytesRgba:
-    heroMediaManifest.bootstrapAtlas.cols *
-    heroMediaManifest.bootstrapAtlas.tileW *
-    heroMediaManifest.bootstrapAtlas.rows *
-    heroMediaManifest.bootstrapAtlas.tileH *
-    4,
-};
-
 interface CachedFrameEntry {
   media: DecodedFrameMedia;
   byteSize: number;
   lastUsed: number;
 }
 
+class PermanentHttpError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+class RecoverableHttpError extends Error {
+  status: number;
+  retryAfterMs: number | null;
+  constructor(status: number, retryAfterMs: number | null, message: string) {
+    super(message);
+    this.status = status;
+    this.retryAfterMs = retryAfterMs;
+  }
+}
+
+class DecodeFailureError extends Error {
+  constructor(message: string) {
+    super(message);
+  }
+}
+
+function parseRetryAfterMs(headerValue: string | null): number | null {
+  if (!headerValue) return null;
+  const numericSec = Number(headerValue.trim());
+  if (Number.isFinite(numericSec) && numericSec >= 0) {
+    return clamp(Math.round(numericSec * 1000), 150, 10000);
+  }
+  const dateMs = Date.parse(headerValue);
+  if (Number.isFinite(dateMs)) {
+    return clamp(Math.round(dateMs - Date.now()), 150, 10000);
+  }
+  return null;
+}
+
+function computeRetryBackoffMs(attempt: number, retryAfterMs?: number | null): number {
+  if (typeof retryAfterMs === 'number' && Number.isFinite(retryAfterMs) && retryAfterMs > 0) {
+    return clamp(retryAfterMs, 150, 10000);
+  }
+  const baseMs = attempt <= 1 ? 300 : Math.min(4800, 750 * Math.pow(2, attempt - 2));
+  const jitterFactor = 0.85 + Math.random() * 0.3;
+  return clamp(Math.round(baseMs * jitterFactor), 180, 6000);
+}
+
 interface ActiveRequestRecord {
   requestId: number;
+  generationId: number;
   index: number;
   role: JobRole;
   state: RequestState;
   isKeyframe: boolean;
   controller: AbortController;
+  enqueuedAt: number;
   startedAt: number;
   responseReceivedAt: number | null;
+  transferredAt: number | null;
+  decodeStartAt: number | null;
+  decodeEndAt: number | null;
+  reservedBytes: number;
+  reservedReleased: boolean;
   timeoutMs: number;
   timeoutId: number | null;
   cancelReason: 'none' | 'obsolete' | 'timeout' | 'unmount';
@@ -77,6 +115,7 @@ interface RetryRecord {
   count: number;
   nextRetryAt: number;
   lastFailedAt: number;
+  permanent?: boolean;
 }
 
 interface DrawTelemetryEvent {
@@ -177,14 +216,11 @@ export const ScrollyHero: React.FC = () => {
   }
   const cacheRef = useRef<Map<number, CachedFrameEntry>>(new Map());
   const cachedBytesRef = useRef(0);
-  const atlasMediaRef = useRef<DecodedFrameMedia | null>(null);
-  const atlasGridRef = useRef<AtlasGridDescriptor>(FULL_FALLBACK_ATLAS_GRID);
-  const atlasBytesRef = useRef(0);
-  const atlasLoadedRef = useRef(false);
-  const atlasBootSettledRef = useRef(false);
-  const atlasAbortRef = useRef<AbortController | null>(null);
-  const fullAtlasUpgradeAttemptedRef = useRef(false);
-  const maybeUpgradeFullAtlasRef = useRef<() => void>(() => {});
+  const reservedBytesRef = useRef(0);
+  const requestGenerationRef = useRef(0);
+  const adaptiveStateRef = useRef<AdaptiveRuntimeState>(
+    createAdaptiveRuntimeState(initialBootRef.current.profile)
+  );
   const startHeroMediaBootRef = useRef<() => void>(() => {});
   const displayedIsAtlasRef = useRef(false);
   const telemetryEnabledRef = useRef(false);
@@ -213,6 +249,7 @@ export const ScrollyHero: React.FC = () => {
   const isPageHiddenRef = useRef(false);
 
   const drawRafIdRef = useRef<number | null>(null);
+  const drawScheduledAtRef = useRef<number | null>(null);
   const settleTimerRef = useRef<number | null>(null);
   const watchdogTimerRef = useRef<number | null>(null);
   const retryWakeTimerRef = useRef<number | null>(null);
@@ -225,7 +262,7 @@ export const ScrollyHero: React.FC = () => {
   const lastVelocitySampleRef = useRef({ at: 0, scrollY: 0, target: 0 });
   const lastObsoleteCancelAtRef = useRef(0);
   const ewmaLoadMsRef = useRef(
-    profileRef.current.isSlowNetwork ? 650 : profileRef.current.useMobileFrames ? 280 : 140
+    profileRef.current.isSlowNetwork ? 520 : profileRef.current.useMobileFrames ? 180 : 120
   );
 
   // Cached geometry measured only in ResizeObserver (zero scroll-time layout reads)
@@ -236,7 +273,7 @@ export const ScrollyHero: React.FC = () => {
     totalScrollSpan: 1,
     heroTravelPx: 1,
     exitHoldPx: 1,
-    sequenceEnd: 0.78,
+    sequenceEnd: 0.88,
     canvasCssWidth: 0,
     canvasCssHeight: 0,
     dpr: 1,
@@ -251,6 +288,19 @@ export const ScrollyHero: React.FC = () => {
     decodeStarted: 0,
     decodeCompleted: 0,
     totalDecodeMs: 0,
+    totalQueueWaitMs: 0,
+    queueSampleCount: 0,
+    totalTtfbMs: 0,
+    totalTransferMs: 0,
+    networkSampleCount: 0,
+    totalDrawMs: 0,
+    drawSampleCount: 0,
+    totalMainThreadDelayMs: 0,
+    mainThreadDelaySamples: 0,
+    staleRejectCount: 0,
+    decodeErrorCount: 0,
+    http404Count: 0,
+    httpErrorCount: 0,
     cacheHitCount: 0,
     exactDrawCount: 0,
     fallbackDrawCount: 0,
@@ -279,6 +329,7 @@ export const ScrollyHero: React.FC = () => {
   const canRetryFrame = useCallback((index: number, isTarget: boolean): boolean => {
     const rec = retryMapRef.current.get(index);
     if (!rec) return true;
+    if (rec.permanent) return false;
     const now = performance.now();
     if (now - rec.lastFailedAt > REQUEST_DEDUP_RETRY_WINDOW_MS) {
       retryMapRef.current.delete(index);
@@ -295,6 +346,7 @@ export const ScrollyHero: React.FC = () => {
   const isRetryExhausted = useCallback((index: number, isTarget = false): boolean => {
     const rec = retryMapRef.current.get(index);
     if (!rec) return false;
+    if (rec.permanent) return true;
     if (performance.now() - rec.lastFailedAt > REQUEST_DEDUP_RETRY_WINDOW_MS) {
       retryMapRef.current.delete(index);
       return false;
@@ -303,13 +355,20 @@ export const ScrollyHero: React.FC = () => {
     return rec.count > cap;
   }, []);
 
+  const releaseReservedBytes = useCallback((record: ActiveRequestRecord) => {
+    if (record.reservedReleased || record.reservedBytes <= 0) return;
+    record.reservedReleased = true;
+    reservedBytesRef.current = Math.max(0, reservedBytesRef.current - record.reservedBytes);
+    record.reservedBytes = 0;
+  }, []);
+
   const drawSourceToCanvas = useCallback(
     (
       source: 'cache' | 'atlas',
       frameIndex: number,
-      isExactMatch: boolean,
-      atlasTile?: FallbackAtlasTile
+      isExactMatch: boolean
     ): boolean => {
+      if (source === 'atlas') return false;
       const canvas = canvasRef.current;
       if (!canvas) return false;
       const ctx = ctxRef.current ?? canvas.getContext('2d', { alpha: false });
@@ -320,101 +379,44 @@ export const ScrollyHero: React.FC = () => {
       const ch = canvas.height;
       if (cw <= 0 || ch <= 0) return false;
 
-      const isPortraitMobile = geometryRef.current.canvasCssWidth < 768 && ch > cw;
-      const focalX = getMobileFocalX(frameIndex);
-
       const prevDisp = displayedFrameRef.current;
       drawingFrameRef.current = frameIndex;
 
-      const fillPortraitLetterboxBands = (
-        destOffsetY: number,
-        destDrawHeight: number
-      ) => {
-        if (!isPortraitMobile) return;
-        ctx.fillStyle = '#050505';
-        const topBand = Math.ceil(destOffsetY);
-        if (topBand > 0) ctx.fillRect(0, 0, cw, topBand);
-        const bottomStart = Math.floor(destOffsetY + destDrawHeight);
-        if (bottomStart < ch) ctx.fillRect(0, bottomStart, cw, ch - bottomStart);
-        if (destOffsetY < 0 || destOffsetY + destDrawHeight > ch) return;
-      };
-
-      if (source === 'atlas' && atlasTile && atlasMediaRef.current) {
-        const atlas = atlasMediaRef.current;
-        const { width: atlasW, height: atlasH } = getMediaDimensions(atlas);
-        if (
-          atlasW < atlasTile.sx + atlasTile.sw ||
-          atlasH < atlasTile.sy + atlasTile.sh ||
-          atlasTile.sw <= 0 ||
-          atlasTile.sh <= 0
-        ) {
-          atlasLoadedRef.current = false;
-          drawingFrameRef.current = -1;
-          return false;
-        }
-        const { offsetX, offsetY, drawWidth, drawHeight } = computeHeroCanvasRect({
-          canvasW: cw,
-          canvasH: ch,
-          mediaW: atlasTile.sw,
-          mediaH: atlasTile.sh,
-          isPortraitMobile,
-          focalX,
-        });
-
-        try {
-          ctx.drawImage(
-            atlas,
-            atlasTile.sx,
-            atlasTile.sy,
-            atlasTile.sw,
-            atlasTile.sh,
-            offsetX,
-            offsetY,
-            drawWidth,
-            drawHeight
-          );
-          fillPortraitLetterboxBands(offsetY, drawHeight);
-        } catch {
-          atlasLoadedRef.current = false;
-          drawingFrameRef.current = -1;
-          return false;
-        }
-        displayedIsAtlasRef.current = true;
-        statsRef.current.atlasDrawCount += 1;
-      } else {
-        const entry = cacheRef.current.get(frameIndex);
-        if (!entry) {
-          drawingFrameRef.current = -1;
-          return false;
-        }
-        const { width: mediaW, height: mediaH } = getMediaDimensions(entry.media);
-        if (mediaW <= 0 || mediaH <= 0) {
-          drawingFrameRef.current = -1;
-          return false;
-        }
-
-        const { offsetX, offsetY, drawWidth, drawHeight } = computeHeroCanvasRect({
-          canvasW: cw,
-          canvasH: ch,
-          mediaW,
-          mediaH,
-          isPortraitMobile,
-          focalX,
-        });
-
-        try {
-          ctx.drawImage(entry.media, offsetX, offsetY, drawWidth, drawHeight);
-          fillPortraitLetterboxBands(offsetY, drawHeight);
-        } catch {
-          drawingFrameRef.current = -1;
-          cacheRef.current.delete(frameIndex);
-          cachedBytesRef.current = Math.max(0, cachedBytesRef.current - entry.byteSize);
-          disposeMedia(entry.media);
-          return false;
-        }
-        entry.lastUsed = ++lruClockRef.current;
-        displayedIsAtlasRef.current = false;
+      const entry = cacheRef.current.get(frameIndex);
+      if (!entry) {
+        drawingFrameRef.current = -1;
+        return false;
       }
+      const { width: mediaW, height: mediaH } = getMediaDimensions(entry.media);
+      if (mediaW <= 0 || mediaH <= 0) {
+        drawingFrameRef.current = -1;
+        return false;
+      }
+
+      const { offsetX, offsetY, drawWidth, drawHeight } = computeHeroCanvasRect({
+        canvasW: cw,
+        canvasH: ch,
+        mediaW,
+        mediaH,
+        isPortraitMobile: false,
+        focalX: 0.5,
+      });
+
+      const drawStart = performance.now();
+      try {
+        ctx.drawImage(entry.media, offsetX, offsetY, drawWidth, drawHeight);
+      } catch {
+        drawingFrameRef.current = -1;
+        cacheRef.current.delete(frameIndex);
+        cachedBytesRef.current = Math.max(0, cachedBytesRef.current - entry.byteSize);
+        disposeMedia(entry.media);
+        return false;
+      }
+      statsRef.current.totalDrawMs += Math.max(0, performance.now() - drawStart);
+      statsRef.current.drawSampleCount += 1;
+
+      entry.lastUsed = ++lruClockRef.current;
+      displayedIsAtlasRef.current = false;
 
       drawingFrameRef.current = -1;
       displayedFrameRef.current = frameIndex;
@@ -472,20 +474,28 @@ export const ScrollyHero: React.FC = () => {
 
   const scheduleDraw = useCallback(() => {
     if (!isMountedRef.current || drawRafIdRef.current !== null) return;
+    drawScheduledAtRef.current = performance.now();
 
     drawRafIdRef.current = window.requestAnimationFrame(() => {
+      const scheduledAt = drawScheduledAtRef.current;
+      drawScheduledAtRef.current = null;
       drawRafIdRef.current = null;
       if (!isMountedRef.current) return;
+
+      if (scheduledAt !== null) {
+        const delayMs = Math.max(0, performance.now() - scheduledAt - 16.67);
+        statsRef.current.totalMainThreadDelayMs += delayMs;
+        statsRef.current.mainThreadDelaySamples += 1;
+      }
 
       const selection = selectBestRenderSource({
         target: targetFrameRef.current,
         displayed: displayedFrameRef.current,
-        displayedIsAtlas: displayedIsAtlasRef.current,
+        displayedIsAtlas: false,
         direction: scrollDirectionRef.current,
         isSettled: isSettledRef.current,
         cacheKeys: cacheRef.current.keys(),
-        atlasLoaded: atlasLoadedRef.current,
-        atlasGrid: atlasGridRef.current,
+        atlasLoaded: false,
       });
 
       if (!selection) {
@@ -495,22 +505,21 @@ export const ScrollyHero: React.FC = () => {
       if (selection.isExact && selection.source === 'cache') {
         statsRef.current.cacheHitCount += 1;
       }
-      drawSourceToCanvas(
-        selection.source,
-        selection.frameIndex,
-        selection.isExact,
-        selection.atlasTile
-      );
+      drawSourceToCanvas(selection.source, selection.frameIndex, selection.isExact);
     });
   }, [drawSourceToCanvas]);
 
-  const evictCacheIfNeeded = useCallback((incomingBytes = 0) => {
+  const evictCacheIfNeeded = useCallback((requiredHeadroomBytes = 0) => {
     const cache = cacheRef.current;
     const { maxCacheSize, maxCacheBytes } = profileRef.current;
-    if (cache.size < maxCacheSize && cachedBytesRef.current + incomingBytes <= maxCacheBytes) {
+    if (
+      cache.size < maxCacheSize &&
+      cachedBytesRef.current + requiredHeadroomBytes <= maxCacheBytes
+    ) {
       return;
     }
 
+    const inFlightSet = new Set(inFlightRef.current.keys());
     const lruSnapshot = () => {
       const pairs: Array<[number, number]> = [];
       for (const [k, entry] of cache.entries()) {
@@ -521,7 +530,7 @@ export const ScrollyHero: React.FC = () => {
 
     while (
       cache.size >= maxCacheSize ||
-      (cachedBytesRef.current + incomingBytes > maxCacheBytes && cache.size > 2)
+      (cachedBytesRef.current + requiredHeadroomBytes > maxCacheBytes && cache.size > 2)
     ) {
       const evictKey = selectEvictionCandidate({
         entries: lruSnapshot(),
@@ -532,6 +541,7 @@ export const ScrollyHero: React.FC = () => {
         direction: scrollDirectionRef.current,
         profile: profileRef.current,
         keyframeSet: keyframePlanRef.current.set,
+        inFlightSet,
       });
 
       if (evictKey === null) break;
@@ -552,58 +562,29 @@ export const ScrollyHero: React.FC = () => {
       const { index, controller } = record;
       const signal = controller.signal;
       const url = getFrameUrl(index, profileRef.current.useMobileFrames);
+      const minExpectedWidth = profileRef.current.useMobileFrames ? 960 : 1920;
 
-      // Reuse already-decoded OR in-flight poster element for frame 0 to eliminate redundant cold-boot fetch
+      // Reuse already-decoded full-resolution poster ONLY when it meets the exact frame-0 resolution target (H03)
       const poster = posterImgRef.current;
-      if (index === 0 && poster && typeof createImageBitmap === 'function') {
-        if (poster.complete && poster.naturalWidth > 0) {
-          try {
-            record.state = 'DECODING';
-            record.responseReceivedAt = performance.now();
-            statsRef.current.decodeStarted += 1;
-            return await createImageBitmap(poster);
-          } catch {
-            // Fall through cleanly to fetch path if poster element decode fails
-          }
-        } else if (!poster.complete) {
-          const posterBitmap = await new Promise<ImageBitmap | null>((resolve) => {
-            const cleanup = () => {
-              poster.removeEventListener('load', onLoad);
-              poster.removeEventListener('error', onErr);
-              signal.removeEventListener('abort', onAbort);
-            };
-            const onLoad = () => {
-              cleanup();
-              if (isCancelledOrAborted(record) || poster.naturalWidth === 0) {
-                resolve(null);
-                return;
-              }
-              record.state = 'DECODING';
-              record.responseReceivedAt = performance.now();
-              statsRef.current.decodeStarted += 1;
-              createImageBitmap(poster)
-                .then((bmp) => resolve(bmp))
-                .catch(() => resolve(null));
-            };
-            const onErr = () => {
-              cleanup();
-              resolve(null);
-            };
-            const onAbort = () => {
-              cleanup();
-              resolve(null);
-            };
-            poster.addEventListener('load', onLoad, { once: true });
-            poster.addEventListener('error', onErr, { once: true });
-            signal.addEventListener('abort', onAbort, { once: true });
-          });
-          if (isCancelledOrAborted(record)) {
-            if (posterBitmap) posterBitmap.close();
-            throw new DOMException('Aborted waiting for poster frame 0', 'AbortError');
-          }
-          if (posterBitmap) {
-            return posterBitmap;
-          }
+      if (
+        index === 0 &&
+        poster &&
+        poster.complete &&
+        poster.naturalWidth >= minExpectedWidth &&
+        typeof createImageBitmap === 'function'
+      ) {
+        try {
+          const now = performance.now();
+          record.responseReceivedAt = now;
+          record.transferredAt = now;
+          record.state = 'DECODING';
+          record.decodeStartAt = now;
+          statsRef.current.decodeStarted += 1;
+          const bmp = await createImageBitmap(poster);
+          record.decodeEndAt = performance.now();
+          return bmp;
+        } catch {
+          // Fall through cleanly to fetch path if poster element decode fails
         }
       }
 
@@ -614,7 +595,14 @@ export const ScrollyHero: React.FC = () => {
           ...(fetchPriority ? ({ priority: fetchPriority } as RequestInit) : {}),
         });
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status} loading frame ${index}`);
+          if (response.status === 404 || response.status === 410) {
+            throw new PermanentHttpError(response.status, `Permanent HTTP ${response.status} for frame ${index}`);
+          }
+          throw new RecoverableHttpError(
+            response.status,
+            parseRetryAfterMs(response.headers.get('Retry-After')),
+            `HTTP ${response.status} loading frame ${index}`
+          );
         }
         if (isCancelledOrAborted(record)) {
           throw new DOMException('Aborted after headers', 'AbortError');
@@ -623,13 +611,26 @@ export const ScrollyHero: React.FC = () => {
         record.responseReceivedAt = performance.now();
 
         const blob = await response.blob();
+        record.transferredAt = performance.now();
         if (isCancelledOrAborted(record)) {
           throw new DOMException('Aborted before decode', 'AbortError');
         }
 
         record.state = 'DECODING';
+        record.decodeStartAt = performance.now();
         statsRef.current.decodeStarted += 1;
-        return await createImageBitmap(blob);
+        try {
+          const bmp = await createImageBitmap(blob);
+          record.decodeEndAt = performance.now();
+          return bmp;
+        } catch (decodeErr) {
+          if (isCancelledOrAborted(record)) {
+            throw new DOMException('Aborted during decode', 'AbortError');
+          }
+          throw new DecodeFailureError(
+            decodeErr instanceof Error ? decodeErr.message : `Decode failure on frame ${index}`
+          );
+        }
       }
 
       return await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -651,21 +652,28 @@ export const ScrollyHero: React.FC = () => {
           try {
             record.state = 'RESPONSE_RECEIVED';
             record.responseReceivedAt = performance.now();
+            record.transferredAt = record.responseReceivedAt;
             record.state = 'DECODING';
+            record.decodeStartAt = performance.now();
             statsRef.current.decodeStarted += 1;
             if (typeof img.decode === 'function') {
               await img.decode();
             }
+            record.decodeEndAt = performance.now();
             signal.removeEventListener('abort', onAbort);
             resolve(img);
           } catch (err) {
             signal.removeEventListener('abort', onAbort);
-            reject(err);
+            reject(
+              err instanceof DOMException && err.name === 'AbortError'
+                ? err
+                : new DecodeFailureError(`Image element decode error on frame ${index}`)
+            );
           }
         };
         img.onerror = () => {
           signal.removeEventListener('abort', onAbort);
-          reject(new Error(`Image load error for frame ${index}`));
+          reject(new RecoverableHttpError(0, null, `Image load error for frame ${index}`));
         };
         img.src = url;
       });
@@ -710,13 +718,17 @@ export const ScrollyHero: React.FC = () => {
             rec.timeoutId = null;
           }
           rec.controller.abort();
-          inFlightRef.current.delete(idx);
+          releaseReservedBytes(rec);
+          if (inFlightRef.current.get(idx) === rec) {
+            inFlightRef.current.delete(idx);
+          }
           statsRef.current.fetchTimedOut += 1;
-          // Reflect stall timeouts in EWMA so runtime adaptation dials back concurrency and opens retry headroom
-          ewmaLoadMsRef.current = Math.max(
-            ewmaLoadMsRef.current,
-            Math.min(2400, Math.round(rec.timeoutMs * 0.45))
+          adaptiveStateRef.current = recordAdaptiveRuntimeSample(
+            adaptiveStateRef.current,
+            { networkMs: rec.timeoutMs, decodeMs: 0, now: checkNow },
+            profileRef.current
           );
+          ewmaLoadMsRef.current = adaptiveStateRef.current.ewmaNetworkMs;
 
           const prevRetry = retryMapRef.current.get(idx);
           const count = (prevRetry?.count ?? 0) + 1;
@@ -724,7 +736,7 @@ export const ScrollyHero: React.FC = () => {
           retryMapRef.current.set(idx, {
             count,
             lastFailedAt: checkNow,
-            nextRetryAt: checkNow + (count === 1 ? 300 : 1200),
+            nextRetryAt: checkNow + computeRetryBackoffMs(count),
           });
           recovered = true;
         }
@@ -736,7 +748,7 @@ export const ScrollyHero: React.FC = () => {
         scheduleWatchdog();
       }
     }, delay);
-  }, []);
+  }, [releaseReservedBytes]);
 
   const scheduleCooldownWakeup = useCallback(() => {
     if (retryWakeTimerRef.current !== null) {
@@ -749,18 +761,28 @@ export const ScrollyHero: React.FC = () => {
     let minWait = Infinity;
     for (const job of queueMapRef.current.values()) {
       const rec = retryMapRef.current.get(job.index);
-      if (rec && rec.count <= MAX_RETRIES_PER_FRAME && rec.nextRetryAt > now) {
+      if (rec && !rec.permanent && rec.count <= MAX_RETRIES_PER_FRAME && rec.nextRetryAt > now) {
         minWait = Math.min(minWait, rec.nextRetryAt - now);
       }
     }
-    const targetRec = retryMapRef.current.get(targetFrameRef.current);
+    const targetIdx = targetFrameRef.current;
+    const targetRec = retryMapRef.current.get(targetIdx);
     if (
       targetRec &&
+      !targetRec.permanent &&
       targetRec.count <= MAX_RETRIES_PER_FRAME + 3 &&
-      !cacheRef.current.has(targetFrameRef.current)
+      !cacheRef.current.has(targetIdx)
     ) {
       const waitTarget = Math.max(0, (targetRec.count === 1 ? targetRec.lastFailedAt + 120 : targetRec.nextRetryAt) - now);
       minWait = Math.min(minWait, waitTarget);
+    }
+    if (!cacheRef.current.has(targetIdx) && isSettledRef.current) {
+      for (const rec of inFlightRef.current.values()) {
+        if (rec.index !== targetIdx && Math.abs(rec.index - targetIdx) > 24 && rec.state === 'FETCHING') {
+          const protectLeft = Math.max(20, 620 - (now - rec.startedAt));
+          minWait = Math.min(minWait, protectLeft);
+        }
+      }
     }
 
     if (Number.isFinite(minWait)) {
@@ -775,6 +797,8 @@ export const ScrollyHero: React.FC = () => {
             role: 'target',
             distance: 0,
             ladderOrder: keyframePlanRef.current.orderMap.get(t) ?? 9999,
+            enqueuedAt: performance.now(),
+            generationId: requestGenerationRef.current,
           });
         }
         pumpQueueRef.current();
@@ -795,6 +819,7 @@ export const ScrollyHero: React.FC = () => {
         record.timeoutId = null;
       }
 
+      releaseReservedBytes(record);
       if (inFlightRef.current.get(record.index) === record) {
         inFlightRef.current.delete(record.index);
       }
@@ -805,14 +830,16 @@ export const ScrollyHero: React.FC = () => {
         const count = (prevRetry?.count ?? 0) + 1;
         statsRef.current.fetchTimedOut += 1;
         statsRef.current.retryCount += 1;
-        ewmaLoadMsRef.current = Math.max(
-          ewmaLoadMsRef.current,
-          Math.min(2400, Math.round(record.timeoutMs * 0.45))
+        adaptiveStateRef.current = recordAdaptiveRuntimeSample(
+          adaptiveStateRef.current,
+          { networkMs: record.timeoutMs, decodeMs: 0, now },
+          profileRef.current
         );
+        ewmaLoadMsRef.current = adaptiveStateRef.current.ewmaNetworkMs;
         retryMapRef.current.set(record.index, {
           count,
           lastFailedAt: now,
-          nextRetryAt: now + (count === 1 ? 450 : 1800),
+          nextRetryAt: now + computeRetryBackoffMs(count),
         });
       } else {
         statsRef.current.fetchAborted += 1;
@@ -820,7 +847,7 @@ export const ScrollyHero: React.FC = () => {
 
       record.controller.abort();
     },
-    []
+    [releaseReservedBytes]
   );
 
   const pumpQueue = useCallback(() => {
@@ -828,6 +855,7 @@ export const ScrollyHero: React.FC = () => {
 
     const profile = profileRef.current;
     const ewma = ewmaLoadMsRef.current;
+    const runtimeWindows = getAdaptiveWindows(profile, adaptiveStateRef.current);
     const avgDecode =
       statsRef.current.decodeCompleted > 0
         ? statsRef.current.totalDecodeMs / statsRef.current.decodeCompleted
@@ -836,21 +864,32 @@ export const ScrollyHero: React.FC = () => {
       ewmaLoadMs: ewma,
       avgDecodeMs: avgDecode,
     });
-    statsRef.current.runtimeConstrained = adapted.constrained;
+    statsRef.current.runtimeConstrained =
+      runtimeWindows.constrained || adaptiveStateRef.current.constrained;
 
-    const maxConcurrency = adapted.concurrency;
+    const target = targetFrameRef.current;
+    const unmeasuredColdPipe = statsRef.current.networkSampleCount < 3;
+    const targetIsUncached = !cacheRef.current.has(target);
+    const thinPipeDetected =
+      unmeasuredColdPipe ||
+      ewma > 380 ||
+      adapted.constrained ||
+      adaptiveStateRef.current.constrained;
+    const maxConcurrency = thinPipeDetected
+      ? !unmeasuredColdPipe && ewma > 700
+        ? 1
+        : 2
+      : runtimeWindows.concurrency;
     const inFlight = inFlightRef.current;
     const queueMap = queueMapRef.current;
-    const target = targetFrameRef.current;
     const allowKeyframesNow =
-      !atlasLoadedRef.current &&
       profile.allowBackgroundWarmup &&
       (isNearViewportRef.current || lastRawProgressRef.current < 1);
 
     const targetAlreadyReadyOrLoading =
       cacheRef.current.has(target) || inFlight.has(target) || queueMap.get(target)?.priority === JobPriority.TARGET;
 
-    if (inFlight.size >= maxConcurrency) {
+    if (inFlight.size >= maxConcurrency || (isSettledRef.current && targetIsUncached && thinPipeDetected && inFlight.size >= 2)) {
       const targetWaiting =
         !cacheRef.current.has(target) && !inFlight.has(target) && queueMap.has(target);
       let urgentRunwayWaiting = false;
@@ -867,7 +906,7 @@ export const ScrollyHero: React.FC = () => {
       const canCancelObsoleteNow =
         isSettledRef.current || cancelNow - lastObsoleteCancelAtRef.current >= 240;
 
-      if ((targetWaiting || urgentRunwayWaiting) && canCancelObsoleteNow) {
+      if ((targetWaiting || urgentRunwayWaiting || (isSettledRef.current && targetIsUncached && thinPipeDetected)) && canCancelObsoleteNow) {
         const toCancel = selectRequestsToCancel({
           inFlight: inFlight.values(),
           target,
@@ -879,7 +918,7 @@ export const ScrollyHero: React.FC = () => {
           hasUrgentQueued: true,
           profile,
           now: cancelNow,
-          maxToCancel: isSettledRef.current ? 2 : 1,
+          maxToCancel: isSettledRef.current ? (thinPipeDetected ? 8 : 2) : 1,
         });
         if (toCancel.length > 0) {
           lastObsoleteCancelAtRef.current = cancelNow;
@@ -889,6 +928,8 @@ export const ScrollyHero: React.FC = () => {
               cancelRequestRecord(rec, 'obsolete');
             }
           }
+        } else if (isSettledRef.current && targetIsUncached) {
+          scheduleCooldownWakeup();
         }
       }
     }
@@ -897,12 +938,17 @@ export const ScrollyHero: React.FC = () => {
       !cacheRef.current.has(target) &&
       !inFlight.has(target) &&
       queueMap.has(target) &&
-      inFlight.size < Math.max(maxConcurrency, profile.concurrency) + 1;
+      (thinPipeDetected
+        ? inFlight.size < maxConcurrency + (isSettledRef.current ? 2 : 0)
+        : inFlight.size < Math.max(maxConcurrency, profile.concurrency) + 1);
 
     const reserveTargetLane =
       profile.isSlowNetwork || profile.useMobileFrames || adapted.constrained;
 
-    const limitNonTargetForMobileTarget = profile.useMobileFrames && !cacheRef.current.has(target);
+    const estimatedFrameBytes = estimateFrameByteSize(
+      profile.useMobileFrames ? 960 : 1920,
+      profile.useMobileFrames ? 540 : 1080
+    );
 
     while ((inFlight.size < maxConcurrency || allowEmergencyTargetSlot()) && queueMap.size > 0) {
       const emergencyTargetOnly = inFlight.size >= maxConcurrency;
@@ -926,24 +972,16 @@ export const ScrollyHero: React.FC = () => {
         break;
       }
 
-      if (
-        !emergencyTargetOnly &&
-        limitNonTargetForMobileTarget &&
-        nextJob.index !== target &&
-        inFlight.size >= (profile.isSlowNetwork ? 1 : 2)
-      ) {
-        break;
-      }
-
       if (!isNearViewportRef.current && nextJob.priority >= JobPriority.KEYFRAME && targetAlreadyReadyOrLoading) {
         break;
       }
 
+      // On slow/unmeasured pipes, do not dilute bandwidth with background frames while exact target is uncached
       if (
-        !atlasBootSettledRef.current &&
-        nextJob.index > 0 &&
-        nextJob.index !== targetFrameRef.current &&
-        !(nextJob.priority === JobPriority.TARGET && targetFrameRef.current > 0)
+        targetIsUncached &&
+        thinPipeDetected &&
+        nextJob.index !== target &&
+        (inFlight.size >= 1 || nextJob.priority >= JobPriority.KEYFRAME)
       ) {
         break;
       }
@@ -961,25 +999,42 @@ export const ScrollyHero: React.FC = () => {
         requestedBeforeSetRef.current.add(idx);
       }
 
+      // Reserve memory BEFORE scheduling decode work so total decoded + in-flight stays inside H02 budget
+      evictCacheIfNeeded(reservedBytesRef.current + estimatedFrameBytes);
+
       const controller = new AbortController();
       const requestId = ++nextRequestIdRef.current;
       const startedAt = performance.now();
+      const generationId = requestGenerationRef.current;
+      const enqueuedAt = nextJob.enqueuedAt ?? startedAt;
+      const queueWaitMs = Math.max(0, startedAt - enqueuedAt);
+      statsRef.current.totalQueueWaitMs += queueWaitMs;
+      statsRef.current.queueSampleCount += 1;
+
       const ewmaScaledTimeout = Math.max(
         profile.requestTimeoutMs,
-        Math.min(11000, Math.round(ewmaLoadMsRef.current * 2.8))
+        Math.min(16000, Math.round(ewmaLoadMsRef.current * 3.5))
       );
       const adaptiveTimeout =
         ewmaScaledTimeout + (nextJob.priority >= JobPriority.KEYFRAME ? 1200 : 0);
 
+      reservedBytesRef.current += estimatedFrameBytes;
       const record: ActiveRequestRecord = {
         requestId,
+        generationId,
         index: idx,
         role: nextJob.role,
         state: 'FETCHING',
         isKeyframe: keyframePlanRef.current.set.has(idx),
         controller,
+        enqueuedAt,
         startedAt,
         responseReceivedAt: null,
+        transferredAt: null,
+        decodeStartAt: null,
+        decodeEndAt: null,
+        reservedBytes: estimatedFrameBytes,
+        reservedReleased: false,
         timeoutMs: adaptiveTimeout,
         timeoutId: null,
         cancelReason: 'none',
@@ -1005,7 +1060,6 @@ export const ScrollyHero: React.FC = () => {
       statsRef.current.fetchStarted += 1;
       statsRef.current.highestQueuePriority = nextJob.priority;
 
-      const decodeStart = performance.now();
       const fetchPriority: 'high' | 'low' | 'auto' =
         nextJob.priority === JobPriority.TARGET
           ? 'high'
@@ -1016,28 +1070,48 @@ export const ScrollyHero: React.FC = () => {
         .then((media) => {
           if (
             !isMountedRef.current ||
+            isPageHiddenRef.current ||
+            record.generationId !== requestGenerationRef.current ||
+            inFlightRef.current.get(idx) !== record ||
             record.state === 'CANCELLED' ||
             record.state === 'FAILED' ||
             controller.signal.aborted
           ) {
+            statsRef.current.staleRejectCount += 1;
             disposeMedia(media);
             return;
           }
 
           const completedAt = performance.now();
-          const loadDuration = completedAt - startedAt;
-          ewmaLoadMsRef.current =
-            loadDuration < ewmaLoadMsRef.current
-              ? ewmaLoadMsRef.current * 0.62 + loadDuration * 0.38
-              : ewmaLoadMsRef.current * 0.88 + loadDuration * 0.12;
+          const headersAt = record.responseReceivedAt ?? completedAt;
+          const transferredAt = record.transferredAt ?? completedAt;
+          const decodeStartAt = record.decodeStartAt ?? transferredAt;
+          const decodeEndAt = record.decodeEndAt ?? completedAt;
+
+          const ttfbMs = Math.max(0, headersAt - startedAt);
+          const transferMs = Math.max(0, transferredAt - headersAt);
+          const networkMs = ttfbMs + transferMs;
+          const pureDecodeMs = Math.max(0.05, decodeEndAt - decodeStartAt);
+
+          adaptiveStateRef.current = recordAdaptiveRuntimeSample(
+            adaptiveStateRef.current,
+            { networkMs, decodeMs: pureDecodeMs, now: completedAt },
+            profileRef.current
+          );
+          ewmaLoadMsRef.current = adaptiveStateRef.current.ewmaNetworkMs;
+
+          statsRef.current.totalTtfbMs += ttfbMs;
+          statsRef.current.totalTransferMs += transferMs;
+          statsRef.current.networkSampleCount += 1;
 
           const { width, height } = getMediaDimensions(media);
           const byteSize = estimateFrameByteSize(width, height);
 
+          releaseReservedBytes(record);
           record.state = 'READY';
           statsRef.current.fetchCompleted += 1;
           statsRef.current.decodeCompleted += 1;
-          statsRef.current.totalDecodeMs += completedAt - decodeStart;
+          statsRef.current.totalDecodeMs += pureDecodeMs;
           retryMapRef.current.delete(idx);
 
           evictCacheIfNeeded(byteSize);
@@ -1050,12 +1124,8 @@ export const ScrollyHero: React.FC = () => {
 
           const currentTarget = targetFrameRef.current;
           const displayed = displayedFrameRef.current;
-          const alreadyExactOnTarget =
-            displayed === currentTarget && !displayedIsAtlasRef.current;
-          if (
-            !alreadyExactOnTarget &&
-            (idx === currentTarget || idx !== displayed || displayedIsAtlasRef.current)
-          ) {
+          const alreadyExactOnTarget = displayed === currentTarget;
+          if (!alreadyExactOnTarget && (idx === currentTarget || idx !== displayed)) {
             scheduleDraw();
           }
         })
@@ -1072,14 +1142,39 @@ export const ScrollyHero: React.FC = () => {
           }
           record.state = 'FAILED';
           const failNow = performance.now();
-          ewmaLoadMsRef.current = Math.max(ewmaLoadMsRef.current, 1400);
+
+          if (err instanceof PermanentHttpError) {
+            statsRef.current.http404Count += 1;
+            retryMapRef.current.set(idx, {
+              count: MAX_RETRIES_PER_FRAME + 99,
+              lastFailedAt: failNow,
+              nextRetryAt: Infinity,
+              permanent: true,
+            });
+            return;
+          }
+
+          if (err instanceof DecodeFailureError) {
+            statsRef.current.decodeErrorCount += 1;
+          } else {
+            statsRef.current.httpErrorCount += 1;
+            adaptiveStateRef.current = recordAdaptiveRuntimeSample(
+              adaptiveStateRef.current,
+              { networkMs: Math.max(900, failNow - startedAt), decodeMs: 0, now: failNow },
+              profileRef.current
+            );
+            ewmaLoadMsRef.current = adaptiveStateRef.current.ewmaNetworkMs;
+          }
+
+          const retryAfterMs =
+            err instanceof RecoverableHttpError ? err.retryAfterMs : null;
           const prevRetry = retryMapRef.current.get(idx);
           const count = (prevRetry?.count ?? 0) + 1;
           statsRef.current.retryCount += 1;
           retryMapRef.current.set(idx, {
             count,
             lastFailedAt: failNow,
-            nextRetryAt: failNow + (count === 1 ? 450 : 1800),
+            nextRetryAt: failNow + computeRetryBackoffMs(count, retryAfterMs),
           });
         })
         .finally(() => {
@@ -1087,6 +1182,7 @@ export const ScrollyHero: React.FC = () => {
             window.clearTimeout(record.timeoutId);
             record.timeoutId = null;
           }
+          releaseReservedBytes(record);
           if (inFlightRef.current.get(idx) === record) {
             inFlightRef.current.delete(idx);
           }
@@ -1098,19 +1194,15 @@ export const ScrollyHero: React.FC = () => {
 
     if (inFlight.size > 0) {
       scheduleWatchdog();
-    } else {
-      if (watchdogTimerRef.current !== null) {
-        window.clearTimeout(watchdogTimerRef.current);
-        watchdogTimerRef.current = null;
-      }
-      if (queueMap.size === 0) {
-        maybeUpgradeFullAtlasRef.current();
-      }
+    } else if (watchdogTimerRef.current !== null) {
+      window.clearTimeout(watchdogTimerRef.current);
+      watchdogTimerRef.current = null;
     }
 
     const targetRetryRec = retryMapRef.current.get(target);
     if (
       targetRetryRec &&
+      !targetRetryRec.permanent &&
       targetRetryRec.count <= MAX_RETRIES_PER_FRAME + 3 &&
       !cacheRef.current.has(target) &&
       !inFlight.has(target) &&
@@ -1124,6 +1216,7 @@ export const ScrollyHero: React.FC = () => {
     evictCacheIfNeeded,
     isRetryExhausted,
     loadSingleFrame,
+    releaseReservedBytes,
     scheduleCooldownWakeup,
     scheduleDraw,
     scheduleWatchdog,
@@ -1142,41 +1235,23 @@ export const ScrollyHero: React.FC = () => {
         ? 1
         : computeAdaptiveStride(velocityFramesPerSecRef.current, throughput);
       adaptiveStrideRef.current = stride;
-      const leadFrames =
-        !options.isSettling && (!profile.useMobileFrames ? velocityFramesPerSecRef.current >= 36 : true)
-          ? computeVelocityLeadFrames({
-              velocityFramesPerSec: velocityFramesPerSecRef.current,
-              ewmaLoadMs: ewmaLoadMsRef.current,
-              stride,
-              isSettling: options.isSettling,
-            })
-          : 0;
+      const leadFrames = !options.isSettling
+        ? computeVelocityLeadFrames({
+            velocityFramesPerSec: velocityFramesPerSecRef.current,
+            ewmaLoadMs: ewmaLoadMsRef.current,
+            stride,
+            isSettling: options.isSettling,
+            horizonSeconds: 0.2,
+          })
+        : 0;
 
-      const runtimeWindows = adaptProfileForRuntime(profile, {
-        ewmaLoadMs: ewmaLoadMsRef.current,
-        avgDecodeMs:
-          statsRef.current.decodeCompleted > 0
-            ? statsRef.current.totalDecodeMs / statsRef.current.decodeCompleted
-            : 0,
-      });
-
+      const runtimeWindows = getAdaptiveWindows(profile, adaptiveStateRef.current);
       const effectiveProfile: HeroTierProfile = {
         ...profile,
         concurrency: runtimeWindows.concurrency,
         forwardWindow: runtimeWindows.forwardWindow,
         reverseWindow: runtimeWindows.reverseWindow,
       };
-
-      const hasStartedScrolling =
-        hasScrolledRef.current ||
-        target > 0 ||
-        (typeof window !== 'undefined' && window.scrollY > 4);
-      const effectiveIsSettling = hasStartedScrolling ? options.isSettling : true;
-      const effectiveAllowDenseRefinement = hasStartedScrolling
-        ? options.allowDenseRefinement
-        : false;
-      const effectiveIncludeKeyframes =
-        hasStartedScrolling && options.includeKeyframes && !atlasLoadedRef.current;
 
       updatePriorityQueue({
         queueMap: queueMapRef.current,
@@ -1190,9 +1265,10 @@ export const ScrollyHero: React.FC = () => {
         inFlightHas: (idx) => inFlightRef.current.has(idx),
         canRetry: canRetryFrame,
         isRetryExhausted,
-        includeKeyframes: effectiveIncludeKeyframes,
-        isSettling: effectiveIsSettling,
-        allowDenseRefinement: effectiveAllowDenseRefinement,
+        includeKeyframes: options.includeKeyframes && profile.allowBackgroundWarmup,
+        isSettling: options.isSettling,
+        allowDenseRefinement: options.allowDenseRefinement,
+        generationId: requestGenerationRef.current,
       });
 
       pumpQueue();
@@ -1213,14 +1289,24 @@ export const ScrollyHero: React.FC = () => {
       velocityPxPerSecRef.current = 0;
       adaptiveStrideRef.current = 1;
 
+      const t = targetFrameRef.current;
+      // Promote exact settled target above any speculative work immediately on 100ms settle (H06)
+      if (!cacheRef.current.has(t)) {
+        for (const [k, qJob] of queueMapRef.current.entries()) {
+          if (k !== t && qJob.priority >= JobPriority.KEYFRAME) {
+            queueMapRef.current.delete(k);
+          }
+        }
+      }
+
       scheduleDraw();
-      scheduleAroundTarget(targetFrameRef.current, {
-        includeKeyframes: !atlasLoadedRef.current,
+      const scrolled = t > 0 || hasScrolledRef.current;
+      scheduleAroundTarget(t, {
+        includeKeyframes: scrolled,
         isSettling: true,
-        allowDenseRefinement: true,
+        allowDenseRefinement: scrolled,
       });
-      maybeUpgradeFullAtlasRef.current();
-    }, 110);
+    }, 100);
   }, [isReducedMotion, scheduleAroundTarget, scheduleDraw]);
 
   const syncScrollPosition = useCallback(
@@ -1229,7 +1315,11 @@ export const ScrollyHero: React.FC = () => {
 
       const geo = geometryRef.current;
       const scrollY = typeof scrollYInput === 'number' ? scrollYInput : window.scrollY;
-      if (Math.abs(scrollY - lastSyncScrollYRef.current) < 0.25 && lastRawProgressRef.current > 0) {
+      if (
+        Math.abs(scrollY - lastSyncScrollYRef.current) < 0.25 &&
+        lastRawProgressRef.current > 0 &&
+        !(scrollY <= 1 && targetFrameRef.current > 0)
+      ) {
         return;
       }
       lastSyncScrollYRef.current = scrollY;
@@ -1249,16 +1339,6 @@ export const ScrollyHero: React.FC = () => {
       const nextTarget = clamp(Math.round(heroProgress * LAST_FRAME_INDEX), 0, LAST_FRAME_INDEX);
       if (scrollY > 4 || nextTarget > 0) {
         startHeroMediaBootRef.current();
-        if (
-          atlasAbortRef.current &&
-          (!atlasLoadedRef.current || atlasGridRef.current !== FULL_FALLBACK_ATLAS_GRID) &&
-          atlasBootSettledRef.current &&
-          (profileRef.current.isSlowNetwork || profileRef.current.useMobileFrames)
-        ) {
-          atlasAbortRef.current.abort();
-          atlasAbortRef.current = null;
-          fullAtlasUpgradeAttemptedRef.current = false;
-        }
       }
       const prevTarget = targetFrameRef.current;
 
@@ -1293,13 +1373,13 @@ export const ScrollyHero: React.FC = () => {
 
         scheduleDraw();
         scheduleAroundTarget(nextTarget, {
-          includeKeyframes: directionChanged && !atlasLoadedRef.current,
+          includeKeyframes: directionChanged,
           isSettling: false,
           allowDenseRefinement: adaptiveStrideRef.current === 1,
         });
         scheduleSettlePass();
-      } else if (displayedFrameRef.current !== nextTarget || displayedIsAtlasRef.current) {
-        if (cacheRef.current.has(nextTarget) || atlasLoadedRef.current) {
+      } else if (displayedFrameRef.current !== nextTarget) {
+        if (cacheRef.current.has(nextTarget)) {
           scheduleDraw();
         }
         scheduleSettlePass();
@@ -1405,24 +1485,19 @@ export const ScrollyHero: React.FC = () => {
           direction: scrollDirectionRef.current,
           isSettled: true,
           cacheKeys: cacheRef.current.keys(),
-          atlasLoaded: atlasLoadedRef.current,
-          atlasGrid: atlasGridRef.current,
+          atlasLoaded: false,
         });
         if (selection) {
-          drawSourceToCanvas(
-            selection.source,
-            selection.frameIndex,
-            selection.isExact,
-            selection.atlasTile
-          );
+          drawSourceToCanvas(selection.source, selection.frameIndex, selection.isExact);
         }
       }
 
       if (sourceChanged && !isReducedMotion) {
+        const scrolled = targetFrameRef.current > 0 || hasScrolledRef.current;
         scheduleAroundTarget(targetFrameRef.current, {
-          includeKeyframes: !atlasLoadedRef.current,
+          includeKeyframes: scrolled,
           isSettling: true,
-          allowDenseRefinement: true,
+          allowDenseRefinement: scrolled,
         });
       }
     };
@@ -1437,14 +1512,19 @@ export const ScrollyHero: React.FC = () => {
         keyframePlanRef.current = buildKeyframePlan(nextProfile.keyframeStride);
       }
       if (sourceChanged) {
+        requestGenerationRef.current += 1;
         for (const rec of inFlightRef.current.values()) {
           rec.cancelReason = 'obsolete';
+          releaseReservedBytes(rec);
           rec.controller.abort();
           if (rec.timeoutId !== null) window.clearTimeout(rec.timeoutId);
         }
         inFlightRef.current.clear();
         queueMapRef.current.clear();
         retryMapRef.current.clear();
+        reservedBytesRef.current = 0;
+        adaptiveStateRef.current = createAdaptiveRuntimeState(nextProfile);
+        ewmaLoadMsRef.current = adaptiveStateRef.current.ewmaNetworkMs;
         const oldCache = cacheRef.current;
         for (const entry of oldCache.values()) {
           disposeMedia(entry.media);
@@ -1512,7 +1592,7 @@ export const ScrollyHero: React.FC = () => {
         vw: 1440,
         vh: 900,
       };
-      const estContainerFactor = boot.vw < 640 ? 4.2 : boot.vw < 768 ? 4.8 : 9.5;
+      const estContainerFactor = boot.vw < 768 ? 8.0 : 9.5;
       applyGeometryAndCanvas(
         boot.profile,
         false,
@@ -1616,15 +1696,16 @@ export const ScrollyHero: React.FC = () => {
           cachedMiB: Number((cachedBytesRef.current / (1024 * 1024)).toFixed(2)),
           maxCacheBytes: profileRef.current.maxCacheBytes,
           maxCacheMiB: Number((profileRef.current.maxCacheBytes / (1024 * 1024)).toFixed(2)),
-          atlasUrl: atlasLoadedRef.current
-            ? atlasGridRef.current === BOOTSTRAP_ATLAS_GRID
-              ? heroMediaManifest.bootstrapAtlas.url
-              : FALLBACK_ATLAS_URL
-            : null,
-          atlasLoaded: atlasLoadedRef.current,
-          atlasBytes: atlasLoadedRef.current ? atlasBytesRef.current : 0,
-          atlasDrawCount: statsRef.current.atlasDrawCount,
+          atlasUrl: null,
+          atlasLoaded: false,
+          atlasBytes: 0,
+          atlasDrawCount: 0,
           runtimeConstrained: statsRef.current.runtimeConstrained,
+          effectiveConcurrency: adaptiveStateRef.current.concurrency,
+          adaptiveTierChanges: adaptiveStateRef.current.tierChanges,
+          generationId: requestGenerationRef.current,
+          reservedBytes: reservedBytesRef.current,
+          reservedMiB: Number((reservedBytesRef.current / (1024 * 1024)).toFixed(2)),
           readyKeyframeCount: readyKeyframes,
           totalKeyframeCount: keyframes.length,
           keyframeCoveragePct:
@@ -1646,6 +1727,32 @@ export const ScrollyHero: React.FC = () => {
               ? Number((statsRef.current.totalDecodeMs / statsRef.current.decodeCompleted).toFixed(2))
               : 0,
           totalDecodeMs: Number(statsRef.current.totalDecodeMs.toFixed(2)),
+          avgQueueWaitMs:
+            statsRef.current.queueSampleCount > 0
+              ? Number((statsRef.current.totalQueueWaitMs / statsRef.current.queueSampleCount).toFixed(2))
+              : 0,
+          avgTtfbMs:
+            statsRef.current.networkSampleCount > 0
+              ? Number((statsRef.current.totalTtfbMs / statsRef.current.networkSampleCount).toFixed(2))
+              : 0,
+          avgTransferMs:
+            statsRef.current.networkSampleCount > 0
+              ? Number((statsRef.current.totalTransferMs / statsRef.current.networkSampleCount).toFixed(2))
+              : 0,
+          avgDrawMs:
+            statsRef.current.drawSampleCount > 0
+              ? Number((statsRef.current.totalDrawMs / statsRef.current.drawSampleCount).toFixed(2))
+              : 0,
+          avgMainThreadDelayMs:
+            statsRef.current.mainThreadDelaySamples > 0
+              ? Number((statsRef.current.totalMainThreadDelayMs / statsRef.current.mainThreadDelaySamples).toFixed(2))
+              : 0,
+          ewmaNetworkMs: Number(adaptiveStateRef.current.ewmaNetworkMs.toFixed(1)),
+          ewmaDecodeMs: Number(adaptiveStateRef.current.ewmaDecodeMs.toFixed(1)),
+          staleRejectCount: statsRef.current.staleRejectCount,
+          decodeErrorCount: statsRef.current.decodeErrorCount,
+          http404Count: statsRef.current.http404Count,
+          httpErrorCount: statsRef.current.httpErrorCount,
           cacheHitCount: statsRef.current.cacheHitCount,
           exactDrawCount: statsRef.current.exactDrawCount,
           fallbackDrawCount: statsRef.current.fallbackDrawCount,
@@ -1704,240 +1811,10 @@ export const ScrollyHero: React.FC = () => {
       };
     }
 
-    // Two-stage fallback atlas:
-    // Stage 1: ~46 KB 16-frame bootstrap atlas loads almost immediately so cold Slow-4G scrubbing never stalls.
-    // Stage 2: 60-frame full atlas upgrades smoothly at low priority without blocking urgent target frames.
-    let activeAtlasController: AbortController | null = null;
-    let atlasGraceTimer: number | null = null;
-    let atlasUpgradeTimer: number | null = null;
-    let atlasBootstrapLoadedAt = 0;
-
-    const decodeAtlasBlob = async (blob: Blob): Promise<DecodedFrameMedia> => {
-      if (typeof createImageBitmap === 'function') {
-        return createImageBitmap(blob);
-      }
-      const objUrl = URL.createObjectURL(blob);
-      return new Promise<HTMLImageElement>((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(objUrl);
-          resolve(img);
-        };
-        img.onerror = (e) => {
-          URL.revokeObjectURL(objUrl);
-          reject(e);
-        };
-        img.src = objUrl;
-      });
-    };
-
     const navConnection = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
     const isSaveData = Boolean(navConnection?.saveData);
-    const preferDirectFullAtlas =
-      !profileRef.current.useMobileFrames && !profileRef.current.isSlowNetwork && !isSaveData;
-
-    const loadFullAtlasUpgrade = () => {
-      if (
-        !isMountedRef.current ||
-        isPageHiddenRef.current ||
-        isSaveData ||
-        fullAtlasUpgradeAttemptedRef.current ||
-        (atlasGridRef.current === FULL_FALLBACK_ATLAS_GRID && atlasLoadedRef.current)
-      ) {
-        return;
-      }
-      fullAtlasUpgradeAttemptedRef.current = true;
-      activeAtlasController?.abort();
-      const ctrl = new AbortController();
-      activeAtlasController = ctrl;
-      atlasAbortRef.current = ctrl;
-
-      (async () => {
-        try {
-          const res = await fetch(FALLBACK_ATLAS_URL, {
-            signal: ctrl.signal,
-            credentials: 'same-origin',
-            priority: preferDirectFullAtlas ? 'high' : 'low',
-          } as RequestInit);
-          if (!res.ok) return;
-          const blob = await res.blob();
-          if (!isMountedRef.current || isPageHiddenRef.current || ctrl.signal.aborted) return;
-
-          const decoded = await decodeAtlasBlob(blob);
-          if (!isMountedRef.current || isPageHiddenRef.current || ctrl.signal.aborted) {
-            disposeMedia(decoded);
-            return;
-          }
-          const prevAtlas = atlasMediaRef.current;
-          atlasMediaRef.current = decoded;
-          atlasGridRef.current = FULL_FALLBACK_ATLAS_GRID;
-          atlasBytesRef.current = FALLBACK_ATLAS_BYTES_RGBA;
-          atlasLoadedRef.current = true;
-          if (!atlasBootSettledRef.current) {
-            atlasBootSettledRef.current = true;
-            pumpQueueRef.current();
-          }
-          if (prevAtlas && prevAtlas !== decoded) {
-            queueMicrotask(() => disposeMedia(prevAtlas));
-          }
-          for (const [k, job] of queueMapRef.current.entries()) {
-            if (job.role === 'keyframe') queueMapRef.current.delete(k);
-          }
-          scheduleDraw();
-        } catch {
-          // Allow retry on subsequent settle/recovery pass if aborted before upgrade commit
-          fullAtlasUpgradeAttemptedRef.current = false;
-          // Keep 16-frame bootstrap atlas and sparse keyframes intact if 60-frame upgrade is interrupted
-          if (preferDirectFullAtlas && !atlasBootSettledRef.current && isMountedRef.current) {
-            atlasBootSettledRef.current = true;
-            pumpQueueRef.current();
-          }
-        }
-      })();
-    };
-
-    const loadFallbackAtlas = () => {
-      if (atlasLoadedRef.current || !isMountedRef.current || isPageHiddenRef.current) return;
-      if (preferDirectFullAtlas) {
-        if (atlasGraceTimer !== null) {
-          window.clearTimeout(atlasGraceTimer);
-          atlasGraceTimer = null;
-        }
-        const directGraceId = window.setTimeout(() => {
-          if (atlasGraceTimer === directGraceId) {
-            atlasGraceTimer = null;
-          }
-          if (!atlasBootSettledRef.current && isMountedRef.current) {
-            atlasBootSettledRef.current = true;
-            pumpQueueRef.current();
-          }
-        }, 280);
-        atlasGraceTimer = directGraceId;
-        loadFullAtlasUpgrade();
-        return;
-      }
-
-      activeAtlasController?.abort();
-      const ctrl = new AbortController();
-      activeAtlasController = ctrl;
-      atlasAbortRef.current = ctrl;
-      atlasBootSettledRef.current = false;
-
-      if (atlasGraceTimer !== null) {
-        window.clearTimeout(atlasGraceTimer);
-        atlasGraceTimer = null;
-      }
-      if (atlasUpgradeTimer !== null) {
-        window.clearTimeout(atlasUpgradeTimer);
-        atlasUpgradeTimer = null;
-      }
-      const graceTimerId = window.setTimeout(() => {
-        if (atlasGraceTimer === graceTimerId) {
-          atlasGraceTimer = null;
-        }
-        if (activeAtlasController !== ctrl || ctrl.signal.aborted) return;
-        if (!atlasBootSettledRef.current) {
-          atlasBootSettledRef.current = true;
-          pumpQueueRef.current();
-        }
-      }, profileRef.current.useMobileFrames ? 750 : 320);
-      atlasGraceTimer = graceTimerId;
-
-      (async () => {
-        try {
-          const res = await fetch(heroMediaManifest.bootstrapAtlas.url, {
-            signal: ctrl.signal,
-            credentials: 'same-origin',
-            priority: posterImgRef.current?.complete ? 'high' : 'auto',
-          } as RequestInit);
-          if (!res.ok) return;
-          const blob = await res.blob();
-          if (!isMountedRef.current || isPageHiddenRef.current || ctrl.signal.aborted) return;
-
-          const decoded = await decodeAtlasBlob(blob);
-          if (!isMountedRef.current || isPageHiddenRef.current || ctrl.signal.aborted) {
-            disposeMedia(decoded);
-            return;
-          }
-          atlasMediaRef.current = decoded;
-          atlasGridRef.current = BOOTSTRAP_ATLAS_GRID;
-          atlasBytesRef.current = BOOTSTRAP_ATLAS_GRID.bytesRgba;
-          atlasBootstrapLoadedAt = performance.now();
-          atlasLoadedRef.current = true;
-          for (const [k, job] of queueMapRef.current.entries()) {
-            if (job.role === 'keyframe') queueMapRef.current.delete(k);
-          }
-          scheduleDraw();
-
-          if (!isSaveData) {
-            atlasUpgradeTimer = window.setTimeout(() => {
-              atlasUpgradeTimer = null;
-              maybeUpgradeFullAtlasRef.current();
-            }, profileRef.current.isSlowNetwork ? 1800 : 1200);
-          }
-        } catch {
-          // Fallback cleanly to individual keyframes and deferred 60-frame atlas upgrade
-          if (!isMountedRef.current || isPageHiddenRef.current || ctrl.signal.aborted) return;
-          if (!atlasBootSettledRef.current) {
-            atlasBootSettledRef.current = true;
-            pumpQueueRef.current();
-          }
-          loadFullAtlasUpgrade();
-        } finally {
-          if (atlasGraceTimer === graceTimerId) {
-            window.clearTimeout(graceTimerId);
-            atlasGraceTimer = null;
-          }
-          if (activeAtlasController === ctrl && !ctrl.signal.aborted && !atlasBootSettledRef.current) {
-            atlasBootSettledRef.current = true;
-            if (!isPageHiddenRef.current && isMountedRef.current) {
-              pumpQueueRef.current();
-            }
-          }
-        }
-      })();
-    };
-
-    maybeUpgradeFullAtlasRef.current = () => {
-      if (
-        !isMountedRef.current ||
-        isPageHiddenRef.current ||
-        isSaveData ||
-        !atlasBootSettledRef.current ||
-        fullAtlasUpgradeAttemptedRef.current ||
-        (atlasLoadedRef.current && atlasGridRef.current === FULL_FALLBACK_ATLAS_GRID)
-      ) {
-        return;
-      }
-      if (!preferDirectFullAtlas && !hasScrolledRef.current && targetFrameRef.current === 0) {
-        return;
-      }
-      const upgradeDelayMs = profileRef.current.isSlowNetwork ? 1800 : 1200;
-      if (atlasBootstrapLoadedAt > 0 && performance.now() - atlasBootstrapLoadedAt < upgradeDelayMs) {
-        return;
-      }
-      const currentTarget = targetFrameRef.current;
-      const targetCached = cacheRef.current.has(currentTarget);
-      const targetBlocked =
-        !targetCached &&
-        (inFlightRef.current.has(currentTarget) || queueMapRef.current.has(currentTarget));
-      if (!preferDirectFullAtlas) {
-        if (
-          !isSettledRef.current ||
-          !targetCached ||
-          inFlightRef.current.size > 0 ||
-          queueMapRef.current.size > 0
-        ) {
-          return;
-        }
-      }
-      const maxIdleConcurrentForUpgrade = profileRef.current.isSlowNetwork ? 0 : 1;
-      if (!targetBlocked && inFlightRef.current.size <= maxIdleConcurrentForUpgrade) {
-        loadFullAtlasUpgrade();
-      }
-    };
 
     const initialOffset = Math.max(0, window.scrollY - geometryRef.current.containerTop);
     const initialHeroProgress = clamp(initialOffset / geometryRef.current.heroTravelPx, 0, 1);
@@ -1948,10 +1825,22 @@ export const ScrollyHero: React.FC = () => {
     );
     targetFrameRef.current = initialTarget;
 
-    // Defer eager multi-frame / atlas transfers at scrollY=0 until LCP poster settles so idle first-load LCP & bandwidth stay uncontended
+    // Preserve first-frame LCP paint, then immediately start bounded sharp nearby & strategic keyframe prep (H03)
     let bootStarted = false;
     let bootTimerId: number | null = null;
+    let bootIdleId: number | null = null;
     const posterEl = posterImgRef.current;
+
+    const enqueueInitialWarmup = () => {
+      if (!isMountedRef.current || isPageHiddenRef.current) return;
+      const scrolled = targetFrameRef.current > 0 || hasScrolledRef.current;
+      scheduleAroundTarget(targetFrameRef.current, {
+        includeKeyframes: scrolled && !isSaveData,
+        isSettling: true,
+        allowDenseRefinement: scrolled,
+      });
+    };
+
     const startHeroMediaBoot = () => {
       if (bootStarted || !isMountedRef.current) return;
       bootStarted = true;
@@ -1960,49 +1849,63 @@ export const ScrollyHero: React.FC = () => {
         window.clearTimeout(bootTimerId);
         bootTimerId = null;
       }
+      if (bootIdleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(bootIdleId);
+        bootIdleId = null;
+      }
       posterEl?.removeEventListener('load', onPosterReadyForBoot);
       posterEl?.removeEventListener('error', onPosterReadyForBoot);
-      loadFallbackAtlas();
+
       if (window.scrollY > 4 || targetFrameRef.current > 0 || hasScrolledRef.current) {
-        scheduleAroundTarget(targetFrameRef.current, {
-          includeKeyframes: false,
-          isSettling: true,
-          allowDenseRefinement: true,
-        });
+        enqueueInitialWarmup();
+        return;
+      }
+
+      scheduleAroundTarget(0, {
+        includeKeyframes: false,
+        isSettling: true,
+        allowDenseRefinement: false,
+      });
+      if (!isSaveData) {
+        if (typeof window.requestIdleCallback === 'function') {
+          bootIdleId = window.requestIdleCallback(
+            () => {
+              bootIdleId = null;
+              enqueueInitialWarmup();
+            },
+            { timeout: 120 }
+          );
+        } else {
+          bootTimerId = window.setTimeout(() => {
+            bootTimerId = null;
+            enqueueInitialWarmup();
+          }, 16);
+        }
       }
     };
     startHeroMediaBootRef.current = startHeroMediaBoot;
+
     const onPosterReadyForBoot = () => {
       if (bootStarted || !isMountedRef.current) return;
-      if (bootTimerId !== null) window.clearTimeout(bootTimerId);
-      const scheduleBootAfterPaint = () => {
-        window.requestAnimationFrame(() => {
-          if (bootStarted || !isMountedRef.current) return;
-          bootTimerId = window.setTimeout(startHeroMediaBoot, 140);
-        });
-      };
-      if (posterEl && typeof posterEl.decode === 'function') {
-        void posterEl.decode().then(scheduleBootAfterPaint, scheduleBootAfterPaint);
-      } else {
-        scheduleBootAfterPaint();
+      if (bootTimerId !== null) {
+        window.clearTimeout(bootTimerId);
+        bootTimerId = null;
       }
+      window.requestAnimationFrame(() => {
+        if (!bootStarted && isMountedRef.current) {
+          startHeroMediaBoot();
+        }
+      });
     };
 
-    // Frame 0 draws locally from already-fetched poster element with zero extra HTTP traffic;
-    // defer neighbor frame transfers until first scroll so initial load stays maximally lean.
     if (initialTarget > 0 || window.scrollY > 4) {
-      scheduleAroundTarget(initialTarget, {
-        includeKeyframes: false,
-        isSettling: true,
-        allowDenseRefinement: true,
-      });
       startHeroMediaBoot();
     } else if (posterEl && posterEl.complete && posterEl.naturalWidth > 0) {
       onPosterReadyForBoot();
     } else {
       posterEl?.addEventListener('load', onPosterReadyForBoot, { once: true });
       posterEl?.addEventListener('error', onPosterReadyForBoot, { once: true });
-      bootTimerId = window.setTimeout(startHeroMediaBoot, 2200);
+      bootTimerId = window.setTimeout(startHeroMediaBoot, 150);
     }
 
     let visObserver: IntersectionObserver | null = null;
@@ -2012,11 +1915,12 @@ export const ScrollyHero: React.FC = () => {
           const isVisible = entries.some((entry) => entry.isIntersecting);
           const wasVisible = isNearViewportRef.current;
           isNearViewportRef.current = isVisible;
-          if (isVisible && !wasVisible && isMountedRef.current) {
+          if (isVisible && !wasVisible && isMountedRef.current && bootStarted) {
+            const scrolled = targetFrameRef.current > 0 || hasScrolledRef.current;
             scheduleAroundTarget(targetFrameRef.current, {
-              includeKeyframes: !atlasLoadedRef.current,
+              includeKeyframes: scrolled && !isSaveData,
               isSettling: isSettledRef.current,
-              allowDenseRefinement: true,
+              allowDenseRefinement: scrolled,
             });
           }
         },
@@ -2026,13 +1930,9 @@ export const ScrollyHero: React.FC = () => {
     }
 
     const clearScheduledTimers = () => {
-      if (atlasGraceTimer !== null) {
-        window.clearTimeout(atlasGraceTimer);
-        atlasGraceTimer = null;
-      }
-      if (atlasUpgradeTimer !== null) {
-        window.clearTimeout(atlasUpgradeTimer);
-        atlasUpgradeTimer = null;
+      if (bootIdleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(bootIdleId);
+        bootIdleId = null;
       }
       if (settleTimerRef.current !== null) {
         window.clearTimeout(settleTimerRef.current);
@@ -2053,8 +1953,7 @@ export const ScrollyHero: React.FC = () => {
     };
 
     const abortAllPending = () => {
-      activeAtlasController?.abort();
-      activeAtlasController = null;
+      requestGenerationRef.current += 1;
       clearScheduledTimers();
       for (const rec of inFlight.values()) {
         rec.cancelReason = 'unmount';
@@ -2062,9 +1961,11 @@ export const ScrollyHero: React.FC = () => {
           window.clearTimeout(rec.timeoutId);
           rec.timeoutId = null;
         }
+        releaseReservedBytes(rec);
         rec.controller.abort();
       }
       inFlight.clear();
+      reservedBytesRef.current = 0;
     };
 
     const handlePageHide = () => {
@@ -2074,31 +1975,41 @@ export const ScrollyHero: React.FC = () => {
     const handlePageShow = (ev: PageTransitionEvent) => {
       isPageHiddenRef.current = false;
       if (ev.persisted && isMountedRef.current) {
-        if (!atlasLoadedRef.current) {
-          loadFallbackAtlas();
-        }
         scheduleAroundTarget(targetFrameRef.current, {
-          includeKeyframes: !atlasLoadedRef.current,
+          includeKeyframes: !isSaveData,
           isSettling: true,
           allowDenseRefinement: true,
         });
       }
     };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        isPageHiddenRef.current = true;
+        abortAllPending();
+      } else {
+        isPageHiddenRef.current = false;
+        if (isMountedRef.current) {
+          scheduleAroundTarget(targetFrameRef.current, {
+            includeKeyframes: !isSaveData,
+            isSettling: isSettledRef.current,
+            allowDenseRefinement: true,
+          });
+        }
+      }
+    };
     const handleOnline = () => {
       if (!isMountedRef.current || isPageHiddenRef.current) return;
       retryMapRef.current.clear();
-      if (!atlasLoadedRef.current) {
-        loadFallbackAtlas();
-      }
       scheduleAroundTarget(targetFrameRef.current, {
-        includeKeyframes: !atlasLoadedRef.current,
+        includeKeyframes: !isSaveData,
         isSettling: true,
         allowDenseRefinement: true,
       });
     };
-    isPageHiddenRef.current = false;
+    isPageHiddenRef.current = document.visibilityState === 'hidden';
     window.addEventListener('pagehide', handlePageHide);
     window.addEventListener('pageshow', handlePageShow);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('online', handleOnline);
 
     return () => {
@@ -2113,21 +2024,10 @@ export const ScrollyHero: React.FC = () => {
       startHeroMediaBootRef.current = () => {};
       window.removeEventListener('pagehide', handlePageHide);
       window.removeEventListener('pageshow', handlePageShow);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('online', handleOnline);
       visObserver?.disconnect();
       abortAllPending();
-      atlasAbortRef.current = null;
-      if (atlasMediaRef.current) {
-        disposeMedia(atlasMediaRef.current);
-        atlasMediaRef.current = null;
-      }
-      atlasLoadedRef.current = false;
-      atlasBootSettledRef.current = false;
-      fullAtlasUpgradeAttemptedRef.current = false;
-      maybeUpgradeFullAtlasRef.current = () => {};
-      startHeroMediaBootRef.current = () => {};
-      atlasGridRef.current = FULL_FALLBACK_ATLAS_GRID;
-      atlasBytesRef.current = 0;
       displayedFrameRef.current = -1;
       displayedIsAtlasRef.current = false;
       hasDrawnRef.current = false;
@@ -2148,7 +2048,7 @@ export const ScrollyHero: React.FC = () => {
       cache.clear();
       cachedBytesRef.current = 0;
     };
-  }, [isReducedMotion, scheduleAroundTarget, scheduleDraw]);
+  }, [isReducedMotion, releaseReservedBytes, scheduleAroundTarget, scheduleDraw]);
 
   // Effect 2: Deduplicated Scroll Listener Lifecycle (Lenis when active on desktop, native scroll otherwise)
   useEffect(() => {
@@ -2183,10 +2083,11 @@ export const ScrollyHero: React.FC = () => {
   return (
     <section
       ref={containerRef}
+      data-navbar-theme="dark"
       className={`relative w-full bg-tmr-black selection:bg-tmr-orange selection:text-white z-10 ${
         isReducedMotion
           ? 'min-h-[100svh] h-auto'
-          : 'h-[420svh] sm:h-[480svh] md:h-[950vh]'
+          : 'h-[800vh] supports-[height:800svh]:h-[800svh] md:h-[950vh]'
       }`}
     >
       {/* FULL-VIEWPORT STICKY CONTAINER */}
@@ -2243,9 +2144,8 @@ export const ScrollyHero: React.FC = () => {
           }`}
         />
 
-        {/* PORTRAIT MOBILE SEAMLESS STUDIO FEATHER & DESKTOP CONTRAST GRADIENT */}
-        <div className="hero-portrait-feather absolute inset-0 pointer-events-none z-[1]" />
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-tmr-black/75 via-tmr-black/20 to-tmr-black/35 pointer-events-none z-[1]" />
+        {/* ORIGINAL FULL-BLEED CINEMATIC VIGNETTE OVERLAY (H05) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-tmr-black/70 via-tmr-black/20 to-transparent pointer-events-none z-[1]" />
 
         {/* CINEMATIC SPATIAL EDITORIAL OVERLAY (SAFE MOBILE LOWER BAND / PRESERVED DESKTOP CORNERS) */}
         <div className="relative z-10 w-full flex-1 min-h-0 pointer-events-none">
@@ -2256,7 +2156,7 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[0] = el;
             }}
             aria-hidden={effectiveStateIndex !== 0}
-            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl transition-all duration-500 ease-out ${
               effectiveStateIndex === 0
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
@@ -2290,7 +2190,7 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[1] = el;
             }}
             aria-hidden={effectiveStateIndex !== 1}
-            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[22vh] md:w-[84vw] md:max-w-lg transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[16vh] md:top-[22vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-lg transition-all duration-500 ease-out ${
               effectiveStateIndex === 1
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
@@ -2310,7 +2210,7 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[2] = el;
             }}
             aria-hidden={effectiveStateIndex !== 2}
-            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:right-[8vw] md:top-[48vh] md:w-[84vw] md:max-w-md text-left transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute right-[6vw] lg:right-[8vw] top-[32vh] sm:top-[40vh] md:top-[48vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-md text-left transition-all duration-500 ease-out ${
               effectiveStateIndex === 2
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
@@ -2330,7 +2230,7 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[3] = el;
             }}
             aria-hidden={effectiveStateIndex !== 3}
-            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:right-[8vw] md:top-[20vh] md:w-[84vw] md:max-w-md text-left transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute right-[6vw] lg:right-[8vw] top-[16vh] md:top-[20vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-md text-left transition-all duration-500 ease-out ${
               effectiveStateIndex === 3
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'
@@ -2350,7 +2250,7 @@ export const ScrollyHero: React.FC = () => {
               statePanelRefs.current[4] = el;
             }}
             aria-hidden={effectiveStateIndex !== 4}
-            className={`hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl transition-all duration-500 ease-out ${
+            className={`hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl transition-all duration-500 ease-out ${
               effectiveStateIndex === 4
                 ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-20'
                 : 'opacity-0 -translate-y-4 scale-[0.98] pointer-events-none z-0'

@@ -38,8 +38,8 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mq.matches) {
+      card.style.clipPath = 'inset(0 0% 0 0)';
       card.style.opacity = '1';
-      card.style.transform = 'none';
       img.style.transform = 'none';
       return;
     }
@@ -49,29 +49,31 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             gsap.to(card, {
-              y: 0,
+              clipPath: 'inset(0 0% 0 0)',
               opacity: 1,
-              duration: 0.8,
+              duration: 0.95,
               ease: 'power3.out',
               overwrite: 'auto',
             });
             gsap.to(img, {
+              x: 0,
               scale: 1.0,
-              duration: 0.85,
+              duration: 0.95,
               ease: 'power3.out',
               overwrite: 'auto',
             });
           } else {
             gsap.to(card, {
-              y: 16,
+              clipPath: 'inset(0 100% 0 0)',
               opacity: 0,
-              duration: 0.3,
+              duration: 0.35,
               ease: 'power2.in',
               overwrite: 'auto',
             });
             gsap.to(img, {
+              x: -24,
               scale: 1.025,
-              duration: 0.3,
+              duration: 0.35,
               ease: 'power2.in',
               overwrite: 'auto',
             });
@@ -79,8 +81,8 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
         });
       },
       {
-        threshold: 0.15,
-        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.25,
+        rootMargin: '0px 0px -10% 0px',
       }
     );
 
@@ -103,8 +105,8 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
         aria-label={`View ${title} - ${service} in TMR Gallery`}
         className={`w-full ${aspect} relative block overflow-hidden rounded-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-black cursor-pointer group`}
         style={{
+          clipPath: 'inset(0 100% 0 0)',
           opacity: 0,
-          transform: 'translateY(16px)',
         }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -122,7 +124,7 @@ export const GalleryRevealItem: React.FC<GalleryRevealItemProps> = ({
             isHovered ? 'scale-[1.025] -translate-y-0.5' : ''
           }`}
           style={{
-            transform: 'scale(1.025)',
+            transform: 'translateX(-24px) scale(1.025)',
             objectPosition: objectPosition || 'center',
           }}
         />

@@ -102,11 +102,11 @@ export const AboutPage: React.FC = () => {
                 </span>
                 <h2 className="font-manrope font-extrabold text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tighter uppercase text-[#111111] leading-[0.95]">
                   FROM YEARS OF REAL VEHICLE CARE <br />
-                  <span className="font-editorial italic font-normal text-[#B83200] lowercase">to TMR AI Car Care.</span>
+                  <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">to TMR AI Car Care.</span>
                 </h2>
               </div>
 
-              <div className="space-y-5 font-manrope text-base sm:text-lg text-[#54534F] leading-relaxed max-w-2xl border-l-2 border-[#B83200] pl-6">
+              <div className="space-y-5 font-manrope text-base sm:text-lg text-[#54534F] leading-relaxed max-w-2xl border-l-2 border-[#FF4B00] pl-6">
                 <p>
                   The experience behind TMR AI Car Care began in 2009 with a straightforward commitment to looking after vehicles properly. Long before the modern studio opened in Tiruppur, the work was built directly on the shop floor—learning how factory clear coats respond to different machine compounds, managing humidity during curing, and developing the patience required for genuine paint refinement.
                 </p>
@@ -338,11 +338,11 @@ export const AboutPage: React.FC = () => {
                 </span>
                 <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl lg:text-[52px] tracking-tight uppercase text-[#111111] leading-[1.02]">
                   SEE WHERE THE WORK <br className="hidden sm:inline" />
-                  <span className="font-editorial italic font-normal text-[#B83200] lowercase">happens.</span>
+                  <span className="font-editorial italic font-normal text-[#FF4B00] lowercase">happens.</span>
                 </h2>
               </div>
 
-              <p className="font-manrope text-sm sm:text-base text-[#54534F] leading-relaxed border-l-2 border-[#B83200] pl-4">
+              <p className="font-manrope text-sm sm:text-base text-[#54534F] leading-relaxed border-l-2 border-[#FF4B00] pl-4">
                 Our TMR AI Car Care studio is located at Arulpuram, Karaiputhur in Tiruppur. We welcome vehicle owners for paint assessments, protective film consultations, and scheduled detailing appointments.
               </p>
 
