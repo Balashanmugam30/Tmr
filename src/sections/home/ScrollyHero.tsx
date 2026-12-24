@@ -892,7 +892,9 @@ export const ScrollyHero: React.FC = () => {
       ? targetIsUncached || ewma > 650
         ? 1
         : 2
-      : runtimeWindows.concurrency;
+      : unmeasuredColdPipe
+        ? Math.min(2, runtimeWindows.concurrency)
+        : runtimeWindows.concurrency;
     const allowKeyframesNow =
       profile.allowBackgroundWarmup &&
       (isNearViewportRef.current || lastRawProgressRef.current < 1);
@@ -1071,21 +1073,40 @@ export const ScrollyHero: React.FC = () => {
       };
 
       const transferGraceMs = thinPipeDetected ? 3600 : 1200;
-      const armRequestTimeout = (waitMs: number) => {
+      const initialWaitMs =
+        !thinPipeDetected &&
+        statsRef.current.networkSampleCount >= 4 &&
+        !retryMapRef.current.has(idx) &&
+        nextJob.priority <= JobPriority.RUNWAY
+          ? clamp(Math.round(ewmaLoadMsRef.current * 8), 2200, adaptiveTimeout)
+          : adaptiveTimeout;
+      const armRequestTimeout = (waitMs: number, checkStartedAt = startedAt) => {
         record.timeoutId = window.setTimeout(() => {
           if (!isMountedRef.current || inFlightRef.current.get(idx) !== record) return;
+          const elapsed = performance.now() - checkStartedAt;
           if (
-            ((record.state === 'DECODING' && performance.now() - startedAt < adaptiveTimeout + 3600) ||
-              (record.responseReceivedAt !== null && performance.now() - startedAt < adaptiveTimeout + transferGraceMs))
+            record.state !== 'DECODING' &&
+            record.responseReceivedAt === null &&
+            elapsed < adaptiveTimeout - 200
           ) {
-            armRequestTimeout(thinPipeDetected ? 2600 : 1200);
+            if (initialWaitMs < adaptiveTimeout && !retryMapRef.current.has(idx) && elapsed >= initialWaitMs - 50) {
+              cancelRequestRecord(record, 'timeout');
+              pumpQueueRef.current();
+              return;
+            }
+          }
+          if (
+            ((record.state === 'DECODING' && elapsed < adaptiveTimeout + 3600) ||
+              (record.responseReceivedAt !== null && elapsed < adaptiveTimeout + transferGraceMs))
+          ) {
+            armRequestTimeout(thinPipeDetected ? 2600 : 1200, checkStartedAt);
             return;
           }
           cancelRequestRecord(record, 'timeout');
           pumpQueueRef.current();
         }, waitMs);
       };
-      armRequestTimeout(adaptiveTimeout);
+      armRequestTimeout(initialWaitMs);
 
       inFlight.set(idx, record);
       statsRef.current.fetchStarted += 1;
