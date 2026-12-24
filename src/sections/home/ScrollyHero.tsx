@@ -885,10 +885,9 @@ export const ScrollyHero: React.FC = () => {
       }
     }
     const thinPipeDetected =
+      profile.isSlowNetwork ||
       (unmeasuredColdPipe && hasSlowActiveTransfer) ||
-      ewma > 380 ||
-      adapted.constrained ||
-      adaptiveStateRef.current.constrained;
+      ewma > 420;
     const maxConcurrency = thinPipeDetected
       ? targetIsUncached || ewma > 650
         ? 1
@@ -955,7 +954,9 @@ export const ScrollyHero: React.FC = () => {
       if (inFlight.size === 0) return true;
       if (!isSettledRef.current || inFlight.size >= 2) return false;
       for (const rec of inFlight.values()) {
-        if (rec.state !== 'DECODING' && Math.abs(rec.index - target) > 1) {
+        const isProtectedAnchor =
+          rec.index === 0 || rec.index === LAST_FRAME_INDEX || rec.index === displayedFrameRef.current;
+        if (rec.state !== 'DECODING' && !isProtectedAnchor && Math.abs(rec.index - target) > 1) {
           return false;
         }
       }
@@ -1069,14 +1070,15 @@ export const ScrollyHero: React.FC = () => {
         cancelReason: 'none',
       };
 
+      const transferGraceMs = thinPipeDetected ? 3600 : 1200;
       const armRequestTimeout = (waitMs: number) => {
         record.timeoutId = window.setTimeout(() => {
           if (!isMountedRef.current || inFlightRef.current.get(idx) !== record) return;
           if (
-            (record.state === 'DECODING' || record.responseReceivedAt !== null) &&
-            performance.now() - startedAt < adaptiveTimeout + 3600
+            ((record.state === 'DECODING' && performance.now() - startedAt < adaptiveTimeout + 3600) ||
+              (record.responseReceivedAt !== null && performance.now() - startedAt < adaptiveTimeout + transferGraceMs))
           ) {
-            armRequestTimeout(2600);
+            armRequestTimeout(thinPipeDetected ? 2600 : 1200);
             return;
           }
           cancelRequestRecord(record, 'timeout');
