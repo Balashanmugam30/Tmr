@@ -622,6 +622,30 @@ test('selectRequestsToCancel uses 380ms settled protect window and cancels obsol
     maxToCancel: 2,
   });
   assert.deepEqual(cancel, [300]);
+
+  // Under thin-pipe settled urgency, stale RESPONSE_RECEIVED / keyframe transfers beyond tightSettledRadius are cancelled while DECODING stays protected
+  const thinPipeCancel = engine.selectRequestsToCancel({
+    inFlight: [
+      { index: 375, role: 'runway', state: 'RESPONSE_RECEIVED', startedAt: 200, responseReceivedAt: 450, timeoutMs: 9500, isKeyframe: false },
+      { index: 380, role: 'keyframe', state: 'FETCHING', startedAt: 200, responseReceivedAt: null, timeoutMs: 9500, isKeyframe: true },
+      { index: 390, role: 'runway', state: 'DECODING', startedAt: 100, responseReceivedAt: 300, timeoutMs: 9500, isKeyframe: false },
+    ],
+    target: 402,
+    displayed: 369,
+    direction: 1,
+    velocityFramesPerSec: 0,
+    ewmaLoadMs: 1200,
+    isSettled: true,
+    hasUrgentQueued: true,
+    profile,
+    now: 700,
+    minProtectMs: 180,
+    maxToCancel: 4,
+    cancelBodyTransferWhenObsolete: true,
+    cancelKeyframesWhenSettledThinPipe: true,
+    tightSettledRadius: 1,
+  });
+  assert.deepEqual(thinPipeCancel.sort((a, b) => a - b), [375, 380]);
 });
 
 test('H01/H06 unit checks: never pick atlas over cache Grid, P0 target wins even with leadFrames', () => {

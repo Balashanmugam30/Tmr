@@ -778,8 +778,12 @@ export const ScrollyHero: React.FC = () => {
     }
     if (!cacheRef.current.has(targetIdx) && isSettledRef.current) {
       for (const rec of inFlightRef.current.values()) {
-        if (rec.index !== targetIdx && Math.abs(rec.index - targetIdx) > 24 && rec.state === 'FETCHING') {
-          const protectLeft = Math.max(20, 620 - (now - rec.startedAt));
+        if (
+          rec.index !== targetIdx &&
+          Math.abs(rec.index - targetIdx) > 1 &&
+          (rec.state === 'FETCHING' || rec.state === 'RESPONSE_RECEIVED')
+        ) {
+          const protectLeft = Math.max(20, 220 - (now - rec.startedAt));
           minWait = Math.min(minWait, protectLeft);
         }
       }
@@ -867,21 +871,29 @@ export const ScrollyHero: React.FC = () => {
     statsRef.current.runtimeConstrained =
       runtimeWindows.constrained || adaptiveStateRef.current.constrained;
 
+    const inFlight = inFlightRef.current;
+    const queueMap = queueMapRef.current;
     const target = targetFrameRef.current;
     const unmeasuredColdPipe = statsRef.current.networkSampleCount < 3;
     const targetIsUncached = !cacheRef.current.has(target);
+    const nowPerf = performance.now();
+    let hasSlowActiveTransfer = false;
+    for (const rec of inFlight.values()) {
+      if ((rec.state === 'FETCHING' || rec.state === 'RESPONSE_RECEIVED') && nowPerf - rec.startedAt > 420) {
+        hasSlowActiveTransfer = true;
+        break;
+      }
+    }
     const thinPipeDetected =
-      unmeasuredColdPipe ||
+      (unmeasuredColdPipe && hasSlowActiveTransfer) ||
       ewma > 380 ||
       adapted.constrained ||
       adaptiveStateRef.current.constrained;
     const maxConcurrency = thinPipeDetected
-      ? !unmeasuredColdPipe && ewma > 700
+      ? targetIsUncached || ewma > 650
         ? 1
         : 2
       : runtimeWindows.concurrency;
-    const inFlight = inFlightRef.current;
-    const queueMap = queueMapRef.current;
     const allowKeyframesNow =
       profile.allowBackgroundWarmup &&
       (isNearViewportRef.current || lastRawProgressRef.current < 1);
@@ -889,7 +901,7 @@ export const ScrollyHero: React.FC = () => {
     const targetAlreadyReadyOrLoading =
       cacheRef.current.has(target) || inFlight.has(target) || queueMap.get(target)?.priority === JobPriority.TARGET;
 
-    if (inFlight.size >= maxConcurrency || (isSettledRef.current && targetIsUncached && thinPipeDetected && inFlight.size >= 2)) {
+    if (inFlight.size >= maxConcurrency) {
       const targetWaiting =
         !cacheRef.current.has(target) && !inFlight.has(target) && queueMap.has(target);
       let urgentRunwayWaiting = false;
@@ -907,6 +919,7 @@ export const ScrollyHero: React.FC = () => {
         isSettledRef.current || cancelNow - lastObsoleteCancelAtRef.current >= 240;
 
       if ((targetWaiting || urgentRunwayWaiting || (isSettledRef.current && targetIsUncached && thinPipeDetected)) && canCancelObsoleteNow) {
+        const useThinPipeSettledUrgency = thinPipeDetected && isSettledRef.current && targetIsUncached;
         const toCancel = selectRequestsToCancel({
           inFlight: inFlight.values(),
           target,
@@ -918,7 +931,11 @@ export const ScrollyHero: React.FC = () => {
           hasUrgentQueued: true,
           profile,
           now: cancelNow,
+          minProtectMs: useThinPipeSettledUrgency ? 180 : undefined,
           maxToCancel: isSettledRef.current ? (thinPipeDetected ? 8 : 2) : 1,
+          cancelBodyTransferWhenObsolete: useThinPipeSettledUrgency,
+          cancelKeyframesWhenSettledThinPipe: useThinPipeSettledUrgency,
+          tightSettledRadius: useThinPipeSettledUrgency ? 1 : undefined,
         });
         if (toCancel.length > 0) {
           lastObsoleteCancelAtRef.current = cancelNow;
@@ -934,12 +951,23 @@ export const ScrollyHero: React.FC = () => {
       }
     }
 
+    const canEmergencyThinPipeSlot = () => {
+      if (inFlight.size === 0) return true;
+      if (!isSettledRef.current || inFlight.size >= 2) return false;
+      for (const rec of inFlight.values()) {
+        if (rec.state !== 'DECODING' && Math.abs(rec.index - target) > 1) {
+          return false;
+        }
+      }
+      return true;
+    };
+
     const allowEmergencyTargetSlot = () =>
       !cacheRef.current.has(target) &&
       !inFlight.has(target) &&
       queueMap.has(target) &&
       (thinPipeDetected
-        ? inFlight.size < maxConcurrency + (isSettledRef.current ? 2 : 0)
+        ? canEmergencyThinPipeSlot()
         : inFlight.size < Math.max(maxConcurrency, profile.concurrency) + 1);
 
     const reserveTargetLane =
@@ -1013,7 +1041,8 @@ export const ScrollyHero: React.FC = () => {
 
       const ewmaScaledTimeout = Math.max(
         profile.requestTimeoutMs,
-        Math.min(16000, Math.round(ewmaLoadMsRef.current * 3.5))
+        thinPipeDetected ? 9500 : 0,
+        Math.min(18000, Math.round(ewmaLoadMsRef.current * 4.5))
       );
       const adaptiveTimeout =
         ewmaScaledTimeout + (nextJob.priority >= JobPriority.KEYFRAME ? 1200 : 0);

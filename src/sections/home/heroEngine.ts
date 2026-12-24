@@ -915,6 +915,9 @@ export function selectRequestsToCancel(params: {
   now: number;
   minProtectMs?: number;
   maxToCancel?: number;
+  cancelBodyTransferWhenObsolete?: boolean;
+  cancelKeyframesWhenSettledThinPipe?: boolean;
+  tightSettledRadius?: number;
 }): number[] {
   const {
     inFlight,
@@ -929,6 +932,9 @@ export function selectRequestsToCancel(params: {
     now,
     minProtectMs,
     maxToCancel = 2,
+    cancelBodyTransferWhenObsolete = false,
+    cancelKeyframesWhenSettledThinPipe = false,
+    tightSettledRadius,
   } = params;
 
   if (!hasUrgentQueued) return [];
@@ -936,25 +942,39 @@ export function selectRequestsToCancel(params: {
   const effectiveProtectMs =
     minProtectMs ?? (isSettled ? 450 : Math.max(700, Math.round(clamp(ewmaLoadMs, 150, 1400) * 1.05)));
   const ewmaSec = clamp(ewmaLoadMs / 1000, 0.1, 1.0);
-  const behindHorizon = Math.max(
-    48,
-    profile.reverseWindow * 2 + Math.round(velocityFramesPerSec * ewmaSec)
-  );
-  const aheadHorizon = Math.max(
-    64,
-    profile.forwardWindow * 2 + Math.round(velocityFramesPerSec * Math.max(0.5, ewmaSec))
-  );
+  const useTightSettled = isSettled && typeof tightSettledRadius === 'number' && tightSettledRadius >= 0;
+  const targetRadius = useTightSettled ? tightSettledRadius : 24;
+  const behindHorizon = useTightSettled
+    ? tightSettledRadius
+    : Math.max(
+        48,
+        profile.reverseWindow * 2 + Math.round(velocityFramesPerSec * ewmaSec)
+      );
+  const aheadHorizon = useTightSettled
+    ? tightSettledRadius
+    : Math.max(
+        64,
+        profile.forwardWindow * 2 + Math.round(velocityFramesPerSec * Math.max(0.5, ewmaSec))
+      );
   const candidates: Array<{ index: number; obsolescenceScore: number }> = [];
 
   for (const req of inFlight) {
-    if (req.state !== 'FETCHING' || req.responseReceivedAt !== null) continue;
-    if (req.isKeyframe || req.role === 'keyframe') continue;
+    const allowInProgressBody =
+      cancelBodyTransferWhenObsolete && isSettled && req.state === 'RESPONSE_RECEIVED';
+    if (req.state !== 'FETCHING' && !allowInProgressBody) continue;
+    if (!allowInProgressBody && req.responseReceivedAt !== null) continue;
+    if (
+      (req.isKeyframe || req.role === 'keyframe') &&
+      !(cancelKeyframesWhenSettledThinPipe && isSettled)
+    ) {
+      continue;
+    }
     if (
       req.index === target ||
       req.index === displayed ||
       req.index === 0 ||
       req.index === LAST_FRAME_INDEX ||
-      Math.abs(req.index - target) <= 24
+      Math.abs(req.index - target) <= targetRadius
     ) {
       continue;
     }
