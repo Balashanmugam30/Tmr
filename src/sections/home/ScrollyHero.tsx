@@ -1084,11 +1084,12 @@ export const ScrollyHero: React.FC = () => {
 
       const transferGraceMs = thinPipeDetected ? 3600 : 1200;
       const initialWaitMs =
-        !thinPipeDetected &&
-        statsRef.current.networkSampleCount >= 4 &&
         !retryMapRef.current.has(idx) &&
-        nextJob.priority <= JobPriority.RUNWAY
-          ? clamp(Math.round(ewmaLoadMsRef.current * 8), 2200, adaptiveTimeout)
+        nextJob.priority <= JobPriority.RUNWAY &&
+        (statsRef.current.networkSampleCount >= 2 || thinPipeDetected)
+          ? thinPipeDetected
+            ? clamp(Math.round(ewmaLoadMsRef.current * 3.5), 3200, adaptiveTimeout)
+            : clamp(Math.round(ewmaLoadMsRef.current * 8), 2200, adaptiveTimeout)
           : adaptiveTimeout;
       const armRequestTimeout = (waitMs: number, checkStartedAt = startedAt) => {
         record.timeoutId = window.setTimeout(() => {
