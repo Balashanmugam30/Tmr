@@ -13,15 +13,32 @@ const NavbarThemeContext = createContext<NavbarThemeContextType>({
   setTheme: () => {},
 });
 
+const LIGHT_TOP_PATHS = new Set([
+  '/services/car-wash-cleaning',
+  '/services/detailing-paint-care',
+  '/services/ceramic-coating',
+  '/services/ppf-paint-protection',
+  '/services/sun-control-films',
+  '/services/car-accessories',
+  '/contact',
+  '/privacy-policy',
+]);
+
+function getDefaultThemeForPath(pathname: string): NavbarTheme {
+  const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  return LIGHT_TOP_PATHS.has(normalized) ? 'light' : 'dark';
+}
+
 export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<NavbarTheme>('dark');
   const location = useLocation();
+  const [theme, setTheme] = useState<NavbarTheme>(() => getDefaultThemeForPath(location.pathname));
 
   const updateThemeSafe = useCallback((nextTheme: NavbarTheme) => {
     setTheme((prev) => (prev === nextTheme ? prev : nextTheme));
   }, []);
 
   useEffect(() => {
+    const defaultTheme = getDefaultThemeForPath(location.pathname);
     let initRaf: number | null = null;
     let observedSections: HTMLElement[] = [];
 
@@ -47,7 +64,7 @@ export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
         window.cancelAnimationFrame(initRaf);
       }
       if (sections.length === 0) {
-        updateThemeSafe('dark');
+        updateThemeSafe(defaultTheme);
         return;
       }
 
@@ -56,7 +73,7 @@ export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
         initRaf = null;
         const navbarTop = 0;
         const navbarBottom = 120;
-        let initialTheme: NavbarTheme = 'dark';
+        let initialTheme: NavbarTheme = defaultTheme;
         for (const section of sections) {
           const rect = section.getBoundingClientRect();
           if (rect.top <= navbarBottom && rect.bottom >= navbarTop) {

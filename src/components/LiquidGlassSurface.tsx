@@ -24,7 +24,7 @@ export const LiquidGlassSurface: React.FC<LiquidGlassSurfaceProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.25),0_2px_8px_rgba(0,0,0,0.16)] border border-white/20 transition-all duration-300 ${roundedClassName} ${className}`}
+      className={`relative overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.25),0_2px_8px_rgba(0,0,0,0.16)] border border-white/20 transition-[border-color,box-shadow] duration-200 ${roundedClassName} ${className}`}
     >
       {/* LAYER 0: GPU-COMPOSITABLE BLUR BACKDROP FILTER */}
       <div
@@ -40,7 +40,7 @@ export const LiquidGlassSurface: React.FC<LiquidGlassSurfaceProps> = ({
       {/* LAYER 1: LOW-ALPHA NEUTRAL OPTICAL TINT */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 pointer-events-none transition-colors duration-300 ${roundedClassName}`}
+        className={`absolute inset-0 pointer-events-none ${roundedClassName}`}
         style={{ background: tint }}
       />
 

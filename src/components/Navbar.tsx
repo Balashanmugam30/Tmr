@@ -249,7 +249,7 @@ export const Navbar: React.FC = () => {
                       <Link
                         to={item.href}
                         {...getIntentPrefetchHandlers(item.href)}
-                        className={`relative px-4 py-2 rounded-full transition-colors duration-200 flex items-center gap-1.5 ${
+                        className={`relative px-4 py-2 rounded-full transition-[background-color,box-shadow] duration-150 flex items-center gap-1.5 ${
                           isActive
                             ? `${isLightTheme ? 'text-[#050505]' : 'text-white'} font-extrabold shadow-sm`
                             : isHovered
