@@ -261,6 +261,7 @@ export const ScrollyHero: React.FC = () => {
   const adaptiveStrideRef = useRef<1 | 2 | 4 | 8>(1);
   const lastVelocitySampleRef = useRef({ at: 0, scrollY: 0, target: 0 });
   const lastObsoleteCancelAtRef = useRef(0);
+  const slowPipeLatchRef = useRef(false);
   const ewmaLoadMsRef = useRef(
     profileRef.current.isSlowNetwork ? 520 : profileRef.current.useMobileFrames ? 180 : 120
   );
@@ -829,6 +830,7 @@ export const ScrollyHero: React.FC = () => {
       }
 
       if (reason === 'timeout') {
+        slowPipeLatchRef.current = true;
         const now = performance.now();
         const prevRetry = retryMapRef.current.get(record.index);
         const count = (prevRetry?.count ?? 0) + 1;
@@ -846,6 +848,9 @@ export const ScrollyHero: React.FC = () => {
           nextRetryAt: now + computeRetryBackoffMs(count),
         });
       } else {
+        if (performance.now() - record.startedAt > 420) {
+          slowPipeLatchRef.current = true;
+        }
         statsRef.current.fetchAborted += 1;
       }
 
@@ -884,9 +889,14 @@ export const ScrollyHero: React.FC = () => {
         break;
       }
     }
+    if (hasSlowActiveTransfer) {
+      slowPipeLatchRef.current = true;
+    } else if (!unmeasuredColdPipe && ewma <= 340) {
+      slowPipeLatchRef.current = false;
+    }
     const thinPipeDetected =
       profile.isSlowNetwork ||
-      (unmeasuredColdPipe && hasSlowActiveTransfer) ||
+      slowPipeLatchRef.current ||
       ewma > 420;
     const maxConcurrency = thinPipeDetected
       ? targetIsUncached || ewma > 650
@@ -1577,6 +1587,7 @@ export const ScrollyHero: React.FC = () => {
         reservedBytesRef.current = 0;
         adaptiveStateRef.current = createAdaptiveRuntimeState(nextProfile);
         ewmaLoadMsRef.current = adaptiveStateRef.current.ewmaNetworkMs;
+        slowPipeLatchRef.current = false;
         const oldCache = cacheRef.current;
         for (const entry of oldCache.values()) {
           disposeMedia(entry.media);
