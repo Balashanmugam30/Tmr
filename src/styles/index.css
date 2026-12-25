@@ -190,6 +190,17 @@ section > .hero-sticky {
 .hero-caption {
   opacity: var(--caption-opacity, 1);
 }
+/* Five captions share the same space on phones. Finish the outgoing
+   fade before revealing the next line, including during reversals. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-caption .hero-overlay-panel[aria-hidden="true"] {
+    transition-duration: 90ms;
+  }
+  .hero-caption .hero-overlay-panel[aria-hidden="false"] {
+    transition-duration: 175ms;
+    transition-delay: 95ms;
+  }
+}
 .hero-sticky .hero-controls {
   padding-right: calc(6rem + env(safe-area-inset-right, 0px));
   padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));

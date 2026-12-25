@@ -28,6 +28,14 @@ test.after(() => {
 
 const engine = await import(`file://${tempModulePath.replace(/\\/g, '/')}`);
 
+test('slow bodies and high first-byte latency use different transfer limits', () => {
+  assert.equal(engine.transferLimit(false, false, true, 30, 450), 12);
+  assert.equal(engine.transferLimit(false, true, true, 30, 450), 5);
+  assert.equal(engine.transferLimit(false, false, true, 750, 150), 1);
+  assert.equal(engine.transferLimit(true, false, true, 30, 450), 1);
+  assert.equal(engine.transferLimit(false, false, false, 30, 450), 4);
+});
+
 test('clamp boundaries, fractional progress and exact endpoints', () => {
   assert.equal(engine.TOTAL_FRAMES, 960);
   assert.equal(engine.frameIndex(-1), 0);

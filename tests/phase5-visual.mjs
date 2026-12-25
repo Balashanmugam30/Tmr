@@ -17,7 +17,16 @@ const write = () => fs.writeFileSync(dir + '/result.json',redactSecrets(JSON.str
 function observePixels() {
   const ids=new WeakMap(), blob=Response.prototype.blob, create=window.createImageBitmap;
   const draw=CanvasRenderingContext2D.prototype.drawImage;
-  const data=window.drawEvidence={draws:[],comparisons:[]};
+  const data=window.drawEvidence={draws:[],comparisons:[],captionSamples:0,overlaps:0};
+  function sampleCaptions(){
+    const panels=document.querySelectorAll('.hero-caption .hero-overlay-panel');
+    if(panels.length){
+      data.captionSamples++;
+      if([...panels].filter(panel=>Number(getComputedStyle(panel).opacity)>.1).length>1)data.overlaps++;
+    }
+    requestAnimationFrame(sampleCaptions);
+  }
+  requestAnimationFrame(sampleCaptions);
   const path=s=>s?new URL(s,location.href).pathname:'';
   Response.prototype.blob=async function(){const b=await blob.call(this);ids.set(b,path(this.url));return b};
   window.createImageBitmap=async function(input,...args){
@@ -140,7 +149,10 @@ async function motion(width,height){
       };tick();
     },[travel*goal,ms]);
     await p.waitForTimeout(ms*.4);
-    await shot(p,prefix+'motion-'+goal.toFixed(2));
+    // Capture the visible compositor surface. A document clip can move
+    // between the scroll offset measurement and the screenshot itself.
+    const capture=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,fromSurface:true,captureBeyondViewport:false});
+    fs.writeFileSync(dir+'/'+prefix+'motion-'+goal.toFixed(2)+'.jpg',Buffer.from(capture.data,'base64'));
     await p.waitForFunction(()=>window.done);
     await p.waitForTimeout(400);
     poses.push(await geometry(p));
@@ -150,6 +162,7 @@ async function motion(width,height){
   const obs=await p.evaluate(()=>window.drawEvidence);
   report.motion.push({width,requests,poses,...obs});
   if(!before){
+    if(!obs.captionSamples||obs.overlaps)report.errors.push({width,overlaps:obs.overlaps,samples:obs.captionSamples});
     const expected=width===390?[900,1600]:[1920,1080];
     const bad=obs.draws.filter(d=>String(d.buffer)!==String(expected)||d.w!==expected[0]||d.h!==expected[1]||
       d.args.length!==2||!requests.includes(d.id)||!d.id.startsWith(width===390?'/hero-sequence-portrait-v1/':'/hero-sequence/'));

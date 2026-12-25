@@ -48,7 +48,16 @@ async function decode(blob: Blob): Promise<Media> {
   }
 }
 
-type Device = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string; downlink?: number } };
+type Device = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+
+// A slow first byte on a multiplexed CDN and a saturated link need opposite
+// responses. Bound pending transfers independently of the decoded cache.
+export function transferLimit(constrained: boolean, lowMemory: boolean, multiplexed: boolean, bodyMs: number, latencyMs: number) {
+  if (constrained || bodyMs > 360) return 1;
+  if (bodyMs > 170) return 2;
+  if (multiplexed && latencyMs > 55) return lowMemory ? 5 : 12;
+  return lowMemory ? 3 : 4;
+}
 
 // One decoder pool for the current aspect ratio. Resizing within the same
 // orientation never resets the canvas. CSS crops its native pixel buffer.
@@ -61,12 +70,15 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
   const device = navigator as Device;
   const lowMemory = (device.deviceMemory ?? 8) <= 4;
   const capacity = lowMemory ? 8 : portrait ? 16 : 24;
-  const constrained = (device.connection?.downlink ?? Infinity) <= 2 || device.connection?.saveData || /2g|3g/.test(device.connection?.effectiveType ?? '');
+  // Network Information estimates can reflect an earlier visit. Respect Save Data and measure this origin directly.
+  const constrained = !!device.connection?.saveData;
   const cache = new Map<number, Media>();
   const pending = new Map<number, AbortController>();
   const failures = new Map<number, number>();
   let displayed = -1, target = 0, stride = 1, lastChange = 0;
   let paused = false, moving = false, loadMs = 24;
+  let multiplexed = false, bodyMs = 0, latencyMs = 0, lastRequest = 0;
+  let velocity = 0;
   let drawSeq = 0, abortedCount = 0, retryCount = 0;
   let paintId = 0, settleId = 0, retryId = 0;
   canvas.style.opacity = '0';
@@ -92,6 +104,17 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
     abortedCount++;
   }
 
+  function observeTransfer(url: string) {
+    const entries = performance.getEntriesByName(url, 'resource');
+    const timing = entries[entries.length - 1] as PerformanceResourceTiming | undefined;
+    if (!timing?.transferSize || timing.responseStart <= 0) return;
+    multiplexed = /^h[23]/.test(timing.nextHopProtocol);
+    const body = timing.responseEnd - timing.responseStart;
+    const wait = timing.responseStart - timing.startTime;
+    bodyMs = bodyMs ? bodyMs * .75 + body * .25 : body;
+    latencyMs = latencyMs ? latencyMs * .7 + wait * .3 : wait;
+  }
+
   async function load(index: number) {
     const request = new AbortController();
     pending.set(index, request);
@@ -103,8 +126,7 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
         // Opening the same URL through fetch can revalidate the preloaded poster.
         await poster.decode();
         image = poster;
-        const timing = performance.getEntriesByName(poster.currentSrc)[0];
-        if (timing && timing.duration > 600) loadMs = timing.duration;
+        observeTransfer(poster.currentSrc);
       } else {
         const response = await fetch(getFrameUrl(index, portrait), {
           signal: request.signal, priority: index === target ? 'high' : 'low',
@@ -115,6 +137,7 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
         }
         const blob = await response.blob();
         if (request.signal.aborted) return;
+        if (response.url) observeTransfer(response.url);
         image = await decode(blob);
       }
       if (pending.get(index) !== request) {
@@ -162,8 +185,21 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
 
   function pump() {
     if (paused || !navigator.onLine || !ctx) return;
-    const slow = constrained || loadMs > 170;
-    const limit = constrained || loadMs > 400 ? 1 : slow ? 2 : lowMemory ? 3 : 4;
+    const limit = transferLimit(constrained, lowMemory, multiplexed, bodyMs, latencyMs);
+    const slow = limit <= 2 || loadMs > 170;
+    if (moving && limit > 4) {
+      // Spread one request per step across the latency window. Never fetch
+      // every skipped frame. A stop or reversal always supersedes the lead.
+      const now = performance.now();
+      if (pending.size >= limit || now - lastRequest < Math.min(40, latencyMs / limit * .7)) return;
+      const predicted = frameIndex(target + velocity * Math.min(300, latencyMs * .72));
+      const candidate = pending.has(predicted) || cache.has(predicted) ? target : predicted;
+      if (!pending.has(candidate) && !cache.has(candidate) && !retryId && (failures.get(candidate) ?? 0) <= 2) {
+        lastRequest = now;
+        void load(candidate);
+      }
+      return;
+    }
     const lead = Math.min(6, Math.max(1, Math.round(loadMs / 16)));
     // Keep a short lookahead. Do not decode a full skipped interval during a fling.
     const plan = moving ? framePlan(target, stride, lead).slice(0, slow ? 1 : 3) : [target];
@@ -187,6 +223,8 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
     const delta = next - target;
     const elapsed = now - lastChange;
     const reverse = delta * stride < 0;
+    velocity = elapsed > 100 || reverse || Math.abs(delta) > 60
+      ? 0 : velocity * .65 + .35 * delta / Math.max(8, elapsed);
     stride = Math.sign(delta) * (elapsed > 100 ? 1 : Math.max(1, Math.round(Math.abs(delta) * 16.67 / Math.max(8, elapsed))));
     target = next;
     moving = true;
@@ -196,6 +234,7 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
     clearTimeout(settleId);
     settleId = window.setTimeout(settle, 85);
     if (reverse || Math.abs(delta) > 60) {
+      lastRequest = 0;
       for (const [i, req] of pending) if (Math.abs(i - target) > 12) cancel(i, req);
     }
     if (!paintId && cache.size) paintId = requestAnimationFrame(paint);
@@ -231,6 +270,7 @@ export function createSequence(canvas: HTMLCanvasElement, portrait: boolean) {
       exactCacheHit: cache.has(target), inFlightRequestCount: pending.size, retryCount, abortedCount,
       cachedBytes: cache.size * bytes, maxCacheBytes: capacity * bytes,
       cachedMiB: cache.size * bytes / 1048576, maxCacheMiB: capacity * bytes / 1048576,
+      latencyMs, bodyMs, transferLimit: transferLimit(constrained, lowMemory, multiplexed, bodyMs, latencyMs),
     };
   }
   pump();
