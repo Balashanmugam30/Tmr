@@ -11,6 +11,8 @@ import { useNavbarTheme } from '@/context/NavbarThemeContext';
 const MegaMenuPanel = lazy(() =>
   import('./MegaMenuPanel').then((m) => ({ default: m.MegaMenuPanel }))
 );
+// Contact has its own action on both layouts.
+const primaryItems = navigationItems.filter(item => item.href !== '/contact');
 
 export const Navbar: React.FC = () => {
   const { theme } = useNavbarTheme();
@@ -26,6 +28,8 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
   const navTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const centerDockRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
+  const keyboardTrigger = useRef<HTMLAnchorElement | null>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
   const mobileToggleBtnRef = useRef<HTMLButtonElement>(null);
   const drawerCloseBtnRef = useRef<HTMLButtonElement>(null);
@@ -34,9 +38,9 @@ export const Navbar: React.FC = () => {
     activeTabRef.current = activeTab;
   }, [activeTab]);
 
-  const updateDockRect = () => {
-    const el = centerDockRef.current;
-    if (!el || !isVisibleRef.current) return;
+  const updateDockRect = (key = activeTabRef.current) => {
+    const el = key === 'CONTACT' ? contactRef.current : centerDockRef.current;
+    if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
       setDockRect(rect);
@@ -69,13 +73,14 @@ export const Navbar: React.FC = () => {
       scrollRafId = null;
       const currentScrollY = window.scrollY;
       const diff = currentScrollY - lastScrollY.current;
+      if (keyboardTrigger.current || (Math.abs(diff) < 10 && currentScrollY > 40)) return;
 
       if (currentScrollY <= 40) {
         if (!isVisibleRef.current) {
           isVisibleRef.current = true;
           setIsVisible(true);
         }
-      } else if (diff > 10) {
+      } else if (diff > 0) {
         if (isVisibleRef.current) {
           isVisibleRef.current = false;
           setIsVisible(false);
@@ -84,7 +89,7 @@ export const Navbar: React.FC = () => {
           activeTabRef.current = null;
           setActiveTab(null);
         }
-      } else if (diff < -10) {
+      } else if (diff < 0) {
         if (!isVisibleRef.current) {
           isVisibleRef.current = true;
           setIsVisible(true);
@@ -122,6 +127,8 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const mqDesktop = window.matchMedia('(min-width: 1024px)');
     const onBreakpoint = () => {
+      keyboardTrigger.current = null;
+      setActiveTab(null);
       if (mqDesktop.matches && drawerRef.current?.open) {
         drawerRef.current.close();
         setIsMobileOpen(false);
@@ -158,6 +165,8 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && activeTabRef.current) {
+        keyboardTrigger.current?.focus({ preventScroll: true });
+        keyboardTrigger.current = null;
         setActiveTab(null);
       }
     };
@@ -173,6 +182,7 @@ export const Navbar: React.FC = () => {
 
   // Close menus cleanly on route or hash change
   useEffect(() => {
+    keyboardTrigger.current = null;
     setActiveTab(null);
     if (drawerRef.current?.open) {
       drawerRef.current.close();
@@ -180,17 +190,26 @@ export const Navbar: React.FC = () => {
     setIsMobileOpen(false);
   }, [location.pathname, location.search, location.hash]);
 
-  const handleMouseEnterTab = (label: string) => {
+  const openPanel = (label: string, trigger: HTMLAnchorElement | null = null) => {
     if (navTimeoutRef.current) {
       clearTimeout(navTimeoutRef.current);
       navTimeoutRef.current = null;
     }
-    if (!dockRect || dockRect.width === 0) updateDockRect();
+    keyboardTrigger.current = trigger;
     const key = label.trim().toUpperCase();
+    updateDockRect(key);
     setActiveTab(key);
   };
 
+  const handlePanelKey = (e: React.KeyboardEvent<HTMLAnchorElement>, label: string) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      openPanel(label, e.currentTarget);
+    }
+  };
+
   const handleMouseLeaveNav = () => {
+    if (keyboardTrigger.current) return;
     navTimeoutRef.current = setTimeout(() => {
       setActiveTab(null);
     }, 180);
@@ -202,38 +221,29 @@ export const Navbar: React.FC = () => {
     <>
       {/* GLOBAL NAVBAR CONTAINER LAYER */}
       <header
-        className={`fixed top-[max(1rem,env(safe-area-inset-top,0px))] md:top-6 left-0 right-0 z-[1000] px-3 sm:px-4 md:px-8 pointer-events-none transition-all duration-300 ${
+        data-tone={theme}
+        onFocus={() => {
+          isVisibleRef.current = true;
+          setIsVisible(true);
+        }}
+        className={`fixed top-[max(1rem,env(safe-area-inset-top,0px))] md:top-6 left-0 right-0 z-[1000] px-3 sm:px-4 md:px-8 pointer-events-none motion-safe:transition-[transform,opacity] duration-300 focus-within:transition-none ${
           isVisible ? 'translate-y-0 opacity-100 scale-100' : '-translate-y-24 opacity-0 scale-95'
         }`}
       >
         <div className="max-w-[1400px] mx-auto flex items-center justify-between relative">
 
-          {/* ZONE 1: BOXY ARCHITECTURAL LOGO LIQUID GLASS CONTAINER */}
           <div className="pointer-events-auto shrink-0 z-[1010]">
             <Logo useGlass={true} />
           </div>
 
-          {/* ZONE 2: CENTER DYNAMIC NAVIGATION DOCK */}
           <div
             ref={centerDockRef}
-            onMouseEnter={() => {
-              if (navTimeoutRef.current) {
-                clearTimeout(navTimeoutRef.current);
-                navTimeoutRef.current = null;
-              }
-              if (!dockRect || dockRect.width === 0) updateDockRect();
-            }}
             onMouseLeave={handleMouseLeaveNav}
             className="pointer-events-auto hidden lg:block absolute left-1/2 -translate-x-1/2 top-0 z-[1100]"
           >
-            <LiquidGlassSurface
-              tint={isLightTheme ? 'rgba(245, 244, 239, 0.72)' : undefined}
-              className={`h-[62px] px-3 border ${
-                isLightTheme ? 'border-black/15' : 'border-white/20'
-              }`}
-            >
-              <nav className="flex items-center gap-1 font-manrope text-xs font-bold uppercase tracking-wider relative z-10">
-                {navigationItems.map((item) => {
+            <LiquidGlassSurface theme={theme} className="h-[62px] px-3">
+              <nav aria-label="Main navigation" className="flex items-center gap-1 font-manrope text-xs font-bold uppercase tracking-wider relative z-10">
+                {primaryItems.map((item) => {
                   const itemKey = item.label.trim().toUpperCase();
                   const isActive =
                     location.pathname === item.href ||
@@ -243,36 +253,30 @@ export const Navbar: React.FC = () => {
                   return (
                     <div
                       key={item.label}
-                      onMouseEnter={() => handleMouseEnterTab(item.label)}
+                      onMouseEnter={() => openPanel(item.label)}
                       className="relative"
                     >
                       <Link
                         to={item.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        aria-expanded={isHovered}
+                        aria-keyshortcuts="ArrowDown"
+                        onKeyDown={e => handlePanelKey(e, item.label)}
                         {...getIntentPrefetchHandlers(item.href)}
-                        className={`relative px-4 py-2 rounded-full transition-[background-color,box-shadow] duration-150 flex items-center gap-1.5 ${
+                        className={`relative px-4 py-3 rounded-full flex items-center gap-1.5 ${
                           isActive
-                            ? `${isLightTheme ? 'text-[#050505]' : 'text-white'} font-extrabold shadow-sm`
+                            ? `${isLightTheme ? 'text-[#050505]' : 'text-white'} font-extrabold`
                             : isHovered
                             ? `${
                                 isLightTheme
-                                  ? 'text-[#050505] bg-black/8'
-                                  : 'text-white bg-white/10'
+                                  ? 'text-[#050505] bg-black/5'
+                                  : 'text-white bg-black/10'
                               } font-bold`
                             : isLightTheme
                             ? 'text-[#0A0A0A] hover:text-black hover:bg-black/5'
-                            : 'text-white/80 hover:text-white hover:bg-white/5'
+                            : 'text-white hover:bg-black/10'
                         }`}
                       >
-                        {isActive && (
-                          <div
-                            className={`absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0 ${
-                              isLightTheme
-                                ? 'bg-black/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
-                                : 'bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
-                            }`}
-                          />
-                        )}
-
                         <span className="relative z-10">{item.label}</span>
                         {isActive && (
                           <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-[#FF4B00] inline-block" />
@@ -285,15 +289,13 @@ export const Navbar: React.FC = () => {
             </LiquidGlassSurface>
           </div>
 
-          {/* ZONE 3: RIGHT CONTACT ACTION CAPSULE */}
-          <div className="pointer-events-auto shrink-0 z-[1010] hidden lg:block">
-            <Link to="/contact" {...getIntentPrefetchHandlers('/contact')} className="inline-flex">
-              <LiquidGlassSurface
-                tint={isLightTheme ? 'rgba(245, 244, 239, 0.72)' : undefined}
-                className={`h-[62px] px-6 border ${
-                  isLightTheme ? 'border-black/15' : 'border-white/20'
-                } hover:border-[#FF4B00]/60 transition-colors`}
-              >
+          <div ref={contactRef} className="pointer-events-auto shrink-0 z-[1010] hidden lg:block"
+            onMouseEnter={() => openPanel('CONTACT')} onMouseLeave={handleMouseLeaveNav}>
+            <Link to="/contact" {...getIntentPrefetchHandlers('/contact')} className="inline-flex"
+              aria-current={location.pathname === '/contact' ? 'page' : undefined}
+              aria-expanded={activeTab === 'CONTACT'} aria-keyshortcuts="ArrowDown"
+              onKeyDown={e => handlePanelKey(e, 'CONTACT')}>
+              <LiquidGlassSurface theme={theme} className="h-[62px] px-6 hover:border-[#FF4B00]/60">
                 <div
                   className={`group inline-flex items-center justify-center gap-2 ${
                     isLightTheme ? 'text-[#0A0A0A]' : 'text-white'
@@ -314,6 +316,7 @@ export const Navbar: React.FC = () => {
         <Suspense fallback={null}>
           <MegaMenuPanel
             config={activeConfig}
+            keyboardTrigger={keyboardTrigger.current}
             dockRect={dockRect}
             onMouseEnter={() => {
               if (navTimeoutRef.current) {
@@ -322,24 +325,29 @@ export const Navbar: React.FC = () => {
               }
             }}
             onMouseLeave={handleMouseLeaveNav}
-            onNavigate={() => setActiveTab(null)}
+            onNavigate={() => {
+              keyboardTrigger.current = null;
+              setActiveTab(null);
+            }}
           />
         </Suspense>
       )}
 
       {/* MOBILE TRIGGER BUTTON */}
-      <div className="lg:hidden fixed top-[max(1rem,env(safe-area-inset-top,0px))] right-4 z-[1050] pointer-events-auto">
-        <button
-          ref={mobileToggleBtnRef}
-          type="button"
-          onClick={() => (isMobileOpen ? closeMobileMenu() : openMobileMenu())}
-          className="p-3 bg-[#050505]/75 backdrop-blur-xl border border-white/20 rounded-2xl text-white hover:text-[#FF4B00] transition-colors shadow-[0_8px_30px_rgba(0,0,0,0.25)] min-h-[48px] min-w-[48px] flex items-center justify-center"
-          aria-label="Toggle Navigation Menu"
-          aria-expanded={isMobileOpen}
-          aria-controls="tmr-mobile-navigation-drawer"
-        >
-          {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+      <div className="lg:hidden fixed top-[max(1rem,env(safe-area-inset-top,0px))] md:top-6 right-[max(1rem,env(safe-area-inset-right,0px))] z-[1050] pointer-events-auto">
+        <LiquidGlassSurface theme={theme} roundedClassName="rounded-2xl">
+          <button
+            ref={mobileToggleBtnRef}
+            type="button"
+            onClick={() => (isMobileOpen ? closeMobileMenu() : openMobileMenu())}
+            className={`rounded-2xl h-[46px] w-[46px] flex items-center justify-center ${isLightTheme ? 'text-[#050505]' : 'text-white'}`}
+            aria-label="Toggle Navigation Menu"
+            aria-expanded={isMobileOpen}
+            aria-controls="tmr-mobile-navigation-drawer"
+          >
+            {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </LiquidGlassSurface>
       </div>
 
       {/* ACCESSIBLE NATIVE TOP-LAYER MODAL MOBILE DRAWER */}
@@ -381,13 +389,14 @@ export const Navbar: React.FC = () => {
             </div>
 
             <nav aria-label="Mobile sections" className="space-y-2 font-manrope">
-              {navigationItems.map((item) => (
+              {primaryItems.map((item) => (
                 <div key={item.label} className="border-b border-white/10 pb-2">
                   <Link
                     to={item.href}
                     {...getIntentPrefetchHandlers(item.href)}
                     onClick={() => closeMobileMenu(false)}
-                    className={`min-h-[36px] text-xl font-extrabold uppercase tracking-wider flex items-center justify-between ${
+                    aria-current={location.pathname === item.href ? 'page' : undefined}
+                    className={`min-h-[44px] text-xl font-extrabold uppercase tracking-wider flex items-center justify-between ${
                       location.pathname === item.href ? 'text-[#FF4B00]' : 'text-white'
                     }`}
                   >
@@ -403,7 +412,7 @@ export const Navbar: React.FC = () => {
                           to={sub.href}
                           {...getIntentPrefetchHandlers(sub.href)}
                           onClick={() => closeMobileMenu(false)}
-                          className="min-h-[28px] flex items-center text-xs font-bold uppercase tracking-wider text-white/75 hover:text-[#FF4B00] transition-colors"
+                          className="min-h-9 flex items-center text-xs font-bold uppercase tracking-wider text-white/90 hover:text-white hover:underline"
                         >
                           {sub.label}
                         </Link>

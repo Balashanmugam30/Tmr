@@ -5,6 +5,8 @@ import { productsIndex, prefetchProductDetail } from '@/utils/productLoader';
 import { ProductHeroCarousel, ProductItem } from '@/components/ProductHeroCarousel';
 import { EmptySearchState } from '@/components/EmptySearchState';
 import { ExternalProductSalesSection } from '@/sections/products/ExternalProductSalesSection';
+import { ProductReference } from '@/components/ProductReference';
+import { hasProductPhoto } from '@/utils/productPhotos';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { LazyVideo } from '@/components/LazyVideo';
 import productMediaManifest from '@/data/productMediaManifest.json';
@@ -402,8 +404,8 @@ export const ProductsPage: React.FC = () => {
       id: 3,
       title: "Films",
       desc: "Self-healing paint protection films and sun-control solar films.",
-      image: "/images/products/3m/3m-scotchgard-ppf-pro.jpg",
-      alt: "3M Scotchgard Paint Protection Film Pro box and roll",
+      image: "/images/ppf/ppf-surface.webp",
+      alt: "Paint protection film on a vehicle surface",
       link: "/services/ppf-paint-protection",
     },
     {
@@ -418,8 +420,8 @@ export const ProductsPage: React.FC = () => {
       id: 5,
       title: "Accessories",
       desc: "Microfiber towels, applicators, and premium vehicle cabin accessories.",
-      image: "/images/products/wurth/wurth-microfibre-polishing-cloth.jpg",
-      alt: "Würth Ultra Microfibre Polishing Towel",
+      image: "/images/services/accessories/accessories-detail.jpg",
+      alt: "Automotive accessories at TMR",
       link: "/products/wurth-ultra-microfibre-polishing-towel",
     },
   ];
@@ -909,19 +911,21 @@ export const ProductsPage: React.FC = () => {
                   className="min-w-[82vw] sm:min-w-[340px] md:min-w-[380px] lg:min-w-[400px] max-w-[400px] flex-shrink-0 group flex flex-col bg-[#0F0F0F] border border-white/10 rounded-xl overflow-hidden hover:border-[#FF4B00]/60 transition-all duration-300 shadow-xl justify-between"
                 >
                   <div className="relative aspect-[4/3] bg-[#141414] overflow-hidden flex items-center justify-center p-6">
-                    <ResponsivePicture
-                      src={product.image}
-                      alt={`${product.name} ${product.sku}`}
-                      sizes="(max-width: 640px) 82vw, 380px"
-                      loading="lazy"
-                      decoding="async"
-                      width={360}
-                      height={270}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold text-white/70 uppercase tracking-widest border border-white/10 font-mono">
+                    {hasProductPhoto(product.image) ? (
+                      <ResponsivePicture
+                        src={product.image}
+                        alt={`${product.name} ${product.sku}`}
+                        sizes="(max-width: 640px) 82vw, 380px"
+                        loading="lazy"
+                        decoding="async"
+                        width={360}
+                        height={270}
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : <ProductReference product={product} />}
+                    {hasProductPhoto(product.image) && <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded text-[10px] font-bold text-white/70 uppercase tracking-widest border border-white/10 font-mono">
                       {product.sku}
-                    </div>
+                    </div>}
                   </div>
 
                   <div className="p-6 flex flex-col flex-grow justify-between space-y-4">

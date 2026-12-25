@@ -1,3 +1,4 @@
+import { hasProductPhoto } from './src/utils/productPhotos';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
@@ -30,8 +31,8 @@ const PRIMARY_ROUTE_SPECS: RouteHtmlSpec[] = [
     outRelPath: 'services.html',
     chunkPrefix: 'ServicesIndexPage-',
     manifestPrefixes: ['mediaCoreManifest-'],
-    heroImage: '/images/services-hero-gloss.jpg',
-    heroSizes: '100vw',
+    heroImage: '/images/process/transform.webp',
+    heroSizes: 'max(100vw, 178svh)',
   },
   {
     route: '/services/car-wash-cleaning',
@@ -185,7 +186,6 @@ function tmrRouteHtmlPlugin(): Plugin {
 
       const baseHtml = fs.readFileSync(indexPath, 'utf8');
       const fontManifest = readJsonIfExists(path.join(ROOT, 'src/data/fontManifest.json'));
-      const heroManifest = readJsonIfExists(path.join(ROOT, 'src/data/heroMediaManifest.json'));
       const mediaManifest = readJsonIfExists(path.join(ROOT, 'src/data/mediaManifest.json'));
       const productsIndex = (readJsonIfExists(path.join(ROOT, 'src/data/productsIndex.json')) ||
         []) as ProductSeoInput[];
@@ -364,7 +364,7 @@ function tmrRouteHtmlPlugin(): Plugin {
       }
 
       const staticRootShellByRoute: Record<string, string> = {
-        '/services': `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><section class="relative w-full min-h-svh h-svh flex items-center justify-center text-center overflow-hidden border-b border-[#D8D8D5] bg-[#050505]">${buildPictureHtml({ src: '/images/services-hero-gloss.jpg', alt: '', sizes: '100vw', className: 'absolute inset-0 w-full h-full object-cover block pointer-events-none z-0', ariaHidden: true })}<div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-[#050505]/80 pointer-events-none z-[1]"></div><div class="max-w-[1360px] mx-auto px-4 sm:px-8 md:px-16 w-full relative z-10 text-white font-sans flex flex-col items-center justify-center"><div class="max-w-xl mx-auto flex flex-col items-center space-y-6"><h1 class="font-manrope font-extrabold text-6xl sm:text-8xl md:text-[96px] lg:text-[104px] leading-none uppercase tracking-[-0.03em] text-white">SERVICES<span class="sr-only"> — Car Detailing &amp; Protection Services in Tiruppur</span></h1><p class="font-manrope text-base sm:text-lg md:text-xl text-white/85 max-w-lg mx-auto leading-relaxed font-normal">Premium detailing, protection and finishing for your vehicle in Tiruppur.</p></div></div></section></main></div>`,
+        '/services': `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><section class="relative w-full min-h-svh flex items-end justify-center pt-28 pb-[max(8svh,2rem)] text-center overflow-hidden border-b border-[#D8D8D5] bg-[#050505]">${buildPictureHtml({ src: '/images/process/transform.webp', alt: '', sizes: 'max(100vw, 178svh)', className: 'absolute inset-0 w-full h-full object-cover object-[37%_50%] block pointer-events-none z-0', ariaHidden: true })}<div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,.18),transparent_34%,rgba(5,5,5,.65)_70%,rgba(5,5,5,.86))] pointer-events-none z-[1]"></div><div class="max-w-[1360px] mx-auto px-4 sm:px-8 md:px-16 w-full relative z-10 text-white font-sans flex flex-col items-center justify-center"><div class="max-w-xl mx-auto flex flex-col items-center gap-4"><h1 class="font-manrope font-extrabold text-[min(17vw,13svh,104px)] leading-none uppercase tracking-[-0.03em] text-white">SERVICES<span class="sr-only"> — Car Detailing &amp; Protection Services in Tiruppur</span></h1><p class="font-manrope text-base sm:text-lg md:text-xl text-white max-w-[min(75vw,28rem)] mx-auto leading-relaxed text-balance">Car wash, paint correction and protection in Tiruppur.</p><div class="min-h-11" aria-hidden="true"></div></div></div></section></main></div>`,
         '/products': `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><section class="relative w-full min-h-[100svh] flex flex-col justify-between bg-[#050505] text-[#F5F4EF] overflow-hidden pt-28 pb-12 md:pt-36 md:pb-16 border-b border-white/10"><div class="relative z-10 max-w-[1360px] mx-auto px-5 md:px-16 w-full flex flex-col items-center text-center"><h1 class="flex flex-col items-center leading-[0.95] tracking-tighter mb-5"><span class="font-editorial italic font-normal text-white text-2xl sm:text-4xl md:text-6xl lg:text-[68px] mb-2">3M Car Care &amp; Professional Detailing </span><span class="font-manrope font-extrabold text-2xl sm:text-4xl md:text-6xl lg:text-[72px] uppercase text-[#F5F4EF]">Products in Tiruppur</span></h1><p class="font-manrope text-sm sm:text-base md:text-lg text-[#D8D8D5] max-w-xl leading-relaxed font-normal mb-8">Curated professional 3M automotive-care formulations to clean, correct, and protect — engineered for superior paint correction and long-term surface protection.</p></div><div class="relative z-10 w-full my-auto flex items-center justify-center"><div class="relative w-48 sm:w-60 md:w-72 lg:w-80 h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden bg-[#141414] border-2 border-[#FF4B00]/60 shadow-[0_25px_50px_rgba(0,0,0,0.9)]"><div class="flex justify-end items-center text-[10px] font-bold uppercase tracking-widest text-[#FF4B00] z-10"><span aria-hidden="true">TMR VAULT</span></div><div class="relative w-full h-[65%] my-auto flex items-center justify-center">${buildPictureHtml({ src: '/images/products/3m/3m-perfect-it-ex-rubbing-compound.jpg', alt: '3M™ Perfect-It™ EX AC Rubbing Compound', sizes: '(max-width: 768px) 192px, 320px', width: 260, height: 260, className: 'max-h-full w-auto object-contain scale-105 drop-shadow-[0_15px_25px_rgba(0,0,0,0.9)]' })}</div></div></div></section></main></div>`,
         '/gallery': `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><section class="relative w-full min-h-[100svh] h-[100svh] flex flex-col justify-end overflow-hidden border-b border-white/10 bg-[#050505]"><div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">${buildPictureHtml({ src: '/images/gallery/studio/tmr-ai-car-care-facility-overview.jpg', alt: 'TMR AI Car Care detailing studio facade and vehicle delivery bay in Tiruppur', sizes: '100vw', className: 'w-full h-full object-cover scale-105 brightness-105 contrast-105' })}</div><div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#050505]/95 via-[#050505]/45 to-transparent"></div><div class="relative z-20 max-w-[1360px] w-full mx-auto px-5 md:px-16 pb-16 sm:pb-24 flex flex-col justify-end space-y-6"><h1 class="font-manrope font-extrabold text-3xl sm:text-6xl md:text-7xl lg:text-8xl uppercase tracking-tighter text-white leading-[0.92] drop-shadow-2xl">AUTOMOTIVE <br /><span class="font-editorial italic font-normal text-[#FF4B00] lowercase tracking-normal">in</span> FOCUS.</h1><p class="font-manrope text-base sm:text-lg text-[#D8D8D5] max-w-md border-l pl-4 border-white/20 leading-relaxed font-normal">An authentic visual archive of TMR AI Car Care's professional detailing studio, multi-stage machine polishing, ceramic coating, and wash craftsmanship in Tiruppur, Tamil Nadu.</p></div></section></main></div>`,
         '/about': `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><section class="relative w-full min-h-[90vh] lg:min-h-screen flex flex-col justify-start pt-28 sm:pt-36 pb-16 px-6 md:px-16 overflow-hidden border-b border-white/10 bg-[#050505] text-white">${buildPictureHtml({ src: '/images/about/about-hero-static.jpg', alt: 'TMR AI Car Care detailing studio in Tiruppur', sizes: '100vw', className: 'absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0' })}<div class="absolute inset-0 bg-gradient-to-r from-[#050505]/92 via-[#050505]/45 to-transparent z-10 pointer-events-none"></div><div class="relative z-20 max-w-[1360px] w-full mx-auto flex flex-col justify-start pt-4 sm:pt-8"><div class="max-w-xl flex flex-col space-y-5 sm:space-y-6"><h1 class="font-['Syncopate'] font-bold text-3xl sm:text-5xl md:text-[68px] lg:text-[76px] text-white uppercase tracking-[0.14em] leading-[1.05] select-none max-w-xl"><span class="block font-medium tracking-[0.16em] text-white">BUILT </span><span class="block font-bold tracking-[0.12em] text-white">AROUND </span><span class="block font-['Bricolage_Grotesque'] font-extrabold italic text-[#FF4B00] lowercase pr-4">THE craft.</span></h1><p class="font-editorial text-base sm:text-lg text-[#E5E5E0] leading-relaxed max-w-md font-normal pt-1">Care isn't only about the finish. <br class="hidden sm:inline" />It's about the attention that gets you there.</p></div></div></section></main></div>`,
@@ -422,7 +422,7 @@ function tmrRouteHtmlPlugin(): Plugin {
             `    <link rel="modulepreload" crossorigin href="/assets/${productManifestChunk}" />`
           );
         }
-        const imgPreload = buildImagePreloadTag(
+        const imgPreload = hasProductPhoto(prod.image) && buildImagePreloadTag(
           mediaManifest,
           prod.image,
           '(max-width: 1024px) 100vw, 50vw'
@@ -440,39 +440,18 @@ function tmrRouteHtmlPlugin(): Plugin {
       // 3. Homepage `/` index.html preloads + unified SEO head
       const homeChunk = assetFiles.find((f) => /^HomePage-.*\.js$/.test(f));
       const heroTags: string[] = [];
-      if (heroManifest?.posters) {
-        const mobAvif = heroManifest.posters['poster-mobile-720']?.avif;
-        const d1440Avif = heroManifest.posters['poster-desktop-1440']?.avif;
-        const d1920Avif = heroManifest.posters['poster-desktop-1920']?.avif;
-        if (mobAvif) {
-          heroTags.push(
-            `    <link rel="preload" as="image" type="image/avif" href="${mobAvif}" media="(max-width: 767px)" fetchpriority="high" />`
-          );
-        }
-        if (d1440Avif) {
-          heroTags.push(
-            `    <link rel="preload" as="image" type="image/avif" href="${d1440Avif}" media="(min-width: 768px) and (max-width: 1599px)" fetchpriority="high" />`
-          );
-        }
-        if (d1920Avif) {
-          heroTags.push(
-            `    <link rel="preload" as="image" type="image/avif" href="${d1920Avif}" media="(min-width: 1600px)" fetchpriority="high" />`
-          );
-        }
-      }
+      const opening = '/hero-sequence-portrait-v1/opening.716ece73.avif';
+      const portrait = '/hero-sequence-portrait-v1/frame-0001.webp';
+      const desktop = '/hero-sequence/frame-0001.webp';
+      heroTags.push(
+        `    <link rel="preload" as="image" href="${opening}" type="image/avif" media="(max-aspect-ratio: 4/5)" fetchpriority="high" />`,
+        `    <link rel="preload" as="image" href="${desktop}" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high" />`
+      );
       if (homeChunk) {
         heroTags.push(`    <link rel="modulepreload" crossorigin href="/assets/${homeChunk}" />`);
       }
 
-      const mobAvif = heroManifest?.posters?.['poster-mobile-720']?.avif || '';
-      const mobWebp = heroManifest?.posters?.['poster-mobile-720']?.webp || '';
-      const d1920Avif = heroManifest?.posters?.['poster-desktop-1920']?.avif || '';
-      const d1920Webp = heroManifest?.posters?.['poster-desktop-1920']?.webp || '';
-      const d1440Avif = heroManifest?.posters?.['poster-desktop-1440']?.avif || '';
-      const d1440Webp = heroManifest?.posters?.['poster-desktop-1440']?.webp || '';
-      const homeRootShell = mobAvif
-        ? `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><div class="w-full bg-tmr-warmwhite"><section class="relative w-full bg-tmr-black z-10 h-[420svh] sm:h-[480svh] md:h-[950vh]"><div class="sticky top-0 left-0 h-[100svh] min-h-[100svh] w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]"><picture class="contents pointer-events-none"><source media="(max-width: 767px)" type="image/avif" srcset="${mobAvif}" /><source media="(max-width: 767px)" type="image/webp" srcset="${mobWebp}" /><source media="(min-width: 1600px)" type="image/avif" srcset="${d1920Avif}" /><source media="(min-width: 1600px)" type="image/webp" srcset="${d1920Webp}" /><source type="image/avif" srcset="${d1440Avif}" /><img src="${d1440Webp}" alt="Luxury automotive detailing inside the TMR AI Car Care studio" width="1920" height="1080" fetchpriority="high" decoding="sync" class="hero-stage-media pointer-events-none z-0" /></picture><div class="hero-portrait-feather absolute inset-0 pointer-events-none z-[1]"></div><div class="hidden md:block absolute inset-0 bg-gradient-to-t from-tmr-black/75 via-tmr-black/20 to-tmr-black/35 pointer-events-none z-[1]"></div><div class="relative z-10 w-full flex-1 min-h-0 pointer-events-none"><div class="hero-overlay-panel absolute max-md:left-5 max-md:right-[84px] max-md:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] md:left-[8vw] md:top-[44vh] md:w-[84vw] md:max-w-xl z-20"><h1 class="hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5.25rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">THE ART OF CAR CARE.</h1><p class="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">Precision begins with the surface.</p><div><a href="/services" aria-label="EXPLORE SERVICES — TMR AI Car Care detailing services in Tiruppur" class="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white py-2 min-h-[44px] justify-center pointer-events-auto"><span class="inline-flex items-center gap-1.5"><span>EXPLORE SERVICES</span><span class="text-[#FF4B00]">↗</span></span><span class="h-[1.5px] w-12 bg-[#FF4B00]"></span></a></div></div></div><div class="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] px-5 sm:px-6 md:px-12 flex items-center justify-between font-intertight pointer-events-none"><div class="flex items-center gap-4"><div class="flex items-center gap-2"><span class="text-[11px] font-bold uppercase tracking-widest text-white/75">SCROLL</span><span class="text-[#FF4B00] text-xs font-bold">↓</span></div><a href="#manifesto" aria-label="SKIP INTRO — jump past hero animation to manifesto" class="min-h-[44px] px-2 -mx-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75 pointer-events-auto"><span>SKIP INTRO</span><span class="text-[#FF4B00]" aria-hidden="true">↓</span></a></div><div class="flex items-center gap-3 text-xs font-bold text-white/70 tracking-widest uppercase"><span class="text-[#FF4B00]">01</span><span class="w-6 h-[1.5px] bg-[#FF4B00]/60 inline-block"></span><span>05</span></div></div></div></section></div></main></div>`
-        : undefined;
+      const homeRootShell = `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><div class="w-full bg-tmr-warmwhite"><section class="relative w-full bg-tmr-black z-10 h-[800svh] md:h-[950vh]"><div class="hero-sticky sticky top-0 left-0 h-[100svh] min-h-[100svh] w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]"><picture class="contents pointer-events-none"><source type="image/avif" media="(max-aspect-ratio: 4/5)" srcset="${opening}" /><source media="(max-aspect-ratio: 4/5)" srcset="${portrait}" /><img src="${desktop}" alt="Metallic paint under the detailing studio lights" width="1920" height="1080" fetchpriority="high" decoding="async" class="hero-stage-media pointer-events-none z-0" /></picture><div class="hero-shade absolute inset-0 pointer-events-none z-[1]"></div><div class="relative z-10 w-full flex-1 min-h-0 pointer-events-none"><div class="hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl z-20"><h1 class="hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5.25rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">THE ART OF CAR CARE.</h1><p class="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">Precision begins with the surface.</p><div><a href="/services" aria-label="EXPLORE SERVICES — TMR AI Car Care detailing services in Tiruppur" class="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white py-2 min-h-[44px] justify-center pointer-events-auto"><span class="inline-flex items-center gap-1.5"><span>EXPLORE SERVICES</span><span class="text-[#FF4B00]">↗</span></span><span class="h-[1.5px] w-12 bg-[#FF4B00]"></span></a></div></div></div><div class="hero-controls relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] px-5 sm:px-6 md:px-12 flex items-center justify-between font-intertight pointer-events-none"><div class="flex items-center gap-4"><div class="flex items-center gap-2"><span class="text-[11px] font-bold uppercase tracking-widest text-white/75">SCROLL</span><span class="text-[#FF4B00] text-xs font-bold">↓</span></div><a href="#manifesto" aria-label="SKIP INTRO — jump past hero animation to manifesto" class="min-h-[44px] px-2 -mx-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75 pointer-events-auto"><span>SKIP INTRO</span><span class="text-[#FF4B00]" aria-hidden="true">↓</span></a></div><div class="flex items-center gap-3 text-xs font-bold text-white/70 tracking-widest uppercase"><span class="text-[#FF4B00]">01</span><span class="w-6 h-[1.5px] bg-[#FF4B00]/60 inline-block"></span><span>05</span></div></div></div></section></div></main></div>`;
 
       const homeHtml = renderRouteDocument(
         '/',

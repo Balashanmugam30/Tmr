@@ -1,3 +1,4 @@
+import { hasProductPhoto } from './productPhotos';
 import seoCatalog from '../data/seoCatalog.json';
 
 export const SITE_URL = seoCatalog.siteUrl;
@@ -188,7 +189,7 @@ export function buildRouteBaseSchemaGraph(
           name: productOverride.brand,
         },
         description: productOverride.shortDescription,
-        image: toAbsoluteUrl(productOverride.image),
+        ...(hasProductPhoto(productOverride.image) ? { image: toAbsoluteUrl(productOverride.image) } : {}),
         url: productUrl,
       },
       buildBreadcrumbList(
@@ -295,7 +296,7 @@ export function buildRouteBaseSchemaGraph(
               name: prod.brand,
             },
             description: prod.shortDescription,
-            image: toAbsoluteUrl(prod.image),
+            ...(hasProductPhoto(prod.image) ? { image: toAbsoluteUrl(prod.image) } : {}),
             url: toAbsoluteUrl(prod.detailRoute || `/products/${prod.slug}`),
           },
         })),
@@ -419,7 +420,7 @@ export function getRouteSeoMeta(
       product.seoDescription ||
       `${product.name} (${product.sku}) at TMR AI Car Care Tiruppur. ${product.shortDescription}`;
     const canonicalUrl = toAbsoluteUrl(`/products/${product.slug}`);
-    const ogImage = toAbsoluteUrl(product.image || seoCatalog.defaultOgImage);
+    const ogImage = toAbsoluteUrl(hasProductPhoto(product.image) ? product.image : seoCatalog.defaultOgImage);
 
     return {
       path: `/products/${product.slug}`,
@@ -433,7 +434,9 @@ export function getRouteSeoMeta(
       ogTitle: title,
       ogDescription: description,
       ogImage,
-      ogImageAlt: `${product.name} (${product.sku}) at TMR AI Car Care Tiruppur`,
+      ogImageAlt: hasProductPhoto(product.image)
+        ? `${product.name} (${product.sku}) at TMR AI Car Care Tiruppur`
+        : 'TMR AI Car Care Tiruppur',
       twitterCard: 'summary_large_image',
       twitterTitle: title,
       twitterDescription: description,

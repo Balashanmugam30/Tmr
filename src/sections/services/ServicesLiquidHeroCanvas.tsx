@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getOptimizedImageUrl } from '@/utils/media';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface ServicesLiquidHeroCanvasProps {
@@ -105,7 +104,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       return;
     }
 
-    const gl = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
+    const gl = canvas.getContext('webgl', { antialias: false, depth: false });
     if (!gl) {
       setWebglSupported(false);
       return;
@@ -130,8 +129,9 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
 
     // FRAGMENT SHADER (LARGE-SCALE DIRECTIONAL LIQUID WAVE SHADER)
     const fsSource = `
-      precision mediump float;
+      precision highp float;
       uniform sampler2D u_image;
+      uniform vec2 u_cover;
       uniform vec2 u_resolution;
       uniform vec2 u_mouse;
       uniform vec2 u_direction;
@@ -174,8 +174,9 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
         vec2 offset = (u_direction * waveDisplacement) + (toCursor * waveDisplacement * 0.5) + vec2(ambientWave);
         vec2 distortedUV = clamp(uv + offset, 0.001, 0.999);
 
-        // Texture sampling
-        vec4 color = texture2D(u_image, distortedUV);
+        // Match object-fit: cover and the poster's 37% horizontal focal point.
+        vec2 focus = vec2(0.37, 0.5);
+        vec4 color = texture2D(u_image, focus + (distortedUV - focus) * u_cover);
 
         // Soft liquid specular sheen highlight on wave crests
         float sheen = max(0.0, waveDisplacement * 18.0) * exp(-dist * 3.5);
@@ -229,6 +230,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
     const positionLoc = gl.getAttribLocation(program, 'a_position');
     const texCoordLoc = gl.getAttribLocation(program, 'a_texCoord');
     const resolutionLoc = gl.getUniformLocation(program, 'u_resolution');
+    const coverLoc = gl.getUniformLocation(program, 'u_cover');
     const mouseLoc = gl.getUniformLocation(program, 'u_mouse');
     const directionLoc = gl.getUniformLocation(program, 'u_direction');
     const velocityLoc = gl.getUniformLocation(program, 'u_velocity');
@@ -253,31 +255,32 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
 
     const texture = gl.createTexture();
     let imageLoaded = false;
+    let imageAspect = 1;
 
     let animationFrameId = 0;
     let hoverValue = 0;
     let isVisible = false;
     let isRunning = false;
     let isDisposedOrLost = false;
-    let cachedW = canvas.parentElement?.clientWidth || window.innerWidth;
-    let cachedH = canvas.parentElement?.clientHeight || window.innerHeight;
+    let cachedW = canvas.clientWidth;
+    let cachedH = canvas.clientHeight;
 
     const ro =
-      canvas.parentElement && typeof ResizeObserver !== 'undefined'
+      typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver((entries) => {
             const box = entries[0]?.contentRect;
             if (box) {
               cachedW = box.width;
               cachedH = box.height;
+              wakeLoop();
             }
           })
         : null;
-    if (ro && canvas.parentElement) {
-      ro.observe(canvas.parentElement);
-    }
+    // The absolute canvas spans the parent's padding as well as its content.
+    ro?.observe(canvas);
 
     const wakeLoop = () => {
-      if (!isDisposedOrLost && isVisible && !isRunning && !mqReduced.matches && !document.hidden) {
+      if (imageLoaded && !isDisposedOrLost && isVisible && !isRunning && !mqReduced.matches && !document.hidden) {
         isRunning = true;
         animationFrameId = requestAnimationFrame(render);
       }
@@ -285,6 +288,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
 
     const uploadTexture = (sourceEl: HTMLImageElement) => {
       if (isDisposedOrLost || sourceEl.naturalWidth === 0) return;
+      imageAspect = sourceEl.naturalWidth / sourceEl.naturalHeight;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceEl);
@@ -296,35 +300,11 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       wakeLoop();
     };
 
-    // Reuse the primary <ResponsivePicture> bitmap (zero duplicate AVIF+WebP hero downloads)
     const primaryImg = posterImgRef.current;
-    let fallbackImg: HTMLImageElement | null = null;
-    const onPrimaryLoad = () => {
-      if (primaryImg) uploadTexture(primaryImg);
-    };
-    const onPrimaryError = () => {
-      fallbackImg = new Image();
-      fallbackImg.crossOrigin = 'anonymous';
-      fallbackImg.onload = () => {
-        if (fallbackImg) uploadTexture(fallbackImg);
-      };
-      fallbackImg.src = getOptimizedImageUrl(imageSrc, 2560);
-    };
-
-    if (primaryImg) {
-      if (primaryImg.complete) {
-        if (primaryImg.naturalWidth > 0) {
-          uploadTexture(primaryImg);
-        } else {
-          onPrimaryError();
-        }
-      } else {
-        primaryImg.addEventListener('load', onPrimaryLoad, { once: true });
-        primaryImg.addEventListener('error', onPrimaryError, { once: true });
-      }
-    } else {
-      onPrimaryError();
-    }
+    // A larger srcset candidate may arrive after rotation. Reuse the poster bitmap.
+    const onPrimaryLoad = () => primaryImg && uploadTexture(primaryImg);
+    primaryImg?.addEventListener('load', onPrimaryLoad);
+    if (primaryImg?.complete) onPrimaryLoad();
 
     const render = (time: number) => {
       if (!isVisible || document.hidden || mqReduced.matches) {
@@ -361,6 +341,8 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       if (imageLoaded) {
         gl.useProgram(program);
         gl.uniform2f(resolutionLoc, canvas.width, canvas.height);
+        const ratio = canvas.width / canvas.height / imageAspect;
+        gl.uniform2f(coverLoc, Math.min(1, ratio), Math.min(1, 1 / ratio));
         gl.uniform2f(mouseLoc, mouseRef.current.x, mouseRef.current.y);
         gl.uniform2f(directionLoc, dirRef.current.x, dirRef.current.y);
         gl.uniform1f(velocityLoc, velocityRef.current);
@@ -458,13 +440,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       isDisposedOrLost = true;
       cancelAnimationFrame(animationFrameId);
       ro?.disconnect();
-      if (primaryImg) {
-        primaryImg.removeEventListener('load', onPrimaryLoad);
-        primaryImg.removeEventListener('error', onPrimaryError);
-      }
-      if (fallbackImg) {
-        fallbackImg.onload = null;
-      }
+      primaryImg?.removeEventListener('load', onPrimaryLoad);
       detachListeners();
       gl.deleteTexture(texture);
       gl.deleteBuffer(positionBuffer);
@@ -473,21 +449,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
       gl.deleteShader(fragShader);
       gl.deleteProgram(program);
     };
-  }, [imageSrc]);
-
-  if (!webglSupported) {
-    return (
-      <ResponsivePicture
-        src={imageSrc}
-        alt=""
-        aria-hidden="true"
-        sizes="100vw"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-85"
-      />
-    );
-  }
+  }, [imageSrc, webglSupported]);
 
   return (
     <>
@@ -496,15 +458,16 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
         src={imageSrc}
         alt=""
         aria-hidden="true"
-        sizes="100vw"
+        sizes="max(100vw, 178svh)"
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0 opacity-85"
+        className="absolute inset-0 w-full h-full object-cover object-[37%_50%] block pointer-events-none z-0"
       />
-      <canvas
+      {webglSupported && <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full object-cover block pointer-events-none z-0"
-      />
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full block pointer-events-none z-0"
+      />}
     </>
   );
 };

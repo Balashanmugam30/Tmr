@@ -42,103 +42,51 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
   useEffect(() => {
     if (reduced || !mounted || !containerRef?.current) return;
 
-    const applyProgress = (progress: number) => {
-      const el = domRef.current;
-      if (!el) return;
+    const el = domRef.current;
+    if (!el) return;
 
-      if (progress <= 0 || progress >= 1) {
-        el.style.opacity = '0';
-        el.style.visibility = 'hidden';
-        return;
-      }
-
-      el.style.visibility = 'visible';
-      let opacity = 1.0;
-      if (progress < 0.03) {
-        opacity = progress / 0.03;
-      } else if (progress > 0.96) {
-        opacity = Math.max(0, 1 - (progress - 0.96) / 0.04);
-      }
-      el.style.opacity = String(opacity);
-
-      // Continuous Waypoint Trajectory (Top-Left -> Center Hero -> Bottom-Right)
-      let xPos = 8;
-      let yPos = 18;
-      let scale = 0.68;
-      let rotation = -5;
-
-      if (progress <= 0.15) {
-        const t = progress / 0.15;
-        xPos = 8 + t * 16;
-        yPos = 18 + t * 12;
-        scale = 0.68 + t * 0.20;
-        rotation = -5 + t * 3;
-      } else if (progress <= 0.30) {
-        const t = (progress - 0.15) / 0.15;
-        xPos = 24 + t * 26;
-        yPos = 30 + t * 15;
-        scale = 0.88 + t * 0.40;
-        rotation = -2 + t * 4;
-      } else if (progress <= 0.38) {
-        const t = (progress - 0.30) / 0.08;
-        xPos = 50 + t * 16;
-        yPos = 45 - t * 7;
-        scale = 1.28 - t * 0.28;
-        rotation = 2 - t * 2;
-      } else if (progress <= 0.45) {
-        const t = (progress - 0.38) / 0.07;
-        xPos = 66 + t * 6;
-        yPos = 38 + t * 7;
-        scale = 1.00 - t * 0.06;
-        rotation = 0 - t * 1;
-      } else if (progress <= 0.65) {
-        const t = (progress - 0.45) / 0.20;
-        xPos = 72 + t * 8;
-        yPos = 45 + t * 13;
-        scale = 0.94 - t * 0.06;
-        rotation = -1 + t * 2;
-      } else if (progress <= 0.85) {
-        const t = (progress - 0.65) / 0.20;
-        xPos = 80 + t * 7;
-        yPos = 58 + t * 10;
-        scale = 0.88 - t * 0.08;
-        rotation = 1 - t * 3;
-      } else {
-        const t = Math.min(1.0, (progress - 0.85) / 0.15);
-        xPos = 87 + t * 4;
-        yPos = 68 + t * 12;
-        scale = 0.80 - t * 0.10;
-        rotation = -2 + t * 2;
-      }
-
-      el.style.transform = `translate3d(${xPos}vw, ${yPos}vh, 0) rotate(${rotation}deg) scale(${scale})`;
-    };
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top bottom',
-        end: 'bottom bottom',
-        scrub: 0.1,
-        onUpdate: (self) => {
-          applyProgress(self.progress);
-        },
-        onLeaveBack: () => {
-          if (domRef.current) {
-            domRef.current.style.opacity = '0';
-            domRef.current.style.visibility = 'hidden';
-          }
-        },
-        onLeave: () => {
-          if (domRef.current) {
-            domRef.current.style.opacity = '0';
-            domRef.current.style.visibility = 'hidden';
-          }
+    const media = gsap.matchMedia();
+    media.add({
+      stacked: '(max-width: 1023px) and (min-height: 521px), (max-width: 539px)',
+      wide: '(min-width: 1024px), (min-width: 540px) and (max-height: 520px)',
+    }, ({ conditions }) => {
+      const stacked = conditions?.stacked;
+      const sticky = containerRef.current?.querySelector('#process-theatre > div');
+      const rail = sticky?.querySelector('.pt-mobile-pills');
+      const title = sticky?.querySelector('.pt-landscape-title');
+      // Measure once per GSAP refresh. Stacked layouts leave a variable gap
+      // between the controls and the photograph as copy and aspect ratios change.
+      const stageCenter = () => {
+        if (!sticky || !rail || !title) return window.innerHeight * 0.46;
+        const top = rail.getBoundingClientRect().bottom;
+        const bottom = title.getBoundingClientRect().top;
+        return (top + bottom) / 2 - sticky.getBoundingClientRect().top;
+      };
+      const journey = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: true,
+          invalidateOnRefresh: true,
         },
       });
-    }, containerRef);
 
-    return () => ctx.revert();
+      // Anchor the tool at its centre so the trajectory holds across aspect ratios.
+      // The short crossfade passes behind the copy as Approach gives way to the rail.
+      journey
+        .set(el, { xPercent: -50, yPercent: -50, x: '18vw', y: '22vh', rotation: -5, scale: 0.68 })
+        .to(el, { autoAlpha: 1, duration: 0.035 }, 0)
+        .to(el, { x: '65vw', y: stacked ? '23vh' : '40vh', rotation: -2, scale: 0.92, duration: 0.15 }, 0)
+        .to(el, { x: '74vw', y: stacked ? '46vh' : '50vh', rotation: 2, scale: 1.2, duration: 0.13 }, 0.15)
+        .to(el, { x: stacked ? '28vw' : '65vw', y: stacked ? stageCenter : '60vh', rotation: -1, scale: 0.84, duration: 0.08 }, 0.28)
+        .to(el, { x: '80vw', y: stacked ? stageCenter : '72vh', rotation: 2, scale: 0.7, duration: 0.64 }, 0.36)
+        .to(el, { autoAlpha: 0, duration: 0.045 }, stacked ? 0.135 : 0.23)
+        .to(el, { autoAlpha: 1, duration: 0.045 }, 0.34)
+        .to(el, { autoAlpha: 0, duration: 0.05 }, 0.95);
+    });
+    return () => media.revert();
   }, [mounted, reduced, containerRef]);
 
   if (reduced || !mounted) {
@@ -150,26 +98,25 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
       ref={domRef}
       data-travelling-object="true"
       aria-hidden="true"
-      className="fixed top-0 left-0 pointer-events-none z-[120]"
+      className="fixed top-0 left-0 pointer-events-none z-30"
       style={{
         opacity: 0,
         visibility: 'hidden',
-        transform: 'translate3d(8vw, 18vh, 0) rotate(-5deg) scale(0.68)',
       }}
     >
-      <div className="relative w-[280px] sm:w-[380px] md:w-[480px] lg:w-[560px]">
+      <div className="relative w-[min(44vw,20svh)] lg:w-[min(31vw,38svh,560px)]">
         {/* Soft specular drop shadow layer */}
-        <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-black/70 blur-2xl rounded-full scale-y-50 pointer-events-none" />
+        <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-black/40 blur-xl rounded-full scale-y-50 pointer-events-none" />
         
         {/* Isolated Transparent Polisher Object Image Element */}
         <ResponsivePicture
           src="/images/process/polisher-object.png"
           alt=""
-          sizes="(max-width: 768px) 380px, 560px"
+          sizes="(max-width: 1023px) min(53vw, 24svh), min(38vw, 46svh, 672px)"
           loading="lazy"
           decoding="async"
           draggable={false}
-          className="w-full h-auto object-contain filter drop-shadow-[0_25px_50px_rgba(0,0,0,0.7)]"
+          className="w-full h-auto object-contain filter drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
         />
 
         {/* LED Status Glow Indicator on Polisher Handle */}

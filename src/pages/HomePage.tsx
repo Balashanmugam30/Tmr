@@ -53,16 +53,20 @@ export const HomePage: React.FC = () => {
     window.addEventListener('hashchange', triggerImmediate, { once: true });
 
     let cancelled = false;
-    let timerId: number | null = null;
-    const rafId = window.requestAnimationFrame(() => {
+    // Let the only above-fold image finish before competing for bandwidth.
+    // Intent, keyboard input and deep links always bypass the idle path.
+    const poster = document.querySelector<HTMLImageElement>('img.hero-stage-media');
+    let idleId: number | undefined;
+    const schedule = () => {
       if (cancelled) return;
-      timerId = window.setTimeout(() => {
-        if (!cancelled) {
-          void loadBelowFoldModule();
-          activateBelowFold();
-        }
-      }, 220);
-    });
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(triggerImmediate, { timeout: 800 });
+      } else {
+        triggerImmediate();
+      }
+    };
+    if (poster) void poster.decode().then(schedule, schedule);
+    else schedule();
 
     return () => {
       cancelled = true;
@@ -73,8 +77,7 @@ export const HomePage: React.FC = () => {
       window.removeEventListener('mousemove', triggerImmediate);
       window.removeEventListener('keydown', triggerImmediate);
       window.removeEventListener('hashchange', triggerImmediate);
-      window.cancelAnimationFrame(rafId);
-      if (timerId !== null) window.clearTimeout(timerId);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
     };
   }, [mountBelowFold, activateBelowFold]);
 

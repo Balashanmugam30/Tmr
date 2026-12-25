@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { X, Maximize2, Phone, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
@@ -32,7 +32,7 @@ const AuthenticPhotoCard = React.memo<{
   photo: PhotoItem;
   index: number;
   photoCategory: string;
-  onSelectIndex: (index: number) => void;
+  onSelectIndex: (index: number, button: HTMLButtonElement) => void;
 }>(({ photo, index, photoCategory, onSelectIndex }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
@@ -121,7 +121,7 @@ const AuthenticPhotoCard = React.memo<{
     >
       <button
         type="button"
-        onClick={() => onSelectIndex(index)}
+        onClick={(e) => onSelectIndex(index, e.currentTarget)}
         aria-label={`View full image: ${photo.title}`}
         className="w-full relative block overflow-hidden rounded-xl border border-white/10 hover:border-[#FF4B00]/60 shadow-[0_12px_36px_rgba(0,0,0,0.6)] bg-[#0d0d0d] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#FF4B00] transition-colors duration-300 text-left"
       >
@@ -623,7 +623,9 @@ export const GalleryPage: React.FC = () => {
     }
   };
 
-  const handleSelectPhotoIndex = useCallback((idx: number) => {
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const handleSelectPhotoIndex = useCallback((idx: number, button: HTMLButtonElement) => {
+    openerRef.current = button;
     setActiveLightboxIndex(idx);
   }, []);
 
@@ -698,33 +700,22 @@ export const GalleryPage: React.FC = () => {
     });
   };
 
-  // Keyboard accessibility and CSS class scroll lock for Lightbox
-  useEffect(() => {
-    if (activeLightboxIndex !== null) {
-      document.body.classList.add('lightbox-open');
-    } else {
-      document.body.classList.remove('lightbox-open');
-    }
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeLightboxIndex === null) return;
-      if (e.key === 'Escape') {
-        setActiveLightboxIndex(null);
-      } else if (e.key === 'ArrowLeft') {
-        handlePrev();
-      } else if (e.key === 'ArrowRight') {
-        handleNext();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.classList.remove('lightbox-open');
-    };
-  }, [activeLightboxIndex, filteredPhotos.length]);
-
   const currentLightboxPhoto = activeLightboxIndex !== null ? filteredPhotos[activeLightboxIndex] : null;
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const viewerOpen = Boolean(currentLightboxPhoto);
+
+  // Keep the background inert and preserve focus across photo changes.
+  useLayoutEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewerOpen || !viewer) return;
+    document.body.classList.add('lightbox-open');
+    viewer.showModal();
+    return () => {
+      viewer.close();
+      document.body.classList.remove('lightbox-open');
+      openerRef.current?.focus({ preventScroll: true });
+    };
+  }, [viewerOpen]);
 
   return (
     <div className="w-full bg-[#050505] text-[#F5F4EF] font-manrope selection:bg-[#FF4B00] selection:text-white">
@@ -1121,11 +1112,15 @@ export const GalleryPage: React.FC = () => {
       {/* FULLSCREEN IMMERSIVE LIGHTBOX MODAL */}
       {/* Covers 100% of viewport, hides navbar, locks scroll, near-black clean background (NO blurred duplicate), compact floating caption bubble */}
       {currentLightboxPhoto && activeLightboxIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={viewerRef}
           data-lenis-prevent
           aria-label="Image viewer"
+          onCancel={() => setActiveLightboxIndex(null)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') handlePrev();
+            if (e.key === 'ArrowRight') handleNext();
+          }}
           onClick={() => setActiveLightboxIndex(null)}
           onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
           onTouchEnd={(e) => {
@@ -1139,15 +1134,15 @@ export const GalleryPage: React.FC = () => {
               setTouchStartX(null);
             }
           }}
-          className="fixed inset-0 z-[99999] bg-[#070707] bg-[radial-gradient(ellipse_at_center,_rgba(25,25,25,0.7)_0%,_rgba(7,7,7,0.98)_100%)] overscroll-contain flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
+          className="fixed inset-0 m-0 w-full max-w-none h-[100dvh] max-h-none border-0 text-white bg-[#070707] bg-[radial-gradient(ellipse_at_center,_rgba(25,25,25,0.7)_0%,_rgba(7,7,7,0.98)_100%)] overscroll-contain open:flex flex-col justify-between p-4 sm:p-6 [@media(max-height:480px)]:p-2 select-none animate-in fade-in duration-200"
         >
           {/* Top Bar: Counter on Left, Clean Title in Center, Close on Right */}
           <div
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-7xl mx-auto flex items-center justify-between pb-3 border-b border-white/10 z-10"
           >
-            <div className="flex items-center gap-3 sm:gap-4">
-              <span className="font-mono text-xs sm:text-sm font-bold text-[#FF4B00] tracking-widest">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4" aria-live="polite" aria-atomic="true">
+              <span className="shrink-0 font-mono text-xs sm:text-sm font-bold text-[#FF4B00] tracking-widest">
                 {activeLightboxIndex + 1} / {filteredPhotos.length}
               </span>
               <span className="h-4 w-px bg-white/20" />
@@ -1161,33 +1156,33 @@ export const GalleryPage: React.FC = () => {
               aria-label="Close fullscreen view"
               className="min-w-[44px] min-h-[44px] p-2.5 rounded-full bg-white/10 hover:bg-[#FF4B00] text-white inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF4B00]"
             >
-              <X className="w-5 h-5" />
+                <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Main Stage: Image with Previous / Next navigation controls */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full flex-1 flex items-center justify-between my-auto relative px-1 sm:px-4 py-2"
+            className="w-full min-h-0 flex-1 flex items-center justify-between my-auto relative sm:px-4 py-2"
           >
             {/* Previous Button */}
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous photograph"
-              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 mr-2 sm:mr-4"
+              className="absolute left-0 sm:static z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 sm:mr-4"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
 
             {/* Centered Image (object-contain — full visual preserved, clean subtle shadow) */}
-            <div className="flex-1 flex items-center justify-center h-full max-h-[70vh] sm:max-h-[74vh] px-1 sm:px-6">
+            <div className="flex-1 min-w-0 flex items-center justify-center h-full sm:px-6">
               <img
                 key={currentLightboxPhoto.id}
                 src={currentLightboxPhoto.src}
                 alt={currentLightboxPhoto.alt}
                 decoding="async"
-                className="max-h-[68vh] sm:max-h-[72vh] max-w-[85vw] object-contain rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] border border-white/15 animate-in fade-in zoom-in-95 duration-200"
+                className="max-h-full max-w-full object-contain rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] border border-white/15 animate-in fade-in zoom-in-95 duration-200"
               />
             </div>
 
@@ -1196,7 +1191,7 @@ export const GalleryPage: React.FC = () => {
               type="button"
               onClick={handleNext}
               aria-label="Next photograph"
-              className="z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 ml-2 sm:ml-4"
+              className="absolute right-0 sm:static z-20 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/75 hover:bg-[#FF4B00] border border-white/20 hover:border-[#FF4B00] text-white flex items-center justify-center transition-colors duration-200 shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#FF4B00] shrink-0 sm:ml-4"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
@@ -1214,7 +1209,7 @@ export const GalleryPage: React.FC = () => {
               {currentLightboxPhoto.caption}
             </p>
           </div>
-        </div>
+        </dialog>
       )}
 
     </div>

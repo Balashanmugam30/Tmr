@@ -80,6 +80,7 @@ async function measureHeroGeometryAndFraming(browser, baseUrl, label, vp) {
         h1Color: h1 ? getComputedStyle(h1).color : '',
         glassBg,
         heroTelemetry: window.__TMR_HERO_TELEMETRY__?.() ?? null,
+        obsoleteSources: performance.getEntriesByType('resource').filter(e => /atlas|hero-sequence-mobile/.test(e.name)).length,
       };
     });
 
@@ -295,8 +296,8 @@ async function main() {
     assert.equal(candDesk.canvasTop, 0, 'Desktop hero canvas must cover top=0');
     assert.equal(candMob.canvasTop, 0, 'Mobile H05 full-bleed cover canvas must start at top=0 without letterbox bands');
     assert.ok(candMob.canvasHeight >= 840, `Mobile hero canvas must fill viewport height (got ${candMob.canvasHeight})`);
-    assert.equal(candDesk.heroTelemetry?.atlasLoaded, false);
-    assert.equal(candMob.heroTelemetry?.atlasLoaded, false);
+    assert.equal(candDesk.obsoleteSources, 0);
+    assert.equal(candMob.obsoleteSources, 0);
     assert.equal(crossBrowser.chromium.overflows.length, 0, `Chromium horizontal overflow: ${JSON.stringify(crossBrowser.chromium.overflows)}`);
     assert.equal(crossBrowser.firefox.overflows.length, 0, `Firefox horizontal overflow: ${JSON.stringify(crossBrowser.firefox.overflows)}`);
     assert.equal(crossBrowser.webkit.overflows.length, 0, `WebKit horizontal overflow: ${JSON.stringify(crossBrowser.webkit.overflows)}`);
@@ -310,7 +311,7 @@ async function main() {
       restorationChecks: {
         R01_desktopHeroTimingAndOverlay: candDesk.heroHeightPx >= 8500 ? 'verified' : 'check',
         R02_mobileHero800svhAndFullBleedCover: candMob.canvasTop === 0 && candMob.canvasHeight >= 840 && candMob.heroHeightPx >= 6700 ? 'verified' : 'fail',
-        R03_heroNoCoarseAtlas: candDesk.heroTelemetry?.atlasDrawCount === 0 && candMob.heroTelemetry?.atlasDrawCount === 0 ? 'verified' : 'fail',
+        R03_heroNoCoarseAtlas: candDesk.obsoleteSources === 0 && candMob.obsoleteSources === 0 ? 'verified' : 'fail',
         R04_liquidGlassLightTintRestored: candDesk.glassBg && !candDesk.glassBg.includes('10, 10, 12') ? 'verified' : 'check',
         R06_mobileMenuTransparency: motion.mobileMenuStyle ? 'verified' : 'check',
         R07_mobileTravellingPolisher: motion.mobile.polisherUniquePositions > 1 ? 'verified' : 'check',

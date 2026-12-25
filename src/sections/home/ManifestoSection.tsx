@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
@@ -13,228 +13,46 @@ export const ManifestoSection: React.FC = () => {
   const imageRef = useRef<HTMLDivElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const headline = headlineRef.current;
+    const image = imageRef.current;
+    if (!section || !headline || !image) return;
 
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let ctx: gsap.Context | null = null;
-    let cleanupHover: (() => void) | undefined;
+    // MatchMedia restores the fully visible, unmasked layout on preference change.
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const reveal = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
+      reveal
+        .from(dividerRef.current, { scaleX: 0, duration: 0.8 }, 0)
+        .from(ruleRef.current, { scaleY: 0, duration: 0.7 }, 0.08)
+        .fromTo(
+          headline.querySelectorAll('.manifesto-line'),
+          { opacity: 0, y: 18, clipPath: 'inset(100% -5% -10% -5%)' },
+          { opacity: 1, y: 0, clipPath: 'inset(-10% -5% -10% -5%)', duration: 0.65, stagger: 0.075 },
+          0.08
+        )
+        .fromTo(image, { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+          { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 1.1 }, 0.2)
+        .from(image.querySelector('picture, img'), { x: 24, duration: 1.1 }, 0.2);
 
-    const disposeAnimations = () => {
-      cleanupHover?.();
-      cleanupHover = undefined;
-      ctx?.revert();
-      ctx = null;
-    };
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 92%',
+        end: 'bottom top',
+        onEnter: () => reveal.play(),
+        onEnterBack: () => reveal.progress(1).pause(),
+        onLeaveBack: () => reveal.pause(0),
+      });
 
-    const resetStaticVisualState = () => {
-      if (dividerRef.current) {
-        gsap.set(dividerRef.current, { clearProps: 'all', scaleX: 1 });
-      }
-      if (ruleRef.current) {
-        gsap.set(ruleRef.current, { clearProps: 'all', scaleY: 1 });
-      }
-      if (headlineRef.current) {
-        gsap.set(headlineRef.current.querySelectorAll('.manifesto-line'), {
-          clearProps: 'all',
-          opacity: 1,
-          yPercent: 0,
-          y: 0,
-          clipPath: 'inset(0% 0 0 0)',
-        });
-      }
-      if (imageRef.current) {
-        gsap.set(imageRef.current, { clearProps: 'all', opacity: 1, y: 0, scale: 1, clipPath: 'inset(0 0% 0 0)' });
-        const imgEl = imageRef.current.querySelector('img');
-        if (imgEl) {
-          gsap.set(imgEl, { clearProps: 'all', x: 0, scale: 1 });
-        }
-      }
-    };
-
-    const initAnimations = () => {
-      if (!sectionRef.current || mq.matches || ctx) return;
-
-      ctx = gsap.context(() => {
-        // 1. MASTER REVEAL TIMELINE (PAUSED INITIALLY, CONTROLLED BY VIEWPORT ENTRY)
-        const tl = gsap.timeline({
-          paused: true,
-          defaults: { ease: 'power4.out' },
-        });
-
-        // 1a. Top Divider (0.00s)
-        if (dividerRef.current) {
-          tl.fromTo(
-            dividerRef.current,
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.8, transformOrigin: 'left center' },
-            0
-          );
-        }
-
-        // 1b. Vertical Orange Accent Rule (0.08s)
-        if (ruleRef.current) {
-          tl.fromTo(
-            ruleRef.current,
-            { scaleY: 0 },
-            { scaleY: 1, duration: 0.7, transformOrigin: 'top center' },
-            0.08
-          );
-        }
-
-        // 1c. Staggered Masked Headline Reveal (0.12s -> 0.40s)
-        if (headlineRef.current) {
-          const lines = headlineRef.current.querySelectorAll('.manifesto-line');
-          if (lines.length > 0) {
-            tl.fromTo(
-              lines,
-              { opacity: 0, y: 28, clipPath: 'inset(100% 0 0 0)' },
-              {
-                opacity: 1,
-                y: 0,
-                clipPath: 'inset(0% 0 0 0)',
-                duration: 0.75,
-                stagger: 0.09,
-              },
-              0.12
-            );
-          }
-        }
-
-        // 1d. Horizontal Image Mask Curtain Reveal (0.24s -> 1.1s)
-        if (imageRef.current) {
-          const imgEl = imageRef.current.querySelector('img');
-
-          tl.fromTo(
-            imageRef.current,
-            { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-            {
-              opacity: 1,
-              clipPath: 'inset(0 0% 0 0)',
-              duration: 1.1,
-              ease: 'power4.out',
-            },
-            0.24
-          );
-
-          if (imgEl) {
-            tl.fromTo(
-              imgEl,
-              { x: 24 },
-              { x: 0, duration: 1.1, ease: 'power4.out' },
-              0.24
-            );
-          }
-        }
-
-        // 2. SCROLLTRIGGER VIEWPORT ENTER / LEAVE LIFECYCLE (REPLAYS ON VIEWPORT RE-ENTRY)
-        ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          end: 'bottom 20%',
-          onEnter: () => {
-            tl.restart();
-          },
-          onEnterBack: () => {
-            tl.restart();
-          },
-          onLeave: () => {
-            tl.pause(0);
-          },
-          onLeaveBack: () => {
-            tl.pause(0);
-          },
-        });
-
-        // 3. CONTINUOUS SCROLL PARALLAX (3-Layer Depth)
-        if (headlineRef.current) {
-          const lines = headlineRef.current.querySelectorAll('.manifesto-line');
-          lines.forEach((line, index) => {
-            const depth = -14 - index * 3;
-            gsap.to(line, {
-              y: depth,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            });
-          });
-        }
-
-        if (imageRef.current) {
-          gsap.to(imageRef.current, {
-            y: -30,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          });
-        }
-
-        // 4. DEDICATED IMAGE HOVER EFFECT (scale 1.0 -> 1.025)
-        if (imageRef.current) {
-          const imgContainer = imageRef.current;
-          const imgEl = imgContainer.querySelector('img');
-
-          if (imgEl) {
-            const handleMouseEnter = () => {
-              gsap.to(imgEl, {
-                scale: 1.025,
-                duration: 0.5,
-                ease: 'power2.out',
-                overwrite: 'auto',
-              });
-            };
-
-            const handleMouseLeave = () => {
-              gsap.to(imgEl, {
-                scale: 1.0,
-                duration: 0.5,
-                ease: 'power2.out',
-                overwrite: 'auto',
-              });
-            };
-
-            imgContainer.addEventListener('mouseenter', handleMouseEnter);
-            imgContainer.addEventListener('mouseleave', handleMouseLeave);
-            cleanupHover = () => {
-              imgContainer.removeEventListener('mouseenter', handleMouseEnter);
-              imgContainer.removeEventListener('mouseleave', handleMouseLeave);
-            };
-          }
-        }
-      }, sectionRef);
-    };
-
-    const handleMotionChange = () => {
-      if (mq.matches) {
-        disposeAnimations();
-        resetStaticVisualState();
-        ScrollTrigger.refresh();
-      } else {
-        initAnimations();
-        ScrollTrigger.refresh();
-      }
-    };
-    mq.addEventListener('change', handleMotionChange);
-
-    if (!mq.matches) {
-      initAnimations();
-      ScrollTrigger.refresh();
-    } else {
-      resetStaticVisualState();
-    }
-
-    return () => {
-      mq.removeEventListener('change', handleMotionChange);
-      disposeAnimations();
-    };
+      // Scrub the whole heading. The entrance owns the lines' transforms and masks.
+      const depth = gsap.timeline({
+        defaults: { duration: 1, ease: 'none' },
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+      depth.to(headline, { y: -16 }, 0).to(image, { y: -30 }, 0);
+    }, section);
+    return () => media.revert();
   }, []);
 
   return (
@@ -251,7 +69,7 @@ export const ManifestoSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative min-h-[480px]">
           
           {/* LEFT / HEADLINE COLUMN (COLUMNS 1–7, STRICT Z-10 HIGH PRIORITY) */}
-          <div className="lg:col-span-7 flex gap-6 md:gap-8 items-start relative z-10 max-w-[700px]">
+          <div className="lg:col-span-7 flex gap-4 sm:gap-6 md:gap-8 items-start relative z-10 max-w-[700px]">
             {/* VERTICAL ORANGE ACCENT RULE */}
             <div
               ref={ruleRef}
@@ -261,27 +79,15 @@ export const ManifestoSection: React.FC = () => {
             {/* UNIFIED #050505 TYPOGRAPHIC STATEMENT */}
             <h2
               ref={headlineRef}
-              className="font-intertight font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-[92px] uppercase text-[#050505] leading-[0.90] tracking-[-0.05em]"
+              className="font-intertight font-extrabold text-[min(9vw,4.5rem)] lg:text-[min(6.2vw,5.75rem)] uppercase text-[#050505] leading-[0.96] tracking-[-0.045em]"
             >
-              <div className="overflow-hidden">
-                <span className="manifesto-line block text-[#050505]">FOR PEOPLE</span>
-              </div>
-              <div className="overflow-hidden">
-                <span className="manifesto-line block ml-4 sm:ml-8 md:ml-12 text-[#050505]">
-                  WHO CARE
-                </span>
-              </div>
-              <div className="overflow-hidden">
-                <span className="manifesto-line block ml-8 sm:ml-14 md:ml-20 text-[#050505]">
-                  ABOUT THEIR
-                </span>
-              </div>
-              <div className="overflow-hidden">
-                <span className="manifesto-line flex items-center gap-2.5 ml-12 sm:ml-20 md:ml-28 text-[#050505]">
-                  <span>CARS.</span>
-                  <span className="w-3 h-3 md:w-4 md:h-4 rounded-full bg-[#FF4B00] inline-block shrink-0" />
-                </span>
-              </div>
+              <span className="manifesto-line block">FOR PEOPLE</span>
+              <span className="manifesto-line block ml-[0.4em]">WHO CARE</span>
+              <span className="manifesto-line block ml-[0.8em]">ABOUT THEIR</span>
+              <span className="manifesto-line flex items-center gap-2.5 ml-[1.2em]">
+                CARS.
+                <span aria-hidden="true" className="w-3 h-3 md:w-4 md:h-4 rounded-full bg-[#FF4B00] shrink-0" />
+              </span>
             </h2>
           </div>
 
@@ -289,16 +95,17 @@ export const ManifestoSection: React.FC = () => {
           <div className="lg:col-span-5 relative mt-8 lg:mt-0 z-0">
             <div
               ref={imageRef}
-              className="relative rounded-[16px] overflow-hidden bg-[#ECEAE3] shadow-[0_25px_60px_rgba(0,0,0,0.14)] border border-black/10 aspect-[4/5] max-w-[460px] mx-auto lg:max-w-none group cursor-pointer"
+              className="relative rounded-[16px] overflow-hidden bg-[#ECEAE3] shadow-[0_25px_60px_rgba(0,0,0,0.14)] border border-black/10 aspect-[4/5] max-w-[460px] mx-auto lg:max-w-none group"
             >
               <ResponsivePicture
                 src="/images/manifesto/manifesto-editorial.webp"
                 alt="TMR AI Car Care studio detailing craftsmanship"
-                sizes="(max-width: 1024px) 92vw, 40vw"
+                sizes="(max-width: 1023px) min(460px, 92vw), min(486px, 36vw)"
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"
-                className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:brightness-[1.03]"
+                pictureClassName="block w-full h-full"
+                className="w-full h-full object-cover motion-safe:transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.025]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
             </div>

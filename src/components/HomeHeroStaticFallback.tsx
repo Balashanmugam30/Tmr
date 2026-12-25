@@ -1,5 +1,5 @@
 import React from 'react';
-import heroMediaManifest from '@/data/heroMediaManifest.json';
+import { HeroPoster } from './HeroPoster';
 
 /**
  * Route-isolated Suspense fallback for `/` mirroring ScrollyHero Frame 0 pixel-for-pixel
@@ -11,44 +11,9 @@ export const HomeHeroStaticFallback: React.FC = () => {
       aria-label="Hero showcase loading"
       className="relative w-full bg-tmr-black z-10 h-[800vh] supports-[height:800svh]:h-[800svh] md:h-[950vh]"
     >
-      <div className="sticky top-0 left-0 h-[100svh] min-h-[100svh] w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]">
-        <picture className="contents pointer-events-none">
-          <source
-            media="(max-width: 767px)"
-            type="image/avif"
-            srcSet={heroMediaManifest.posters['poster-mobile-720'].avif}
-          />
-          <source
-            media="(max-width: 767px)"
-            type="image/webp"
-            srcSet={heroMediaManifest.posters['poster-mobile-720'].webp}
-          />
-          <source
-            media="(min-width: 1600px)"
-            type="image/avif"
-            srcSet={heroMediaManifest.posters['poster-desktop-1920'].avif}
-          />
-          <source
-            media="(min-width: 1600px)"
-            type="image/webp"
-            srcSet={heroMediaManifest.posters['poster-desktop-1920'].webp}
-          />
-          <source
-            type="image/avif"
-            srcSet={heroMediaManifest.posters['poster-desktop-1440'].avif}
-          />
-          <img
-            src={heroMediaManifest.posters['poster-desktop-1440'].webp}
-            alt="Luxury automotive detailing inside the TMR AI Car Care studio"
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            decoding="sync"
-            className="hero-stage-media pointer-events-none z-0"
-          />
-        </picture>
-
-        <div className="absolute inset-0 bg-gradient-to-t from-tmr-black/70 via-tmr-black/20 to-transparent pointer-events-none z-[1]" />
+      <div className="hero-sticky sticky top-0 left-0 h-[100svh] min-h-[100svh] w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]">
+        <HeroPoster />
+        <div className="hero-shade absolute inset-0 pointer-events-none z-[1]" />
 
         <div className="relative z-10 w-full flex-1 min-h-0 pointer-events-none">
           <div className="hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl z-20">
@@ -74,7 +39,7 @@ export const HomeHeroStaticFallback: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] px-5 sm:px-6 md:px-12 flex items-center justify-between font-intertight pointer-events-none">
+        <div className="hero-controls relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] px-5 sm:px-6 md:px-12 flex items-center justify-between font-intertight pointer-events-none">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-bold uppercase tracking-widest text-white/75">SCROLL</span>

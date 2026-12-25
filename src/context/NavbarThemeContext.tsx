@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export type NavbarTheme = 'dark' | 'light';
@@ -29,101 +29,98 @@ function getDefaultThemeForPath(pathname: string): NavbarTheme {
   return LIGHT_TOP_PATHS.has(normalized) ? 'light' : 'dark';
 }
 
+const surfaceSelector = 'section, [data-navbar-theme], footer';
+
+function getSurfaceTheme(surface: Element, fallback: NavbarTheme): NavbarTheme {
+  for (let el: Element | null = surface; el && el.tagName !== 'MAIN'; el = el.parentElement) {
+    const theme = el.getAttribute('data-navbar-theme');
+    if (theme === 'light' || theme === 'dark') return theme;
+
+    // Existing unmarked sections alternate between cream and charcoal. Only
+    // sample computed style when a boundary crosses the dock, never per scroll.
+    const rgb = getComputedStyle(el).backgroundColor.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+    if (rgb) return Number(rgb[1]) + Number(rgb[2]) + Number(rgb[3]) >= 384 ? 'light' : 'dark';
+  }
+  return fallback;
+}
+
 export const NavbarThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const location = useLocation();
-  const [theme, setTheme] = useState<NavbarTheme>(() => getDefaultThemeForPath(location.pathname));
+  const { pathname } = useLocation();
+  const defaultTheme = getDefaultThemeForPath(pathname);
+  const [theme, setTheme] = useState<NavbarTheme>(defaultTheme);
 
-  const updateThemeSafe = useCallback((nextTheme: NavbarTheme) => {
-    setTheme((prev) => (prev === nextTheme ? prev : nextTheme));
-  }, []);
+  useLayoutEffect(() => {
+    setTheme(defaultTheme);
+    const main = document.getElementById('main-content');
+    if (!main) return;
 
-  useEffect(() => {
-    const defaultTheme = getDefaultThemeForPath(location.pathname);
-    let initRaf: number | null = null;
-    let observedSections: HTMLElement[] = [];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const attrTheme = entry.target.getAttribute('data-navbar-theme');
-            if (attrTheme === 'light' || attrTheme === 'dark') {
-              updateThemeSafe(attrTheme);
-            }
-          }
-        }
-      },
-      {
-        rootMargin: '-20px 0px -85% 0px',
-        threshold: [0, 0.01],
+    const surfaces = new Set<Element>();
+    const visible = new Set<Element>();
+    const syncTheme = () => {
+      // A pinned section can still intersect while the next one covers it.
+      let front: Element | undefined;
+      for (const el of visible) {
+        if (!front || front.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) front = el;
       }
-    );
-
-    const evaluateCurrentTheme = (sections: HTMLElement[]) => {
-      if (initRaf !== null) {
-        window.cancelAnimationFrame(initRaf);
-      }
-      if (sections.length === 0) {
-        updateThemeSafe(defaultTheme);
-        return;
-      }
-
-      // One-time route/lazy-mount measurement via rAF (never on per-pixel scroll).
-      initRaf = window.requestAnimationFrame(() => {
-        initRaf = null;
-        const navbarTop = 0;
-        const navbarBottom = 120;
-        let initialTheme: NavbarTheme = defaultTheme;
-        for (const section of sections) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= navbarBottom && rect.bottom >= navbarTop) {
-            const attrTheme = section.getAttribute('data-navbar-theme');
-            if (attrTheme === 'light' || attrTheme === 'dark') {
-              initialTheme = attrTheme;
-            }
-          }
-        }
-        updateThemeSafe(initialTheme);
-      });
+      setTheme(front ? getSurfaceTheme(front, defaultTheme) : defaultTheme);
     };
 
-    const syncSections = (forceEvaluate = false) => {
-      const nextSections = Array.from(document.querySelectorAll<HTMLElement>('[data-navbar-theme]'));
-      const changed =
-        nextSections.length !== observedSections.length ||
-        nextSections.some((el, idx) => el !== observedSections[idx]);
-
-      if (!changed && !forceEvaluate) return;
-
-      if (changed) {
-        observer.disconnect();
-        observedSections = nextSections;
-        nextSections.forEach((section) => observer.observe(section));
-      }
-
-      evaluateCurrentTheme(observedSections);
+    let observer: IntersectionObserver;
+    const observeDock = () => {
+      observer?.disconnect();
+      visible.clear();
+      // A narrow horizontal band through the centre of the fixed navigation.
+      const y = window.innerWidth >= 768 ? 55 : 40;
+      const bottom = Math.max(0, window.innerHeight - y - 2);
+      observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting && surfaces.has(target)) visible.add(target);
+          else visible.delete(target);
+        }
+        syncTheme();
+      }, { rootMargin: '-' + y + 'px 0px -' + bottom + 'px 0px' });
+      surfaces.forEach(el => observer.observe(el));
     };
 
-    syncSections(true);
+    const syncSections = () => {
+      const next = new Set(document.querySelectorAll(surfaceSelector));
+      for (const el of surfaces) {
+        if (!next.has(el)) {
+          observer.unobserve(el);
+          surfaces.delete(el);
+          visible.delete(el);
+        }
+      }
+      for (const el of next) {
+        if (!surfaces.has(el)) {
+          surfaces.add(el);
+          observer.observe(el);
+        }
+      }
+      syncTheme();
+    };
 
-    const mutationObserver = new MutationObserver(() => {
-      syncSections(false);
+    observeDock();
+    syncSections();
+    const mutations = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'attributes' ||
+            [...record.addedNodes, ...record.removedNodes].some(node =>
+              node instanceof Element && (node.matches(surfaceSelector) || node.querySelector(surfaceSelector))
+            )) {
+          syncSections();
+          return;
+        }
+      }
     });
-    if (document.body) {
-      mutationObserver.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['data-navbar-theme'],
-      });
-    }
-
+    mutations.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-navbar-theme'] });
+    window.addEventListener('resize', observeDock);
     return () => {
-      if (initRaf !== null) window.cancelAnimationFrame(initRaf);
-      mutationObserver.disconnect();
+      window.removeEventListener('resize', observeDock);
+      mutations.disconnect();
       observer.disconnect();
     };
-  }, [location.pathname, location.search, updateThemeSafe]);
+  }, [pathname, defaultTheme]);
 
   return (
     <NavbarThemeContext.Provider value={{ theme, setTheme }}>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Container } from '@/components/Container';
@@ -16,6 +16,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const mobileRail = useRef<HTMLElement>(null);
   const [activeStageIndex, setActiveStageIndex] = useState<number>(0);
   const [isReducedMotion, setIsReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined'
@@ -61,16 +62,31 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
             lastIndex = index;
             setActiveStageIndex(index);
           }
-
-          if (stickyRef.current) {
-            stickyRef.current.style.backgroundColor = processStages[index].bgColor;
-          }
         },
       });
     }, containerRef);
 
     return () => ctx.revert();
   }, [isReducedMotion, onProgressUpdate]);
+
+  // Keep the selected control in view without scrolling the document or moving focus.
+  useLayoutEffect(() => {
+    const rail = mobileRail.current;
+    const button = rail?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!rail || !button) return;
+    const revealStep = () => {
+      const control = button.getBoundingClientRect();
+      if (!control.width) return;
+      const bounds = rail.getBoundingClientRect();
+      if (control.left < bounds.left || control.right > bounds.right) {
+        rail.scrollLeft += control.left - bounds.left - (bounds.width - control.width) / 2;
+      }
+    };
+    const observer = new ResizeObserver(revealStep);
+    observer.observe(rail);
+    revealStep();
+    return () => observer.disconnect();
+  }, [activeStageIndex]);
 
   const handleSelectStage = useCallback(
     (idx: number) => {
@@ -123,7 +139,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
               </p>
 
               {/* DESKTOP VERTICAL PROCESS RAIL NAVIGATION */}
-              <div className="pt-desktop-rail hidden lg:block pt-2 sm:pt-4 border-l-2 border-black/20 space-y-3 sm:space-y-4 pl-4 sm:pl-6">
+              <div className="pt-desktop-rail hidden lg:block pt-2 sm:pt-4 pr-2 border-l-2 border-black/20 space-y-3 sm:space-y-4 pl-4 sm:pl-6">
                 {processStages.map((stage, idx) => {
                   const isActive = activeStageIndex === idx;
                   return (
@@ -160,6 +176,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
 
               {/* MOBILE & TABLET STEP PILL NAVIGATION */}
               <nav
+                ref={mobileRail}
                 className="pt-mobile-pills flex lg:hidden flex-nowrap items-center gap-2 pt-0.5 overflow-x-auto no-scrollbar py-1 max-w-full"
                 aria-label="Detailing process stages"
               >
@@ -187,7 +204,7 @@ export const ProcessTheatreSection: React.FC<ProcessTheatreSectionProps> = React
 
             {/* RIGHT / RESPONSIVE ACTIVE DISPLAY TITLE & STAGE VISUAL */}
             <div className="lg:col-span-7 relative w-full min-w-0 flex flex-col items-start lg:items-end justify-center">
-              <h2 className="pt-landscape-title font-intertight font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-8xl xl:text-[110px] uppercase text-[#111111] leading-[0.85] tracking-[-0.05em] mb-2 sm:mb-3 text-left lg:text-right w-full shrink-0">
+              <h2 className="pt-landscape-title font-intertight font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[min(7.85vw,6.875rem)] uppercase text-[#111111] leading-[0.95] tracking-[-0.05em] mb-2 sm:mb-3 text-left lg:text-right w-full shrink-0">
                 <span className="text-[#B83200]">0{activeStageIndex + 1}</span>{' '}
                 <span className="text-[#111111]">{currentStage.title}</span>
               </h2>

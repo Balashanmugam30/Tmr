@@ -1,3 +1,4 @@
+import { observeHero, checkHeroSources } from './lib/heroObservation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -197,6 +198,7 @@ async function runDesktopHeroCarouselAndExitRaceSuite(browser) {
   console.log('[E2E] 1. Desktop Hero, Sticky Geometry, Carousel Keyboard, Stale Route Exit');
   const context = await newAuthedContext(browser, { viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
+  await page.addInitScript(observeHero);
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);
 
@@ -211,8 +213,7 @@ async function runDesktopHeroCarouselAndExitRaceSuite(browser) {
 
   const initialDebug = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
   assert.ok(initialDebug, 'Hero debug telemetry should mount on ?heroDebug=1');
-  assert.equal(initialDebug.atlasLoaded, false, 'H01: coarse fallback atlas must not be loaded on Desktop');
-  assert.equal(initialDebug.displayedIsAtlas, false, 'H01: Desktop must never render coarse atlas tile');
+  await checkHeroSources(page);
   assert.ok(
     initialDebug.displayedFrame >= 0,
     `Expected crisp initial frame ready, got ${JSON.stringify(initialDebug)}`
@@ -252,8 +253,8 @@ async function runDesktopHeroCarouselAndExitRaceSuite(browser) {
   assert.equal(settled.displayedFrame, settled.targetFrame, `Hero must converge to exact target (${settled.displayedFrame} === ${settled.targetFrame})`);
   assert.equal(settled.exactCacheHit, true, 'Settled frame must be decoded in high-res cache');
   assert.ok(
-    Array.isArray(settled.recentDrawEvents) && settled.recentDrawEvents.length > 0,
-    'Settled hero telemetry must record non-empty recentDrawEvents'
+    (await checkHeroSources(page)).count > 1,
+    'Wheel motion must produce multiple observed native canvas draws'
   );
 
   // PageDown unblocked
@@ -395,6 +396,7 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
     isMobile: true,
   });
   const page = await context.newPage();
+  await page.addInitScript(observeHero);
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);
 
@@ -411,11 +413,10 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
     coarse: window.matchMedia('(pointer: coarse)').matches,
     lenisMounted: Boolean(window.__TMR_LENIS__),
     usingMobileFrames: Boolean(window.__TMR_HERO_TELEMETRY__?.()?.usingMobileFrames),
-    atlasLoaded: Boolean(window.__TMR_HERO_TELEMETRY__?.()?.atlasLoaded),
   }));
   assert.equal(mobileMode.coarse, true, 'Mobile touch context must report coarse pointer');
   assert.equal(mobileMode.lenisMounted, true, 'R05: Restored original Lenis smooth scrolling when reduced-motion is off');
-  assert.equal(mobileMode.atlasLoaded, false, 'H01: Mobile hero must never load coarse fallback atlas');
+  await checkHeroSources(page);
   assert.equal(mobileMode.usingMobileFrames, true, 'Mobile hero must select mobile frame profile');
 
   for (let i = 0; i < 4; i++) {
@@ -531,6 +532,7 @@ async function runDynamicReducedMotionSuite(browser) {
     reducedMotion: 'no-preference',
   });
   const page = await context.newPage();
+  await page.addInitScript(observeHero);
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);
 
@@ -587,18 +589,16 @@ async function runDynamicReducedMotionSuite(browser) {
 }
 
 async function runHeroFailureAndLifecycleRecoverySuites(browser) {
-  console.log('[E2E] 4. Hero Atlas Faults, Frame Retry/Timeout, Offline Reconnect & pagehide/pageshow Suite');
+  console.log('[E2E] 4. Hero Decode Faults, Frame Retry/Timeout, Offline Reconnect & pagehide/pageshow Suite');
 
-  // 4A. Atlas HTTP 500 fallback + frame retry recovery + offline reconnect
+  // 4A. Native-only playback + frame retry recovery + offline reconnect
   {
     const context = await newAuthedContext(browser, { viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
+    await page.addInitScript(observeHero);
     const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: true };
     attachStrictErrorListeners(page, errs);
 
-    const failAtlasRoute = (route) => route.fulfill({ status: 500, body: 'atlas unavailable' });
-    await page.route('**/hero-atlas/**', failAtlasRoute);
-    await page.route('**/opt/hero/*atlas*', failAtlasRoute);
 
     let failed120 = 0;
     await page.route('**/hero-sequence/frame-0120.webp', async (route) => {
@@ -616,8 +616,7 @@ async function runHeroFailureAndLifecycleRecoverySuites(browser) {
     await page.waitForTimeout(450);
 
     // Confirm graceful fallback without atlas
-    const telemetryNoAtlas = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
-    assert.equal(telemetryNoAtlas.atlasLoaded, false, 'Atlas HTTP 500 must keep atlasLoaded false');
+    await checkHeroSources(page);
 
     // Scroll to target ~119 (frame-0120.webp) and verify retry recovers cleanly!
     const scrollFor119 = await page.evaluate(() => {
@@ -691,28 +690,28 @@ async function runHeroFailureAndLifecycleRecoverySuites(browser) {
     await context.close();
   }
 
-  // 4B. Corrupted 200-OK atlas bytes fallback
+  // 4B. Corrupted 200-OK frame recovery
   {
     const context = await newAuthedContext(browser, { viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
+    await page.addInitScript(observeHero);
     const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
     attachStrictErrorListeners(page, errs);
 
-    const corruptAtlasRoute = (route) =>
+    const corruptFrameRoute = (route) =>
       route.fulfill({
         status: 200,
         contentType: 'image/webp',
         body: Buffer.from('corrupt-non-webp-payload-12345'),
       });
-    await page.route('**/hero-atlas/**', corruptAtlasRoute);
-    await page.route('**/opt/hero/*atlas*', corruptAtlasRoute);
+    await page.route(/hero-sequence\/frame-0[1-9]\d\d\.webp$/, corruptFrameRoute, { times: 1 });
     await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('section canvas', { timeout: 15000 });
     await waitForTelemetry(page);
     await page.evaluate(() => window.scrollTo(0, 1400));
     const res = await waitForHeroSettled(page);
-    assert.equal(res.atlasLoaded, false, 'Corrupted atlas bytes must safely leave atlasLoaded=false');
-    assert.equal(res.displayedFrame, res.targetFrame, 'Hero must converge without corrupted atlas');
+    await checkHeroSources(page);
+    assert.equal(res.displayedFrame, res.targetFrame, 'Hero must recover from a corrupted response');
     assert.equal(errs.pageErrors.length, 0, `4B pageErrors: ${errs.pageErrors.join('; ')}`);
     assert.equal(errs.consoleErrors.length, 0, `4B consoleErrors: ${errs.consoleErrors.join('; ')}`);
     assert.equal(errs.failedRequiredRequests.length, 0, `4B failedRequests: ${errs.failedRequiredRequests.join('; ')}`);
@@ -733,6 +732,7 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
     isMobile: true,
   });
   const page = await context.newPage();
+  await page.addInitScript(observeHero);
   const touchPage = await touchContext.newPage();
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);

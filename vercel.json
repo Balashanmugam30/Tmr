@@ -58,7 +58,7 @@
       ]
     },
     {
-      "source": "/hero-atlas/(.*)",
+      "source": "/hero-sequence-portrait-v1/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

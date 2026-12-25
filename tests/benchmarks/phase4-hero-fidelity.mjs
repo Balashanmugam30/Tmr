@@ -1,3 +1,4 @@
+import { observeHero, checkHeroSources } from '../lib/heroObservation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -225,7 +226,6 @@ async function waitForConverged(page, timeoutMs = 6000) {
       if (
         stableTargetTicks >= 2 &&
         last.displayedFrame === last.targetFrame &&
-        !last.displayedIsAtlas &&
         last.exactCacheHit
       ) {
         return {
@@ -262,7 +262,6 @@ async function runScrollBurst(page, deltas, intervalMs) {
     settleMs: settled.settleMs,
     finalTarget: endTel?.targetFrame ?? -1,
     finalDisplayed: endTel?.displayedFrame ?? -1,
-    atlasDraws: endTel?.atlasDrawCount ?? 0,
     cachedMiB: endTel?.cachedMiB ?? 0,
     maxCacheMiB: endTel?.maxCacheMiB ?? 0,
   };
@@ -302,6 +301,7 @@ async function runProfileRep(browser, targetOrigin, isRemote, profile, repIndex)
       inspectVercelDeployment: isRemote,
     });
     const page = await context.newPage();
+    await page.addInitScript(observeHero);
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: !profile.warmCache });
@@ -339,8 +339,7 @@ async function runProfileRep(browser, targetOrigin, isRemote, profile, repIndex)
     const initTel = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
     if (profile.reducedMotion === 'reduce') {
       assert.equal(initTel.reducedMotion, true);
-      assert.equal(initTel.atlasLoaded, false);
-      assert.equal(initTel.atlasDrawCount, 0);
+      const observed = await checkHeroSources(page, true);
       return {
         profile: profile.id,
         rep: repIndex,
@@ -348,8 +347,7 @@ async function runProfileRep(browser, targetOrigin, isRemote, profile, repIndex)
         tierName: initTel.tierName,
         heroTravelPx: initTel.heroTravelPx,
         containerHeightPx: initTel.containerHeightPx,
-        atlasLoaded: initTel.atlasLoaded,
-        atlasDrawCount: initTel.atlasDrawCount,
+        atlasDrawCount: observed.invalid,
         atlasRequests: atlasUrlsRequested.length,
         pageErrors,
       };
@@ -398,8 +396,7 @@ async function runProfileRep(browser, targetOrigin, isRemote, profile, repIndex)
     const zeroConv = await waitForConverged(page, 6500);
 
     const finalTel = zeroConv.telemetry || (await page.evaluate(() => window.__TMR_HERO_TELEMETRY__()));
-    assert.equal(finalTel.atlasLoaded, false, `H01 violation in ${profile.id}: atlasLoaded must be false`);
-    assert.equal(finalTel.atlasDrawCount, 0, `H01 violation in ${profile.id}: atlasDrawCount must be 0`);
+    const observed = await checkHeroSources(page);
     assert.equal(atlasUrlsRequested.length, 0, `H01 violation in ${profile.id}: requested ${atlasUrlsRequested.join(', ')}`);
     assert.ok(
       finalTel.cachedBytes <= finalTel.maxCacheBytes * 1.1,
@@ -414,8 +411,7 @@ async function runProfileRep(browser, targetOrigin, isRemote, profile, repIndex)
       heroTravelPx: finalTel.heroTravelPx,
       containerHeightPx: finalTel.containerHeightPx,
       exitHoldPx: finalTel.exitHoldPx,
-      atlasLoaded: finalTel.atlasLoaded,
-      atlasDrawCount: finalTel.atlasDrawCount,
+      atlasDrawCount: observed.invalid,
       atlasRequests: atlasUrlsRequested.length,
       cachedMiB: finalTel.cachedMiB,
       maxCacheMiB: finalTel.maxCacheMiB,

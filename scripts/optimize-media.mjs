@@ -5,7 +5,6 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const REPO_ROOT = process.cwd();
-const HERO_MANIFEST_PATH = path.join(REPO_ROOT, 'src', 'data', 'heroMediaManifest.json');
 const MEDIA_MANIFEST_PATH = path.join(REPO_ROOT, 'src', 'data', 'mediaManifest.json');
 const INVENTORY_PATH = path.join(REPO_ROOT, 'reports', 'phase2', 'asset-inventory.json');
 
@@ -73,21 +72,6 @@ function allOutputsExist(urls) {
   });
 }
 
-function runHeroOptimization() {
-  const stdout = execFileSync(
-    'python',
-    [path.join(REPO_ROOT, 'scripts', 'lib', 'media-worker.py'), '--hero', REPO_ROOT],
-    { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }
-  );
-  const manifest = JSON.parse(stdout);
-  fs.mkdirSync(path.dirname(HERO_MANIFEST_PATH), { recursive: true });
-  fs.writeFileSync(HERO_MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log('[optimize-media] Hero assets:', {
-    mobileAvifKB: Number((manifest.posters['poster-mobile-720'].avifBytes / 1024).toFixed(1)),
-    desktop1440AvifKB: Number((manifest.posters['poster-desktop-1440'].avifBytes / 1024).toFixed(1)),
-    bootstrapAtlasKB: Number((manifest.bootstrapAtlas.bytes / 1024).toFixed(1)),
-  });
-}
 
 function optimizeAllImages(existing, force) {
   const inventory = JSON.parse(fs.readFileSync(INVENTORY_PATH, 'utf8'));
@@ -318,10 +302,10 @@ function optimizeAllVideos(existing, force) {
 
 function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--hero-only')) {
+    throw new Error('The hero uses frame 1 directly. Use scripts/hero-portrait.mjs to derive portrait frames.');
+  }
   const force = args.includes('--force');
-  const heroOnly = args.includes('--hero-only');
-  runHeroOptimization();
-  if (heroOnly) return;
 
   const existing = readExistingMediaManifest();
   const images = optimizeAllImages(existing, force);

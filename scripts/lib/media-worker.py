@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic, parallel, non-destructive image/atlas optimizer worker for TMR AI Car Care.
+Deterministic, parallel, non-destructive image optimizer worker for TMR AI Car Care.
 """
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
@@ -55,67 +55,6 @@ def write_hashed(out_dir: str, stem: str, ext: str, data: bytes, width: int, hei
         "width": width,
         "height": height,
         "sha8": digest,
-    }
-
-
-def build_hero_assets(repo_root: str) -> dict:
-    out_dir = os.path.join(repo_root, "public", "opt", "hero")
-    if os.path.isdir(out_dir):
-        for old in os.listdir(out_dir):
-            if old.endswith((".avif", ".webp")):
-                os.remove(os.path.join(out_dir, old))
-
-    desktop_src = os.path.join(repo_root, "public", "hero-sequence", "frame-0001.webp")
-    mobile_src = os.path.join(repo_root, "public", "hero-sequence-mobile", "frame-0001.webp")
-    im_desk = ImageOps.exif_transpose(Image.open(desktop_src)).convert("RGB")
-    im_mob = ImageOps.exif_transpose(Image.open(mobile_src)).convert("RGB")
-
-    poster_specs = [
-        ("poster-mobile-720", im_mob, 960, 540, 84, 94),
-        ("poster-desktop-1440", im_desk, 1440, 810, 84, 94),
-        ("poster-desktop-1920", im_desk, 1920, 1080, 84, 94),
-    ]
-
-    posters = {}
-    for key, base_im, w, h, q_avif, q_webp in poster_specs:
-        resized = base_im if base_im.size == (w, h) else base_im.resize((w, h), Image.Resampling.LANCZOS)
-        avif_meta = write_hashed(out_dir, key, "avif", encode_variant(resized, "avif", q_avif, 4), w, h)
-        webp_meta = write_hashed(out_dir, key, "webp", encode_variant(resized, "webp", q_webp, 5), w, h)
-        posters[key] = {
-            "avif": f"/opt/hero/{avif_meta['filename']}",
-            "webp": f"/opt/hero/{webp_meta['filename']}",
-            "avifBytes": avif_meta["bytes"],
-            "webpBytes": webp_meta["bytes"],
-            "width": w,
-            "height": h,
-        }
-
-    total_frames = 960
-    count = 16
-    cols = 4
-    rows = 4
-    tile_w = 192
-    tile_h = 108
-    indices = [round(i * (total_frames - 1) / (count - 1)) for i in range(count)]
-    sheet = Image.new("RGB", (cols * tile_w, rows * tile_h))
-    for slot, idx in enumerate(indices):
-        fp = os.path.join(repo_root, "public", "hero-sequence-mobile", f"frame-{idx + 1:04d}.webp")
-        tile = ImageOps.exif_transpose(Image.open(fp)).convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
-        sheet.paste(tile, ((slot % cols) * tile_w, (slot // cols) * tile_h))
-
-    boot_webp = write_hashed(out_dir, "hero-bootstrap-atlas-16", "webp", encode_variant(sheet, "webp", 68, 6), cols * tile_w, rows * tile_h)
-    return {
-        "posters": posters,
-        "bootstrapAtlas": {
-            "url": f"/opt/hero/{boot_webp['filename']}",
-            "bytes": boot_webp["bytes"],
-            "count": count,
-            "cols": cols,
-            "rows": rows,
-            "tileW": tile_w,
-            "tileH": tile_h,
-            "indices": indices,
-        },
     }
 
 
@@ -196,10 +135,7 @@ def build_image_jobs(repo_root: str, jobs: list) -> dict:
 def main():
     mode = sys.argv[1]
     repo_root = sys.argv[2]
-    if mode == "--hero":
-        out = build_hero_assets(repo_root)
-        print(json.dumps(out, indent=2))
-    elif mode == "--images":
+    if mode == "--images":
         spec_path = sys.argv[3]
         with open(spec_path, "r", encoding="utf-8") as f:
             jobs = json.load(f)

@@ -1,3 +1,4 @@
+import { observeHero, checkHeroSources } from './lib/heroObservation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -50,7 +51,6 @@ async function waitForExactConvergence(page, maxWaitMs = 6500) {
       if (
         stableMotionCount >= 2 &&
         last.displayedFrame === last.targetFrame &&
-        !last.displayedIsAtlas &&
         last.exactCacheHit
       ) {
         if (convergedAtMs === null) convergedAtMs = Date.now() - start;
@@ -63,7 +63,7 @@ async function waitForExactConvergence(page, maxWaitMs = 6500) {
 }
 
 async function runDesktopInvariants(browser) {
-  console.log('[Hero-Conv] 1. Desktop cold idle warmup (H01 no coarse atlas, H03 immediate idle seed) & zero idle redraws...');
+  console.log('[Hero-Conv] 1. Desktop cold idle warmup (H01 no coarse atlas, native poster reuse) & zero idle redraws...');
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   try {
     await authenticatePreviewContext(ctx, TARGET_ORIGIN, {
@@ -71,6 +71,7 @@ async function runDesktopInvariants(browser) {
       inspectVercelDeployment: IS_REMOTE_TARGET,
     });
     const page = await ctx.newPage();
+    await page.addInitScript(observeHero);
     const cdp = await ctx.newCDPSession(page);
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
@@ -91,11 +92,10 @@ async function runDesktopInvariants(browser) {
     assert.ok(idleStats, 'Hero telemetry missing on Desktop');
     const preScrollFrameCount = preScrollFrameUrls.length;
     assert.ok(
-      preScrollFrameCount <= 48,
+      preScrollFrameCount <= 2,
       `Idle desktop scrollY=0 requested unexpectedly many frames (${preScrollFrameCount}: ${preScrollFrameUrls.slice(0, 8).join(', ')})`
     );
-    assert.equal(idleStats.atlasLoaded, false, 'H01: Desktop must NEVER load or render coarse sprite atlas');
-    assert.equal(idleStats.atlasDrawCount, 0, 'H01: Desktop atlasDrawCount must remain 0');
+    await checkHeroSources(page);
 
     // Scroll into mid hero, wait exact convergence, and verify drawSeq does NOT churn while idle
     await page.mouse.wheel(0, 1200);
@@ -113,7 +113,6 @@ async function runDesktopInvariants(browser) {
 
     return {
       preScrollFrameRequests: preScrollFrameCount,
-      atlasUrl: idleStats.atlasUrl,
       idleDrawDelta: afterIdlePause.drawSeq - drawBeforePause,
       midConvergeMs: settledMid.convergenceMs,
     };
@@ -136,6 +135,7 @@ async function runMobileSlow4GScenarios(browser) {
       inspectVercelDeployment: IS_REMOTE_TARGET,
     });
     const page = await ctx.newPage();
+    await page.addInitScript(observeHero);
     const cdp = await ctx.newCDPSession(page);
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
@@ -214,13 +214,9 @@ async function runMobileSlow4GScenarios(browser) {
     // H01: Verify zero coarse atlas fallback on Mobile Slow 4G (even while idle after return to 0)
     await page.waitForTimeout(800);
     const finalTel = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
-    assert.equal(finalTel.atlasLoaded, false, 'H01: Mobile Slow-4G must NEVER load coarse fallback atlas');
-    assert.equal(finalTel.atlasDrawCount, 0, 'H01: Mobile Slow-4G atlasDrawCount must remain 0');
-    assert.equal(finalTel.displayedIsAtlas, false, 'H01: Mobile Slow-4G displayed frame must remain full resolution');
+    await checkHeroSources(page);
     scenarioResults.endToEndZero = {
       converged: true,
-      atlasLoaded: finalTel.atlasLoaded,
-      atlasDrawCount: finalTel.atlasDrawCount,
       abortedCount: finalTel.abortedCount,
       retryCount: finalTel.retryCount,
     };

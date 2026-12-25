@@ -16,11 +16,13 @@ interface LogoProps {
 
 export const Logo: React.FC<LogoProps> = ({
   className = '',
-  heightClassName = 'h-10 sm:h-[44px] md:h-[48px]',
-  imgClassName = 'w-[145px] sm:w-[165px] md:w-[175px]',
+  heightClassName = 'h-9 sm:h-[44px] md:h-[48px]',
+  imgClassName = 'w-[128px] sm:w-[165px] md:w-[175px]',
   useGlass = true,
 }) => {
   const { theme } = useNavbarTheme();
+  // The drawer and footer always sit on dark surfaces, including on cream routes.
+  const useDarkInk = useGlass && theme === 'light';
 
   const content = (
     <div className={`relative flex items-center justify-center shrink-0 ${imgClassName} ${heightClassName} max-h-[50px]`}>
@@ -32,8 +34,8 @@ export const Logo: React.FC<LogoProps> = ({
         width={144}
         height={48}
         fetchPriority="low"
-        className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
-          theme === 'dark' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`absolute inset-0 w-full h-full object-contain shrink-0 ${
+          useDarkInk ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       />
 
@@ -46,8 +48,8 @@ export const Logo: React.FC<LogoProps> = ({
         width={144}
         height={48}
         fetchPriority="low"
-        className={`absolute inset-0 w-full h-full object-contain shrink-0 transition-opacity duration-200 ease-out ${
-          theme === 'light' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`absolute inset-0 w-full h-full object-contain shrink-0 ${
+          useDarkInk ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       />
     </div>
@@ -61,11 +63,9 @@ export const Logo: React.FC<LogoProps> = ({
     >
       {useGlass ? (
         <LiquidGlassSurface
-          tint={theme === 'light' ? 'rgba(245, 244, 239, 0.72)' : undefined}
-          roundedClassName="rounded-[20px]"
-          className={`h-[62px] w-[175px] sm:w-[190px] px-3.5 py-1.5 border ${
-            theme === 'light' ? 'border-black/15' : 'border-white/20'
-          } group-hover:border-[#FF4B00]/60 transition-colors flex items-center justify-center`}
+          theme={theme}
+          roundedClassName="rounded-2xl sm:rounded-[20px]"
+          className="h-12 sm:h-[62px] w-[148px] sm:w-[190px] px-3 group-hover:border-[#FF4B00]/60 flex items-center justify-center"
         >
           {content}
         </LiquidGlassSurface>

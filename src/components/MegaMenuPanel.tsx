@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import { MegaMenuConfig } from '@/data/megaMenu';
 import { LiquidGlassSurface } from './LiquidGlassSurface';
@@ -10,6 +10,7 @@ import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
 interface MegaMenuPanelProps {
   config: MegaMenuConfig;
   dockRect: DOMRect | null;
+  keyboardTrigger: HTMLAnchorElement | null;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   onNavigate?: () => void;
@@ -18,12 +19,16 @@ interface MegaMenuPanelProps {
 export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
   config,
   dockRect,
+  keyboardTrigger,
   onMouseEnter,
   onMouseLeave,
   onNavigate,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (keyboardTrigger) panelRef.current?.querySelector('a')?.focus({ preventScroll: true });
+  }, [keyboardTrigger]);
 
   // GSAP Shell Dimension Morphing & Content Crossfade Animation (respecting reduced motion)
   useEffect(() => {
@@ -36,7 +41,7 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
       return;
     }
 
-    gsap.to(panelRef.current, {
+    const resize = gsap.to(panelRef.current, {
       width: `${viewportMaxWidth}px`,
       duration: 0.32,
       ease: 'power2.out',
@@ -69,31 +74,50 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
       }
     }, contentRef);
 
-    return () => ctx.revert();
+    return () => {
+      resize.kill();
+      ctx.revert();
+    };
   }, [config.id, config.targetWidth]);
 
   if (!dockRect) return null;
 
-  // Calculate fixed anchored position below center island
   const topPos = dockRect.bottom + 8;
-  const leftPos = dockRect.left + dockRect.width / 2;
+  const menuWidth = Math.min(config.targetWidth, window.innerWidth - 32);
+  const leftPos = config.id === 'contact' ? dockRect.right - menuWidth / 2 : dockRect.left + dockRect.width / 2;
 
   return createPortal(
     <div
       ref={panelRef}
+      data-lenis-prevent
+      onKeyDown={e => {
+        if (!keyboardTrigger || e.key !== 'Tab') return;
+        const links = e.currentTarget.querySelectorAll('a');
+        const boundary = e.shiftKey ? links[0] : links[links.length - 1];
+        if (boundary === document.activeElement) {
+          // Resume normal header tab order after the portal.
+          keyboardTrigger.focus({ preventScroll: true });
+          onNavigate?.();
+          if (e.shiftKey) e.preventDefault();
+        }
+      }}
+      onBlur={e => {
+        if (keyboardTrigger && !e.currentTarget.contains(e.relatedTarget)) onNavigate?.();
+      }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       style={{
         top: `${topPos}px`,
         left: `${leftPos}px`,
         transform: 'translateX(-50%)',
-        width: `${Math.min(config.targetWidth, window.innerWidth - 32)}px`,
+        width: `${menuWidth}px`,
+        maxHeight: `calc(100dvh - ${topPos + 12}px)`,
       }}
-      className="fixed z-[2000] pointer-events-auto transition-all overflow-hidden"
+      className="fixed z-[2000] pointer-events-auto overflow-y-auto overscroll-contain rounded-[28px]"
     >
       <LiquidGlassSurface
         roundedClassName="rounded-[28px]"
-        tint="rgba(12, 12, 16, 0.55)"
+        tint="rgba(12, 12, 16, 0.42)"
         blur={20}
         className="p-5 md:p-6 lg:p-7 border border-white/20 text-[#F5F4EF] font-manrope selection:bg-[#FF4B00] selection:text-white"
         contentClassName="relative z-10 w-full"
@@ -103,13 +127,10 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
           {/* EDITORIAL HEADER SECTION */}
           <div className="border-b border-white/12 pb-3.5 flex items-start justify-between gap-4">
             <div className="space-y-1">
-              <span className="stagger-item block text-[10px] font-black uppercase tracking-[0.25em] text-[#FF4B00]">
-                {config.eyebrow}
-              </span>
               <h3 className="stagger-item text-lg md:text-xl font-black uppercase tracking-tight text-white leading-tight">
                 {config.headline}
               </h3>
-              <p className="stagger-item text-xs text-[#F5F4EF]/65 max-w-xl leading-relaxed">
+              <p className="stagger-item text-xs text-white/90 max-w-xl leading-relaxed">
                 {config.description}
               </p>
             </div>
@@ -119,7 +140,7 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                 to={config.cta.href}
                 onClick={onNavigate}
                 {...getIntentPrefetchHandlers(config.cta.href)}
-                className="stagger-item shrink-0 text-xs font-extrabold text-white hover:text-[#FF4B00] flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 hover:bg-white hover:text-black transition-all uppercase tracking-wider self-start mt-0.5"
+                className="stagger-item shrink-0 text-xs font-extrabold text-white flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 hover:bg-white hover:text-black uppercase tracking-wider self-start mt-0.5"
               >
                 <span>{config.cta.label}</span>
               </Link>
@@ -146,7 +167,7 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                 }`}
               >
                 {col.heading && (
-                  <span className="stagger-item block text-[10px] font-extrabold uppercase tracking-widest text-[#FF4B00] border-b border-white/10 pb-1.5">
+                  <span className="stagger-item block text-xs font-extrabold uppercase tracking-widest text-white border-b border-white/20 pb-1.5">
                     {col.heading}
                   </span>
                 )}
@@ -159,11 +180,11 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                       {...getIntentPrefetchHandlers(item.href)}
                       className="stagger-item block p-2.5 rounded-2xl hover:bg-white/10 transition-all group"
                     >
-                      <span className="text-xs font-black uppercase text-white group-hover:text-[#FF4B00] flex items-center justify-between transition-colors">
+                      <span className="text-xs font-black uppercase text-white flex items-center justify-between">
                         <span>{item.title}</span>
                         <ChevronRight className="w-3.5 h-3.5 text-[#FF4B00] group-hover:translate-x-1 transition-transform" />
                       </span>
-                      <p className="text-[11px] text-[#F5F4EF]/60 mt-0.5 leading-relaxed">
+                      <p className="text-xs text-white/90 mt-0.5 leading-relaxed">
                         {item.description}
                       </p>
                     </Link>

@@ -49,19 +49,17 @@ test('all 1,920 original desktop and mobile hero frames are completely unmodifie
   assert.equal(mobileFiles.length, 960);
 });
 
-test('optimized hero posters, 16-frame bootstrap atlas, and 60-frame fallback atlas all exist on disk', () => {
-  const heroManifest = require('../src/data/heroMediaManifest.json');
-  for (const [key, entry] of Object.entries(heroManifest.posters)) {
-    const avifPath = path.join(REPO_ROOT, 'public', entry.avif.replace(/^\//, ''));
-    const webpPath = path.join(REPO_ROOT, 'public', entry.webp.replace(/^\//, ''));
-    assert.ok(fs.existsSync(avifPath), `Missing hero AVIF poster for ${key}: ${avifPath}`);
-    assert.ok(fs.existsSync(webpPath), `Missing hero WebP poster for ${key}: ${webpPath}`);
-    assert.ok(fs.statSync(avifPath).size > 5000);
-    assert.ok(fs.statSync(webpPath).size > 5000);
+test('native desktop and portrait poster sequences exist and obsolete atlases are absent', () => {
+  const opener = path.join(REPO_ROOT, 'public/hero-sequence-portrait-v1/opening.716ece73.avif');
+  assert.ok(fs.statSync(opener).size > 5000);
+  for (const folder of ['hero-sequence', 'hero-sequence-portrait-v1']) {
+    for (let n = 1; n <= 960; n++) {
+      const file = path.join(REPO_ROOT, 'public', folder, 'frame-' + String(n).padStart(4, '0') + '.webp');
+      assert.ok(fs.statSync(file).size > 5000, file);
+    }
   }
-  const bootPath = path.join(REPO_ROOT, 'public', heroManifest.bootstrapAtlas.url.replace(/^\//, ''));
-  assert.ok(fs.existsSync(bootPath), `Missing bootstrap atlas: ${bootPath}`);
-  assert.ok(fs.statSync(bootPath).size < 65 * 1024, 'Bootstrap atlas must stay compact (< 65 KB)');
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp')), false);
+  assert.ok(!fs.readdirSync(path.join(REPO_ROOT, 'public/opt/hero')).some(name => name.includes('atlas')));
 });
 
 test('all 139 non-hero images and 10 videos in mediaManifest exist, save bytes, have faststart moov before mdat, and strip audio', () => {
@@ -131,7 +129,7 @@ test('self-hosted fonts exist on disk and Google Fonts CDN is absent from HTML s
   const dist404 = fs.readFileSync(dist404Path, 'utf8');
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(distIndex), false);
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(dist404), false);
-  assert.match(distIndex, /\/opt\/hero\/poster-mobile-720\.[a-f0-9]+\.avif/);
+  assert.match(distIndex, /\/hero-sequence-portrait-v1\/frame-0001\.webp/);
   assert.match(distIndex, /HomePage-.*\.js/);
   assert.match(distIndex, /<link rel="canonical" href="https:\/\/tmraicarcare\.com\/"/);
   assert.equal(/\/opt\/hero\/|hero-sequence|HomePage-/.test(dist404), false);

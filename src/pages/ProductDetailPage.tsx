@@ -11,6 +11,8 @@ import {
 } from '@/utils/productLoader';
 import { EXTERNAL_STORE_URL } from '@/sections/products/ExternalProductSalesSection';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { ProductReference } from '@/components/ProductReference';
+import { hasProductPhoto } from '@/utils/productPhotos';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import productMediaManifest from '@/data/productMediaManifest.json';
 import { registerMediaManifest } from '@/utils/media';
@@ -137,7 +139,7 @@ export const ProductDetailPage: React.FC = () => {
       s.label.toLowerCase().includes('application') ||
       s.label.toLowerCase().includes('surface') ||
       s.label.toLowerCase().includes('area')
-  )?.value || 'Exterior Clear Coat';
+  )?.value;
 
   return (
     <div data-navbar-theme="dark" className="w-full bg-[#0A0A0A] text-[#F1EEE7] font-manrope selection:bg-[#FF4B00] selection:text-white pt-24 min-h-screen relative">
@@ -182,12 +184,10 @@ export const ProductDetailPage: React.FC = () => {
                   <span className="text-sm">→</span>
                 </a>
                 <a
-                  href={`https://wa.me/${companyData.contact.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`tel:${companyData.contact.phone}`}
                   className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#A0A0A0] border-b-2 border-white/20 pb-1 hover:text-white hover:border-white transition-colors py-2 min-h-[44px]"
                 >
-                  <span>WHATSAPP TMR</span>
+                  <span>CALL THE STUDIO</span>
                   <span className="text-sm">→</span>
                 </a>
               </div>
@@ -197,16 +197,18 @@ export const ProductDetailPage: React.FC = () => {
             <div className="md:col-span-6 min-w-0 relative mt-4 md:mt-0">
               <div className="relative w-full aspect-[4/3] bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center p-8 shadow-2xl">
                 <div className="absolute inset-0 bg-radial from-[#FF4B00]/10 via-transparent to-black/80 pointer-events-none" />
-                <img
-                  src={product.image}
-                  alt={`${product.name} ${product.sku}`}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-4/5 h-4/5 object-contain relative z-10 group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => {
-                    e.currentTarget.style.opacity = '0.7';
-                  }}
-                />
+                {hasProductPhoto(product.image) ? (
+                  <img
+                    src={product.image}
+                    alt={`${product.name} ${product.sku}`}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-4/5 h-4/5 object-contain relative z-10 group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      e.currentTarget.style.opacity = '0.7';
+                    }}
+                  />
+                ) : <ProductReference product={product} />}
               </div>
             </div>
 
@@ -217,7 +219,7 @@ export const ProductDetailPage: React.FC = () => {
       {/* SECTION B — QUICK PRODUCT FACTS */}
       <section className="w-full py-8 border-b border-white/10 bg-gradient-to-b from-[#151515] to-[#1C1B19]">
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-left">
+          <div className={`grid grid-cols-2 gap-6 text-left ${applicationSpec ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}>
             <div>
               <span className="text-[10px] font-bold text-[#888888] uppercase tracking-widest block mb-1">
                 BRAND
@@ -242,22 +244,16 @@ export const ProductDetailPage: React.FC = () => {
                 {product.category}
               </span>
             </div>
-            <div>
-              <span className="text-[10px] font-bold text-[#888888] uppercase tracking-widest block mb-1">
-                APPLICATION
-              </span>
-              <span className="font-manrope font-extrabold text-sm sm:text-base text-white truncate block">
-                {applicationSpec}
-              </span>
-            </div>
-            <div className="col-span-2 md:col-span-1">
-              <span className="text-[10px] font-bold text-[#888888] uppercase tracking-widest block mb-1">
-                STATUS
-              </span>
-              <span className="font-manrope font-extrabold text-sm sm:text-base text-white">
-                Studio Verified
-              </span>
-            </div>
+            {applicationSpec && (
+              <div>
+                <span className="text-[10px] font-bold text-[#888888] uppercase tracking-widest block mb-1">
+                  APPLICATION
+                </span>
+                <span className="font-manrope font-extrabold text-sm sm:text-base text-white break-words block">
+                  {applicationSpec}
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -267,12 +263,9 @@ export const ProductDetailPage: React.FC = () => {
         <div className="w-full max-w-none px-5 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-4 min-w-0">
-              <h2 className="font-manrope font-extrabold text-xs uppercase tracking-widest text-[#FF4B00] mb-2">
+              <h2 className="font-manrope font-extrabold text-2xl sm:text-4xl text-white uppercase tracking-tight">
                 WHAT IT DOES.
               </h2>
-              <span className="font-manrope font-extrabold text-2xl sm:text-4xl text-white uppercase tracking-tight block">
-                THE PRODUCT.
-              </span>
             </div>
 
             <div className="md:col-span-8 min-w-0">
@@ -365,13 +358,15 @@ export const ProductDetailPage: React.FC = () => {
                 >
                   <div>
                     <div className="aspect-[4/3] bg-[#1A1A1A] mb-4 relative overflow-hidden flex items-center justify-center p-4 rounded border border-white/5">
-                      <ResponsivePicture
-                        src={relProd.image}
-                        alt={relProd.name}
-                        sizes="(max-width: 640px) 85vw, 320px"
-                        loading="lazy"
-                        className="w-3/4 h-3/4 object-contain group-hover:scale-105 transition-transform duration-500"
-                      />
+                      {hasProductPhoto(relProd.image) ? (
+                        <ResponsivePicture
+                          src={relProd.image}
+                          alt={relProd.name}
+                          sizes="(max-width: 640px) 85vw, 320px"
+                          loading="lazy"
+                          className="w-3/4 h-3/4 object-contain group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : <ProductReference product={relProd} />}
                     </div>
                     <span className="font-bold text-[10px] text-[#FF4B00] uppercase tracking-widest block mb-1">
                       {relProd.category} • {relProd.sku}
@@ -440,26 +435,26 @@ export const ProductDetailPage: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    onMouseEnter={() => setOpenFaq(idx)}
-                    onMouseLeave={() => setOpenFaq(null)}
                     className="transition-colors group py-4"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      onFocus={() => setOpenFaq(idx)}
                       aria-expanded={isOpen}
+                      aria-controls={`product-faq-${idx}`}
                       className="w-full flex justify-between items-center text-left focus:outline-none focus:text-[#FF4B00] min-h-[44px] py-2"
                     >
                       <span className="font-manrope font-bold text-base sm:text-lg text-white group-hover:text-[#FF4B00] transition-colors pr-4">
                         {faq.q}
                       </span>
-                      <span className="text-xl text-[#FF4B00] transition-transform duration-300 shrink-0 font-mono">
+                      <span aria-hidden="true" className="text-xl text-[#FF4B00] transition-transform duration-300 shrink-0 font-mono">
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>
 
                     <div
+                      id={`product-faq-${idx}`}
+                      aria-hidden={!isOpen}
                       className={`grid transition-all duration-300 ease-out overflow-hidden ${
                         isOpen ? 'grid-rows-[1fr] opacity-100 pt-3' : 'grid-rows-[0fr] opacity-0 pt-0'
                       }`}

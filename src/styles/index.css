@@ -175,9 +175,57 @@ body.lightbox-open {
   }
 
   .tmr-wa-float {
-    bottom: max(3rem, calc(2.5rem + env(safe-area-inset-bottom, 0px))) !important;
+    bottom: max(.75rem, env(safe-area-inset-bottom, 0px)) !important;
     right: 0.75rem !important;
     scale: 0.84;
     transform-origin: bottom right;
   }
+}
+
+
+/* Share the exact same crop, type positions and shade from first paint to scrub. */
+section > .hero-sticky {
+  height: 100dvh;
+}
+.hero-caption {
+  opacity: var(--caption-opacity, 1);
+}
+.hero-sticky .hero-controls {
+  padding-right: calc(6rem + env(safe-area-inset-right, 0px));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+.hero-shade {
+  background: linear-gradient(to top, rgb(5 5 5 / 52%), rgb(5 5 5 / 8%) 65%, transparent);
+}
+.hero-overlay-title, .hero-overlay-sub {
+  text-wrap: balance;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 54%);
+}
+@media (max-aspect-ratio: 4/5), (orientation: portrait) and (max-width: 1024px) {
+  .hero-shade {
+    background: linear-gradient(to top, rgb(5 5 5 / 58%), rgb(5 5 5 / 24%) 32%, transparent 62%);
+  }
+  .hero-sticky .hero-overlay-panel {
+    top: auto;
+    left: max(6vw, env(safe-area-inset-left, 0px));
+    right: auto;
+    bottom: clamp(1rem, 4svh, 3rem);
+    max-width: 88vw;
+  }
+  .hero-sticky .hero-overlay-title {
+    font-size: clamp(2rem, min(10vw, 6svh), 4.75rem);
+    line-height: 1;
+    max-width: 13ch;
+  }
+  .hero-sticky .hero-overlay-sub {
+    font-size: clamp(1.125rem, 4.8vw, 1.6rem);
+  }
+}
+@media (max-width: 374px) {
+  .hero-controls > div:first-child { gap: .5rem; }
+  .hero-controls > div:first-child > div { display: none; }
+  .hero-controls > div:last-child { gap: .375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  section:has(> .hero-sticky) { height: auto; }
 }

@@ -1,66 +1,42 @@
 import React from 'react';
+import type { NavbarTheme } from '@/context/NavbarThemeContext';
 
 interface LiquidGlassSurfaceProps {
   children: React.ReactNode;
   className?: string;
   contentClassName?: string;
-  filterId?: string;
+  theme?: NavbarTheme;
   tint?: string;
   blur?: number;
-  specular?: boolean;
   roundedClassName?: string;
 }
 
 export const LiquidGlassSurface: React.FC<LiquidGlassSurfaceProps> = ({
   children,
   className = '',
-  contentClassName = 'relative z-10 h-full flex items-center justify-center',
-  tint = 'rgba(18, 18, 22, 0.35)',
+  contentClassName = 'relative h-full flex items-center justify-center',
+  theme = 'dark',
+  tint,
   blur = 16,
-  specular = true,
   roundedClassName = 'rounded-full',
 }) => {
-  const backdropFilterValue = `blur(${blur}px) brightness(1.08) saturate(1.3)`;
+  const light = theme === 'light';
+  // Compress bright reflections beneath white type and lift black paint without a black tint.
+  const filter = `blur(${blur}px) saturate(1.18) ${light ? 'brightness(1.08)' : 'contrast(.58) brightness(.52)'}`;
+  const glass = light
+    ? 'bg-[#F5F4EF]/90 supports-[backdrop-filter:blur(1px)]:bg-[#F5F4EF]/65 border-black/15'
+    : 'bg-[#303135]/95 supports-[backdrop-filter:blur(1px)]:bg-white/[.08] border-white/25';
 
   return (
     <div
-      className={`relative overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.25),0_2px_8px_rgba(0,0,0,0.16)] border border-white/20 transition-[border-color,box-shadow] duration-200 ${roundedClassName} ${className}`}
+      className={`relative border transition-[border-color,box-shadow] duration-200 ${glass} ${roundedClassName} ${className}`}
+      style={{
+        backgroundColor: tint,
+        backdropFilter: filter,
+        WebkitBackdropFilter: filter,
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.10)',
+      }}
     >
-      {/* LAYER 0: GPU-COMPOSITABLE BLUR BACKDROP FILTER */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 pointer-events-none ${roundedClassName}`}
-        style={{
-          backdropFilter: backdropFilterValue,
-          WebkitBackdropFilter: backdropFilterValue,
-          isolation: 'isolate',
-        }}
-      />
-
-      {/* LAYER 1: LOW-ALPHA NEUTRAL OPTICAL TINT */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 pointer-events-none ${roundedClassName}`}
-        style={{ background: tint }}
-      />
-
-      {/* LAYER 2: SPECULAR RIM HIGHLIGHT */}
-      {specular && (
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 pointer-events-none ${roundedClassName}`}
-          style={{
-            boxShadow: [
-              'inset 0 1px 0 rgba(255,255,255,0.45)',
-              'inset 0 -1px 0 rgba(0,0,0,0.25)',
-              'inset 1px 0 rgba(255,255,255,0.15)',
-              'inset -1px 0 rgba(255,255,255,0.15)',
-            ].join(', '),
-          }}
-        />
-      )}
-
-      {/* LAYER 3: CONTENT */}
       <div className={contentClassName}>{children}</div>
     </div>
   );

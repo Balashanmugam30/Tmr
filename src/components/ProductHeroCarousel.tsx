@@ -128,7 +128,10 @@ export const ProductHeroCarousel: React.FC<ProductHeroCarouselProps> = ({
   );
 
   useEffect(() => {
+    // Remember focus before the outgoing card becomes inert.
+    const followCard = itemsRef.current.some(item => item === document.activeElement);
     updateLayout(activeIndex, true);
+    if (followCard) itemsRef.current[activeIndex]?.focus({ preventScroll: true });
   }, [activeIndex, updateLayout]);
 
   useEffect(() => {

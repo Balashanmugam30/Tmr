@@ -502,6 +502,10 @@ export const ContactPage: React.FC = () => {
                         </label>
                         <input
                           id="contact-name"
+                          minLength={2}
+                          maxLength={100}
+                          pattern=".*\S.*\S.*"
+                          title="Enter your name with at least two characters."
                           name="name"
                           type="text"
                           autoComplete="name"
@@ -519,6 +523,9 @@ export const ContactPage: React.FC = () => {
                         </label>
                         <input
                           id="contact-phone"
+                          maxLength={25}
+                          pattern="(?:\D*\d){7,}\D*"
+                          title="Include at least seven digits, with the country code if applicable."
                           name="phone"
                           type="tel"
                           autoComplete="tel"
@@ -538,6 +545,10 @@ export const ContactPage: React.FC = () => {
                         </label>
                         <input
                           id="contact-vehicle"
+                          minLength={2}
+                          maxLength={100}
+                          pattern=".*\S.*\S.*"
+                          title="Enter a make and model with at least two characters."
                           name="vehicle"
                           type="text"
                           required
@@ -575,6 +586,7 @@ export const ContactPage: React.FC = () => {
                       </label>
                       <textarea
                         id="contact-message"
+                        maxLength={2000}
                         name="message"
                         rows={3}
                         value={formData.message}
