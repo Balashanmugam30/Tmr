@@ -1,3 +1,4 @@
+import { useNavbarTheme } from '@/context/NavbarThemeContext';
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -24,6 +25,7 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
   onMouseLeave,
   onNavigate,
 }) => {
+  const { theme } = useNavbarTheme();
   const panelRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -117,20 +119,19 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
     >
       <LiquidGlassSurface
         roundedClassName="rounded-[28px]"
-        tint="rgba(12, 12, 16, 0.42)"
-        blur={20}
-        className="p-5 md:p-6 lg:p-7 border border-white/20 text-[#F5F4EF] font-manrope selection:bg-[#FF4B00] selection:text-white"
+        theme={theme}
+        className="p-5 md:p-6 lg:p-7 font-manrope selection:bg-[#FF4B00] selection:text-white"
         contentClassName="relative z-10 w-full"
       >
         <div ref={contentRef} className="space-y-5 w-full relative z-10">
           
           {/* EDITORIAL HEADER SECTION */}
-          <div className="border-b border-white/12 pb-3.5 flex items-start justify-between gap-4">
+          <div className="border-b border-current/12 pb-3.5 flex items-start justify-between gap-4">
             <div className="space-y-1">
-              <h3 className="stagger-item text-lg md:text-xl font-black uppercase tracking-tight text-white leading-tight">
+              <h3 className="stagger-item text-lg md:text-xl font-black uppercase tracking-tight text-inherit leading-tight">
                 {config.headline}
               </h3>
-              <p className="stagger-item text-xs text-white/90 max-w-xl leading-relaxed">
+              <p className="stagger-item text-xs text-inherit max-w-xl leading-relaxed">
                 {config.description}
               </p>
             </div>
@@ -140,7 +141,7 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                 to={config.cta.href}
                 onClick={onNavigate}
                 {...getIntentPrefetchHandlers(config.cta.href)}
-                className="stagger-item shrink-0 text-xs font-extrabold text-white flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 hover:bg-white hover:text-black uppercase tracking-wider self-start mt-0.5"
+                className="stagger-item shrink-0 text-xs font-extrabold text-inherit flex items-center gap-1.5 px-4 py-2 rounded-full bg-current/5 border border-current/20 hover:bg-white hover:text-black uppercase tracking-wider self-start mt-0.5"
               >
                 <span>{config.cta.label}</span>
               </Link>
@@ -162,12 +163,12 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                 key={colIdx}
                 className={`space-y-3 ${
                   colIdx > 0 && config.columns.length > 1
-                    ? 'md:border-l md:border-white/10 md:pl-6'
+                    ? 'md:border-l md:border-current/10 md:pl-6'
                     : ''
                 }`}
               >
                 {col.heading && (
-                  <span className="stagger-item block text-xs font-extrabold uppercase tracking-widest text-white border-b border-white/20 pb-1.5">
+                  <span className="stagger-item block text-xs font-extrabold uppercase tracking-widest text-inherit border-b border-current/20 pb-1.5">
                     {col.heading}
                   </span>
                 )}
@@ -178,13 +179,13 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
                       to={item.href}
                       onClick={onNavigate}
                       {...getIntentPrefetchHandlers(item.href)}
-                      className="stagger-item block p-2.5 rounded-2xl hover:bg-white/10 transition-all group"
+                      className="stagger-item block p-2.5 rounded-2xl hover:bg-current/5 transition-all group"
                     >
-                      <span className="text-xs font-black uppercase text-white flex items-center justify-between">
+                      <span className="text-xs font-black uppercase text-inherit flex items-center justify-between">
                         <span>{item.title}</span>
                         <ChevronRight className="w-3.5 h-3.5 text-[#FF4B00] group-hover:translate-x-1 transition-transform" />
                       </span>
-                      <p className="text-xs text-white/90 mt-0.5 leading-relaxed">
+                      <p className="text-xs text-inherit mt-0.5 leading-relaxed">
                         {item.description}
                       </p>
                     </Link>

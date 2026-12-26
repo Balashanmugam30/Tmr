@@ -4,7 +4,7 @@ import { ServicesLiquidHeroCanvas } from './ServicesLiquidHeroCanvas';
 export const ServicesHero: React.FC = () => {
   return (
     <section data-navbar-theme="dark" className="relative w-full min-h-svh flex items-end justify-center pt-28 pb-[max(8svh,2rem)] text-center overflow-hidden border-b border-[#D8D8D5] bg-[#050505]">
-      <ServicesLiquidHeroCanvas imageSrc="/images/process/transform.webp" />
+      <ServicesLiquidHeroCanvas imageSrc="/surface/craft-full.webp" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,.18),transparent_34%,rgba(5,5,5,.65)_70%,rgba(5,5,5,.86))] pointer-events-none z-[1]" />
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8 md:px-16 w-full relative z-10 text-white font-sans flex flex-col items-center justify-center">

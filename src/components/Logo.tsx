@@ -12,6 +12,7 @@ interface LogoProps {
   heightClassName?: string;
   imgClassName?: string;
   useGlass?: boolean;
+  followTheme?: boolean;
 }
 
 export const Logo: React.FC<LogoProps> = ({
@@ -19,10 +20,10 @@ export const Logo: React.FC<LogoProps> = ({
   heightClassName = 'h-9 sm:h-[44px] md:h-[48px]',
   imgClassName = 'w-[128px] sm:w-[165px] md:w-[175px]',
   useGlass = true,
+  followTheme = false,
 }) => {
   const { theme } = useNavbarTheme();
-  // The drawer and footer always sit on dark surfaces, including on cream routes.
-  const useDarkInk = useGlass && theme === 'light';
+  const useDarkInk = (useGlass || followTheme) && theme === 'light';
 
   const content = (
     <div className={`relative flex items-center justify-center shrink-0 ${imgClassName} ${heightClassName} max-h-[50px]`}>

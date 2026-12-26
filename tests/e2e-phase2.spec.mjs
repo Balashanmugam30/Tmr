@@ -73,7 +73,7 @@ async function suiteRoutesMediaAndZeroHeroLeaks(browser) {
           externalFontReqs.push(url);
         }
         if (
-          url.includes('/hero-sequence') ||
+          url.includes('/surface/vehicle-') || url.includes('/surface/studio-') || url.includes('/hero-sequence') ||
           url.includes('/hero-atlas') ||
           url.includes('/opt/hero') ||
           /HomePage-.*\.js/.test(url)
@@ -393,7 +393,7 @@ async function suitePersistentShellChunkRecoveryAndNavigation(browser) {
 }
 
 async function suiteMobileReducedMotionAndVideoSizing(browser) {
-  console.log('[P2-E2E] 3. Mobile 390x844, SKIP INTRO hash, reduced-motion video suppression, WebKit check...');
+  console.log('[P2-E2E] 3. Mobile 390x844, Services CTA, reduced-motion video suppression, WebKit check...');
   const ctx = await newAuthedContext(browser, {
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -415,13 +415,8 @@ async function suiteMobileReducedMotionAndVideoSizing(browser) {
     // Top-of-page mobile load should NOT download video before scrolling down
     assert.equal(videoUrls.length, 0, `Mobile initial hero load must not eagerly fetch videos: ${videoUrls.join(', ')}`);
 
-    // Clicking SKIP INTRO scrolls cleanly to #manifesto
-    const skipBtn = page.locator('a[href="#manifesto"]').first();
-    await skipBtn.waitFor({ state: 'visible', timeout: 5000 });
-    await skipBtn.click();
-    await page.waitForTimeout(850);
-    const scrollAfterSkip = await page.evaluate(() => Math.round(window.scrollY));
-    assert.ok(scrollAfterSkip > 500, `SKIP INTRO must advance scroll past hero, got ${scrollAfterSkip}`);
+    await page.locator('.surface a[href="/services"]').click();
+    await page.waitForURL('**/services');
   } finally {
     await ctx.close();
   }

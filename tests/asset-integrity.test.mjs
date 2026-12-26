@@ -1,12 +1,11 @@
+import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const REPO_ROOT = process.cwd();
-const BASELINE_COMMIT = 'ea3da97c4090b30df73587542c78d6c20066560a';
 const require = createRequire(import.meta.url);
 
 function mp4BoxOffsets(filePath) {
@@ -30,41 +29,21 @@ function mp4BoxOffsets(filePath) {
   }
 }
 
-test('all 1,920 original desktop and mobile hero frames are completely unmodified vs production baseline', () => {
-  const diffOut = execFileSync(
-    'git',
-    ['diff', '--name-only', BASELINE_COMMIT, '--', 'public/hero-sequence', 'public/hero-sequence-mobile'],
-    { encoding: 'utf8' }
-  ).trim();
-  assert.equal(diffOut, '', `Original hero frames must never change; found diff:\n${diffOut}`);
-
-  const desktopFiles = fs
-    .readdirSync(path.join(REPO_ROOT, 'public/hero-sequence'))
-    .filter((f) => /^frame-\d{4}\.webp$/.test(f));
-  const mobileFiles = fs
-    .readdirSync(path.join(REPO_ROOT, 'public/hero-sequence-mobile'))
-    .filter((f) => /^frame-\d{4}\.webp$/.test(f));
-
-  assert.equal(desktopFiles.length, 960);
-  assert.equal(mobileFiles.length, 960);
-});
-
-test('native desktop and portrait poster sequences exist and obsolete atlases are absent', () => {
-  const opener = path.join(REPO_ROOT, 'public/hero-sequence-portrait-v1/opening.716ece73.avif');
-  assert.ok(fs.statSync(opener).size > 5000);
-  for (const folder of ['hero-sequence', 'hero-sequence-portrait-v1']) {
-    for (let n = 1; n <= 960; n++) {
-      const file = path.join(REPO_ROOT, 'public', folder, 'frame-' + String(n).padStart(4, '0') + '.webp');
-      assert.ok(fs.statSync(file).size > 5000, file);
+test('surface images have complete delivery sets and old tiers are retired', () => {
+  for (const name of ['vehicle', 'studio', 'craft']) {
+    for (const width of [768, 1200, 'full']) {
+      const file = path.join(REPO_ROOT, 'public/surface', name + '-' + width + '.webp');
+      assert.equal(fs.readFileSync(file).toString('ascii', 8, 12), 'WEBP');
     }
   }
-  assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/hero-atlas/hero-fallback-atlas-60.5b9b8359.webp')), false);
-  assert.ok(!fs.readdirSync(path.join(REPO_ROOT, 'public/opt/hero')).some(name => name.includes('atlas')));
+  for (const folder of ['hero-sequence', 'hero-sequence-mobile', 'hero-sequence-portrait-v1', 'opt/hero']) {
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public', folder)), false);
+  }
 });
 
-test('all 139 non-hero images and 10 videos in mediaManifest exist, save bytes, have faststart moov before mdat, and strip audio', () => {
+test('all 138 catalogued images and 10 videos in mediaManifest exist, save bytes, have faststart moov before mdat, and strip audio', () => {
   const full = require('../src/data/mediaManifest.json');
-  assert.equal(Object.keys(full.images).length, 139);
+  assert.equal(Object.keys(full.images).length, 138);
   assert.equal(Object.keys(full.videos).length, 10);
 
   let origImgTotal = 0;
@@ -129,7 +108,9 @@ test('self-hosted fonts exist on disk and Google Fonts CDN is absent from HTML s
   const dist404 = fs.readFileSync(dist404Path, 'utf8');
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(distIndex), false);
   assert.equal(/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(dist404), false);
-  assert.match(distIndex, /\/hero-sequence-portrait-v1\/frame-0001\.webp/);
+  assert.match(distIndex, /surface-title/);
+  assert.match(distIndex, /vehicle-full\.webp/);
+  assert.doesNotMatch(distIndex, /hero-sequence|hero-atlas|SKIP INTRO|<canvas|<video/);
   assert.match(distIndex, /HomePage-.*\.js/);
   assert.match(distIndex, /<link rel="canonical" href="https:\/\/tmraicarcare\.com\/"/);
   assert.equal(/\/opt\/hero\/|hero-sequence|HomePage-/.test(dist404), false);

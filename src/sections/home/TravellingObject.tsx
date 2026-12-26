@@ -46,47 +46,47 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
     if (!el) return;
 
     const media = gsap.matchMedia();
-    media.add({
-      stacked: '(max-width: 1023px) and (min-height: 521px), (max-width: 539px)',
-      wide: '(min-width: 1024px), (min-width: 540px) and (max-height: 520px)',
-    }, ({ conditions }) => {
-      const stacked = conditions?.stacked;
-      const sticky = containerRef.current?.querySelector('#process-theatre > div');
-      const rail = sticky?.querySelector('.pt-mobile-pills');
-      const title = sticky?.querySelector('.pt-landscape-title');
-      // Measure once per GSAP refresh. Stacked layouts leave a variable gap
-      // between the controls and the photograph as copy and aspect ratios change.
-      const stageCenter = () => {
-        if (!sticky || !rail || !title) return window.innerHeight * 0.46;
-        const top = rail.getBoundingClientRect().bottom;
-        const bottom = title.getBoundingClientRect().top;
-        return (top + bottom) / 2 - sticky.getBoundingClientRect().top;
-      };
-      const journey = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top bottom',
-          end: 'bottom bottom',
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
+    let disposed = false;
+    const begin = () => {
+      if (disposed) return;
+      media.add({
+        stacked: '(max-width: 1023px) and (min-height: 521px), (max-width: 539px)',
+        wide: '(min-width: 1024px), (min-width: 540px) and (max-height: 520px)',
+      }, ({ conditions }) => {
+        const stacked = conditions?.stacked;
+        const sticky = containerRef.current?.querySelector('#process-theatre > div');
+        const photograph = sticky?.querySelector('.pt-landscape-media');
+        const stageCenter = () => {
+          if (!sticky || !photograph) return innerHeight * .65;
+          const rect = photograph.getBoundingClientRect();
+          return rect.top + rect.height * .5 - sticky.getBoundingClientRect().top;
+        };
+        const journey = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
 
-      // Anchor the tool at its centre so the trajectory holds across aspect ratios.
-      // The short crossfade passes behind the copy as Approach gives way to the rail.
-      journey
-        .set(el, { xPercent: -50, yPercent: -50, x: '18vw', y: '22vh', rotation: -5, scale: 0.68 })
-        .to(el, { autoAlpha: 1, duration: 0.035 }, 0)
-        .to(el, { x: '65vw', y: stacked ? '23vh' : '40vh', rotation: -2, scale: 0.92, duration: 0.15 }, 0)
-        .to(el, { x: '74vw', y: stacked ? '46vh' : '50vh', rotation: 2, scale: 1.2, duration: 0.13 }, 0.15)
-        .to(el, { x: stacked ? '28vw' : '65vw', y: stacked ? stageCenter : '60vh', rotation: -1, scale: 0.84, duration: 0.08 }, 0.28)
-        .to(el, { x: '80vw', y: stacked ? stageCenter : '72vh', rotation: 2, scale: 0.7, duration: 0.64 }, 0.36)
-        .to(el, { autoAlpha: 0, duration: 0.045 }, stacked ? 0.135 : 0.23)
-        .to(el, { autoAlpha: 1, duration: 0.045 }, 0.34)
-        .to(el, { autoAlpha: 0, duration: 0.05 }, 0.95);
+        // Keep the centre moving right and give the controls the left side of the theatre.
+        journey
+          .set(el, { xPercent: -50, yPercent: -50, x: stacked ? '38vw' : '26vw', y: '76vh', rotation: -10, scale: 1 })
+          .to(el, { autoAlpha: 1, duration: .05 }, 0)
+          .to(el, { x: stacked ? '48vw' : '62vw', y: '38vh', rotation: -3, scale: 1.13, duration: .19 }, 0)
+          .to(el, { x: stacked ? '51vw' : '69vw', y: stageCenter, rotation: 3, scale: 1.28, duration: .16 }, .19)
+          .to(el, { x: stacked ? '62vw' : '77vw', y: stageCenter, rotation: 8, scale: 1, duration: .65 }, .35)
+          .to(el, { autoAlpha: 0, duration: .06 }, .94);
+      });
+    };
+    const image = el.querySelector('img');
+    if (image) void image.decode().then(begin, () => {
+      if (!disposed && image.complete && image.naturalWidth) begin();
     });
-    return () => media.revert();
+    return () => { disposed = true; media.revert(); };
   }, [mounted, reduced, containerRef]);
 
   if (reduced || !mounted) {
@@ -98,29 +98,27 @@ export const TravellingObject: React.FC<TravellingObjectProps> = ({
       ref={domRef}
       data-travelling-object="true"
       aria-hidden="true"
-      className="fixed top-0 left-0 pointer-events-none z-30"
+      className="fixed top-0 left-0 pointer-events-none z-[120]"
       style={{
         opacity: 0,
         visibility: 'hidden',
       }}
     >
-      <div className="relative w-[min(44vw,20svh)] lg:w-[min(31vw,38svh,560px)]">
+      <div className="relative w-[min(73vw,36svh,280px)] sm:w-[min(66vw,40svh,380px)] md:w-[min(60vw,42svh,480px)] lg:w-[min(39vw,51svh,560px)]">
         {/* Soft specular drop shadow layer */}
         <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-black/40 blur-xl rounded-full scale-y-50 pointer-events-none" />
-        
+
         {/* Isolated Transparent Polisher Object Image Element */}
         <ResponsivePicture
           src="/images/process/polisher-object.png"
           alt=""
-          sizes="(max-width: 1023px) min(53vw, 24svh), min(38vw, 46svh, 672px)"
-          loading="lazy"
+          sizes="(max-width: 640px) 360px, (max-width: 1023px) 614px, 720px"
+          loading="eager" fetchPriority="low"
           decoding="async"
           draggable={false}
           className="w-full h-auto object-contain filter drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
         />
 
-        {/* LED Status Glow Indicator on Polisher Handle */}
-        <div className="absolute top-[38%] left-[28%] w-2.5 h-2.5 rounded-full bg-[#FF4B00] animate-pulse shadow-[0_0_14px_#FF4B00]" />
       </div>
     </div>
   );

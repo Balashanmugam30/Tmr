@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import { ScrollyHero } from '@/sections/home/ScrollyHero';
+import { SurfaceHero } from '@/sections/home/SurfaceHero';
 import { useRouteSeo } from '@/utils/seo';
 
 const loadBelowFoldModule = () => import('@/sections/home/HomeBelowFold');
@@ -53,9 +53,9 @@ export const HomePage: React.FC = () => {
     window.addEventListener('hashchange', triggerImmediate, { once: true });
 
     let cancelled = false;
-    // Let the only above-fold image finish before competing for bandwidth.
+    // Let the primary image finish before competing for bandwidth.
     // Intent, keyboard input and deep links always bypass the idle path.
-    const poster = document.querySelector<HTMLImageElement>('img.hero-stage-media');
+    const poster = document.querySelector<HTMLImageElement>('.surface-car img');
     let idleId: number | undefined;
     const schedule = () => {
       if (cancelled) return;
@@ -84,7 +84,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="w-full bg-tmr-black">
       {/* 1. Cinematic Scroll-Driven Hero */}
-      <ScrollyHero />
+      <SurfaceHero />
 
       {/* Below-the-fold sections split out of critical initial Hero paint bundle */}
       {mountBelowFold ? (
@@ -93,7 +93,7 @@ export const HomePage: React.FC = () => {
             <div
               id="manifesto"
               aria-hidden="true"
-              className="relative z-20 motion-safe:-mt-[100vh] supports-[margin-top:-100svh]:motion-safe:-mt-[100svh] min-h-[100vh] supports-[min-height:100svh]:min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
+              className="relative z-20 min-h-[100vh] supports-[min-height:100svh]:min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
             />
           }
         >
@@ -103,7 +103,7 @@ export const HomePage: React.FC = () => {
         <div
           id="manifesto"
           aria-hidden="true"
-          className="relative z-20 motion-safe:-mt-[100vh] supports-[margin-top:-100svh]:motion-safe:-mt-[100svh] min-h-[100vh] supports-[min-height:100svh]:min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
+          className="relative z-20 min-h-[100vh] supports-[min-height:100svh]:min-h-[100svh] bg-tmr-warmwhite scroll-mt-16"
         />
       )}
     </div>

@@ -8,7 +8,7 @@ import { OfflineState } from '@/components/OfflineState';
 import { ScrollManager } from '@/components/ScrollManager';
 import { ChunkErrorBoundary } from '@/components/ChunkErrorBoundary';
 import { RouteFallback } from '@/components/RouteFallback';
-import { HomeHeroStaticFallback } from '@/components/HomeHeroStaticFallback';
+import { SurfaceArtwork } from '@/components/SurfaceArtwork';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { NavbarThemeProvider } from '@/context/NavbarThemeContext';
 import { notifyScrollSyncUpdate } from '@/utils/scrollSync';
@@ -132,7 +132,7 @@ export const RootLayout: React.FC = () => {
           <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
             <ChunkErrorBoundary routeKey={`${location.pathname}${location.search}`}>
               <Suspense
-                fallback={location.pathname === '/' ? <HomeHeroStaticFallback /> : <RouteFallback />}
+                fallback={location.pathname === '/' ? <SurfaceArtwork /> : <RouteFallback />}
               >
                 <PageTransition>
                   <Outlet />

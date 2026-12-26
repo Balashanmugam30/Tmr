@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { SurfaceArtwork, vehicleSources, vehicleSizes } from './src/components/SurfaceArtwork';
 import { hasProductPhoto } from './src/utils/productPhotos';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -31,7 +34,7 @@ const PRIMARY_ROUTE_SPECS: RouteHtmlSpec[] = [
     outRelPath: 'services.html',
     chunkPrefix: 'ServicesIndexPage-',
     manifestPrefixes: ['mediaCoreManifest-'],
-    heroImage: '/images/process/transform.webp',
+    heroImage: '/surface/craft-full.webp',
     heroSizes: 'max(100vw, 178svh)',
   },
   {
@@ -384,7 +387,9 @@ function tmrRouteHtmlPlugin(): Plugin {
             extraTags.push(`    <link rel="modulepreload" crossorigin href="/assets/${mfChunk}" />`);
           }
         }
-        const imgPreload = buildImagePreloadTag(mediaManifest, spec.heroImage, spec.heroSizes);
+        const imgPreload = spec.route === '/services'
+          ? '<link rel="preload" as="image" imagesrcset="/surface/craft-768.webp 768w, /surface/craft-1200.webp 1200w, /surface/craft-full.webp 1672w" imagesizes="max(100vw, 178svh)" fetchpriority="high" />'
+          : buildImagePreloadTag(mediaManifest, spec.heroImage, spec.heroSizes);
         if (imgPreload) extraTags.push(imgPreload);
 
         const extraFonts = spec.route === '/about' && syncopateUrl ? [syncopateUrl] : [];
@@ -440,18 +445,12 @@ function tmrRouteHtmlPlugin(): Plugin {
       // 3. Homepage `/` index.html preloads + unified SEO head
       const homeChunk = assetFiles.find((f) => /^HomePage-.*\.js$/.test(f));
       const heroTags: string[] = [];
-      const opening = '/hero-sequence-portrait-v1/opening.716ece73.avif';
-      const portrait = '/hero-sequence-portrait-v1/frame-0001.webp';
-      const desktop = '/hero-sequence/frame-0001.webp';
-      heroTags.push(
-        `    <link rel="preload" as="image" href="${opening}" type="image/avif" media="(max-aspect-ratio: 4/5)" fetchpriority="high" />`,
-        `    <link rel="preload" as="image" href="${desktop}" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high" />`
-      );
+      heroTags.push(`<link rel="preload" as="image" imagesrcset="${vehicleSources}" imagesizes="${vehicleSizes}" fetchpriority="high" />`);
       if (homeChunk) {
         heroTags.push(`    <link rel="modulepreload" crossorigin href="/assets/${homeChunk}" />`);
       }
 
-      const homeRootShell = `<div class="min-h-[100svh] flex flex-col bg-tmr-black text-tmr-softblack font-sans"><main class="flex-grow"><div class="w-full bg-tmr-warmwhite"><section class="relative w-full bg-tmr-black z-10 h-[800svh] md:h-[950vh]"><div class="hero-sticky sticky top-0 left-0 h-[100svh] min-h-[100svh] w-full overflow-hidden flex flex-col justify-between origin-center bg-[#050505]"><picture class="contents pointer-events-none"><source type="image/avif" media="(max-aspect-ratio: 4/5)" srcset="${opening}" /><source media="(max-aspect-ratio: 4/5)" srcset="${portrait}" /><img src="${desktop}" alt="Metallic paint under the detailing studio lights" width="1920" height="1080" fetchpriority="high" decoding="async" class="hero-stage-media pointer-events-none z-0" /></picture><div class="hero-shade absolute inset-0 pointer-events-none z-[1]"></div><div class="relative z-10 w-full flex-1 min-h-0 pointer-events-none"><div class="hero-overlay-panel absolute left-[6vw] lg:left-[8vw] top-[28vh] sm:top-[36vh] md:top-[44vh] w-[88vw] max-w-[calc(100vw-3rem)] sm:max-w-xl z-20"><h1 class="hero-overlay-title font-intertight font-extrabold text-[clamp(2rem,8.4vw,5.25rem)] text-white uppercase leading-[0.94] tracking-[-0.045em] mb-3 md:mb-4">THE ART OF CAR CARE.</h1><p class="hero-overlay-sub font-editorial text-base sm:text-xl md:text-2xl text-white/85 italic mb-4 md:mb-6 leading-tight">Precision begins with the surface.</p><div><a href="/services" aria-label="EXPLORE SERVICES — TMR AI Car Care detailing services in Tiruppur" class="group inline-flex flex-col gap-1 text-xs font-intertight font-extrabold uppercase tracking-widest text-white py-2 min-h-[44px] justify-center pointer-events-auto"><span class="inline-flex items-center gap-1.5"><span>EXPLORE SERVICES</span><span class="text-[#FF4B00]">↗</span></span><span class="h-[1.5px] w-12 bg-[#FF4B00]"></span></a></div></div></div><div class="hero-controls relative z-20 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] px-5 sm:px-6 md:px-12 flex items-center justify-between font-intertight pointer-events-none"><div class="flex items-center gap-4"><div class="flex items-center gap-2"><span class="text-[11px] font-bold uppercase tracking-widest text-white/75">SCROLL</span><span class="text-[#FF4B00] text-xs font-bold">↓</span></div><a href="#manifesto" aria-label="SKIP INTRO — jump past hero animation to manifesto" class="min-h-[44px] px-2 -mx-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/75 pointer-events-auto"><span>SKIP INTRO</span><span class="text-[#FF4B00]" aria-hidden="true">↓</span></a></div><div class="flex items-center gap-3 text-xs font-bold text-white/70 tracking-widest uppercase"><span class="text-[#FF4B00]">01</span><span class="w-6 h-[1.5px] bg-[#FF4B00]/60 inline-block"></span><span>05</span></div></div></div></section></div></main></div>`;
+      const homeRootShell = renderToStaticMarkup(createElement(SurfaceArtwork));
 
       const homeHtml = renderRouteDocument(
         '/',

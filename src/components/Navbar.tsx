@@ -5,7 +5,7 @@ import { navigationItems } from '@/data/navigation';
 import { megaMenuData } from '@/data/megaMenu';
 import { Logo } from './Logo';
 import { getIntentPrefetchHandlers } from '@/utils/routePrefetch';
-import { LiquidGlassSurface } from './LiquidGlassSurface';
+import { LiquidGlassSurface, navigationGlass } from './LiquidGlassSurface';
 import { useNavbarTheme } from '@/context/NavbarThemeContext';
 
 const MegaMenuPanel = lazy(() =>
@@ -16,6 +16,7 @@ const primaryItems = navigationItems.filter(item => item.href !== '/contact');
 
 export const Navbar: React.FC = () => {
   const { theme } = useNavbarTheme();
+  const drawerGlass = navigationGlass(theme);
   const isLightTheme = theme === 'light';
   const [isVisible, setIsVisible] = useState(true);
   const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -365,16 +366,18 @@ export const Navbar: React.FC = () => {
             closeMobileMenu(true);
           }
         }}
-        className="tmr-mobile-drawer lg:hidden fixed inset-0 w-screen max-w-none h-[100dvh] max-h-none m-0 p-0 bg-[#050505]/85 text-white border-0 backdrop-blur-2xl overflow-y-auto overscroll-contain open:flex flex-col justify-between"
+        style={drawerGlass.style}
+        data-glass={theme}
+        className={`${drawerGlass.glass} tmr-mobile-drawer lg:hidden fixed inset-0 w-screen max-w-none h-[100dvh] max-h-none m-0 p-0 overflow-y-auto overscroll-contain open:flex flex-col justify-between`}
       >
         <div className="pt-[max(1.25rem,env(safe-area-inset-top,0px))] px-6 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] min-h-full flex flex-col justify-between">
           <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-white/15 pb-4">
+            <div className="flex items-center justify-between border-b border-current/15 pb-4">
               <div onClick={() => closeMobileMenu(false)}>
                 <Logo
                   heightClassName="h-9 sm:h-10"
                   imgClassName="w-[130px] sm:w-[140px]"
-                  useGlass={false}
+                  useGlass={false} followTheme
                 />
               </div>
               <button
@@ -382,7 +385,7 @@ export const Navbar: React.FC = () => {
                 type="button"
                 onClick={() => closeMobileMenu(true)}
                 aria-label="Close Navigation Menu"
-                className="min-h-[44px] min-w-[44px] rounded-xl bg-white/10 border border-white/20 text-white hover:text-[#FF4B00] flex items-center justify-center transition-colors"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-white/10 border border-current/20 text-inherit hover:text-[#FF4B00] flex items-center justify-center transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -390,14 +393,14 @@ export const Navbar: React.FC = () => {
 
             <nav aria-label="Mobile sections" className="space-y-2 font-manrope">
               {primaryItems.map((item) => (
-                <div key={item.label} className="border-b border-white/10 pb-2">
+                <div key={item.label} className="border-b border-current/10 pb-2">
                   <Link
                     to={item.href}
                     {...getIntentPrefetchHandlers(item.href)}
                     onClick={() => closeMobileMenu(false)}
                     aria-current={location.pathname === item.href ? 'page' : undefined}
                     className={`min-h-[44px] text-xl font-extrabold uppercase tracking-wider flex items-center justify-between ${
-                      location.pathname === item.href ? 'text-[#FF4B00]' : 'text-white'
+                      location.pathname === item.href ? 'underline decoration-[#FF4B00] underline-offset-4' : 'text-inherit'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -405,14 +408,14 @@ export const Navbar: React.FC = () => {
                   </Link>
 
                   {item.subItems && item.subItems.length > 0 && (
-                    <div className="mt-1.5 pl-4 border-l border-white/15 space-y-0.5">
+                    <div className="mt-1.5 pl-4 border-l border-current/15 space-y-0.5">
                       {item.subItems.map((sub, sIdx) => (
                         <Link
                           key={sIdx}
                           to={sub.href}
                           {...getIntentPrefetchHandlers(sub.href)}
                           onClick={() => closeMobileMenu(false)}
-                          className="min-h-9 flex items-center text-xs font-bold uppercase tracking-wider text-white/90 hover:text-white hover:underline"
+                          className="min-h-9 flex items-center text-xs font-bold uppercase tracking-wider text-inherit hover:underline"
                         >
                           {sub.label}
                         </Link>
@@ -424,7 +427,7 @@ export const Navbar: React.FC = () => {
             </nav>
           </div>
 
-          <div className="pt-4 border-t border-white/15">
+          <div className="pt-4 border-t border-current/15">
             <Link
               to="/contact"
               {...getIntentPrefetchHandlers('/contact')}

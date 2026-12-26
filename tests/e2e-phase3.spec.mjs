@@ -212,8 +212,8 @@ async function main() {
     const mobPage = await mobCtx.newPage();
     await mobPage.goto(`${ORIGIN}/`, { waitUntil: 'domcontentloaded' });
     await mobPage.waitForSelector('h1');
-    const heroBox = await mobPage.locator('img.hero-stage-media').boundingBox();
-    assert.ok(heroBox && heroBox.width >= 300 && heroBox.height >= 200, 'Hero poster must remain visible under reduced motion');
+    const heroBox = await mobPage.locator('.surface-car img').boundingBox();
+    assert.ok(heroBox && heroBox.width >= 300 && heroBox.height >= 120, 'Surface vehicle must remain visible under reduced motion');
     summary.browsers.push('chromium-mobile-reduced-motion');
     await mobCtx.close();
   } finally {

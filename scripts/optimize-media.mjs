@@ -302,9 +302,7 @@ function optimizeAllVideos(existing, force) {
 
 function main() {
   const args = process.argv.slice(2);
-  if (args.includes('--hero-only')) {
-    throw new Error('The hero uses frame 1 directly. Use scripts/hero-portrait.mjs to derive portrait frames.');
-  }
+
   const force = args.includes('--force');
 
   const existing = readExistingMediaManifest();

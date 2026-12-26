@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ResponsivePicture } from '@/components/ResponsivePicture';
 
 interface ServicesLiquidHeroCanvasProps {
   imageSrc: string;
@@ -174,8 +173,8 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
         vec2 offset = (u_direction * waveDisplacement) + (toCursor * waveDisplacement * 0.5) + vec2(ambientWave);
         vec2 distortedUV = clamp(uv + offset, 0.001, 0.999);
 
-        // Match object-fit: cover and the poster's 37% horizontal focal point.
-        vec2 focus = vec2(0.37, 0.5);
+        // Match object-fit: cover and the poster's 57% horizontal focal point.
+        vec2 focus = vec2(0.57, 0.5);
         vec4 color = texture2D(u_image, focus + (distortedUV - focus) * u_cover);
 
         // Soft liquid specular sheen highlight on wave crests
@@ -453,7 +452,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
 
   return (
     <>
-      <ResponsivePicture
+      <img srcSet="/surface/craft-768.webp 768w, /surface/craft-1200.webp 1200w, /surface/craft-full.webp 1672w"
         ref={posterImgRef}
         src={imageSrc}
         alt=""
@@ -461,7 +460,7 @@ export const ServicesLiquidHeroCanvas: React.FC<ServicesLiquidHeroCanvasProps> =
         sizes="max(100vw, 178svh)"
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-[37%_50%] block pointer-events-none z-0"
+        className="absolute inset-0 w-full h-full object-cover object-[57%_50%] block pointer-events-none z-0"
       />
       {webglSupported && <canvas
         ref={canvasRef}

@@ -59,7 +59,7 @@ export const ManifestoSection: React.FC = () => {
     <section
       id="manifesto"
       ref={sectionRef}
-      className="w-full py-24 md:py-32 bg-[#F5F4EF] overflow-hidden relative z-20 motion-safe:-mt-[100vh] supports-[margin-top:-100svh]:motion-safe:-mt-[100svh] border-b border-black/10 shadow-[0_-25px_60px_rgba(0,0,0,0.7)] selection:bg-[#FF4B00] selection:text-white scroll-mt-16"
+      className="w-full py-24 md:py-32 bg-[#F5F4EF] overflow-hidden relative z-20 border-b border-black/10 shadow-[0_-14px_56px_rgba(0,0,0,0.25)] selection:bg-[#FF4B00] selection:text-white scroll-mt-16"
     >
       <Container>
         {/* TOP DIVIDER */}

@@ -5,7 +5,7 @@ let registeredRefresh: VoidCallback | null = null;
 
 /**
  * Lightweight dependency-free coordinator allowing RootLayout (Lenis), PageTransition,
- * and ScrollyHero to drive/refresh ScrollTrigger without statically importing `gsap` into
+ * and route transitions to drive/refresh ScrollTrigger without statically importing `gsap` into
  * the initial entry bundle.
  */
 export function registerScrollTriggerBridge(bridge: {

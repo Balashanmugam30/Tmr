@@ -49,7 +49,7 @@ jobs:
       - name: Verify production dependencies vulnerabilities
         run: npm audit --omit=dev
 
-      - name: Run unit, hero-engine, security & asset integrity tests
+      - name: Run unit, surface, security & asset integrity tests
         run: npm run test:unit
 
       - name: Run Contact API unit & security tests
@@ -72,4 +72,5 @@ jobs:
           done
           BASE_URL=http://127.0.0.1:4173 node tests/seo.test.mjs
           BASE_URL=http://127.0.0.1:4173 node tests/accessibility.spec.mjs
+          npm run test:surface
           BASE_URL=http://127.0.0.1:4173 node tests/e2e-phase3.spec.mjs

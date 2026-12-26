@@ -28,19 +28,10 @@
   }
 }
 
-.hero-stage-media {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-}
+
 
 /* Top-layer backdrop containment matching ea3da97c drawer transparency without double-darkening */
 dialog.tmr-mobile-drawer:modal {
-  background-color: rgba(5, 5, 5, 0.85);
-  color: #ffffff;
   overscroll-behavior: contain;
 }
 
@@ -130,24 +121,6 @@ body.lightbox-open {
 
 /* Short-screen landscape phones / tablets / compact desktop windows keep overlays and stage framing unclipped */
 @media (max-height: 520px) and (orientation: landscape) and (min-width: 540px) {
-  .hero-overlay-panel {
-    left: 5vw !important;
-    right: auto !important;
-    top: auto !important;
-    bottom: max(3.35rem, calc(2.75rem + env(safe-area-inset-bottom, 0px))) !important;
-    max-width: min(74vw, 32rem) !important;
-  }
-
-  .hero-overlay-title {
-    font-size: clamp(1.35rem, 6svh, 2.2rem) !important;
-    margin-bottom: 0.25rem !important;
-  }
-
-  .hero-overlay-sub {
-    font-size: 0.9375rem !important;
-    margin-bottom: 0.35rem !important;
-  }
-
   .pt-landscape-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
     gap: 1rem !important;
@@ -183,60 +156,145 @@ body.lightbox-open {
 }
 
 
-/* Share the exact same crop, type positions and shade from first paint to scrub. */
-section > .hero-sticky {
-  height: 100dvh;
+.surface {
+  position: relative;
+  height: 164vh;
+  height: 164svh;
+  isolation: isolate;
+  background: #111;
+  color: #f5f4ef;
 }
-.hero-caption {
-  opacity: var(--caption-opacity, 1);
+.surface-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
 }
-/* Five captions share the same space on phones. Finish the outgoing
-   fade before revealing the next line, including during reversals. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-caption .hero-overlay-panel[aria-hidden="true"] {
-    transition-duration: 90ms;
-  }
-  .hero-caption .hero-overlay-panel[aria-hidden="false"] {
-    transition-duration: 175ms;
-    transition-delay: 95ms;
-  }
+.surface-studio {
+  position: absolute;
+  top: -8%;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
-.hero-sticky .hero-controls {
-  padding-right: calc(6rem + env(safe-area-inset-right, 0px));
-  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+.surface-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(transparent 69%, #090909 85%, #060606);
 }
-.hero-shade {
-  background: linear-gradient(to top, rgb(5 5 5 / 52%), rgb(5 5 5 / 8%) 65%, transparent);
+.surface-title {
+  position: absolute;
+  top: max(20%, 102px);
+  width: 100%;
+  text-align: center;
+  font-size: min(11vw, 21svh);
+  letter-spacing: -.012em;
+  line-height: .91;
+  font-weight: 800;
+  word-spacing: .06em;
+  white-space: nowrap;
 }
-.hero-overlay-title, .hero-overlay-sub {
+.surface-title span { display: inline-block; }
+.surface-title b { color: #ff4b00; font-weight: inherit; }
+.surface-car {
+  position: absolute;
+  z-index: 1;
+  top: 35%;
+  left: 50%;
+  margin-left: calc(var(--car-width) / -2);
+  --car-width: min(77vw, 113svh);
+  width: var(--car-width);
+}
+.surface-car img { position: relative; width: 100%; height: auto; }
+.surface-car::before {
+  content: "";
+  position: absolute;
+  inset: 69% -3% -7%;
+  background: radial-gradient(ellipse, #000 20%, rgb(0 0 0 / 82%) 46%, transparent 70%);
+  transform: rotate(-2deg);
+}
+.surface-actions {
+  position: absolute;
+  z-index: 2;
+  bottom: max(5svh, env(safe-area-inset-bottom));
+  left: max(6vw, env(safe-area-inset-left));
+  right: max(9vw, 105px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.surface-actions p {
+  max-width: 28ch;
+  font-size: clamp(1rem, 1.43vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: -.03em;
   text-wrap: balance;
-  text-shadow: 0 2px 16px rgb(0 0 0 / 54%);
 }
-@media (max-aspect-ratio: 4/5), (orientation: portrait) and (max-width: 1024px) {
-  .hero-shade {
-    background: linear-gradient(to top, rgb(5 5 5 / 58%), rgb(5 5 5 / 24%) 32%, transparent 62%);
-  }
-  .hero-sticky .hero-overlay-panel {
-    top: auto;
-    left: max(6vw, env(safe-area-inset-left, 0px));
-    right: auto;
-    bottom: clamp(1rem, 4svh, 3rem);
-    max-width: 88vw;
-  }
-  .hero-sticky .hero-overlay-title {
-    font-size: clamp(2rem, min(10vw, 6svh), 4.75rem);
-    line-height: 1;
-    max-width: 13ch;
-  }
-  .hero-sticky .hero-overlay-sub {
-    font-size: clamp(1.125rem, 4.8vw, 1.6rem);
-  }
+.surface-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2em;
+  min-height: 50px;
+  padding: 1.1em 1.6em;
+  border-radius: 100px;
+  color: #100f0e;
+  background: #ff4b00;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  font: 800 clamp(.78rem, .95vw, 1rem)/1.2 'Manrope', sans-serif;
 }
-@media (max-width: 374px) {
-  .hero-controls > div:first-child { gap: .5rem; }
-  .hero-controls > div:first-child > div { display: none; }
-  .hero-controls > div:last-child { gap: .375rem; }
+.surface-actions a:focus-visible { outline-color: white; outline-offset: 5px; }
+@media (hover:hover) {
+  .surface-actions a:hover { background: #f5f4ef; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .surface-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 32%;
+    z-index: 2;
+    background: linear-gradient(#080808 50%, transparent);
+    pointer-events: none;
+    animation: surface-lift .84s cubic-bezier(.18,.72,.16,1) forwards;
+  }
+  @keyframes surface-lift { to { transform: translateY(-105%); } }
+}
+@media (max-aspect-ratio: 1/1) {
+  .surface { height: 138svh; }
+  .surface-title { top: max(14%, 85px); font-size: min(18.3vw, 13.4svh); line-height: .88; }
+  .surface-title span { display: block; }
+  .surface-title span:last-child { font-size: 1.37em; }
+  .surface-car { --car-width: min(94vw, 86svh); top: 52%; margin-top: calc(var(--car-width) * -.13); }
+  .surface-studio { top: -14%; object-fit: cover; object-position: 35% center; }
+  .surface-stage::after { background: linear-gradient(transparent 60%, #111 86%); }
+  .surface-actions { flex-direction: column; text-align: center; left: 5%; right: 5%; bottom: max(10svh, 64px); gap: 2.8svh; }
+  .surface-actions p { font-size: clamp(1rem, 2.2svh, 1.4rem); }
+}
+@media (max-height: 610px) and (orientation: portrait) {
+  .surface-car { --car-width: min(94vw, 57svh); top: 50%; }
+  .surface-actions { gap: 1.6svh; }
+  .surface-actions p { font-size: .92rem; }
+  .surface-title { top: 76px; font-size: min(18.3vw, 11svh); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .surface { height: 140svh; }
+  .surface-studio { top: -12%; }
+  .surface-title { top: max(22%, 78px); font-size: min(11vw, 16svh); }
+  .surface-car { --car-width: min(66vw, 95svh); top: 38%; }
+  .surface-actions { left: 4%; right: 78px; bottom: 3%; gap: 6px; }
+  .surface-actions p { font-size: .84rem; }
+  .surface-actions a { min-height: 44px; padding: .7em 1em; gap: .6em; font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  section:has(> .hero-sticky) { height: auto; }
+  .surface { height: auto; }
+  .surface-stage { position: relative; }
 }

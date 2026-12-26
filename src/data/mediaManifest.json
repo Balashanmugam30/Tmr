@@ -1658,66 +1658,6 @@
       ],
       "originalBytes": 1937978
     },
-    "/images/services-hero-gloss.jpg": {
-      "sourceSha256": "a676c39e7d9fe0073f9a23e52faf14165b8e29e8ce7b0e7df33266a0634028b1",
-      "width": 1672,
-      "height": 941,
-      "hasAlpha": false,
-      "fallback": "/opt/images/services-hero-gloss/w1672.df88e93e.webp",
-      "avif": [
-        {
-          "url": "/opt/images/services-hero-gloss/w480.c4ac6e97.avif",
-          "w": 480,
-          "h": 270,
-          "bytes": 25352
-        },
-        {
-          "url": "/opt/images/services-hero-gloss/w768.f6524c97.avif",
-          "w": 768,
-          "h": 432,
-          "bytes": 49932
-        },
-        {
-          "url": "/opt/images/services-hero-gloss/w1200.cd8e9a5f.avif",
-          "w": 1200,
-          "h": 675,
-          "bytes": 91320
-        },
-        {
-          "url": "/opt/images/services-hero-gloss/w1672.5c9ce77a.avif",
-          "w": 1672,
-          "h": 941,
-          "bytes": 134509
-        }
-      ],
-      "webp": [
-        {
-          "url": "/opt/images/services-hero-gloss/w480.e4e1ee89.webp",
-          "w": 480,
-          "h": 270,
-          "bytes": 33240
-        },
-        {
-          "url": "/opt/images/services-hero-gloss/w768.b3c6623c.webp",
-          "w": 768,
-          "h": 432,
-          "bytes": 69454
-        },
-        {
-          "url": "/opt/images/services-hero-gloss/w1200.ef57d20c.webp",
-          "w": 1200,
-          "h": 675,
-          "bytes": 131710
-        },
-        {
-          "url": "/opt/images/services-hero-gloss/w1672.df88e93e.webp",
-          "w": 1672,
-          "h": 941,
-          "bytes": 206016
-        }
-      ],
-      "originalBytes": 1914424
-    },
     "/images/about/about-hero-static.jpg": {
       "sourceSha256": "6447cb43bca0abed2c556bfc61e6b823590ae89fc238c06bca3350501815bd7a",
       "width": 1672,

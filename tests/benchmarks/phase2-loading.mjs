@@ -251,7 +251,7 @@ async function measureColdRouteOnce(browser, origin, route, profile) {
         }
       }
       if (
-        a.url.includes('/hero-sequence') ||
+        a.url.includes('/surface/vehicle-') || a.url.includes('/surface/studio-') || a.url.includes('/hero-sequence') ||
         a.url.includes('/hero-atlas') ||
         a.url.includes('/opt/hero')
       ) {

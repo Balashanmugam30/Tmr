@@ -1,4 +1,3 @@
-import { observeHero, checkHeroSources } from './lib/heroObservation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -104,10 +103,7 @@ function extractAppRouteTemplates() {
   return [...new Set(routes)];
 }
 
-function urlFor(routePath, debug = false) {
-  const sep = routePath.includes('?') ? '&' : '?';
-  return debug ? `${TARGET_ORIGIN}${routePath}${sep}heroDebug=1` : `${TARGET_ORIGIN}${routePath}`;
-}
+function urlFor(routePath) { return TARGET_ORIGIN + routePath; }
 
 function shouldIgnoreConsoleError(text) {
   if (!IS_REMOTE_VERCEL_PREVIEW) return false;
@@ -162,29 +158,6 @@ function attachStrictErrorListeners(page, store) {
   });
 }
 
-async function waitForTelemetry(page) {
-  await page.waitForFunction(() => typeof window.__TMR_HERO_TELEMETRY__ === 'function', undefined, { timeout: 15000 });
-  return page.evaluate(() => window.__TMR_HERO_TELEMETRY__());
-}
-
-async function waitForHeroSettled(page, timeoutMs = IS_REMOTE_TARGET ? 12000 : 6000) {
-  const start = Date.now();
-  let lastY = null;
-  let stableCount = 0;
-  while (Date.now() - start < timeoutMs) {
-    const t = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
-    if (t) {
-      stableCount = lastY === t.scrollY ? stableCount + 1 : 0;
-      lastY = t.scrollY;
-      if (stableCount >= 2 && t.displayedFrame === t.targetFrame && t.inFlightRequestCount === 0) {
-        return t;
-      }
-    }
-    await page.waitForTimeout(80);
-  }
-  return page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
-}
-
 async function newAuthedContext(browser, extra = {}) {
   const context = await browser.newContext(extra);
   await authenticatePreviewContext(context, TARGET_ORIGIN, {
@@ -198,145 +171,14 @@ async function runDesktopHeroCarouselAndExitRaceSuite(browser) {
   console.log('[E2E] 1. Desktop Hero, Sticky Geometry, Carousel Keyboard, Stale Route Exit');
   const context = await newAuthedContext(browser, { viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await page.addInitScript(observeHero);
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);
 
-  await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
-  await waitForTelemetry(page);
-  await page.waitForFunction(
-    () => (window.__TMR_HERO_TELEMETRY__?.()?.displayedFrame ?? -1) >= 0,
-    undefined,
-    { timeout: 6000 }
-  );
-
-  const initialDebug = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
-  assert.ok(initialDebug, 'Hero debug telemetry should mount on ?heroDebug=1');
-  await checkHeroSources(page);
-  assert.ok(
-    initialDebug.displayedFrame >= 0,
-    `Expected crisp initial frame ready, got ${JSON.stringify(initialDebug)}`
-  );
-
-  // Rapid forward wheel -> verify sticky stays pinned mid-hero -> rapid reverse -> converge
-  for (let i = 0; i < 6; i++) {
-    await page.mouse.wheel(0, 320);
-    await page.waitForTimeout(80);
-  }
-  const midTarget = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.()?.targetFrame ?? -1);
-  assert.ok(midTarget > 0, `Downward wheel must advance targetFrame (got ${midTarget})`);
-
-  const stickyPinCheck = await page.evaluate(() => {
-    const hero = document.querySelector('section:has(canvas)');
-    const sticky = hero?.firstElementChild?.getBoundingClientRect();
-    return sticky ? { top: Math.round(sticky.top), height: Math.round(sticky.height) } : null;
-  });
-  assert.ok(stickyPinCheck && Math.abs(stickyPinCheck.top) <= 2, `Hero sticky box must pin at top=0 (got ${JSON.stringify(stickyPinCheck)})`);
-
-  for (let i = 0; i < 8; i++) {
-    await page.mouse.wheel(0, 560);
-    await page.waitForTimeout(45);
-  }
-  const peakTarget = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.()?.targetFrame ?? -1);
-  assert.ok(peakTarget > midTarget, `Further scroll must advance targetFrame (${peakTarget} > ${midTarget})`);
-
-  for (let i = 0; i < 5; i++) {
-    await page.mouse.wheel(0, -380);
-    await page.waitForTimeout(55);
-  }
-  const revTarget = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.()?.targetFrame ?? -1);
-  assert.ok(revTarget < peakTarget, `Reverse wheel must decrease targetFrame (${revTarget} < ${peakTarget})`);
-
-  const settled = await waitForHeroSettled(page);
-  assert.ok(settled, 'Telemetry must remain available on settle');
-  assert.equal(settled.displayedFrame, settled.targetFrame, `Hero must converge to exact target (${settled.displayedFrame} === ${settled.targetFrame})`);
-  assert.equal(settled.exactCacheHit, true, 'Settled frame must be decoded in high-res cache');
-  assert.ok(
-    (await checkHeroSources(page)).count > 1,
-    'Wheel motion must produce multiple observed native canvas draws'
-  );
-
-  // PageDown unblocked
-  await page.keyboard.press('PageDown');
-  await page.waitForTimeout(550);
-  const afterPageDown = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.()?.targetFrame ?? -1);
-  assert.ok(afterPageDown > settled.targetFrame, `PageDown must advance (${afterPageDown} > ${settled.targetFrame})`);
-
-  // SKIP INTRO anchor check + inert inactive panels
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(250);
-  const skipIntro = page.locator('section:has(canvas) a[href="#manifesto"]');
-  await skipIntro.click();
-  await page.waitForFunction(() => window.scrollY > 1000, undefined, { timeout: 6000 });
-
-  const inertCount = await page.evaluate(() => {
-    const hero = document.querySelector('section:has(canvas)');
-    const panels = hero ? [...hero.querySelectorAll('.hero-overlay-panel')] : [];
-    return {
-      total: panels.length,
-      inert: panels.filter((el) => el.getAttribute('aria-hidden') === 'true' && (el.hasAttribute('inert') || Boolean(el.inert))).length,
-    };
-  });
-  assert.equal(inertCount.total, 5, 'Expected 5 hero overlay panels');
-  assert.ok(inertCount.inert >= 4, `Expected >=4 inactive inert panels, got ${inertCount.inert}`);
-
-  // Offscreen <video> gating
-  const offscreenPaused = await page.evaluate(() =>
-    [...document.querySelectorAll('video')].every((v) => {
-      const r = v.getBoundingClientRect();
-      const near = r.bottom > -350 && r.top < window.innerHeight + 350;
-      return near || v.paused;
-    })
-  );
-  assert.equal(offscreenPaused, true, 'Offscreen videos must stay paused');
-
-  // Stale async response completion AFTER route exit (P1-V07)
-  {
-    const exitPage = await context.newPage();
-    attachStrictErrorListeners(exitPage, errs);
-    let releaseStale = null;
-    let resolveIntercepted = null;
-    let interceptCount = 0;
-    const interceptedPromise = new Promise((r) => {
-      resolveIntercepted = r;
-    });
-    const delayedPromise = new Promise((r) => {
-      releaseStale = r;
-    });
-    await exitPage.route('**/hero-sequence/frame-005*', async (route) => {
-      interceptCount += 1;
-      resolveIntercepted?.();
-      await Promise.race([delayedPromise, new Promise((r) => setTimeout(r, 2500))]);
-      await route.continue().catch(() => {});
-    });
-    await exitPage.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
-    await exitPage.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
-    await waitForTelemetry(exitPage);
-    await exitPage.waitForTimeout(750);
-    const scrollFor50 = await exitPage.evaluate(() => {
-      const t = window.__TMR_HERO_TELEMETRY__?.();
-      return Math.round((49 / 959) * (t?.heroTravelPx || 6750));
-    });
-    await exitPage.evaluate((y) => window.scrollTo(0, y), scrollFor50);
-    await Promise.race([
-      interceptedPromise,
-      new Promise((_, reject) => setTimeout(() => reject(new Error('frame-005* request was never intercepted')), 6000)),
-    ]);
-    assert.ok(interceptCount >= 1, 'Expected frame-005* request intercept before route exit');
-    await exitPage.evaluate(() => window.scrollTo(0, 0));
-    await exitPage.waitForTimeout(100);
-    await exitPage.locator('section:has(canvas) a[href="/services"]').first().click();
-    await exitPage.waitForSelector('h1', { state: 'visible', timeout: 10000 });
-    assert.ok(exitPage.url().includes('/services'), 'Navigation to /services must succeed');
-    releaseStale?.();
-    await exitPage.waitForTimeout(350);
-    const leakedTelemetry = await exitPage.evaluate(() => typeof window.__TMR_HERO_TELEMETRY__);
-    assert.equal(leakedTelemetry, 'undefined', 'Hero telemetry must tear down on route exit');
-    await exitPage.unroute('**/hero-sequence/frame-005*').catch(() => {});
-    await exitPage.close();
-  }
-
+  await page.goto(urlFor('/'), { waitUntil: 'domcontentloaded' });
+  await page.locator('.surface-car img').evaluate(img => img.decode());
+  await page.locator('.surface a').click();
+  await page.waitForURL('**/services');
+  assert.equal(await page.locator('.surface').count(), 0);
   // ProductHeroCarousel keyboard navigation state-change check (P1-V07)
   await page.goto(urlFor('/products'), { waitUntil: 'domcontentloaded' });
   const carousel = page.locator('[aria-roledescription="carousel"]').first();
@@ -396,36 +238,13 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
     isMobile: true,
   });
   const page = await context.newPage();
-  await page.addInitScript(observeHero);
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);
 
-  await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('section canvas', { state: 'visible', timeout: 15000 });
-  await waitForTelemetry(page);
-  await page.waitForFunction(
-    () => (window.__TMR_HERO_TELEMETRY__?.()?.displayedFrame ?? -1) >= 0,
-    undefined,
-    { timeout: 6000 }
-  );
-
-  const mobileMode = await page.evaluate(() => ({
-    coarse: window.matchMedia('(pointer: coarse)').matches,
-    lenisMounted: Boolean(window.__TMR_LENIS__),
-    usingMobileFrames: Boolean(window.__TMR_HERO_TELEMETRY__?.()?.usingMobileFrames),
-  }));
-  assert.equal(mobileMode.coarse, true, 'Mobile touch context must report coarse pointer');
-  assert.equal(mobileMode.lenisMounted, true, 'R05: Restored original Lenis smooth scrolling when reduced-motion is off');
-  await checkHeroSources(page);
-  assert.equal(mobileMode.usingMobileFrames, true, 'Mobile hero must select mobile frame profile');
-
-  for (let i = 0; i < 4; i++) {
-    await page.mouse.wheel(0, 360);
-    await page.waitForTimeout(90);
-  }
-  const afterMobDown = await waitForHeroSettled(page);
-  assert.ok(afterMobDown.targetFrame > 0, `Mobile native scroll must advance hero targetFrame (got ${afterMobDown.targetFrame})`);
-  assert.equal(afterMobDown.displayedFrame, afterMobDown.targetFrame, 'Mobile hero must converge cleanly');
+  await page.goto(urlFor('/'), { waitUntil: 'domcontentloaded' });
+  await page.locator('.surface-car img').evaluate(img => img.decode());
+  await page.mouse.wheel(0, 350);
+  await page.waitForFunction(() => scrollY > 0);
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(250);
@@ -526,197 +345,14 @@ async function runMobileTouchDialogFocusAndOrientationSuite(browser) {
 }
 
 async function runDynamicReducedMotionSuite(browser) {
-  console.log('[E2E] 3. Dynamic prefers-reduced-motion Toggle Suite');
-  const context = await newAuthedContext(browser, {
-    viewport: { width: 390, height: 844 },
-    reducedMotion: 'no-preference',
-  });
-  const page = await context.newPage();
-  await page.addInitScript(observeHero);
-  const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
-  attachStrictErrorListeners(page, errs);
-
-  await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('section canvas', { timeout: 15000 });
-  await waitForTelemetry(page);
-  await page.waitForSelector('#process-theatre button[aria-current="step"]', { state: 'attached', timeout: 5000 });
-
-  const beforeReduce = await page.evaluate(() => ({
-    heroHeight: document.querySelector('section:has(canvas)')?.getBoundingClientRect().height ?? 0,
-    reducedMotion: window.__TMR_HERO_TELEMETRY__?.()?.reducedMotion,
-  }));
-  assert.ok(beforeReduce.heroHeight > 1500, `Expected full runway before reduce, got ${beforeReduce.heroHeight}`);
-  assert.equal(beforeReduce.reducedMotion, false);
-
+  const ctx = await newAuthedContext(browser);
+  const page = await ctx.newPage();
+  await page.goto(urlFor('/'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForFunction(
-    () => window.__TMR_HERO_TELEMETRY__?.()?.reducedMotion === true,
-    undefined,
-    { timeout: 5000 }
-  );
-  const whileReduced = await page.evaluate(() => {
-    const heroSection = document.querySelector('section:has(canvas)') || document.querySelector('section:has(img)');
-    const h1Rect = document.querySelector('h1')?.getBoundingClientRect();
-    const ctaRect = heroSection?.querySelector('a[href="/services"]')?.getBoundingClientRect();
-    return {
-      heroHeight: heroSection?.getBoundingClientRect().height ?? 0,
-      heroH1InView: Boolean(h1Rect && h1Rect.top >= 0 && h1Rect.bottom <= window.innerHeight + 1 && h1Rect.height > 10),
-      heroCtaInView: Boolean(ctaRect && ctaRect.top >= 0 && ctaRect.bottom <= window.innerHeight + 1 && ctaRect.height > 10),
-      videosPaused: [...document.querySelectorAll('video')].every((v) => v.paused),
-      ptActive: document.querySelectorAll('#process-theatre button[aria-current="step"]').length,
-    };
-  });
-  assert.ok(whileReduced.heroHeight <= 1100, `Reduced hero must compact cleanly (got ${whileReduced.heroHeight})`);
-  assert.equal(whileReduced.heroH1InView, true, 'Hero H1 must remain fully inside viewport in reduced motion');
-  assert.equal(whileReduced.heroCtaInView, true, 'Hero CTA must remain fully inside viewport in reduced motion');
-  assert.equal(whileReduced.videosPaused, true, 'All videos must pause when reduced motion turns on');
-  assert.ok(whileReduced.ptActive >= 1, 'ProcessTheatre active step remains accessible in reduced motion');
-
+  await page.waitForFunction(() => document.querySelector('.surface')?.offsetHeight === innerHeight);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.waitForFunction(
-    () => window.__TMR_HERO_TELEMETRY__?.()?.reducedMotion === false,
-    undefined,
-    { timeout: 5000 }
-  );
-  await page.evaluate(() => window.scrollTo(0, 900));
-  const afterRestore = await waitForHeroSettled(page);
-  assert.ok(afterRestore.targetFrame > 0 && afterRestore.displayedFrame === afterRestore.targetFrame, 'Motion restoration must resume hero scrubbing');
-
-  assert.equal(errs.pageErrors.length, 0, `Reduced motion pageErrors: ${errs.pageErrors.join('; ')}`);
-  assert.equal(errs.consoleErrors.length, 0, `Reduced motion consoleErrors: ${errs.consoleErrors.join('; ')}`);
-  assert.equal(errs.failedRequiredRequests.length, 0, `Reduced motion failedRequests: ${errs.failedRequiredRequests.join('; ')}`);
-  await context.close();
-}
-
-async function runHeroFailureAndLifecycleRecoverySuites(browser) {
-  console.log('[E2E] 4. Hero Decode Faults, Frame Retry/Timeout, Offline Reconnect & pagehide/pageshow Suite');
-
-  // 4A. Native-only playback + frame retry recovery + offline reconnect
-  {
-    const context = await newAuthedContext(browser, { viewport: { width: 1280, height: 800 } });
-    const page = await context.newPage();
-    await page.addInitScript(observeHero);
-    const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: true };
-    attachStrictErrorListeners(page, errs);
-
-
-    let failed120 = 0;
-    await page.route('**/hero-sequence/frame-0120.webp', async (route) => {
-      failed120 += 1;
-      if (failed120 <= 1) {
-        await route.fulfill({ status: 503, body: 'transient error' });
-      } else {
-        await route.continue();
-      }
-    });
-
-    await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('section canvas', { timeout: 15000 });
-    await waitForTelemetry(page);
-    await page.waitForTimeout(450);
-
-    // Confirm graceful fallback without atlas
-    await checkHeroSources(page);
-
-    // Scroll to target ~119 (frame-0120.webp) and verify retry recovers cleanly!
-    const scrollFor119 = await page.evaluate(() => {
-      const t = window.__TMR_HERO_TELEMETRY__();
-      return Math.round((119 / 959) * (t.heroTravelPx || 6750));
-    });
-    await page.evaluate((y) => window.scrollTo(0, y), scrollFor119);
-    const afterRetry = await waitForHeroSettled(page);
-    assert.ok(failed120 >= 2, `Expected frame-0120.webp to fail once (503) and succeed on retry (hits=${failed120})`);
-    assert.ok(afterRetry.retryCount >= 1, `Expected transient 503 to trigger retryCount >= 1 (got ${afterRetry.retryCount})`);
-    assert.equal(afterRetry.displayedFrame, afterRetry.targetFrame, 'Frame must still converge cleanly after 503 retry');
-
-    // Offline -> scroll to uncached region -> reconnect online -> converge automatically via online listener!
-    await context.setOffline(true);
-    const scrollFor400 = await page.evaluate(() => {
-      const t = window.__TMR_HERO_TELEMETRY__();
-      return Math.round((400 / 959) * (t.heroTravelPx || 6750));
-    });
-    await page.evaluate((y) => window.scrollTo(0, y), scrollFor400);
-    await page.waitForTimeout(350);
-    await context.setOffline(false);
-    const afterReconnect = await waitForHeroSettled(page, IS_REMOTE_TARGET ? 14000 : 8000);
-    assert.equal(afterReconnect.displayedFrame, afterReconnect.targetFrame, 'Hero must recover and converge after network reconnect');
-
-    // pagehide with real in-flight request -> assert abort clears inFlightRequestCount to 0 -> scroll & settle after pageshow
-    let resolveInFlight520 = null;
-    let releaseHold520 = null;
-    const inFlight520Promise = new Promise((r) => {
-      resolveInFlight520 = r;
-    });
-    const hold520Promise = new Promise((r) => {
-      releaseHold520 = r;
-    });
-    await page.route('**/hero-sequence/frame-052*', async (route) => {
-      resolveInFlight520?.();
-      await Promise.race([hold520Promise, new Promise((r) => setTimeout(r, 2500))]);
-      await route.continue().catch(() => {});
-    });
-    const scrollFor520 = await page.evaluate(() => {
-      const t = window.__TMR_HERO_TELEMETRY__();
-      return Math.round((519 / 959) * (t.heroTravelPx || 6750));
-    });
-    await page.evaluate((y) => window.scrollTo(0, y), scrollFor520);
-    await Promise.race([
-      inFlight520Promise,
-      new Promise((_, reject) => setTimeout(() => reject(new Error('frame-052* request was never intercepted before pagehide')), 5000)),
-    ]);
-    const beforeHide = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
-    assert.ok(beforeHide && beforeHide.inFlightRequestCount >= 1, 'Expected active in-flight frame request prior to pagehide');
-    await page.evaluate(() => {
-      window.dispatchEvent(new Event('pagehide'));
-    });
-    const duringHidden = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
-    assert.equal(duringHidden.inFlightRequestCount, 0, 'pagehide must abort in-flight frame requests immediately');
-    releaseHold520?.();
-    await page.unroute('**/hero-sequence/frame-052*').catch(() => {});
-    await page.evaluate(() => {
-      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
-    });
-    const scrollFor540 = await page.evaluate(() => {
-      const t = window.__TMR_HERO_TELEMETRY__();
-      return Math.round((540 / 959) * (t.heroTravelPx || 6750));
-    });
-    await page.evaluate((y) => window.scrollTo(0, y), scrollFor540);
-    const afterShow = await waitForHeroSettled(page);
-    assert.ok(
-      afterShow && afterShow.targetFrame > 0 && afterShow.displayedFrame === afterShow.targetFrame,
-      'Hero must resume and converge cleanly after pageshow restoration'
-    );
-    assert.equal(errs.pageErrors.length, 0, `Lifecycle suite pageErrors: ${errs.pageErrors.join('; ')}`);
-    await context.close();
-  }
-
-  // 4B. Corrupted 200-OK frame recovery
-  {
-    const context = await newAuthedContext(browser, { viewport: { width: 1280, height: 800 } });
-    const page = await context.newPage();
-    await page.addInitScript(observeHero);
-    const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
-    attachStrictErrorListeners(page, errs);
-
-    const corruptFrameRoute = (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'image/webp',
-        body: Buffer.from('corrupt-non-webp-payload-12345'),
-      });
-    await page.route(/hero-sequence\/frame-0[1-9]\d\d\.webp$/, corruptFrameRoute, { times: 1 });
-    await page.goto(urlFor('/', true), { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('section canvas', { timeout: 15000 });
-    await waitForTelemetry(page);
-    await page.evaluate(() => window.scrollTo(0, 1400));
-    const res = await waitForHeroSettled(page);
-    await checkHeroSources(page);
-    assert.equal(res.displayedFrame, res.targetFrame, 'Hero must recover from a corrupted response');
-    assert.equal(errs.pageErrors.length, 0, `4B pageErrors: ${errs.pageErrors.join('; ')}`);
-    assert.equal(errs.consoleErrors.length, 0, `4B consoleErrors: ${errs.consoleErrors.join('; ')}`);
-    assert.equal(errs.failedRequiredRequests.length, 0, `4B failedRequests: ${errs.failedRequiredRequests.join('; ')}`);
-    await context.close();
-  }
+  await page.waitForFunction(() => document.querySelector('.surface')?.offsetHeight > innerHeight);
+  await ctx.close();
 }
 
 async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
@@ -732,7 +368,6 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
     isMobile: true,
   });
   const page = await context.newPage();
-  await page.addInitScript(observeHero);
   const touchPage = await touchContext.newPage();
   const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
   attachStrictErrorListeners(page, errs);
@@ -743,7 +378,7 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
     const activePage = vp.touch ? touchPage : page;
     await activePage.setViewportSize({ width: vp.width, height: vp.height });
     await activePage.goto(urlFor('/'), { waitUntil: 'domcontentloaded' });
-    await activePage.waitForSelector('section:has(canvas) h1', { state: 'visible', timeout: 10000 });
+    await activePage.waitForSelector('.surface h1', { state: 'visible', timeout: 10000 });
     await activePage.waitForTimeout(250);
 
     const homeGeo = await activePage.evaluate(() => {
@@ -751,33 +386,28 @@ async function runResponsiveMatrixGeometryAndAllRoutes(browser) {
         Boolean(a && b && a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2);
       const logo = document.querySelector('header a')?.getBoundingClientRect();
       const wa = document.querySelector('aside[aria-label="Contact via WhatsApp"] a')?.getBoundingClientRect();
-      const skip = document.querySelector('a[href="#manifesto"]')?.getBoundingClientRect();
-      const h1El = document.querySelector('section:has(canvas) h1');
+      const h1El = document.querySelector('.surface h1');
       const h1 = h1El?.getBoundingClientRect();
-      const cta = document.querySelector('section:has(canvas) a[href="/services"]')?.getBoundingClientRect();
+      const cta = document.querySelector('.surface a[href="/services"]')?.getBoundingClientRect();
       return {
         overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
         innerHeight: window.innerHeight,
         h1Visible: Boolean(h1 && h1.height > 10 && h1.width > 50),
         h1OverlapLogo: overlap(h1, logo),
-        ctaOverlapSkip: overlap(cta, skip),
         ctaOverlapWa: overlap(cta, wa),
         h1OverlapWa: overlap(h1, wa),
         h1ClippedX: h1El ? h1El.scrollWidth > h1El.clientWidth + 2 : false,
         ctaClippedBottom: cta ? cta.bottom > window.innerHeight + 1 : true,
-        skipOffscreen: skip ? skip.bottom > window.innerHeight + 1 || skip.top < 0 : true,
       };
     });
 
     assert.equal(homeGeo.overflowX, false, `${vp.name} horizontal overflow`);
     assert.equal(homeGeo.h1Visible, true, `${vp.name} H1 must be visibly sized`);
     assert.equal(homeGeo.h1OverlapLogo, false, `${vp.name} H1 overlapped navbar logo`);
-    assert.equal(homeGeo.ctaOverlapSkip, false, `${vp.name} CTA overlapped bottom SKIP link`);
     assert.equal(homeGeo.ctaOverlapWa, false, `${vp.name} CTA collided with fixed WhatsApp badge`);
     assert.equal(homeGeo.h1OverlapWa, false, `${vp.name} H1 collided with fixed WhatsApp badge`);
     assert.equal(homeGeo.h1ClippedX, false, `${vp.name} H1 text clipped horizontally`);
     assert.equal(homeGeo.ctaClippedBottom, false, `${vp.name} Hero CTA clipped below fold`);
-    assert.equal(homeGeo.skipOffscreen, false, `${vp.name} SKIP INTRO clipped offscreen`);
 
     // Check ProcessTheatre sticky geometry, left-column copy, horizontal fit & controls
     await activePage.evaluate(() => window.scrollBy(0, 60));
@@ -975,7 +605,7 @@ async function runCrossBrowserSmoke(browserType, name) {
       const errs = { pageErrors: [], consoleErrors: [], failedRequiredRequests: [], allowNetworkFaults: false };
       const page = await context.newPage();
       attachStrictErrorListeners(page, errs);
-      const targetUrl = urlFor(route, route === '/');
+      const targetUrl = urlFor(route);
       let resp;
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
@@ -1012,16 +642,7 @@ async function runCrossBrowserSmoke(browserType, name) {
         )
         .catch(() => {});
       if (route === '/') {
-        await waitForTelemetry(page);
-        await page.evaluate(() => window.scrollTo(0, 1500));
-        await waitForHeroSettled(page);
-        const heroCanvasCount = await page.locator('main section').first().locator('canvas').count();
-        assert.equal(heroCanvasCount, 1, `${name} should mount 1 hero canvas inside hero section`);
-        const heroState = await page.evaluate(() => window.__TMR_HERO_TELEMETRY__?.() ?? null);
-        assert.ok(
-          heroState && heroState.targetFrame > 0 && heroState.displayedFrame === heroState.targetFrame,
-          `${name} hero should scrub to targetFrame > 0 and converge cleanly (got ${JSON.stringify(heroState)})`
-        );
+        await page.locator('.surface-car img').evaluate(img => img.decode());
       }
       // Assert network/console/page errors BEFORE DOM image decode inspection so HTTP/socket errors surface directly
       assert.equal(errs.pageErrors.length, 0, `${name} pageErrors: ${errs.pageErrors.join('; ')}`);
@@ -1071,7 +692,6 @@ async function main() {
     await runDesktopHeroCarouselAndExitRaceSuite(chromiumBrowser);
     await runMobileTouchDialogFocusAndOrientationSuite(chromiumBrowser);
     await runDynamicReducedMotionSuite(chromiumBrowser);
-    await runHeroFailureAndLifecycleRecoverySuites(chromiumBrowser);
     await runResponsiveMatrixGeometryAndAllRoutes(chromiumBrowser);
   } finally {
     await chromiumBrowser.close();

@@ -41,9 +41,9 @@ try {
   }
   await record('startup',async()=>{
     await page.goto(base.href,{waitUntil:'domcontentloaded'});
-    await page.waitForSelector('section canvas');await page.waitForTimeout(1250);
+    await page.waitForSelector('.surface-car img');await page.waitForTimeout(1250);
   });
-  const travel=await page.evaluate(()=>document.querySelector('section:has(canvas)').offsetHeight-2*innerHeight);
+  const travel=await page.evaluate(()=>document.querySelector('.surface').offsetHeight-innerHeight);
   const scrub=async(to,ms)=>page.evaluate(([goal,ms])=>new Promise(done=>{
     const from=scrollY,start=performance.now();
     function tick(){
