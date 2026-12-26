@@ -49,6 +49,9 @@ jobs:
       - name: Verify production dependencies vulnerabilities
         run: npm audit --omit=dev
 
+      - name: Install Playwright browsers (Chromium)
+        run: npx playwright install --with-deps chromium
+
       - name: Run unit, surface, security & asset integrity tests
         run: npm run test:unit
 
@@ -57,9 +60,6 @@ jobs:
 
       - name: Run static SEO, sitemap, schema & 404 HTML assertions
         run: node tests/seo.test.mjs
-
-      - name: Install Playwright browsers (Chromium)
-        run: npx playwright install --with-deps chromium
 
       - name: Run live local preview HTTP 200/404, A11y (axe-core) & Phase 3 E2E suites
         run: |
